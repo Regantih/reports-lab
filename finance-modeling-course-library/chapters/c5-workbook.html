@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbook guide — Course 5: Venture Capital Masterclass — Finance Modeling Course Library</title>
+<meta name="description" content="Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body>
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link nav-link--active" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page">
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; Course 5: Venture Capital Masterclass &nbsp;·&nbsp; Reference</div>
+    <div class="ch-header__num">Course 5 · Workbook guide</div>
+    <h1 class="ch-header__title">Workbook guide</h1>
+    <p class="ch-header__dek">Venture Capital Masterclass · Case: Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)</p>
+    <div class="course-dl"><a href="../downloads/VC_Masterclass_Course.pdf">Course PDF</a><a href="../downloads/VC_Masterclass.xlsx">Workbook .xlsx</a><a class="ghost" href="c5-guide.html">Guide</a><a class="ghost" href="c5-workbook.html">Workbook guide</a><a class="ghost" href="c5-glossary.html">Glossary</a><a class="ghost" href="c5-sources.html">Sources</a></div>
+  </header>
+  <article class="prose">
+<ul>
+<li><strong>File:</strong> <code>VC_Masterclass.xlsx</code> (recalculated). Builder: <code>build_VC_masterclass.py</code> (Python, openpyxl). Recalculation: <code>recalc_libreoffice.py</code>.</li>
+<li><strong>Status at publication (2026-12-06):</strong> 0 formula errors; <strong>62 of 62 checks TRUE</strong>.</li>
+</ul>
+<hr />
+<h2 id="ground-rules">11.1 Ground rules</h2>
+<ol type="1">
+<li>Work in a <strong>copy</strong>.</li>
+<li>Change only <strong>blue cells on yellow fill</strong>. Most are on <code>Inputs</code>. The quarterly data on <code>Metrics</code>, the portfolio outcomes on <code>Fund</code>, the distribution profile on <code>Secondaries</code>, and the YC replication inputs on <code>Rounds</code> are also blue.</li>
+<li>After any change, open <code>Checks</code>. Cell “ALL CHECKS PASS” must read TRUE.</li>
+<li>If a check fails, read its label. It names the broken assumption (for example, “Note cap binds”).</li>
+</ol>
+<h2 id="tab-map">11.2 Tab map</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tab</th>
+<th>What it does</th>
+<th>Key outputs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>README</code></td>
+<td>Purpose, colour code, conventions</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td><code>Inputs</code></td>
+<td>Every hard-coded number, with units and source tags</td>
+<td>Toggles for waterfall, pro rata, anti-dilution</td>
+</tr>
+<tr class="odd">
+<td><code>Rounds</code></td>
+<td>Conversion and round math, one step per row</td>
+<td>CC, SAFE and note prices, round prices, pool top-ups, pro rata shares, YC replication</td>
+</tr>
+<tr class="even">
+<td><code>CapTable</code></td>
+<td>Holders by stage (shares and %), round summary, class matrix, cash invested</td>
+<td>Ownership by stage; dilution; effective pre-money</td>
+</tr>
+<tr class="odd">
+<td><code>WF_Engine</code></td>
+<td>Waterfall solver: 7 preferred classes × 8 passes × 5 exits</td>
+<td>Class proceeds; convergence checks</td>
+</tr>
+<tr class="even">
+<td><code>Waterfall</code></td>
+<td>Results by class and by holder; selected scenario</td>
+<td>Proceeds, value per common share, MOIC</td>
+</tr>
+<tr class="odd">
+<td><code>AntiDilution</code></td>
+<td>Hypothetical down round; WA vs full ratchet</td>
+<td>New conversion prices; ownership impact</td>
+</tr>
+<tr class="even">
+<td><code>VCMethod</code></td>
+<td>Series A investor valuation</td>
+<td>Maximum post-money; required exit</td>
+</tr>
+<tr class="odd">
+<td><code>Metrics</code></td>
+<td>Eight quarters of assumed SaaS data</td>
+<td>Burn multiple, NDR proxy, CAC, LTV</td>
+</tr>
+<tr class="even">
+<td><code>Fund</code></td>
+<td>$100m fund: budget, schedule, 30-company portfolio</td>
+<td>Net TVPI, net IRR, DPI curve, power-law stats</td>
+</tr>
+<tr class="odd">
+<td><code>Secondaries</code></td>
+<td>LP stake pricing; common purchase vs waterfall</td>
+<td>Buyer MOIC and IRR</td>
+</tr>
+<tr class="even">
+<td><code>Checks</code></td>
+<td>62 tie-outs</td>
+<td>ALL CHECKS PASS</td>
+</tr>
+<tr class="odd">
+<td><code>Sources</code></td>
+<td>S1–S12 with URLs</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exercises">11.3 Exercises</h2>
+<p><strong>Exercise 1 – Re-price the Seed (Modules 04–05).</strong></p>
+<ol type="1">
+<li>On <code>Inputs</code>, set the Seed pre-money to $12,000,000.</li>
+<li>Open <code>Rounds</code>. The Seed price falls to about $0.947.</li>
+<li>Open <code>Checks</code>. “SAFE B cap binds” and “Note cap binds” turn FALSE. SAFE B’s cap price ($1.08) is now above the Seed price, and the note’s discount price (about $0.76) is below its cap price ($0.89). Both should convert at the round-based price instead. The model flags this rather than hiding it. SAFE A’s cap still binds.</li>
+<li>Restore $18,000,000.</li>
+</ol>
+<p><strong>Exercise 2 – The option pool shuffle (Module 02).</strong></p>
+<ol type="1">
+<li>Set the Series A pool target to 15%.</li>
+<li>Read <code>CapTable</code> section C: the Series A effective pre-money falls below $53.98m.</li>
+<li>Note that the new-money ownership stays at 20.0%.</li>
+</ol>
+<p><strong>Exercise 3 – Waterfall toggles (Module 06).</strong></p>
+<ol type="1">
+<li>Set <code>exit_sel</code> to 2 ($80m). Then set <code>senior_mode</code> to 2. Watch Series A and the Seed group fall to zero in column G of <code>Waterfall</code>.</li>
+<li>Reset. Set all four participation flags to 1. Founders at $250m fall from $49.5m to $28.4m.</li>
+<li>Reset. Set <code>mult_C</code> to 2.0. Founders at $250m fall to $20.6m.</li>
+</ol>
+<p><strong>Exercise 4 – Pro rata strategy (Module 03).</strong></p>
+<ol type="1">
+<li>Set <code>pr_seedlead</code> to 0.</li>
+<li>On <code>Waterfall</code> section C, the seed lead’s MOIC at $250m rises from 1.58x to 4.30x, while its dollars fall from $31.4m to $12.9m.</li>
+</ol>
+<p><strong>Exercise 5 – Anti-dilution (Module 07).</strong></p>
+<ol type="1">
+<li>Set the down-round price to 40% of the Series B price.</li>
+<li>Now Series A also adjusts (the price falls below $3.4556). Compare founders’ ownership across the three columns.</li>
+</ol>
+<p><strong>Exercise 6 – Fund construction (Module 01).</strong></p>
+<ol type="1">
+<li>Set the reserve ratio to 30%. The initial cheque rises and the fund-returner exit value falls.</li>
+<li>Set the 60x company’s initial multiple to 0. Net TVPI falls to about 1.3x. This is the power law.</li>
+</ol>
+<p><strong>Exercise 7 – Metrics (Module 09).</strong></p>
+<ol type="1">
+<li>On <code>Metrics</code>, raise Q-1 net burn to $2,000,000.</li>
+<li>The Q-1 burn multiple moves from 1.63x into the “Suspect” band.</li>
+</ol>
+<h2 id="how-the-waterfall-solver-works-for-auditors">11.4 How the waterfall solver works (for auditors)</h2>
+<p>For each exit value, <code>WF_Engine</code> holds one block:</p>
+<ol type="1">
+<li><strong>Converts? rows</strong> (7): pass 0 is all zeros. Pass j sets 1 if the class is non-participating and the prior pass’s value per common share exceeds its preference per share.</li>
+<li><strong>Pref claim rows</strong> (7): participating classes always claim; non-participating classes claim only if they did not convert.</li>
+<li><strong>Pref paid rows</strong> (7): each class is paid its claim’s share of whatever remains after more senior ranks. The rank column reads 1 for every class in pari passu mode.</li>
+<li><strong>Residual, share base, value per common share.</strong></li>
+<li><strong>Result column:</strong> paid preference + as-converted (or participating) shares × value per common share.</li>
+</ol>
+<p>Two checks per exit: proceeds equal the exit value; the last two passes agree.</p>
+<h2 id="known-simplifications">11.5 Known simplifications</h2>
+<ol type="1">
+<li>Options are treated as exercised; strike prices are ignored.</li>
+<li>The note converts on a pre-money cap over pre-financing FD; other conventions exist.</li>
+<li>Caps are assumed to bind; <code>Checks</code> confirms it at the base inputs.</li>
+<li>Note shadow-series preference equals the conversion amount (principal + interest).</li>
+<li>No cumulative dividends; no capped participation (NVCA Alternative 3) in the solver.</li>
+<li>The fund carry is European with no hurdle and no GP catch-up.</li>
+<li>The fund’s portfolio multiples apply to cost; follow-on multiples are the initial multiple / 2.5.</li>
+<li>The NDR figure is a roll-forward proxy, not a cohort measure.</li>
+</ol>
+
+  </article>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+</body></html>

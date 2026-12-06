@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary — Course 6: Project Finance Modeling — Finance Modeling Course Library</title>
+<meta name="description" content="ERCOT Benchmark Solar, 200 MWac (benchmark project, not a real asset)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body>
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link nav-link--active" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page">
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; Course 6: Project Finance Modeling &nbsp;·&nbsp; Reference</div>
+    <div class="ch-header__num">Course 6 · Glossary</div>
+    <h1 class="ch-header__title">Glossary</h1>
+    <p class="ch-header__dek">Project Finance Modeling · Case: ERCOT Benchmark Solar, 200 MWac (benchmark project, not a real asset)</p>
+    <div class="course-dl"><a href="../downloads/Project_Finance_Modeling_Course_Solar_ERCOT.pdf">Course PDF</a><a href="../downloads/PF_Solar_ERCOT.xlsx">Workbook .xlsx</a><a class="ghost" href="c6-guide.html">Guide</a><a class="ghost" href="c6-workbook.html">Workbook guide</a><a class="ghost" href="c6-glossary.html">Glossary</a><a class="ghost" href="c6-sources.html">Sources</a></div>
+  </header>
+  <article class="prose">
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition in this course</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>AC / DC capacity</strong></td>
+<td>AC = sum of inverter ratings (MWac). DC = sum of module ratings (MWdc).</td>
+</tr>
+<tr class="even">
+<td><strong>Advance rate</strong></td>
+<td>Share of expected tax credit sale proceeds a bridge lender will lend (98% with a committed buyer in the case).</td>
+</tr>
+<tr class="odd">
+<td><strong>Annuity factor</strong></td>
+<td>PV of $1 paid each period for n periods at rate r: (1 – (1 + r)^–n) / r.</td>
+</tr>
+<tr class="even">
+<td><strong>ATB</strong></td>
+<td>NREL’s Annual Technology Baseline: public cost and performance benchmarks for power technologies.</td>
+</tr>
+<tr class="odd">
+<td><strong>Basis reduction</strong></td>
+<td>Cut in depreciable basis equal to 50% of the 48E credit (IRC 50(c)(3)).</td>
+</tr>
+<tr class="even">
+<td><strong>Basis risk</strong></td>
+<td>Risk that the price at the plant’s node differs from the hub price used in a contract.</td>
+</tr>
+<tr class="odd">
+<td><strong>Beginning of construction (BOC)</strong></td>
+<td>The date construction is treated as begun for tax credit deadlines, shown by the physical work test or (where allowed) the 5% safe harbor.</td>
+</tr>
+<tr class="even">
+<td><strong>Bonus (special) depreciation</strong></td>
+<td>Immediate deduction of a share of the cost of qualified property; 100% for property acquired after 2025-01-19 under P.L. 119-21.</td>
+</tr>
+<tr class="odd">
+<td><strong>Bridge loan (ITC bridge)</strong></td>
+<td>Construction-period loan repaid from the cash received when the tax credit is sold. Tranche B in the case.</td>
+</tr>
+<tr class="even">
+<td><strong>CADS</strong></td>
+<td>Cash available for debt service: CFADS less maintenance capex not covered by the MRA.</td>
+</tr>
+<tr class="odd">
+<td><strong>Capacity factor</strong></td>
+<td>Annual energy divided by energy at full rated output for 8,760 hours.</td>
+</tr>
+<tr class="even">
+<td><strong>Capitalised interest / IDC</strong></td>
+<td>Interest during construction that is borrowed and added to the loan instead of paid in cash.</td>
+</tr>
+<tr class="odd">
+<td><strong>CFADS</strong></td>
+<td>Cash flow available for debt service: revenue – operating costs – reserve contributions, before debt service.</td>
+</tr>
+<tr class="even">
+<td><strong>Circularity</strong></td>
+<td>A loop of formulas where a result depends on itself (here: IDC → debt → total uses → IDC).</td>
+</tr>
+<tr class="odd">
+<td><strong>Circularity switch</strong></td>
+<td>An input that multiplies the looping formulas so the loop can be broken (0) and restored (1).</td>
+</tr>
+<tr class="even">
+<td><strong>COD</strong></td>
+<td>Commercial operation date: the plant is complete and starts selling power. 2028-01-01 in the base case.</td>
+</tr>
+<tr class="odd">
+<td><strong>Collateral agent</strong></td>
+<td>Bank that holds the security and controls the project accounts for the lenders.</td>
+</tr>
+<tr class="even">
+<td><strong>Commitment fee</strong></td>
+<td>Fee on the undrawn part of a loan commitment.</td>
+</tr>
+<tr class="odd">
+<td><strong>Consent (direct agreement)</strong></td>
+<td>A counterparty’s agreement to let lenders step in and cure a default before terminating a contract.</td>
+</tr>
+<tr class="even">
+<td><strong>Continuity safe harbor</strong></td>
+<td>Rule that treats continuous construction as met if the facility is placed in service by the end of the fourth calendar year after construction began.</td>
+</tr>
+<tr class="odd">
+<td><strong>Contingent equity</strong></td>
+<td>Sponsor commitment to fund specific extra costs, for example overruns.</td>
+</tr>
+<tr class="even">
+<td><strong>Credit transfer (section 6418)</strong></td>
+<td>Sale of a tax credit to an unrelated buyer for cash; the cash is not taxable to the seller.</td>
+</tr>
+<tr class="odd">
+<td><strong>Debt service (DS)</strong></td>
+<td>Interest plus scheduled principal on the term loan in a period.</td>
+</tr>
+<tr class="even">
+<td><strong>Default covenant</strong></td>
+<td>DSCR level (1.05x trailing in the case) below which lenders can declare an event of default.</td>
+</tr>
+<tr class="odd">
+<td><strong>Degradation</strong></td>
+<td>Annual decline in a plant’s output (0.7%/yr in the sizing case).</td>
+</tr>
+<tr class="even">
+<td><strong>DSCR</strong></td>
+<td>Debt service coverage ratio: CFADS (or CADS) / debt service for the same period.</td>
+</tr>
+<tr class="odd">
+<td><strong>DSRA</strong></td>
+<td>Debt service reserve account: cash (or LC) equal to six months of debt service.</td>
+</tr>
+<tr class="even">
+<td><strong>EPC contract</strong></td>
+<td>Engineering, procurement and construction contract; lender-grade if fixed-price, date-certain, performance-guaranteed and wrapped.</td>
+</tr>
+<tr class="odd">
+<td><strong>Equity first</strong></td>
+<td>Funding order in which the sponsor funds all its equity before any debt is drawn.</td>
+</tr>
+<tr class="even">
+<td><strong>FEOC rules</strong></td>
+<td>Foreign entity of concern / prohibited foreign entity and material assistance limits added by P.L. 119-21.</td>
+</tr>
+<tr class="odd">
+<td><strong>Financial close (FC)</strong></td>
+<td>Date the financing documents are signed and funding can start. 2027-01-01 in the case.</td>
+</tr>
+<tr class="even">
+<td><strong>Gearing</strong></td>
+<td>Debt as a share of total uses (term debt / total uses = 54.2% in the case).</td>
+</tr>
+<tr class="odd">
+<td><strong>ILR</strong></td>
+<td>Inverter loading ratio: MWdc / MWac (1.34 in ATB).</td>
+</tr>
+<tr class="even">
+<td><strong>Liquidated damages (LDs)</strong></td>
+<td>Pre-agreed payments by a contractor for delay or underperformance.</td>
+</tr>
+<tr class="odd">
+<td><strong>Lock-up</strong></td>
+<td>Covenant that blocks distributions when trailing DSCR is below a level (1.15x in the case).</td>
+</tr>
+<tr class="even">
+<td><strong>MACRS</strong></td>
+<td>Modified Accelerated Cost Recovery System, the US tax depreciation system. Solar 48E property is 5-year property.</td>
+</tr>
+<tr class="odd">
+<td><strong>Merchant tail</strong></td>
+<td>Years after the PPA ends, when the plant sells at market prices.</td>
+</tr>
+<tr class="even">
+<td><strong>MRA</strong></td>
+<td>Maintenance reserve account: saves for large, lumpy maintenance costs.</td>
+</tr>
+<tr class="odd">
+<td><strong>Non-recourse</strong></td>
+<td>Lenders can claim only the project’s assets and cash flow, not the sponsor’s other assets.</td>
+</tr>
+<tr class="even">
+<td><strong>O&amp;M agreement</strong></td>
+<td>Contract for operating and maintaining the plant after COD.</td>
+</tr>
+<tr class="odd">
+<td><strong>OBBBA / P.L. 119-21</strong></td>
+<td>Law enacted 2025-07-04 that shortened the credit window for wind and solar.</td>
+</tr>
+<tr class="even">
+<td><strong>P50 / P90 / P99</strong></td>
+<td>Annual energy exceeded with 50% / 90% / 99% probability.</td>
+</tr>
+<tr class="odd">
+<td><strong>Physical work test</strong></td>
+<td>Beginning-of-construction test met when physical work of a significant nature begins.</td>
+</tr>
+<tr class="even">
+<td><strong>PPA</strong></td>
+<td>Power purchase agreement: long-term contract to sell the plant’s output at a set price.</td>
+</tr>
+<tr class="odd">
+<td><strong>Pro rata</strong></td>
+<td>Funding order in which equity and debt share each month’s costs in fixed proportions.</td>
+</tr>
+<tr class="even">
+<td><strong>Project IRR</strong></td>
+<td>IRR of unlevered cash flows (before financing).</td>
+</tr>
+<tr class="odd">
+<td><strong>Equity IRR</strong></td>
+<td>IRR of the sponsor’s own cash flows (after financing).</td>
+</tr>
+<tr class="even">
+<td><strong>PTC (45Y)</strong></td>
+<td>Clean electricity production credit, paid per kWh for 10 years.</td>
+</tr>
+<tr class="odd">
+<td><strong>ITC (48E)</strong></td>
+<td>Clean electricity investment credit, a share of eligible cost paid once.</td>
+</tr>
+<tr class="even">
+<td><strong>PWA</strong></td>
+<td>Prevailing wage and apprenticeship requirements, needed for the full credit rates.</td>
+</tr>
+<tr class="odd">
+<td><strong>Sculpting</strong></td>
+<td>Setting debt service in each period to CFADS / target DSCR, so the DSCR is constant.</td>
+</tr>
+<tr class="even">
+<td><strong>Security package</strong></td>
+<td>Liens, pledges, assignments, account controls and covenants that protect lenders.</td>
+</tr>
+<tr class="odd">
+<td><strong>Sizing case</strong></td>
+<td>The lender’s base case at financial close, used to size the loan.</td>
+</tr>
+<tr class="even">
+<td><strong>Actual case</strong></td>
+<td>The case after scenario flexes, used to test the fixed loan.</td>
+</tr>
+<tr class="odd">
+<td><strong>SOFR</strong></td>
+<td>Secured Overnight Financing Rate, the US floating base rate (3.93% on 2026-12-03).</td>
+</tr>
+<tr class="even">
+<td><strong>Sources and uses</strong></td>
+<td>Table that shows where the money comes from and what it pays for; the two totals must match.</td>
+</tr>
+<tr class="odd">
+<td><strong>SPV</strong></td>
+<td>Special purpose vehicle: the single-asset company that owns the project.</td>
+</tr>
+<tr class="even">
+<td><strong>Sponsor</strong></td>
+<td>The developer and equity investor.</td>
+</tr>
+<tr class="odd">
+<td><strong>Sponsor cure</strong></td>
+<td>Equity injected to cover a debt service shortfall.</td>
+</tr>
+<tr class="even">
+<td><strong>Tail</strong></td>
+<td>Contracted years between loan maturity and PPA expiry (2 years in the case).</td>
+</tr>
+<tr class="odd">
+<td><strong>Tax equity</strong></td>
+<td>Investor that funds a project in return for most of its tax benefits; partly replaced by credit transfers since 2023.</td>
+</tr>
+<tr class="even">
+<td><strong>Tenor</strong></td>
+<td>Loan life from COD (18 years in the case).</td>
+</tr>
+<tr class="odd">
+<td><strong>Trailing 12-month DSCR</strong></td>
+<td>Sum of CADS over the last two semiannual periods / sum of debt service over the same periods.</td>
+</tr>
+<tr class="even">
+<td><strong>Waterfall</strong></td>
+<td>Fixed order in which project cash is applied: costs, reserves, debt, then equity.</td>
+</tr>
+<tr class="odd">
+<td><strong>XIRR / XNPV</strong></td>
+<td>IRR and NPV functions that use exact dates for each cash flow.</td>
+</tr>
+</tbody>
+</table>
+
+  </article>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+</body></html>

@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 5 · Module 01 · The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR — Finance Modeling Course Library</title>
+<meta name="description" content="Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c5-01-vc-fund-model" data-chapter-title="The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c5-01-vc-fund-model">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">fees and expenses</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">investable capital</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">reserves</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">initial cheque</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">fund returner</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">power law</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">TVPI, DPI, IRR</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c5-01-vc-fund-model" data-answer-key="b">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">A $100m fund pays 2.0% fees for 5 years, 1.5% for 5 more, and $1.0m of expenses. How much is investable?</h2>
+  <p class="learn__hint">Add fees and expenses, subtract from $100m.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c5-01-vc-fund-model" value="a"><span>$80.0m</span></label><label class="predict__choice"><input type="radio" name="predict-c5-01-vc-fund-model" value="b"><span>$81.5m</span></label><label class="predict__choice"><input type="radio" name="predict-c5-01-vc-fund-model" value="c"><span>$85.0m</span></label><label class="predict__choice"><input type="radio" name="predict-c5-01-vc-fund-model" value="d"><span>$90.0m</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">Fees $17.5m + expenses $1.0m = $18.5m. Investable = $81.5m.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c5-guide.html">Course 5: Venture Capital Masterclass</a> &nbsp;·&nbsp; Chapter 40 of 59</div>
+    <div class="ch-header__num">Course 5 · Module 01</div>
+    <h1 class="ch-header__title">The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR</h1>
+    <p class="ch-header__dek">Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Explain how a VC fund is structured and who gets paid what.</li><li>Build a capital budget: fees, expenses, investable capital, reserves.</li><li>Size an initial cheque and a follow-on reserve.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c5-01-vc-fund-model">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 7 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers in the course workbook: build a capital budget: fees, expenses, investable capital, reserves.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">1.1 What you will learn</a></li><li><a href="#fund-structure-in-one-picture">1.2 Fund structure in one picture</a></li><li><a href="#the-capital-budget">1.3 The capital budget</a></li><li><a href="#portfolio-construction">1.4 Portfolio construction</a></li><li><a href="#the-power-law">1.5 The power law</a></li><li><a href="#cash-flow-timing-and-the-j-curve">1.6 Cash-flow timing and the J-curve</a></li><li><a href="#tvpi-dpi-irr-definitions-and-traps">1.7 TVPI, DPI, IRR: definitions and traps</a></li><li><a href="#fund-size-and-concentration">1.8 Fund size and concentration</a></li><li><a href="#try-it">1.9 Try it</a></li></ul></aside>
+    <article class="prose">
+<ul>
+<li><strong>Case:</strong> an illustrative $100m early-stage fund with 30 companies</li>
+<li><strong>Workbook tab:</strong> <code>Fund</code></li>
+</ul>
+<hr />
+<h2 id="what-you-will-learn">1.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Explain how a VC fund is structured and who gets paid what.</li>
+<li>Build a capital budget: fees, expenses, investable capital, reserves.</li>
+<li>Size an initial cheque and a follow-on reserve.</li>
+<li>Compute the exit value one company needs to “return the fund”.</li>
+<li>Explain the power law and show it in a portfolio.</li>
+<li>Compute and interpret TVPI, DPI, and IRR, gross and net.</li>
+<li>Place your numbers against public benchmarks.</li>
+</ol>
+<h2 id="fund-structure-in-one-picture">1.2 Fund structure in one picture</h2>
+<p id="p-be8ac2a2">A VC fund is usually a limited partnership. The <strong>limited partners (LPs)</strong> commit capital. The <strong>general partner (GP)</strong> runs the fund. The GP’s management company charges a <strong>management fee</strong>. The GP also earns <strong>carried interest</strong> (“carry”), a share of profits.</p>
+<p><img src="../img/c5/091eb137ce.png" /></p>
+<p id="p-928e19e4"><strong>Key terms.</strong></p>
+<ul>
+<li><strong>Commitment.</strong> The total an LP promises to fund. The GP draws it down over time.</li>
+<li><strong>Capital call.</strong> A request for part of the commitment. Paid-in capital is the sum of calls.</li>
+<li><strong>Investment period.</strong> The years in which the fund makes new investments. Here: years 1–5.</li>
+<li><strong>Term.</strong> The fund’s legal life. Here: 10 years, with room for 2 more in the schedule.</li>
+<li><strong>Distribution.</strong> Cash or stock returned to LPs.</li>
+</ul>
+<p id="p-69349ff9"><strong>What is market?</strong> Carta’s 2026 data shows that the median VC fund charges a <strong>2% management fee</strong> and takes <strong>20% carry</strong> [S10]. At least a quarter of VC funds charge an initial fee of <strong>2.5% or higher</strong> [S10]. About <strong>10%</strong> of VC funds above $100m have a <strong>hurdle rate</strong>, compared with about 70% of PE funds [S10]. The median VC GP commits <strong>1.7%</strong> of fund size [S10].</p>
+<h2 id="the-capital-budget">1.3 The capital budget</h2>
+<p id="p-8078d237">Fees and expenses reduce the money that reaches companies. Compute this first.</p>
+<p id="p-adf96c3d"><strong>Steps (tab <code>Fund</code>, section A):</strong></p>
+<ol type="1">
+<li>Set fund size: <strong>$100.0m</strong> (input).</li>
+<li>Compute fees. The schedule charges 2.0% for years 1–5 and 1.5% for years 6–10 (the step-down is an assumption). Total fees = 5 × $2.0m + 5 × $1.5m = <strong>$17.5m</strong>.</li>
+<li>Add fund expenses: 1.0% of commitments over the life = <strong>$1.0m</strong>.</li>
+<li>Investable capital = $100.0m − $17.5m − $1.0m = <strong>$81.5m</strong>.</li>
+<li>Split investable capital with the <strong>reserve ratio</strong> (50%): <strong>$40.75m</strong> for initial cheques and <strong>$40.75m</strong> for follow-ons.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>$m</th>
+<th>% of commitments</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Management fees</td>
+<td>17.5</td>
+<td>17.5%</td>
+</tr>
+<tr class="even">
+<td>Fund expenses</td>
+<td>1.0</td>
+<td>1.0%</td>
+</tr>
+<tr class="odd">
+<td>Initial cheques</td>
+<td>40.75</td>
+<td>40.75%</td>
+</tr>
+<tr class="even">
+<td>Reserves (follow-ons)</td>
+<td>40.75</td>
+<td>40.75%</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td><strong>100.0</strong></td>
+<td><strong>100%</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-4e6f4f81"><strong>Why it matters.</strong> Fees and expenses take <strong>18.5%</strong> of commitments. The portfolio must therefore earn more than 1.0x just for LPs to get their money back. A gross 1.23x on invested capital only returns paid-in capital.</p>
+<p id="p-fa3f4c0b"><strong>Recycling.</strong> Many funds may reinvest early proceeds up to a cap. This lifts investable capital toward 100%. The model sets recycling to zero to keep the arithmetic clear.</p>
+<h2 id="portfolio-construction">1.4 Portfolio construction</h2>
+<p id="p-e736e4c8">Portfolio construction answers four questions. How many companies? How big is the first cheque? How much do we hold back? Who gets the reserves?</p>
+<p id="p-adf96c3d-2"><strong>Steps (tab <code>Fund</code>, section A):</strong></p>
+<ol type="1">
+<li>Number of companies = <strong>30</strong> (count of portfolio rows).</li>
+<li>Initial cheque = $40.75m / 30 = <strong>$1.358m</strong>.</li>
+<li>Follow-on flags: <strong>12</strong> companies receive follow-ons (blue flags in section C).</li>
+<li>Follow-on per flagged company = $40.75m / 12 = <strong>$3.396m</strong>.</li>
+<li>Follow-on entry price: 2.5x the initial price (input). So a follow-on dollar earns the initial multiple divided by 2.5.</li>
+</ol>
+<p id="p-1098ec2e"><strong>Ownership math.</strong> Ownership drives returns. The model links the first cheque to Kestrel’s Seed terms.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Formula</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Entry post-money</td>
+<td>Kestrel Seed post-money</td>
+<td>$22.5m</td>
+</tr>
+<tr class="even">
+<td>Entry ownership</td>
+<td>$1.358m / $22.5m</td>
+<td>6.04%</td>
+</tr>
+<tr class="odd">
+<td>Retention to Series C (no pro rata)</td>
+<td>post-Seed FD / post-C FD</td>
+<td>45.1%</td>
+</tr>
+<tr class="even">
+<td>Ownership at exit</td>
+<td>6.04% × 45.1%</td>
+<td>2.72%</td>
+</tr>
+<tr class="odd">
+<td><strong>Exit value for one company to return the fund</strong></td>
+<td>$100m / 2.72%</td>
+<td><strong>$3,676m</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-1f648ff8">This is the most useful number in seed fund design. A $1.36m cheque at a $22.5m post-money needs a <strong>$3.7bn</strong> exit to return a $100m fund, after normal dilution. If you want a $1bn exit to return the fund, you need about 10% ownership at exit. That means a larger cheque, a lower entry price, or reserves used to defend ownership.</p>
+<blockquote>
+<p id="p-53a333d2"><strong>Investor rule of thumb:</strong> before you invest, write down the exit value that returns your fund. Then ask whether this company can plausibly reach it.</p>
+</blockquote>
+<h2 id="the-power-law">1.5 The power law</h2>
+<p id="p-b545d8a0">Venture returns are not normally distributed. A few companies produce most of the value. Carta’s fund data shows the same shape at the fund level.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vintage (as of)</th>
+<th>25th pct TVPI</th>
+<th>Median</th>
+<th>75th pct</th>
+<th>90th pct</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2019 (end-2025)</td>
+<td>1.02x</td>
+<td>1.33x</td>
+<td>1.9x</td>
+<td>3.01x</td>
+<td>[S9]</td>
+</tr>
+<tr class="even">
+<td>2017 (end-2025)</td>
+<td>–</td>
+<td>1.89x</td>
+<td>2.53x</td>
+<td>4.08x</td>
+<td>[S9]</td>
+</tr>
+<tr class="odd">
+<td>2017 (Q2 2026)</td>
+<td>–</td>
+<td>1.72x</td>
+<td>–</td>
+<td>4.14x</td>
+<td>[S8]</td>
+</tr>
+</tbody>
+</table>
+<p id="p-e2f183b4">The gap between the 75th and 90th percentile is larger than the gap between the median and the 75th. Carta calls venture “a top-heavy asset class” [S9].</p>
+<p id="p-14c27bbd"><strong>The illustrative portfolio.</strong> Section C of the <code>Fund</code> tab assigns an initial multiple to each of the 30 companies. These are assumptions, not data.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Outcome (initial multiple)</th>
+<th>Companies</th>
+<th>Follow-on?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>60x</td>
+<td>1</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>20x</td>
+<td>1</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>8x</td>
+<td>2</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>3x</td>
+<td>3</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>1x</td>
+<td>5</td>
+<td>3 of 5</td>
+</tr>
+<tr class="even">
+<td>0.5x</td>
+<td>6</td>
+<td>2 of 6</td>
+</tr>
+<tr class="odd">
+<td>0x</td>
+<td>12</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p id="p-93ba5015"><strong>Results (section D):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gross proceeds</td>
+<td>$301.6m</td>
+</tr>
+<tr class="even">
+<td>Gross MOIC on invested capital ($81.5m)</td>
+<td>3.70x</td>
+</tr>
+<tr class="odd">
+<td>Share of proceeds from the top company</td>
+<td><strong>54.1%</strong></td>
+</tr>
+<tr class="even">
+<td>Share of proceeds from the top 3 companies</td>
+<td>79.3%</td>
+</tr>
+<tr class="odd">
+<td>Gross proceeds / fund size <strong>without</strong> the top company</td>
+<td>1.39x</td>
+</tr>
+<tr class="even">
+<td>Companies that return the whole fund</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Loss ratio (cost in companies below 1x)</td>
+<td>38.3%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-c788e211">The top company returns $163.0m. That is $81.5m on the initial cheque (60x) plus $81.5m on the follow-on (24x after the 2.5x step-up). Remove it and the fund is mediocre. <strong>The power law is the fund model.</strong></p>
+<h2 id="cash-flow-timing-and-the-j-curve">1.6 Cash-flow timing and the J-curve</h2>
+<p id="p-fa35e493">Capital goes out early. Cash comes back late. This creates the <strong>J-curve</strong>: cumulative LP cash flow falls first and rises later.</p>
+<p id="p-66e34bc9"><strong>Steps (tab <code>Fund</code>, section B):</strong></p>
+<ol type="1">
+<li>Capital calls = fees + expenses + initial investments + follow-ons, by year. Calls total <strong>$100.0m</strong>.</li>
+<li>Initial cheques go out in years 1–3. Follow-ons go out two years after each initial cheque.</li>
+<li>Gross distributions arrive in each company’s exit year (blue input).</li>
+<li>Carry uses a <strong>European (whole-fund) waterfall</strong>: LPs first get back all paid-in capital, then the GP takes 20% of profit. The model computes cumulative carry = 20% × max(0, cumulative gross distributions − cumulative paid-in).</li>
+<li>LP distributions = gross distributions − carry paid that year.</li>
+</ol>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Year</th>
+<th>3</th>
+<th>5</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cumulative paid-in ($m)</td>
+<td>67.4</td>
+<td>92.0</td>
+<td>95.2</td>
+<td>96.8</td>
+<td>98.4</td>
+<td>100.0</td>
+</tr>
+<tr class="even">
+<td>Cumulative LP distributions ($m)</td>
+<td>0.0</td>
+<td>10.9</td>
+<td>40.8</td>
+<td>84.2</td>
+<td>130.5</td>
+<td>261.2</td>
+</tr>
+<tr class="odd">
+<td>DPI</td>
+<td>0.00x</td>
+<td>0.12x</td>
+<td>0.43x</td>
+<td>0.87x</td>
+<td>1.33x</td>
+<td>2.61x</td>
+</tr>
+</tbody>
+</table>
+<p><img src="../img/c5/ch_jcurve.png" /></p>
+<p id="p-88518ac3">The fund’s final net TVPI is <strong>2.61x</strong>. But at year 7, DPI is only <strong>0.43x</strong>. An LP who judged this fund at year 7 would see little cash. This matches the market. Carta reports median DPI of <strong>0.37x</strong> for 2017 funds, <strong>0.15x</strong> for 2018, and <strong>0.04x</strong> for 2019 as of Q2 2026 [S8].</p>
+<h2 id="tvpi-dpi-irr-definitions-and-traps">1.7 TVPI, DPI, IRR: definitions and traps</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Formula</th>
+<th>What it tells you</th>
+<th>Trap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>DPI</strong> (distributions to paid-in)</td>
+<td>Cumulative distributions / paid-in</td>
+<td>Cash actually returned</td>
+<td>Low early by design</td>
+</tr>
+<tr class="even">
+<td><strong>RVPI</strong> (residual value to paid-in)</td>
+<td>NAV / paid-in</td>
+<td>Unrealized value</td>
+<td>Depends on GP marks</td>
+</tr>
+<tr class="odd">
+<td><strong>TVPI</strong> (total value to paid-in)</td>
+<td>DPI + RVPI</td>
+<td>Total value, realized + unrealized</td>
+<td>Time-neutral; marks can be stale</td>
+</tr>
+<tr class="even">
+<td><strong>IRR</strong></td>
+<td>Discount rate that sets NPV of cash flows to zero</td>
+<td>Speed of return</td>
+<td>Sensitive to timing; can be lifted by credit lines</td>
+</tr>
+<tr class="odd">
+<td><strong>Gross vs net</strong></td>
+<td>Before vs after fees, expenses, carry</td>
+<td>The fee drag</td>
+<td>Always ask which one</td>
+</tr>
+</tbody>
+</table>
+<p id="p-bdf29fad"><strong>Model results:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Gross</th>
+<th>Net to LPs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Multiple</td>
+<td>3.70x (on invested) / 3.02x (on commitments)</td>
+<td>2.61x</td>
+</tr>
+<tr class="even">
+<td>IRR</td>
+<td>24.0% (deal cash flows)</td>
+<td>18.4%</td>
+</tr>
+<tr class="odd">
+<td>Total carry to GP</td>
+<td>–</td>
+<td>$40.3m</td>
+</tr>
+</tbody>
+</table>
+<p id="p-1b1f4140"><strong>Why IRR and TVPI disagree.</strong> Carta’s Q2 2026 report shows this live. For 2017-vintage funds, the 90th-percentile TVPI rose from <strong>3.31x to 4.14x</strong> over two years. Over the same period, the 90th-percentile IRR fell from <strong>28.7% to 25.7%</strong> [S8]. Value kept growing, but slowly, and mostly on paper. TVPI ignores time. IRR punishes it.</p>
+<p id="p-5b0f4cb6"><strong>LP mood in 2026.</strong> In the Q3 2026 PitchBook-NVCA Venture Monitor, EisnerAmper writes that <strong>DPI has eclipsed IRR</strong> as the metric of choice. It cites PitchBook data that net cash flow to LPs has been <strong>negative by $202bn since 2022</strong> [S6].</p>
+<h2 id="fund-size-and-concentration">1.8 Fund size and concentration</h2>
+<p id="p-bcc8085a">Fund size changes strategy. A $10m fund and a $1bn fund play different games.</p>
+<ul>
+<li>PitchBook-NVCA reports a <strong>median</strong> US VC fund size of <strong>$10.0m</strong> in 2026 YTD, and an <strong>average</strong> of <strong>$165.4m</strong> [S6].</li>
+<li>Funds of <strong>$500m or more</strong> took <strong>78.1%</strong> of capital raised while being only <strong>6%</strong> of funds closed [S6].</li>
+<li>Firms on fund four or later took <strong>88.2%</strong> of capital. First-time funds raised <strong>$4.9bn</strong> across <strong>81</strong> funds [S6].</li>
+<li>Carta reports that <strong>64%</strong> of 2025 VC capital went to funds over $100m, up from <strong>38%</strong> in 2017 [S8].</li>
+</ul>
+<p id="p-5462dade"><strong>The implication for your fund model.</strong> A larger fund needs larger exits or larger ownership. Re-run section A with $300m. The fund-returner exit value triples unless the cheque size grows.</p>
+<h2 id="try-it">1.9 Try it</h2>
+<ol type="1">
+<li>Set the reserve ratio to 30%. The initial cheque rises to $1.90m. Watch the fund-returner exit value fall.</li>
+<li>Set the top company’s multiple from 60x to 0x. Net TVPI drops sharply. This is the power law at work.</li>
+<li>Change the management fee to 2.5% for the investment period. See how investable capital and net TVPI respond.</li>
+</ol>
+
+<section id="visuals" class="visuals" data-chapter="c5-01-vc-fund-model"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">Before you invest, write down the exit value that returns the fund, and ask if this company can reach it.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>The fund is illustrative.</li><li>Benchmarks are public medians at one date.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">A VC fund lives on a few outsized exits, so size each cheque against the exit that would return the whole fund.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c5-01-vc-fund-model">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">A $100m fund charges 2% for five years and 1.5% for five years, plus 1% total expenses. What is investable capital?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Fees = 5 × 2.0 + 5 × 1.5 = $17.5m; expenses = $1.0m; investable = $100m − $18.5m = <strong>$81.5m</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">With a 50% reserve ratio and 30 companies, what is the initial cheque?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">$81.5m × 50% / 30 = <strong>$1.358m</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Define the &quot;fund-returner&quot; exit value. Compute it for a $1.358m cheque at a $22.5m post-money with 45.1% retention, in a $100m fund.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The exit value at which one company&#x27;s proceeds equal fund size. Exit ownership = ($1.358m / $22.5m) × 45.1% = 2.72%. Exit value = $100m / 2.72% ≈ <strong>$3.68bn</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">In the model, what share of gross proceeds comes from the top company? What is gross proceeds / fund size without it?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body"><strong>54.1%</strong>. Without it, gross proceeds / fund size = <strong>1.39x</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Explain the difference between DPI and TVPI. Which one did LPs favour in 2026, according to the PitchBook-NVCA report?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">DPI counts only cash returned. TVPI adds unrealized NAV. EisnerAmper, in the report, says DPI has eclipsed IRR as the metric of choice [S6].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">The model&#x27;s net TVPI is 2.61x but year-7 DPI is 0.43x. Why?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Most proceeds come from late exits (years 8–10), especially the 60x company in year 10. The J-curve delays cash.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What were the Carta median DPIs for the 2017, 2018, and 2019 vintages as of Q2 2026?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">0.37x, 0.15x, 0.04x [S8].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">How does a European carry waterfall differ from paying carry deal by deal?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">European: LPs get back all paid-in capital before any carry. Deal-by-deal (American) pays carry on each profitable exit, often with clawback risk.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why did top-decile 2017 IRR fall while top-decile TVPI rose (Carta Q2 2026)?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Value kept growing on paper (often from AI-driven markups), but it took longer, and IRR penalizes time [S8].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Name two public facts that show fundraising concentration in 2026.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Funds of $500m+ took 78.1% of 2026 capital while being 6% of funds; fund-four-plus firms took 88.2%; first-time funds raised only $4.9bn [S6].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c5-01-vc-fund-model-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c5-01-vc-fund-model" data-key="05-venture-capital/01-vc-fund-model" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/VC_Masterclass_Course.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/VC_Masterclass.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c4-10-short-thesis-example.html"><span class="ch-nav-link__label">← Course 4 · Module 10</span><span class="ch-nav-link__title">A Short-Thesis Example</span></a><a class="ch-nav-link" data-dir="next" href="c5-02-term-sheet-economics.html"><span class="ch-nav-link__label">Course 5 · Module 02 →</span><span class="ch-nav-link__title">Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

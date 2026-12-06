@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 1 · Module 10 · Return on a Distressed Purchase (IRR and MOIC by Scenario) — Finance Modeling Course Library</title>
+<meta name="description" content="Buying the Hertz 6.000% Senior Notes due 2028 at five dates">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c1-10-returns-on-distressed-purchase" data-chapter-title="Return on a Distressed Purchase (IRR and MOIC by Scenario)">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c1-10-returns-on-distressed-purchase">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">cash flows per 100 face</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">MOIC</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">IRR</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">XIRR</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">entry × outcome grid</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">bond vs old stock</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c1-10-returns-on-distressed-purchase" data-answer-key="c">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">Hertz 2028 notes bought at 33 on 2020-06-18 returned what MOIC in the actual outcome, including the 2026 payment?</h2>
+  <p class="learn__hint">The allowed claim was 102.97, plus later make-whole cash.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c1-10-returns-on-distressed-purchase" value="a"><span>About 1.8x</span></label><label class="predict__choice"><input type="radio" name="predict-c1-10-returns-on-distressed-purchase" value="b"><span>About 2.5x</span></label><label class="predict__choice"><input type="radio" name="predict-c1-10-returns-on-distressed-purchase" value="c"><span>About 3.5x</span></label><label class="predict__choice"><input type="radio" name="predict-c1-10-returns-on-distressed-purchase" value="d"><span>About 5.0x</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">About 3.51x MOIC and about 202% XIRR. The late make-whole cash adds to MOIC but less to IRR, because it arrives years later.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c1-guide.html">Course 1: Restructuring &amp; Distressed Investing</a> &nbsp;·&nbsp; Chapter 10 of 59</div>
+    <div class="ch-header__num">Course 1 · Module 10</div>
+    <h1 class="ch-header__title">Return on a Distressed Purchase (IRR and MOIC by Scenario)</h1>
+    <p class="ch-header__dek">Buying the Hertz 6.000% Senior Notes due 2028 at five dates</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Build the cash flows of a distressed bond purchase.</li><li>Compute MOIC and IRR for each entry and outcome.</li><li>Use XIRR when proceeds arrive on more than one date.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c1-10-returns-on-distressed-purchase">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 6 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers (workbook: Returns (Steps 1-4)): compute MOIC and IRR for each entry and outcome.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">10.1 What you will learn</a></li><li><a href="#the-two-measures">10.2 The two measures</a></li><li><a href="#step-1-the-outcomes-per-100-face">10.3 Step 1 – the outcomes (per 100 face)</a></li><li><a href="#step-2-moic-by-entry-and-outcome">10.4 Step 2 – MOIC by entry and outcome</a></li><li><a href="#step-3-irr-by-entry-and-outcome">10.5 Step 3 – IRR by entry and outcome</a></li><li><a href="#what-the-tables-teach">10.6 What the tables teach</a></li><li><a href="#old-stock-versus-bonds-step-4">10.7 Old stock versus bonds (Step 4)</a></li><li><a href="#a-disciplined-return-memo">10.8 A disciplined return memo</a></li></ul></aside>
+    <article class="prose">
+<p id="p-84347cbe"><strong>Case:</strong> Buying the Hertz 6.000% Senior Notes due 2028 at five dates <strong>Workbook tab:</strong> <code>Returns</code> (Steps 1-4)</p>
+<hr />
+<h2 id="what-you-will-learn">10.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Build the cash flows of a distressed bond purchase.</li>
+<li>Compute MOIC and IRR for each entry and outcome.</li>
+<li>Use XIRR when proceeds arrive on more than one date.</li>
+<li>Explain why the same trade can return 3x or lose 70%.</li>
+<li>Compare a bond purchase with a purchase of the old stock.</li>
+</ol>
+<h2 id="the-two-measures">10.2 The two measures</h2>
+<p id="p-0f5ad35c"><strong>MOIC (multiple on invested capital)</strong> = total proceeds ÷ cost. It ignores time.</p>
+<p id="p-b76cf7d8"><strong>IRR (internal rate of return)</strong> = the annual rate that sets the present value of all cash flows to zero. It rewards speed.</p>
+<p id="p-1387cace">For one purchase and one payout: <strong>IRR = MOIC^(365 ÷ days) − 1.</strong></p>
+<p id="p-332ebb55">For more than one payout, use <strong>XIRR</strong> with dated cash flows.</p>
+<h2 id="step-1-the-outcomes-per-100-face">10.3 Step 1 – the outcomes (per 100 face)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Outcome</th>
+<th>What happens</th>
+<th>Proceeds per 100 face</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A – actual, part 1</td>
+<td>Claim (102.97) + post-petition interest at 0.15%</td>
+<td>103.13</td>
+<td>2021-06-30</td>
+</tr>
+<tr class="even">
+<td>A – actual, part 2</td>
+<td>Share of the $346mm make-whole and interest payment</td>
+<td>12.81</td>
+<td>2026-01-27</td>
+</tr>
+<tr class="odd">
+<td>B – selected scenario</td>
+<td>Waterfall unsecured recovery × claim</td>
+<td>102.97 at Scenario 5</td>
+<td>2021-06-30</td>
+</tr>
+<tr class="even">
+<td>C – Centerbridge plan</td>
+<td>75% of claim, in new equity at plan value</td>
+<td>77.23</td>
+<td>2021-06-30 (assumed)</td>
+</tr>
+<tr class="odd">
+<td>D – stress</td>
+<td>Scenario 1 recovery (9.7%) × claim</td>
+<td>10.03</td>
+<td>2021-06-30 (assumed)</td>
+</tr>
+</tbody>
+</table>
+<p id="p-1195623f">Sources: claim [S7]; FJR 0.15% [S15]; $346mm [S16]; scenario recoveries from <code>Waterfall</code>.</p>
+<p id="p-aadc4599"><strong>The allocation assumption.</strong> The $346mm covered all four note series [S16]. The model spreads it pro rata over $2.7bn of face: 12.81 per 100. The 2028 notes’ true share is <strong>higher</strong>, because the make-whole applied only to the 2026 and 2028 notes [S15]. Change <code>Inputs</code> “lit_alloc” to test it.</p>
+<h2 id="step-2-moic-by-entry-and-outcome">10.4 Step 2 – MOIC by entry and outcome</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Entry</th>
+<th>Price</th>
+<th>A: actual (2021 + 2026)</th>
+<th>A: 2021 cash only</th>
+<th>C: Centerbridge 75%</th>
+<th>D: stress</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start of case (&lt;20)</td>
+<td>20.00</td>
+<td>5.80x</td>
+<td>5.16x</td>
+<td>3.86x</td>
+<td>0.50x</td>
+</tr>
+<tr class="even">
+<td>CDS auction (2020-06-24)</td>
+<td>26.375</td>
+<td>4.40x</td>
+<td>3.91x</td>
+<td>2.93x</td>
+<td>0.38x</td>
+</tr>
+<tr class="odd">
+<td>Trace print (2020-06-18)</td>
+<td>33.00</td>
+<td>3.51x</td>
+<td>3.13x</td>
+<td>2.34x</td>
+<td>0.30x</td>
+</tr>
+<tr class="even">
+<td>Nov 2020 midpoint</td>
+<td>42.00</td>
+<td>2.76x</td>
+<td>2.46x</td>
+<td>1.84x</td>
+<td>0.24x</td>
+</tr>
+<tr class="odd">
+<td>Par (2021-04-09)</td>
+<td>100.00</td>
+<td>1.16x</td>
+<td>1.03x</td>
+<td>0.77x</td>
+<td>0.10x</td>
+</tr>
+</tbody>
+</table>
+<p id="p-996b0d8b">Source: workbook <code>Returns</code> Step 2.</p>
+<h2 id="step-3-irr-by-entry-and-outcome">10.5 Step 3 – IRR by entry and outcome</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Entry</th>
+<th>Days to 2021-06-30</th>
+<th>A: actual (XIRR)</th>
+<th>A: 2021 only</th>
+<th>C: Centerbridge 75%</th>
+<th>D: stress</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start of case</td>
+<td>404</td>
+<td>340%</td>
+<td>340%</td>
+<td>239%</td>
+<td>−46%</td>
+</tr>
+<tr class="even">
+<td>CDS auction</td>
+<td>371</td>
+<td>283%</td>
+<td>283%</td>
+<td>188%</td>
+<td>−61%</td>
+</tr>
+<tr class="odd">
+<td>2020-06-18</td>
+<td>377</td>
+<td>202%</td>
+<td>201%</td>
+<td>128%</td>
+<td>−68%</td>
+</tr>
+<tr class="even">
+<td>Nov 2020</td>
+<td>226</td>
+<td>327%</td>
+<td>327%</td>
+<td>167%</td>
+<td>−90%</td>
+</tr>
+<tr class="odd">
+<td>Par, 2021-04-09</td>
+<td>82</td>
+<td>33%</td>
+<td>15%</td>
+<td>−68%</td>
+<td>−100%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-88ff6fda">Source: workbook <code>Returns</code> Step 3.</p>
+<p id="p-a8fa9960"><strong>Steps to rebuild the XIRR (columns K-P):</strong></p>
+<ol type="1">
+<li>CF0 = −price on the entry date.</li>
+<li>CF1 = 103.13 on 2021-06-30.</li>
+<li>CF2 = 12.81 on 2026-01-27.</li>
+<li>XIRR(CF0:CF2, Date0:Date2).</li>
+</ol>
+<h2 id="what-the-tables-teach">10.6 What the tables teach</h2>
+<ol type="1">
+<li><strong>The outcome matters more than the entry.</strong> At a 33 entry, MOIC runs from 0.30x (stress) to 3.51x (actual). Entry price only scales the result.</li>
+<li><strong>The 2026 payment barely moves IRR.</strong> For a 33 entry, IRR rises from 201% to 202%. It arrives 4.6 years later. It adds 0.39x to MOIC. Patient holders who kept their claim through the litigation earned real money.</li>
+<li><strong>Par buyers were betting on more than the Centerbridge plan.</strong> At 100, a 75% equity recovery at plan value loses money. The April 2021 par price only made sense if the market expected either equity worth more than plan value or a cash-out at par. The final plan delivered the cash-out.</li>
+<li><strong>Short holding periods inflate IRR.</strong> The November 2020 entry shows a higher IRR than the June 2020 entry, but a lower MOIC. Compare both measures.</li>
+</ol>
+<h2 id="old-stock-versus-bonds-step-4">10.7 Old stock versus bonds (Step 4)</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Units per old share</th>
+<th>At plan value</th>
+<th>At market 2021-07-01</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cash</td>
+<td>1</td>
+<td>$1.53</td>
+<td>$1.53</td>
+</tr>
+<tr class="even">
+<td>New common (3% pool)</td>
+<td>0.0905</td>
+<td>$0.90</td>
+<td>$2.44</td>
+</tr>
+<tr class="odd">
+<td>Warrants (if no rights taken)</td>
+<td>0.5701</td>
+<td>$0.00 (intrinsic)</td>
+<td>$6.81</td>
+</tr>
+<tr class="even">
+<td><strong>Package</strong></td>
+<td></td>
+<td><strong>$2.43</strong></td>
+<td><strong>$10.78</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Buy old stock at</th>
+<th>MOIC at plan value</th>
+<th>MOIC at market</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>$0.56 (2020-05-26)</td>
+<td>4.3x</td>
+<td>19.3x</td>
+</tr>
+<tr class="even">
+<td>$1.465 (~2021-04-09)</td>
+<td>1.7x</td>
+<td>7.4x</td>
+</tr>
+</tbody>
+</table>
+<p id="p-f6662169">Sources: [S6], [S8], [S11], [S19]; workbook <code>Returns</code> Step 4. The warrant line spreads all warrants over all old shares, a simplification: holders who took rights received shares instead of warrants.</p>
+<p id="p-d41af41d"><strong>Read it.</strong> The stock bought at $0.56 beat the bonds bought at 20 – <strong>after</strong> the TEV rose to $6.9bn. In every scenario below about $6.0bn TEV (<code>Waterfall</code> C25), the stock was worth zero. The stock was a deep out-of-the-money option on the TEV. The bonds were the safer way to own the same recovery story.</p>
+<h2 id="a-disciplined-return-memo">10.8 A disciplined return memo</h2>
+<p id="p-fc1d4c12">For any distressed purchase, write down:</p>
+<ol type="1">
+<li>Entry price and claim per 100 face.</li>
+<li>At least three TEV scenarios with probabilities.</li>
+<li>Recovery, form of consideration (cash, new debt, new equity) and date for each.</li>
+<li>MOIC and IRR for each, and a probability-weighted value.</li>
+<li>What would make you wrong: valuation, timing, a topping bid, a waiver, a lawsuit.</li>
+</ol>
+<p id="p-838aee8d"><strong>Worked example (ILLUSTRATIVE).</strong> Buy at 33 on 2020-06-18. Assign 30% to Scenario 2 (24.7%), 40% to Scenario 3 (63.6%), 30% to Scenario 4 (80.5%). Probability-weighted recovery ≈ 0.3 × 24.7% + 0.4 × 63.6% + 0.3 × 80.5% = <strong>57.0%</strong> of a 102.97 claim = <strong>58.7</strong>. Expected MOIC ≈ 58.7 ÷ 33 = <strong>1.78x</strong> over about one year. That was a sound purchase <strong>without</strong> assuming the final plan.</p>
+
+<section id="visuals" class="visuals" data-chapter="c1-10-returns-on-distressed-purchase"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">Use XIRR whenever proceeds arrive on more than one date.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>Outcomes are scenarios, not forecasts.</li><li>The 2026 make-whole payment is allocated pro rata by face, which understates the 2028 notes&#x27; share.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">The same distressed bond can return 3x or lose 70%, because the outcome and the holding period both drive the result.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c1-10-returns-on-distressed-purchase">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Define MOIC and IRR. Which one ignores time?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">MOIC = proceeds ÷ cost; IRR = the annual discount rate that makes NPV zero. MOIC ignores time.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Write the single-payout IRR formula.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">IRR = MOIC^(365 ÷ days) − 1.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">When must you use XIRR?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">When cash flows arrive on more than one date.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What were the proceeds per 100 face on 2021-06-30 under the actual outcome?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">103.13: claim of 102.97 plus 0.15% post-petition interest [S7], [S15].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">How does the model allocate the $346mm payment, and in which direction is that biased for the 2028 notes?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Pro rata by face across $2.7bn (12.81 per 100); biased low for the 2028 notes because the make-whole applied only to the 2026 and 2028 notes [S15], [S16].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What is the MOIC at a 33 entry under the actual outcome, counting both payments?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">About 3.51x.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does the 2026 payment change MOIC much more than IRR?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">It is large relative to cost but arrives 4.6 years later, so discounting shrinks its effect on IRR.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why did a par purchase in April 2021 lose money under the Centerbridge outcome?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">75% of the claim (77.2 per 100) at plan value is below the 100 paid.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why can the November 2020 entry show a higher IRR but a lower MOIC than the June 2020 entry?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The shorter holding period annualizes a smaller gain into a larger rate.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Compute the probability-weighted MOIC in the worked example.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Weighted recovery 57.0% × 102.97 = 58.7; 58.7 ÷ 33 ≈ 1.78x.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c1-10-returns-on-distressed-purchase-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c1-10-returns-on-distressed-purchase" data-key="01-distressed-investing/10-returns-on-distressed-purchase" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Restructuring_Distressed_Investing_Hertz.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/HTZ_Distressed_Investing.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c1-09-post-reorg-equity-and-solvent-debtor.html"><span class="ch-nav-link__label">← Course 1 · Module 09</span><span class="ch-nav-link__title">Post-Reorganization Equity Value and the Solvent-Debtor Fight</span></a><a class="ch-nav-link" data-dir="next" href="c2-01-fund-structure-and-economics.html"><span class="ch-nav-link__label">Course 2 · Module 01 →</span><span class="ch-nav-link__title">Fund Structure and Economics</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

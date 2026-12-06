@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 4 · Module 06 · Scenarios and the Probability-Weighted Price Target — Finance Modeling Course Library</title>
+<meta name="description" content="Airbnb, Inc. (NASDAQ: ABNB)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c4-06-scenarios-and-price-target" data-chapter-title="Scenarios and the Probability-Weighted Price Target">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c4-06-scenarios-and-price-target">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">three stories</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">scenario drivers</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">EBITDA × multiple</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">+ net cash</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">÷ shares</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">probability weights</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">implied odds</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c4-06-scenarios-and-price-target" data-answer-key="c">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">Base value is (EV $109,389mm + net cash $10,739mm) ÷ 573.5mm shares. About what price?</h2>
+  <p class="learn__hint">Add, then divide.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c4-06-scenarios-and-price-target" value="a"><span>About $180</span></label><label class="predict__choice"><input type="radio" name="predict-c4-06-scenarios-and-price-target" value="b"><span>About $190</span></label><label class="predict__choice"><input type="radio" name="predict-c4-06-scenarios-and-price-target" value="c"><span>About $209</span></label><label class="predict__choice"><input type="radio" name="predict-c4-06-scenarios-and-price-target" value="d"><span>About $230</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">About $209.47 per share.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c4-guide.html">Course 4: Buy-Side Financial Modeling</a> &nbsp;·&nbsp; Chapter 35 of 59</div>
+    <div class="ch-header__num">Course 4 · Module 06</div>
+    <h1 class="ch-header__title">Scenarios and the Probability-Weighted Price Target</h1>
+    <p class="ch-header__dek">Airbnb, Inc. (NASDAQ: ABNB)</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Build Bear, Base and Bull scenarios from named driver changes.</li><li>Compute a probability-weighted price target from scenario values.</li><li>Compute the market-implied Bear probability from today&#x27;s price.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c4-06-scenarios-and-price-target">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 7 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers in the course workbook: compute a probability-weighted price target from scenario values.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#why-three-scenarios">6.1 Why three scenarios</a></li><li><a href="#the-three-stories">6.2 The three stories</a></li><li><a href="#scenario-drivers">6.3 Scenario drivers</a></li><li><a href="#scenario-outputs">6.4 Scenario outputs</a></li><li><a href="#from-value-to-price-the-pt-recipe">6.5 From value to price: the PT recipe</a></li><li><a href="#read-the-profile-not-the-point">6.6 Read the profile, not the point</a></li><li><a href="#how-to-set-probabilities-with-discipline">6.7 How to set probabilities with discipline</a></li><li><a href="#sensitivities">6.8 Sensitivities</a></li><li><a href="#sanity-checks-on-the-multiples">6.9 Sanity checks on the multiples</a></li></ul></aside>
+    <article class="prose">
+<p id="p-f534716d"><strong>Goal:</strong> turn three internally consistent stories into three prices, weight them, and read the result as a risk/reward profile, not a single number.</p>
+<h2 id="why-three-scenarios">6.1 Why three scenarios</h2>
+<p id="p-46510495">A single price target hides the shape of the risk. Two stocks can both have a target 15% above the price. One may have a bear case at −10%. The other may have a bear case at −50%. A portfolio manager must know which one she owns.</p>
+<p id="p-20c3d74f">Each scenario must be a <strong>story first, numbers second</strong>. The numbers then follow the story through every line: nights, ADR, take rate, margin, FCF, multiple.</p>
+<h2 id="the-three-stories">6.2 The three stories</h2>
+<p id="p-a3ce5aa0"><strong>Bear – “Growth fades and fees come under pressure.”</strong></p>
+<ol type="1">
+<li>The 2026 acceleration was a one-off: easy comparisons, RNPL pull-forward and FX.</li>
+<li>Regulation keeps removing supply in big cities. AI travel agents begin to route demand around Airbnb and push down fees.</li>
+<li>Nights growth falls to +3% (FY2027E) and +2% (FY2028E). Take rate falls 0.20 pts a year. Margin falls 2.0 pts, then 1.5 pts, as Airbnb spends to defend demand.</li>
+<li>The market pays 12x Adj. EBITDA for an ex-growth marketplace.</li>
+</ol>
+<p id="p-9a737cb0"><strong>Base – “Guidance, then a normal slowdown.”</strong></p>
+<ol type="1">
+<li>Q4 2026 lands inside guidance.</li>
+<li>Nights growth slows to +8% (FY2027E) and +7% (FY2028E) as comparisons get harder.</li>
+<li>Take rate roughly flat; margin +0.5 pts a year from operating leverage and AI-driven support savings (support cost per booking fell more than 17% y/y in Q3 2026 [S1]).</li>
+<li>The market pays 17x, close to today’s 17.7x on FY2027E.</li>
+</ol>
+<p id="p-7d34aaee"><strong>Bull – “The product engine and new businesses compound.”</strong></p>
+<ol type="1">
+<li>Q4 2026 beats the high end, like six of the last seven quarters.</li>
+<li>Nights grow +11% then +10%, helped by international expansion, hotels and services.</li>
+<li>Take rate rises with insurance and the single-fee model. Margin rises 1.5 pts then 1.0 pt.</li>
+<li>The market pays 20x for durable double-digit growth.</li>
+</ol>
+<h2 id="scenario-drivers">6.3 Scenario drivers</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Driver</th>
+<th>Bear FY27E / FY28E</th>
+<th>Base FY27E / FY28E</th>
+<th>Bull FY27E / FY28E</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nights growth</td>
+<td>+3% / +2%</td>
+<td>+8% / +7%</td>
+<td>+11% / +10%</td>
+</tr>
+<tr class="even">
+<td>ADR growth</td>
+<td>0% / 0%</td>
+<td>+2% / +2%</td>
+<td>+3% / +3%</td>
+</tr>
+<tr class="odd">
+<td>Take-rate change</td>
+<td>−0.20 / −0.20 pts</td>
+<td>+0.05 / 0.00 pts</td>
+<td>+0.15 / +0.10 pts</td>
+</tr>
+<tr class="even">
+<td>Margin change</td>
+<td>−2.0 / −1.5 pts</td>
+<td>+0.5 / +0.5 pts</td>
+<td>+1.5 / +1.0 pts</td>
+</tr>
+<tr class="odd">
+<td>FCF margin change</td>
+<td>−3.0 / −1.5 pts</td>
+<td>−1.0 / 0.0 pts</td>
+<td>0.0 / +1.0 pts</td>
+</tr>
+<tr class="even">
+<td>Target EV / FY2028E Adj. EBITDA</td>
+<td>12x</td>
+<td>17x</td>
+<td>20x</td>
+</tr>
+</tbody>
+</table>
+<p id="p-cc29449f">All drivers are assumptions (yellow on <code>Inputs</code>).</p>
+<h2 id="scenario-outputs">6.4 Scenario outputs</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Bear</th>
+<th>Base</th>
+<th>Bull</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FY2027E revenue ($mm)</td>
+<td>14,451</td>
+<td>15,917</td>
+<td>16,774</td>
+</tr>
+<tr class="even">
+<td>FY2027E revenue growth</td>
+<td>+1.5%</td>
+<td>+10.6%</td>
+<td>+15.6%</td>
+</tr>
+<tr class="odd">
+<td>FY2028E revenue ($mm)</td>
+<td>14,515</td>
+<td>17,372</td>
+<td>19,145</td>
+</tr>
+<tr class="even">
+<td>FY2028E Adj. EBITDA ($mm)</td>
+<td>4,712</td>
+<td>6,435</td>
+<td>7,407</td>
+</tr>
+<tr class="odd">
+<td>FY2028E margin</td>
+<td>32.5%</td>
+<td>37.0%</td>
+<td>38.7%</td>
+</tr>
+<tr class="even">
+<td>FY2028E EPS ($)</td>
+<td>4.94</td>
+<td>6.96</td>
+<td>8.07</td>
+</tr>
+</tbody>
+</table>
+<p id="p-5afb881f">Source: workbook <code>Annual</code>.</p>
+<h2 id="from-value-to-price-the-pt-recipe">6.5 From value to price: the PT recipe</h2>
+<p id="p-3ddb81b8">The PT is the value per share at <strong>2027-12-31</strong>. Steps (Base case shown):</p>
+<ol type="1">
+<li><strong>Next-twelve-month metric</strong> at the PT date: FY2028E Adj. EBITDA = $6,435mm.</li>
+<li><strong>Target EV</strong> = 6,435 × 17.0x = <strong>$109,389mm</strong>.</li>
+<li><strong>Cash generated before the PT date:</strong> FCF Q4 2026E–Q4 2027E = $5,900mm.</li>
+<li><strong>Cash returned:</strong> buybacks = 90% × 5,900 = $5,310mm (assumption).</li>
+<li><strong>Net cash at 2027-12-31</strong> = 10,149 + 5,900 − 5,310 = <strong>$10,739mm</strong>.</li>
+<li><strong>Target equity value</strong> = 109,389 + 10,739 = <strong>$120,128mm</strong>.</li>
+<li><strong>Diluted shares at Q4 2027E</strong> = 573.5mm.</li>
+<li><strong>PT</strong> = 120,128 ÷ 573.5 = <strong>$209.47</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Bear</th>
+<th>Base</th>
+<th>Bull</th>
+<th>Weighted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Target EV ($mm)</td>
+<td>56,544</td>
+<td>109,389</td>
+<td>148,141</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Net cash at 2027-12-31 ($mm)</td>
+<td>10,648</td>
+<td>10,739</td>
+<td>10,809</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Price target ($)</td>
+<td><strong>117.16</strong></td>
+<td><strong>209.47</strong></td>
+<td><strong>277.16</strong></td>
+<td><strong>203.31</strong></td>
+</tr>
+<tr class="even">
+<td>Return vs $180.46</td>
+<td>−35.1%</td>
+<td>+16.1%</td>
+<td>+53.6%</td>
+<td><strong>+12.7%</strong></td>
+</tr>
+<tr class="odd">
+<td>Probability</td>
+<td>25%</td>
+<td>50%</td>
+<td>25%</td>
+<td>100%</td>
+</tr>
+<tr class="even">
+<td>Implied P/E on FY2028E EPS</td>
+<td>23.7x</td>
+<td>30.1x</td>
+<td>34.4x</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p id="p-23381505">Source: workbook <code>Valuation</code>.</p>
+<blockquote>
+<p id="p-0650d9f5"><strong>Simplification to note.</strong> All three scenarios use the same share count path (−0.8% per quarter). In reality, a Bear case with a lower price lets buybacks retire more shares, and a Bull case fewer. The effect is small over one year. A refinement is to set the share-count driver per scenario.</p>
+</blockquote>
+<h2 id="read-the-profile-not-the-point">6.6 Read the profile, not the point</h2>
+<p id="p-9167dc90"><code>Valuation</code> section C:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Upside to Bull</td>
+<td>+53.6%</td>
+</tr>
+<tr class="even">
+<td>Downside to Bear</td>
+<td>−35.1%</td>
+</tr>
+<tr class="odd">
+<td>Up/down ratio</td>
+<td>1.53x</td>
+</tr>
+<tr class="even">
+<td>Expected return</td>
+<td>+12.7%</td>
+</tr>
+<tr class="odd">
+<td>Standard deviation of scenario returns</td>
+<td>31.5%</td>
+</tr>
+<tr class="even">
+<td>Break-even Bear probability</td>
+<td>44.9%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-4d7e61f8">Interpretation:</p>
+<ol type="1">
+<li><strong>Positive but modest skew.</strong> The upside is 1.5x the downside. Many funds want 2–3x for a full position.</li>
+<li><strong>Expected return below a 15% hurdle.</strong> Module 08 shows how this cuts position size.</li>
+<li><strong>The break-even Bear probability is 44.9%.</strong> Keep the Bull:Base mix at 1:2 and raise the Bear weight. Expected value equals today’s price at a Bear probability of about 45%. So the market price implies roughly a 45% chance of the Bear case, if you accept these three PTs. Ask yourself: is that too high, too low, or fair?</li>
+</ol>
+<h2 id="how-to-set-probabilities-with-discipline">6.7 How to set probabilities with discipline</h2>
+<ol type="1">
+<li><strong>Start at 25/50/25.</strong> It is a neutral prior.</li>
+<li><strong>Move a weight only for evidence.</strong> Name the evidence: a KPI trend, a regulatory event, a management change.</li>
+<li><strong>Never let Base fall below 40%.</strong> If it does, your Base case is not your central view; rewrite it.</li>
+<li><strong>Check the market-implied weight.</strong> The break-even probability shows what the price already assumes.</li>
+<li><strong>Write the probabilities in the thesis memo</strong>, with a date. Review them after each print.</li>
+</ol>
+<h2 id="sensitivities">6.8 Sensitivities</h2>
+<p id="p-d7e0f355">Base PT ($) by target multiple and FY2028E Adj. EBITDA (<code>Valuation</code> section D):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Multiple  EBITDA vs Base</th>
+<th>−10%</th>
+<th>−5%</th>
+<th>0%</th>
+<th>+5%</th>
+<th>+10%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>13x</td>
+<td>150</td>
+<td>157</td>
+<td>165</td>
+<td>172</td>
+<td>179</td>
+</tr>
+<tr class="even">
+<td>15x</td>
+<td>170</td>
+<td>179</td>
+<td>187</td>
+<td>195</td>
+<td>204</td>
+</tr>
+<tr class="odd">
+<td>17x</td>
+<td>190</td>
+<td>200</td>
+<td><strong>209</strong></td>
+<td>219</td>
+<td>229</td>
+</tr>
+<tr class="even">
+<td>19x</td>
+<td>211</td>
+<td>221</td>
+<td>232</td>
+<td>243</td>
+<td>253</td>
+</tr>
+<tr class="odd">
+<td>21x</td>
+<td>231</td>
+<td>243</td>
+<td>254</td>
+<td>266</td>
+<td>278</td>
+</tr>
+</tbody>
+</table>
+<p id="p-8197c5e1">Each 1x of multiple moves the Base PT by about $11. A 10% EBITDA miss costs about $19. <strong>The multiple matters more than the estimate</strong> over a one-year horizon. That is why the scenarios move the multiple with the story.</p>
+<p id="p-003445be">Weighted PT by Bear probability (<code>Valuation</code> section E; Base and Bull share the rest 2:1):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Bear probability</th>
+<th>10%</th>
+<th>20%</th>
+<th>25%</th>
+<th>30%</th>
+<th>40%</th>
+<th>50%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Weighted PT ($)</td>
+<td>221</td>
+<td>209</td>
+<td>203</td>
+<td>198</td>
+<td>186</td>
+<td>175</td>
+</tr>
+<tr class="even">
+<td>Expected return</td>
+<td>+22%</td>
+<td>+16%</td>
+<td>+13%</td>
+<td>+9%</td>
+<td>+3%</td>
+<td>−3%</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sanity-checks-on-the-multiples">6.9 Sanity checks on the multiples</h2>
+<ol type="1">
+<li><strong>Today:</strong> EV / FY2026E Adj. EBITDA 19.9x; EV / FY2027E 17.7x; EV / FY2027E (Adj. EBITDA less SBC) 27.0x; P/E FY2027E 29.5x; FY2027E FCF yield 4.7% (<code>Valuation</code> A).</li>
+<li><strong>Base target 17x</strong> is slightly below today’s forward multiple: the course assumes no re-rating.</li>
+<li><strong>SBC-adjusted view:</strong> at the Base PT, EV / FY2028E (Adj. EBITDA less SBC) is 25.7x. A buyer who treats SBC as cash cost pays a high multiple. This is a real Bear argument.</li>
+<li><strong>P/E cross-check:</strong> Base PT is 30.1x FY2028E EPS. Interest income on $12.6bn of cash flatters EPS; if rates fall, EPS falls with them.</li>
+</ol>
+
+<section id="visuals" class="visuals" data-chapter="c4-06-scenarios-and-price-target"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">Start at 25/50/25 and move a weight only for named evidence.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>All scenarios share one share-count path.</li><li>Probabilities are judgement.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">Three scenarios show the spread of outcomes, and the probability-weighted target is only as good as the weights.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c4-06-scenarios-and-price-target">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does a single price target hide risk?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">It shows no spread of outcomes; two stocks with the same target can have very different downside.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Summarize the Bear story in two sentences.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Growth fades after a one-off 2026 and fees fall under regulatory and AI-agent pressure. Margins shrink and the market pays only 12x.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Which FY2028E metric and multiple drive the Base PT?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">FY2028E Adj. EBITDA ($6,435mm) at 17.0x.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Compute Base net cash at 2027-12-31.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">10,149 + 5,900 − 5,310 = $10,739mm.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Compute the Base PT from target EV, net cash and shares.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">(109,389 + 10,739) ÷ 573.5 = $209.47.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What is the probability-weighted PT and expected return?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">$203.31; +12.7% vs $180.46.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What does a break-even Bear probability of 44.9% tell you?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">With these three PTs and a 1:2 Bull:Base mix, today&#x27;s price implies about a 45% chance of the Bear case.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Give three rules for setting probabilities.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Any three: start at 25/50/25; move weights only for named evidence; keep Base ≥ 40%; compare with the market-implied weight; date and review the weights.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Which moves the Base PT more: 1x of multiple or 5% of EBITDA?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">1x of multiple (~$11) moves it more than 5% of EBITDA (~$9.5).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What does the 25.7x SBC-adjusted target multiple warn you about?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">If SBC is treated as a cash cost, the Base target still prices the stock richly, so the Bear case has a valid valuation argument.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c4-06-scenarios-and-price-target-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c4-06-scenarios-and-price-target" data-key="04-buy-side-modeling/06-scenarios-and-price-target" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Buy_Side_Financial_Modeling_Course_Airbnb.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/ABNB_BuySide_Model.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c4-05-guidance-and-consensus.html"><span class="ch-nav-link__label">← Course 4 · Module 05</span><span class="ch-nav-link__title">Guidance Tracking and Consensus Comparison</span></a><a class="ch-nav-link" data-dir="next" href="c4-07-variant-perception-thesis-catalysts.html"><span class="ch-nav-link__label">Course 4 · Module 07 →</span><span class="ch-nav-link__title">Variant Perception, Thesis Writing and Catalysts</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

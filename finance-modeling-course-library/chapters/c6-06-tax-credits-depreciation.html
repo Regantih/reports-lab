@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 6 · Module 06 · Tax: Credits, Transferability and Depreciation — Finance Modeling Course Library</title>
+<meta name="description" content="48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c6-06-tax-credits-depreciation" data-chapter-title="Tax: Credits, Transferability and Depreciation">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c6-06-tax-credits-depreciation">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">2025 law deadlines</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">48E ITC</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">45Y PTC</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">§6418 transfer</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">basis reduction</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">5-year MACRS</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">sponsor-level tax</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c6-06-tax-credits-depreciation" data-answer-key="a">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">ITC = 30% × eligible basis $253.5mm, sold at 90 cents. How much cash?</h2>
+  <p class="learn__hint">Multiply twice.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c6-06-tax-credits-depreciation" value="a"><span>$68.4mm</span></label><label class="predict__choice"><input type="radio" name="predict-c6-06-tax-credits-depreciation" value="b"><span>$76.0mm</span></label><label class="predict__choice"><input type="radio" name="predict-c6-06-tax-credits-depreciation" value="c"><span>$80.0mm</span></label><label class="predict__choice"><input type="radio" name="predict-c6-06-tax-credits-depreciation" value="d"><span>$90.0mm</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">$76.0mm × 0.90 = $68.4mm.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c6-guide.html">Course 6: Project Finance Modeling</a> &nbsp;·&nbsp; Chapter 55 of 59</div>
+    <div class="ch-header__num">Course 6 · Module 06</div>
+    <h1 class="ch-header__title">Tax: Credits, Transferability and Depreciation</h1>
+    <p class="ch-header__dek">48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>State the 2025 law&#x27;s deadlines for wind and solar credits and the status of the guidance in late 2026.</li><li>Compare the 48E investment credit (ITC) and the 45Y production credit (PTC).</li><li>Model the sale of a credit for cash under section 6418.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c6-06-tax-credits-depreciation">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 7 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers in the course workbook: compare the 48E investment credit (ITC) and the 45Y production credit (PTC).</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">6.1 What you will learn</a></li><li><a href="#the-credits-after-the-2025-law">6.2 The credits after the 2025 law</a></li><li><a href="#selling-the-credit-section-6418">6.3 Selling the credit: section 6418</a></li><li><a href="#itc-or-ptc-run-both">6.4 ITC or PTC? Run both</a></li><li><a href="#depreciation">6.5 Depreciation</a></li><li><a href="#where-the-tax-sits-sponsor-level">6.6 Where the tax sits: sponsor level</a></li></ul></aside>
+    <article class="prose">
+<p id="p-6722bd40"><strong>Case:</strong> 48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm <strong>Workbook sheets:</strong> <code>Tax</code>, <code>Inputs</code> (Tax block), <code>Returns</code> <strong>Law current as of:</strong> 2026-12-06</p>
+<blockquote>
+<p id="p-3d3ce15b">This module explains federal tax rules so you can model them. It is not tax advice. Rules for wind and solar changed in 2025 and the guidance changed again in 2026. Check the current position with a tax adviser before you rely on any rule.</p>
+</blockquote>
+<hr />
+<h2 id="what-you-will-learn">6.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>State the 2025 law’s deadlines for wind and solar credits and the status of the guidance in late 2026.</li>
+<li>Compare the 48E investment credit (ITC) and the 45Y production credit (PTC).</li>
+<li>Model the sale of a credit for cash under section 6418.</li>
+<li>Apply the 50% basis reduction and five-year MACRS.</li>
+<li>Explain why the case computes tax at the sponsor level.</li>
+</ol>
+<h2 id="the-credits-after-the-2025-law">6.2 The credits after the 2025 law</h2>
+<p id="p-f0e5c059">The Inflation Reduction Act of 2022 created two “technology-neutral” credits for zero-emission power plants placed in service from 2025 [S8]:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Credit</th>
+<th>Code section</th>
+<th>Value (2026, prevailing wage and apprenticeship met)</th>
+<th>Paid</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Clean electricity investment credit (ITC)</td>
+<td>48E</td>
+<td>30% of eligible cost</td>
+<td>Once, in the year placed in service</td>
+</tr>
+<tr class="even">
+<td>Clean electricity production credit (PTC)</td>
+<td>45Y</td>
+<td>3.0 cents per kWh, indexed to inflation</td>
+<td>Each year for 10 years</td>
+</tr>
+</tbody>
+</table>
+<p id="p-34a229e2">Source: CRS Insight IN12719, Table 1 [S8]. Bonus credits of 10 percentage points each can apply for energy communities and domestic content. The case ignores them (assumption).</p>
+<p id="p-ef20234a"><strong>P.L. 119-21</strong>, enacted 2025-07-04 and commonly called the One Big Beautiful Bill Act (OBBBA), cut the window for wind and solar. A wind or solar facility keeps the 48E or 45Y credit only if [S5][S6][S8]:</p>
+<ol type="1">
+<li>it is <strong>placed in service before 2028-01-01</strong>, or</li>
+<li>its <strong>construction began on or before 2026-07-04</strong> (12 months after enactment).</li>
+</ol>
+<p id="p-61044f29">The statute says it plainly: section 48E “shall not apply to any qualified property placed in service by the taxpayer after December 31, 2027, which is part of an applicable facility,” unless the beginning-of-construction exception applies [S5]. Other technologies (storage, nuclear, geothermal) keep the credits much longer [S8].</p>
+<h3 id="beginning-of-construction-the-guidance-fight">6.2.1 Beginning of construction: the guidance fight</h3>
+<p id="p-28716c7a">How does a developer prove construction began? Two long-standing IRS tests exist:</p>
+<ul>
+<li><strong>Physical work test.</strong> Physical work of a significant nature has begun, on site or off site under a binding contract.</li>
+<li><strong>Five percent safe harbor.</strong> The taxpayer has paid or incurred at least 5% of the total cost.</li>
+</ul>
+<p id="p-d6f906a0">A project must then show <strong>continuity</strong>. A four-year safe harbor treats continuity as met if the facility is placed in service by the end of the fourth calendar year after construction began.</p>
+<p id="p-ab9a7570">The sequence since 2025:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Event</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2025-08-15</td>
+<td>IRS Notice 2025-42 removes the 5% safe harbor for wind and for solar above 1.5 MWac; only the physical work test remains for the July 2026 deadline</td>
+<td>[S6][S7]</td>
+</tr>
+<tr class="even">
+<td>2026-06-06</td>
+<td>U.S. District Court for D.C. vacates Notice 2025-42 in full (Oregon Environmental Council v. IRS); court finds the IRS acted arbitrarily and capriciously</td>
+<td>[S7]</td>
+</tr>
+<tr class="odd">
+<td>2026-07-04</td>
+<td>Statutory beginning-of-construction deadline passes</td>
+<td>[S5][S8]</td>
+</tr>
+<tr class="even">
+<td>2026-08-05</td>
+<td>Government’s 60-day appeal window expires; an extension request was due by 2026-09-04</td>
+<td>[S13]</td>
+</tr>
+</tbody>
+</table>
+<p id="p-e5130ec7"><strong>Position as of 2026-12-06:</strong> with the notice vacated, the earlier guidance (both the physical work test and the 5% safe harbor) is the working baseline. Treasury could still issue new guidance. This course did not find a primary-source record of an appeal; secondary sources report none was filed. Treat the point as unsettled and get advice for any real project.</p>
+<h3 id="how-the-case-meets-the-rules">6.2.2 How the case meets the rules</h3>
+<p id="p-787f2be5">The case assumes physical work began on <strong>2026-06-15</strong> (for example, off-site manufacture of the main power transformer under a binding contract). It then tests eligibility on sheet <code>Tax</code>, rows 41–44:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Formula</th>
+<th>Base case</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>COD on or before 2027-12-31?</td>
+<td>COD ≤ DATE(2027,12,31)</td>
+<td><strong>No</strong> – COD is 2028-01-01</td>
+</tr>
+<tr class="even">
+<td>Construction began by 2026-07-04?</td>
+<td>BOC ≤ DATE(2026,7,4)</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Placed in service within four-year continuity safe harbor?</td>
+<td>COD ≤ DATE(YEAR(BOC)+4,12,31)</td>
+<td>Yes (by 2030-12-31)</td>
+</tr>
+<tr class="even">
+<td><strong>ITC eligible</strong></td>
+<td>Test 1 OR (test 2 AND test 3)</td>
+<td><strong>Yes</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-12fe6275">Notice the first line. A COD of 2028-01-01 misses the placed-in-service deadline by one day. The project keeps its credit only because construction began in time. This is why developers rushed to start construction before 2026-07-04 [S3].</p>
+<blockquote>
+<p id="p-3dbf37c2"><strong>Exercise.</strong> Change the beginning-of-construction date to 2026-08-01 and recalculate. The ITC becomes zero, the bridge loan disappears, and the equity commitment rises by about $64mm (from $74.0mm to $137.5mm).</p>
+</blockquote>
+<h3 id="foreign-entity-of-concern-feoc-rules">6.2.3 Foreign entity of concern (FEOC) rules</h3>
+<p id="p-044189b5">The 2025 law also added “prohibited foreign entity” and “material assistance” limits. They generally apply to facilities that begin construction after 2025-12-31 [S7]. A project that began construction in 2026, like the case, must document its supply chain against these rules. The model does not compute the material assistance cost ratio. A real deal needs supplier certifications and a tax opinion.</p>
+<h2 id="selling-the-credit-section-6418">6.3 Selling the credit: section 6418</h2>
+<p id="p-5cc65229">Most developers cannot use a $76mm credit against their own tax. Before 2023 they brought in <strong>tax equity</strong> partners. Since 2023, section 6418 lets them <strong>sell</strong> the credit to an unrelated buyer for cash.</p>
+<p id="p-5cde00c0">Key rules for the model [S12]:</p>
+<ol type="1">
+<li>The buyer must pay in cash.</li>
+<li>The cash is <strong>not included in the seller’s gross income</strong>.</li>
+<li>The buyer cannot deduct the discount (the gap between credit face value and price).</li>
+</ol>
+<p id="p-610ad402">So the model treats the sale proceeds as a non-taxable cash inflow.</p>
+<p id="p-15420046"><strong>Case calculation (sheet <code>Tax</code>):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Line</th>
+<th>Formula</th>
+<th>$mm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Eligible basis</td>
+<td>EPC $266.8mm × 95% eligible</td>
+<td>253.5</td>
+</tr>
+<tr class="even">
+<td>ITC</td>
+<td>30% × 253.5</td>
+<td>76.0</td>
+</tr>
+<tr class="odd">
+<td>Sale price</td>
+<td>90 cents per $1 (assumption)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Cash proceeds at COD</td>
+<td>76.0 × 0.90</td>
+<td>68.4</td>
+</tr>
+<tr class="odd">
+<td>Bridge loan (98% advance)</td>
+<td>0.98 × 68.4</td>
+<td>67.1</td>
+</tr>
+</tbody>
+</table>
+<p id="p-dda681e9"><strong>The price.</strong> The case uses 90 cents. Norton Rose Fulbright reports that lenders value uncovered ITCs at 90 cents for bridge loan sizing, and that a growing supply of ITCs puts downward pressure on prices [S3]. This course did not verify a current market price from a primary source. Treat 90 cents as an assumption and test it.</p>
+<p id="p-a0ea7402"><strong>The bridge loan.</strong> Lenders advance against the expected sale proceeds. With a buyer committed, Norton Rose Fulbright reports a 98% advance rate at about 150 bp over SOFR [S3]. The bridge is repaid when the buyer pays at COD. In practice, payment can come later, after the facility is placed in service and the credit is confirmed.</p>
+<h2 id="itc-or-ptc-run-both">6.4 ITC or PTC? Run both</h2>
+<p id="p-36db4e2b">A project must choose one credit. The workbook has a <strong>Credit elected</strong> input (1 = ITC, 2 = PTC). The PTC case pays 3.0 cents/kWh in 2026 dollars, inflated 2%/yr (assumption), on actual generation for 10 years, sold at the same 90 cents.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Base case</th>
+<th>48E ITC</th>
+<th>45Y PTC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Credit value</td>
+<td>$76.0mm once at COD</td>
+<td>$164.0mm over 10 years (face)</td>
+</tr>
+<tr class="even">
+<td>Cash from sale</td>
+<td>$68.4mm at COD</td>
+<td>$147.6mm over 10 years</td>
+</tr>
+<tr class="odd">
+<td>ITC bridge loan</td>
+<td>$67.1mm</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>Sponsor equity at COD</td>
+<td>$74.0mm</td>
+<td>$137.5mm</td>
+</tr>
+<tr class="odd">
+<td>After-tax equity IRR</td>
+<td>8.50%</td>
+<td>12.32%</td>
+</tr>
+<tr class="even">
+<td>After-tax equity IRR, capacity factor –10%</td>
+<td>4.09%</td>
+<td>7.70%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-0e2b8e2a">In this case the <strong>PTC is worth more</strong>. Two reasons:</p>
+<ol type="1">
+<li>The plant has a good resource (28.3%) and low capex ($1,450/kWac). The PTC pays per MWh, so high output per dollar of capex favours it.</li>
+<li>The ITC cuts the depreciable basis by half the credit (section 6.5). The PTC does not.</li>
+</ol>
+<p id="p-ee0ffc82">The PTC also shifts risk. Its value falls with output: in the capacity factor –10% case the PTC route loses 4.6 points of IRR versus 4.4 points for the ITC. And PTC cash arrives over ten years, so the sponsor funds more at COD.</p>
+<blockquote>
+<p id="p-559ce2fc"><strong>Why does the course keep the ITC as its base?</strong> The ITC teaches three mechanics the PTC does not: a bridge loan, a third source of construction funding, and basis reduction. A real sponsor runs both and picks the one with the higher value after financing. LBNL’s LCOE analysis does the same: it applies “either the ITC or PTC (whichever results in lower costs)” [S2].</p>
+</blockquote>
+<h2 id="depreciation">6.5 Depreciation</h2>
+<h3 id="five-year-macrs">6.5.1 Five-year MACRS</h3>
+<p id="p-4e04dafe">Section 168(e)(3)(B) lists 45Y facilities and 48E qualified property as <strong>five-year property</strong> [S10]. Five-year MACRS with the half-year convention uses these rates (IRS Publication 946, Table A-1) [S9]:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Year</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rate</td>
+<td>20.00%</td>
+<td>32.00%</td>
+<td>19.20%</td>
+<td>11.52%</td>
+<td>11.52%</td>
+<td>5.76%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="basis-reduction">6.5.2 Basis reduction</h3>
+<p id="p-d05c66cc">Section 50(c)(3) reduces the depreciable basis by <strong>50% of the ITC</strong> [S11].</p>
+<blockquote>
+<p id="p-6b02e8d3">Five-year basis = Eligible basis – 0.5 × ITC = 253.5 – 0.5 × 76.0 = <strong>$215.4mm</strong></p>
+</blockquote>
+<p id="p-b4a3ad5f">The model checks this identity (Checks, test 17).</p>
+<h3 id="bonus-depreciation">6.5.3 Bonus depreciation</h3>
+<p id="p-4669acab">P.L. 119-21 reinstated <strong>100% special (“bonus”) depreciation</strong> for qualified property acquired after 2025-01-19 [S9]. A sponsor with tax capacity can deduct the whole basis in year 1. The case input is <strong>0%</strong> (the sponsor elects out). Set it to 100% to test.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Base case</th>
+<th>Bonus 0%</th>
+<th>Bonus 100%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>After-tax equity IRR</td>
+<td>8.50%</td>
+<td>9.50%</td>
+</tr>
+<tr class="even">
+<td>After-tax equity NPV at 9%</td>
+<td>–$2.9mm</td>
+<td>+$2.5mm</td>
+</tr>
+</tbody>
+</table>
+<p id="p-d2324245">Bonus depreciation adds about one point of IRR because the tax benefit arrives earlier.</p>
+<h3 id="non-eligible-costs">6.5.4 Non-eligible costs</h3>
+<p id="p-b08210e0">Costs outside the ITC basis (land improvements, some interconnection and soft costs) and the capitalised fees and IDC go into a <strong>15-year MACRS</strong> pool ($46.3mm in the case). This is a simplification. A tax adviser would split these costs by asset class and amortise loan fees over the loan term.</p>
+<h2 id="where-the-tax-sits-sponsor-level">6.6 Where the tax sits: sponsor level</h2>
+<p id="p-2c433388">The SPV is a disregarded LLC. It pays no federal income tax. The sponsor reports the SPV’s taxable income on its own return. So:</p>
+<ol type="1">
+<li>CFADS has no tax line. Lenders size debt on pre-tax cash flow.</li>
+<li>The sponsor’s tax (or tax saving) enters the <strong>equity</strong> cash flow only.</li>
+<li>The case assumes the sponsor can use tax losses against other income in the same year (row 17 shows negative tax as a benefit). A sponsor without tax capacity would carry losses forward, and its IRR would fall.</li>
+</ol>
+<p id="p-b8ed8b8a"><strong>Case values (sheet <code>Tax</code>):</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Year</th>
+<th>Depreciation $mm</th>
+<th>Taxable income $mm</th>
+<th>Tax benefit (+) / paid (–) $mm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 (2028)</td>
+<td>45.4</td>
+<td>(32.8)</td>
+<td>+6.9</td>
+</tr>
+<tr class="even">
+<td>2 (2029)</td>
+<td>73.3</td>
+<td>(60.6)</td>
+<td>+12.7</td>
+</tr>
+<tr class="odd">
+<td>3 (2030)</td>
+<td>45.3</td>
+<td>(32.5)</td>
+<td>+6.8</td>
+</tr>
+<tr class="even">
+<td>6 (2033)</td>
+<td>15.3</td>
+<td>(2.1)</td>
+<td>+0.4</td>
+</tr>
+<tr class="odd">
+<td>7 (2034)</td>
+<td>2.7</td>
+<td>10.7</td>
+<td>–2.2</td>
+</tr>
+</tbody>
+</table>
+<p id="p-e32e1ac2">The early tax benefits are a large part of the sponsor’s return. That is why the after-tax equity IRR (8.50%) is well above the pre-tax equity IRR (7.18%).</p>
+<blockquote>
+<p id="p-8cba22cf"><strong>Texas note.</strong> Texas has no corporate income tax. It has a franchise (margin) tax, which the case ignores (assumption).</p>
+</blockquote>
+
+<section id="visuals" class="visuals" data-chapter="c6-06-tax-credits-depreciation"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">Run ITC and PTC both; pick the one with the higher after-tax equity IRR.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>It is not tax advice; the rules changed in 2025 and 2026.</li><li>Credit sale price (90 cents) is an assumption.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">Tax credits and depreciation drive the equity return, and selling the credit for cash funds construction.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c6-06-tax-credits-depreciation">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Under P.L. 119-21, what two routes keep a solar facility eligible for 48E or 45Y?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Placed in service before 2028-01-01, or construction began on or before 2026-07-04 [S5][S8].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What did Notice 2025-42 change, and what happened to it on 2026-06-06?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">It removed the 5% safe harbor for wind and for solar above 1.5 MWac, leaving only the physical work test. The D.D.C. vacated it in full on 2026-06-06 [S7].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does the case&#x27;s 2028-01-01 COD not cost it the credit?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Construction (physical work) began on 2026-06-15, before 2026-07-04, and COD falls within the four-year continuity safe harbor.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What three rules of section 6418 matter for the model?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Payment must be cash; the cash is not in the seller&#x27;s gross income; the buyer cannot deduct the discount [S12].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Calculate the case ITC and the cash from its sale.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">ITC = 30% × (95% × $266.8mm) = 30% × $253.5mm = $76.0mm. Cash = $76.0mm × 0.90 = $68.4mm.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why might the PTC beat the ITC for this plant?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">High output per dollar of capex makes a per-MWh credit valuable, and the PTC has no basis reduction. In the case the PTC gives 12.32% vs 8.50%.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Calculate the five-year MACRS basis and the year-1 five-year depreciation.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Basis = $253.5mm – 0.5 × $76.0mm = $215.4mm. Year-1 five-year depreciation = 20% × $215.4mm = $43.1mm.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What does 100% bonus depreciation do to the case equity IRR, and why?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">It raises the after-tax equity IRR from 8.50% to 9.50%, because the full deduction (and so the tax saving) arrives in year 1 instead of over six years.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does CFADS have no tax line in this model?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The SPV is a pass-through LLC. Tax sits with the sponsor, so it affects equity cash flow, not debt service capacity.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why is the after-tax equity IRR higher than the pre-tax equity IRR here?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The sponsor uses large early tax losses from MACRS depreciation against other income, which adds cash in the first years.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c6-06-tax-credits-depreciation-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c6-06-tax-credits-depreciation" data-key="06-project-finance/06-tax-credits-depreciation" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Project_Finance_Modeling_Course_Solar_ERCOT.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/PF_Solar_ERCOT.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c6-05-operations-cfads.html"><span class="ch-nav-link__label">← Course 6 · Module 05</span><span class="ch-nav-link__title">Operations and CFADS</span></a><a class="ch-nav-link" data-dir="next" href="c6-07-debt-sizing-sculpting.html"><span class="ch-nav-link__label">Course 6 · Module 07 →</span><span class="ch-nav-link__title">Debt Sizing and Sculpted Repayment</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

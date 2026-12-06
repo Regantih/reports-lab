@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 1 · Module 03 · Trading Levels and Yield-to-Recovery — Finance Modeling Course Library</title>
+<meta name="description" content="Hertz unsecured notes, May 2020 to April 2021">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c1-03-trading-levels-and-yield-to-recovery" data-chapter-title="Trading Levels and Yield-to-Recovery">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c1-03-trading-levels-and-yield-to-recovery">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">YTM breaks at default</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">claim size</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">implied recovery</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">yield-to-recovery</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">target-return price</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">CDS auction</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c1-03-trading-levels-and-yield-to-recovery" data-answer-key="b">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">A defaulted bond with an allowed claim of 102.97 trades at 42. What recovery does the price imply?</h2>
+  <p class="learn__hint">Divide by the claim, not by 100.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c1-03-trading-levels-and-yield-to-recovery" value="a"><span>About 30%</span></label><label class="predict__choice"><input type="radio" name="predict-c1-03-trading-levels-and-yield-to-recovery" value="b"><span>About 41%</span></label><label class="predict__choice"><input type="radio" name="predict-c1-03-trading-levels-and-yield-to-recovery" value="c"><span>About 42%</span></label><label class="predict__choice"><input type="radio" name="predict-c1-03-trading-levels-and-yield-to-recovery" value="d"><span>About 58%</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">42 ÷ 102.97 = 40.8%. The claim includes pre-petition interest, so the implied recovery is a little lower than the price.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c1-guide.html">Course 1: Restructuring &amp; Distressed Investing</a> &nbsp;·&nbsp; Chapter 3 of 59</div>
+    <div class="ch-header__num">Course 1 · Module 03</div>
+    <h1 class="ch-header__title">Trading Levels and Yield-to-Recovery</h1>
+    <p class="ch-header__dek">Hertz unsecured notes, May 2020 to April 2021</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Explain why yield-to-maturity stops working once a bond defaults.</li><li>Convert a bond price into an implied recovery.</li><li>Compute yield-to-recovery (YTR) for a recovery and a date.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c1-03-trading-levels-and-yield-to-recovery">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 6 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers (workbook: Trading (Steps 1-3)): convert a bond price into an implied recovery.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">3.1 What you will learn</a></li><li><a href="#why-yield-to-maturity-breaks">3.2 Why yield-to-maturity breaks</a></li><li><a href="#implied-recovery">3.3 Implied recovery</a></li><li><a href="#yield-to-recovery">3.4 Yield-to-recovery</a></li><li><a href="#pricing-for-a-target-return">3.5 Pricing for a target return</a></li><li><a href="#reading-a-cds-auction">3.6 Reading a CDS auction</a></li><li><a href="#when-markets-disagree-check-the-claim-and-the-date">3.7 When markets disagree, check the claim and the date</a></li></ul></aside>
+    <article class="prose">
+<p id="p-f8485ae9"><strong>Case:</strong> Hertz unsecured notes, May 2020 to April 2021 <strong>Workbook tab:</strong> <code>Trading</code> (Steps 1-3)</p>
+<hr />
+<h2 id="what-you-will-learn">3.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Explain why yield-to-maturity stops working once a bond defaults.</li>
+<li>Convert a bond price into an implied recovery.</li>
+<li>Compute yield-to-recovery (YTR) for a recovery and a date.</li>
+<li>Price a bond for a target return.</li>
+<li>Read a CDS auction result.</li>
+</ol>
+<h2 id="why-yield-to-maturity-breaks">3.2 Why yield-to-maturity breaks</h2>
+<p id="p-e581c5ac">Before default, a bond pays coupons and returns par at maturity. Yield-to-maturity (YTM) discounts that stream.</p>
+<p id="p-9ca54255">After a filing, three things change:</p>
+<ol type="1">
+<li>The debtor stops paying coupons.</li>
+<li>Interest stops accruing on unsecured claims, unless the debtor proves solvent (Module 09).</li>
+<li>Holders receive a distribution on the plan effective date, not at stated maturity.</li>
+</ol>
+<p id="p-1f3eb862">So the bond trades <strong>flat</strong> – without accrued interest – and its value is the expected distribution, discounted for time and risk. The coupon and the stated maturity no longer drive the price.</p>
+<h2 id="implied-recovery">3.3 Implied recovery</h2>
+<p id="p-fe8cfec0"><strong>Implied recovery = price ÷ allowed claim per 100 face.</strong></p>
+<p id="p-19692efe">Use the allowed claim, not 100. The claim includes pre-petition interest. For the 6.000% 2028 notes the allowed claim is <strong>102.97</strong> per 100 face [S7].</p>
+<p id="p-91ec646e"><strong>Steps (tab <code>Trading</code>, Step 1, columns C-F):</strong></p>
+<ol type="1">
+<li>Column C holds each observed price.</li>
+<li>Column E holds the claim per 100 face (link to <code>CapTable</code> B45).</li>
+<li>Column F = C ÷ E.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Observation</th>
+<th>Price</th>
+<th>Implied recovery</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2020-05-22</td>
+<td>Start of case (upper bound)</td>
+<td>20</td>
+<td>19.4%</td>
+<td>[S12]</td>
+</tr>
+<tr class="even">
+<td>2020-06-18</td>
+<td>6.000% 2028 Trace print</td>
+<td>33</td>
+<td>32.0%</td>
+<td>[S17]</td>
+</tr>
+<tr class="odd">
+<td>2020-06-24</td>
+<td>CDS auction final price</td>
+<td>26.375</td>
+<td>25.6%</td>
+<td>[S18]</td>
+</tr>
+<tr class="even">
+<td>Nov 2020</td>
+<td>Midpoint of 36-48 range</td>
+<td>42</td>
+<td>40.8%</td>
+<td>[S11]</td>
+</tr>
+<tr class="odd">
+<td>2021-04-09</td>
+<td>“Trading at par”</td>
+<td>100</td>
+<td>97.1%</td>
+<td>[S11]</td>
+</tr>
+</tbody>
+</table>
+<p id="p-c367f369"><strong>Read it.</strong> Implied recovery is a <strong>floor-level read</strong>. It ignores the time value of money and the risk premium. A price of 33 with a one-year wait and a 25% required return implies an expected recovery near 41, not 32.</p>
+<h2 id="yield-to-recovery">3.4 Yield-to-recovery</h2>
+<p id="p-9a6252af"><strong>YTR = (expected recovery per 100 face ÷ price)^(1 ÷ years) − 1</strong></p>
+<p id="p-03deecfd">Years run from the trade date to the expected distribution date.</p>
+<p id="p-3c48a724"><strong>Steps (tab <code>Trading</code>, Step 1, columns G-I):</strong></p>
+<ol type="1">
+<li>Column G = (2021-06-30 − trade date) ÷ 365. The model uses the actual effective date, so it shows the YTR a buyer <strong>would have earned</strong> under the scenario.</li>
+<li>Column H = scenario recovery (from <code>Waterfall</code> C27) × claim per 100.</li>
+<li>Column I = (H ÷ C)^(1 ÷ G) − 1.</li>
+</ol>
+<p id="p-32ec1852">With the selected scenario at the final plan (100% recovery):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Entry</th>
+<th>Price</th>
+<th>Years</th>
+<th>YTR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start of case</td>
+<td>20</td>
+<td>1.11</td>
+<td>340%</td>
+</tr>
+<tr class="even">
+<td>CDS auction</td>
+<td>26.375</td>
+<td>1.02</td>
+<td>282%</td>
+</tr>
+<tr class="odd">
+<td>2020-06-18</td>
+<td>33</td>
+<td>1.03</td>
+<td>201%</td>
+</tr>
+<tr class="even">
+<td>Nov 2020</td>
+<td>42</td>
+<td>0.62</td>
+<td>326%</td>
+</tr>
+<tr class="odd">
+<td>2021-04-09</td>
+<td>100</td>
+<td>0.22</td>
+<td>14%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-4f499d44">Change <code>Inputs</code> “scen” to 2 (Feb-2021 bids, unsecured recovery 24.7%). The YTR from a 33 entry turns negative. <strong>The same bond can be a great or a bad purchase. Only the enterprise value decides.</strong></p>
+<h2 id="pricing-for-a-target-return">3.5 Pricing for a target return</h2>
+<p id="p-97d66bbc">Investors usually work backward: “I need a 25% return. What price can I pay?”</p>
+<p id="p-08378eb5"><strong>Price = recovery × claim ÷ (1 + target)^years</strong></p>
+<p id="p-b6b17c0e"><code>Trading</code> Step 2 builds the grid. With one year to distribution:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Target YTR</th>
+<th>25% recovery</th>
+<th>50%</th>
+<th>75%</th>
+<th>100%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>15%</td>
+<td>22.4</td>
+<td>44.8</td>
+<td>67.2</td>
+<td>89.5</td>
+</tr>
+<tr class="even">
+<td>25%</td>
+<td>20.6</td>
+<td>41.2</td>
+<td>61.8</td>
+<td>82.4</td>
+</tr>
+<tr class="odd">
+<td>40%</td>
+<td>18.4</td>
+<td>36.8</td>
+<td>55.2</td>
+<td>73.5</td>
+</tr>
+</tbody>
+</table>
+<p id="p-a0b9dce7"><strong>Read it with the market.</strong> In June 2020 the bonds traded at 26-33. At a 25% target over one year, that price fits an expected recovery of roughly 32-40%. The market was <strong>not</strong> pricing a full payout. In November 2020, with about 0.6 years to go, the range 36-48 fits an expected recovery of about 40-54%. By April 2021, par meant the market expected full payment or better.</p>
+<h2 id="reading-a-cds-auction">3.6 Reading a CDS auction</h2>
+<p id="p-b422b61c">When a company defaults, credit default swaps settle through an auction. Dealers submit prices for the deliverable bonds. The auction sets one <strong>final price</strong>.</p>
+<p id="p-de74b4f6"><strong>Payout to protection buyers = 100 − final price.</strong></p>
+<p id="p-54a4ef4e">Hertz’s auction on 2020-06-24 set the final price at <strong>26.375</strong>. Protection buyers received <strong>73.625</strong> per 100 of notional [S18]. (<code>Trading</code> Step 3.)</p>
+<p id="p-be34eda6"><strong>Two lessons:</strong></p>
+<ol type="1">
+<li>The final price is a market consensus on recovery <strong>at that date</strong>, driven by the cheapest deliverable bond.</li>
+<li>It is not the final recovery. Hertz bonds were later paid in full plus interest. Sellers of protection lost 73.625 points on a claim that later recovered more than 100.</li>
+</ol>
+<p id="p-297ad9e7"><strong>The basis package (illustrative).</strong> An investor who held a bond bought at 33 and also held CDS protection received 73.625 from the swap and kept the bond. On the day of the auction the package was worth 73.625 + 26.375 = 100, against a cost of 33 plus the protection premium paid.</p>
+<h2 id="when-markets-disagree-check-the-claim-and-the-date">3.7 When markets disagree, check the claim and the date</h2>
+<p id="p-c3b5dc2d">Three reasons explain most gaps between a price and your model:</p>
+<ol type="1">
+<li><strong>Wrong claim size.</strong> Pre-petition interest, make-wholes and guarantees change the claim.</li>
+<li><strong>Wrong date.</strong> A six-month delay at a 25% required return costs about 11% of value.</li>
+<li><strong>Wrong form of payment.</strong> Cash at par, new equity at plan value and new equity at market are three different numbers (Module 09).</li>
+</ol>
+
+<section id="visuals" class="visuals" data-chapter="c1-03-trading-levels-and-yield-to-recovery"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">Divide price by the allowed claim, not by face, before you call it an implied recovery.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>It does not forecast the plan value; it takes a recovery as an input.</li><li>It ignores the form of consideration (cash vs. new equity), which Module 08 covers.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">After default, price a bond as a claim: expected recovery, received on the plan date, divided by today&#x27;s price.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c1-03-trading-levels-and-yield-to-recovery">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does yield-to-maturity stop being useful after a filing?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Coupons stop, unsecured interest stops accruing (unless solvent), and payment comes on the plan effective date, not at maturity.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What does &quot;trading flat&quot; mean?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The price includes no accrued interest; the buyer pays one price for the whole claim.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why divide by the allowed claim, not by 100, to get implied recovery?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The claim includes pre-petition interest; the 2028 notes&#x27; claim is 102.97 per 100 face.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Compute the implied recovery at a price of 42 for the 2028 notes.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">42 ÷ 102.97 = 40.8%.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Write the YTR formula.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">YTR = (recovery ÷ price)^(1 ÷ years) − 1.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">A bond at 33 recovers 102.97 one year later. What is the YTR?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">102.97 ÷ 33 − 1 = 212% (the model shows 201% because the period is 1.03 years).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What price gives a 25% YTR on a 75% recovery in one year?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">0.75 × 102.97 ÷ 1.25 = 61.8.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What did the CDS auction pay protection buyers per 100 notional?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">73.625 [S18].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why is a CDS auction price not the final recovery?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">It reflects consensus on one day about the cheapest deliverable; the plan can deliver more or less later.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">List three reasons a market price may differ from your model value.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Wrong claim size, wrong distribution date, wrong form or valuation of the consideration.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c1-03-trading-levels-and-yield-to-recovery-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c1-03-trading-levels-and-yield-to-recovery" data-key="01-distressed-investing/03-trading-levels-and-yield-to-recovery" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Restructuring_Distressed_Investing_Hertz.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/HTZ_Distressed_Investing.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c1-02-capital-structure-and-credit-docs.html"><span class="ch-nav-link__label">← Course 1 · Module 02</span><span class="ch-nav-link__title">Reading the Capital Structure and the Credit Documents</span></a><a class="ch-nav-link" data-dir="next" href="c1-04-claims-trading-mechanics.html"><span class="ch-nav-link__label">Course 1 · Module 04 →</span><span class="ch-nav-link__title">Claims Trading Mechanics</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

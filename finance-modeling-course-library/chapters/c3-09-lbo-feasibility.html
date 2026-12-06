@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 3 · Module 09 · LBO Feasibility Check — Finance Modeling Course Library</title>
+<meta name="description" content="A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c3-09-lbo-feasibility" data-chapter-title="LBO Feasibility Check">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c3-09-lbo-feasibility">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">entry price</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">debt from EBITDA</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">equity plug</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">cash sweep</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">MOIC and IRR</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">max price for target IRR</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c3-09-lbo-feasibility" data-answer-key="a">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">A sponsor pays a 25% premium for Colgate at about 20.5x EBITDA and exits at 15.0x. About what MOIC results?</h2>
+  <p class="learn__hint">Multiple contraction is large.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c3-09-lbo-feasibility" value="a"><span>About 0.97x</span></label><label class="predict__choice"><input type="radio" name="predict-c3-09-lbo-feasibility" value="b"><span>About 1.5x</span></label><label class="predict__choice"><input type="radio" name="predict-c3-09-lbo-feasibility" value="c"><span>About 2.0x</span></label><label class="predict__choice"><input type="radio" name="predict-c3-09-lbo-feasibility" value="d"><span>About 2.5x</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">About 0.97x. Equity takes about 70% of sources, and multiple contraction wipes out the gains. No sponsor could pay today&#x27;s price.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c3-guide.html">Course 3: Investment Banking Modeling: Premium Core</a> &nbsp;·&nbsp; Chapter 28 of 59</div>
+    <div class="ch-header__num">Course 3 · Module 09</div>
+    <h1 class="ch-header__title">LBO Feasibility Check</h1>
+    <p class="ch-header__dek">A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Build entry sources and uses for a take-private.</li><li>Size debt from an EBITDA multiple and test whether the business can carry it.</li><li>Run a five-year cash sweep.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c3-09-lbo-feasibility">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 6 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers (workbook: LBO): size debt from an EBITDA multiple and test whether the business can carry it.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">9.1 What you will learn</a></li><li><a href="#the-entry">9.2 The entry</a></li><li><a href="#sources-and-uses">9.3 Sources and uses</a></li><li><a href="#the-cash-sweep">9.4 The cash sweep</a></li><li><a href="#returns">9.5 Returns</a></li><li><a href="#what-price-would-work">9.6 What price would work?</a></li><li><a href="#which-assumptions-would-change-the-answer">9.7 Which assumptions would change the answer?</a></li></ul></aside>
+    <article class="prose">
+<p id="p-65d582e8"><strong>Case (hypothetical):</strong> A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31</p>
+<p id="p-38786afa"><strong>Workbook tab:</strong> <code>LBO</code></p>
+<blockquote>
+<p id="p-9aa01c84">A compact check, not a full LBO model. The goal is one answer: <strong>could a sponsor pay today’s price and earn its target return?</strong></p>
+</blockquote>
+<hr />
+<h2 id="what-you-will-learn">9.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Build entry sources and uses for a take-private.</li>
+<li>Size debt from an EBITDA multiple and test whether the business can carry it.</li>
+<li>Run a five-year cash sweep.</li>
+<li>Compute MOIC and IRR.</li>
+<li>Solve for the highest price a sponsor can pay for a target IRR, and use it as a valuation floor.</li>
+</ol>
+<h2 id="the-entry">9.2 The entry</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Entry premium (assumption)</td>
+<td>25%</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Entry price per share</td>
+<td><strong>$123.85</strong></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>× diluted shares (TSM)</td>
+<td>800.5mm</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Equity purchase price</td>
+<td>$99,138mm</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Entry EV (+ debt 7,716 – cash 1,527 + NCI 352)</td>
+<td><strong>$105,679mm</strong></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Entry EV / LTM adjusted EBITDA</td>
+<td><strong>20.5x</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-ab21e742">Source: workbook <code>LBO</code>.</p>
+<h2 id="sources-and-uses">9.3 Sources and uses</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Uses</th>
+<th>$mm</th>
+<th>Sources</th>
+<th>$mm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Buy equity</td>
+<td>99,138</td>
+<td>Existing cash</td>
+<td>1,527</td>
+</tr>
+<tr class="even">
+<td>Refinance existing debt</td>
+<td>7,716</td>
+<td>New LBO debt (6.0x LTM EBITDA)</td>
+<td>30,888</td>
+</tr>
+<tr class="odd">
+<td>Fees (2% of EV)</td>
+<td>2,114</td>
+<td><strong>Sponsor equity (plug)</strong></td>
+<td><strong>77,552</strong></td>
+</tr>
+<tr class="even">
+<td>Cash to balance sheet</td>
+<td>1,000</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td><strong>109,967</strong></td>
+<td><strong>Total</strong></td>
+<td><strong>109,967</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-193d3c5c">Source: workbook <code>LBO</code>. Leverage, rate and fees are assumptions.</p>
+<p id="p-2cecfa5e"><strong>First warning sign.</strong> Sponsor equity is <strong>70.5%</strong> of the funding. As a rule of thumb (author’s), buyouts are usually funded with roughly 40%–60% equity. Debt is capped by what the cash flows can carry (6.0x is already aggressive), not by the price. So a high price lands almost entirely on the equity cheque.</p>
+<p id="p-83e367e6"><strong>Second warning sign: size.</strong> A $78bn equity cheque is far larger than a typical buyout equity cheque. It would need a large consortium of investors.</p>
+<h2 id="the-cash-sweep">9.4 The cash sweep</h2>
+<p id="p-131811f2">All free cash flow repays debt. Interest is on <strong>opening</strong> debt, so there is no circularity (Module 03).</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>$mm</th>
+<th>2027E</th>
+<th>2028E</th>
+<th>2029E</th>
+<th>2030E</th>
+<th>2031E</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Adjusted EBITDA</td>
+<td>5,469</td>
+<td>5,706</td>
+<td>5,906</td>
+<td>6,113</td>
+<td>6,296</td>
+</tr>
+<tr class="even">
+<td>– Capex</td>
+<td>(625)</td>
+<td>(647)</td>
+<td>(669)</td>
+<td>(693)</td>
+<td>(714)</td>
+</tr>
+<tr class="odd">
+<td>+ Working capital release</td>
+<td>55</td>
+<td>50</td>
+<td>52</td>
+<td>54</td>
+<td>47</td>
+</tr>
+<tr class="even">
+<td>– Interest at 8.0%</td>
+<td>(2,471)</td>
+<td>(2,341)</td>
+<td>(2,183)</td>
+<td>(2,004)</td>
+<td>(1,803)</td>
+</tr>
+<tr class="odd">
+<td>– Cash taxes</td>
+<td>(507)</td>
+<td>(622)</td>
+<td>(701)</td>
+<td>(785)</td>
+<td>(870)</td>
+</tr>
+<tr class="even">
+<td>– One-time charges</td>
+<td>(150)</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>– NCI distributions</td>
+<td>(149)</td>
+<td>(162)</td>
+<td>(168)</td>
+<td>(173)</td>
+<td>(178)</td>
+</tr>
+<tr class="even">
+<td><strong>Free cash flow to repay debt</strong></td>
+<td><strong>1,621</strong></td>
+<td><strong>1,984</strong></td>
+<td><strong>2,237</strong></td>
+<td><strong>2,511</strong></td>
+<td><strong>2,778</strong></td>
+</tr>
+<tr class="odd">
+<td>Debt, year-end (30,888 at entry)</td>
+<td>29,267</td>
+<td>27,283</td>
+<td>25,046</td>
+<td>22,535</td>
+<td>19,757</td>
+</tr>
+<tr class="even">
+<td>Debt / EBITDA</td>
+<td>5.4x</td>
+<td>4.8x</td>
+<td>4.2x</td>
+<td>3.7x</td>
+<td>3.1x</td>
+</tr>
+<tr class="odd">
+<td>EBITDA / interest</td>
+<td>2.2x</td>
+<td>2.4x</td>
+<td>2.7x</td>
+<td>3.1x</td>
+<td>3.5x</td>
+</tr>
+</tbody>
+</table>
+<p id="p-b75c8c2f">Source: workbook <code>LBO</code>. Operating numbers come from the course’s three-statement model.</p>
+<p id="p-c5244356">The business can carry the debt: coverage starts at 2.2x and improves. Debt falls by $11.1bn in five years. Feasible to <strong>finance</strong>, yes. The question is the <strong>return</strong>.</p>
+<h2 id="returns">9.5 Returns</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Exit EV = 15.0x × 2031E EBITDA 6,296</td>
+<td>$94,440mm</td>
+</tr>
+<tr class="even">
+<td>– Debt 19,757 + cash 1,000 – NCI 352</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Exit equity</td>
+<td>$75,331mm</td>
+</tr>
+<tr class="even">
+<td>Entry equity</td>
+<td>$77,552mm</td>
+</tr>
+<tr class="odd">
+<td><strong>MOIC</strong></td>
+<td><strong>0.97x</strong></td>
+</tr>
+<tr class="even">
+<td><strong>IRR</strong></td>
+<td><strong>–0.6%</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-ab21e742-2">Source: workbook <code>LBO</code>.</p>
+<p id="p-0849ef22">The sponsor loses money. Why?</p>
+<p><img src="../img/c3/4c401d2c7d.png" /></p>
+<p id="p-d1a4d03f">LBO returns come from three sources: <strong>EBITDA growth</strong>, <strong>debt paydown</strong>, and <strong>multiple change</strong>. Here, growth is modest, debt paydown is small relative to the equity cheque, and the assumed exit multiple is below the entry multiple.</p>
+<h2 id="what-price-would-work">9.6 What price would work?</h2>
+<p id="p-84dc140b">Debt is fixed by leverage (6.0x LTM EBITDA). Exit equity therefore does <strong>not</strong> depend on the entry price. So you can solve directly for the highest entry equity:</p>
+<blockquote>
+<p id="p-22fd8cd8">Maximum sponsor equity = exit equity / (1 + target IRR)^5</p>
+</blockquote>
+<blockquote>
+<p id="p-3eea819c">Maximum price = (max equity + new debt + existing cash – refinanced debt – fees – cash left) / diluted shares</p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>Target IRR</th>
+<th>Maximum equity ($mm)</th>
+<th>Maximum price per share</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>15%</td>
+<td>37,453</td>
+<td><strong>$73.76</strong></td>
+</tr>
+<tr class="even">
+<td>20%</td>
+<td>30,274</td>
+<td><strong>$64.79</strong></td>
+</tr>
+<tr class="odd">
+<td>25%</td>
+<td>24,685</td>
+<td><strong>$57.80</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-f667ec6f">Source: workbook <code>LBO</code>. Fees are held at the base-case amount (a small simplification). The <code>Checks</code> tab confirms the 20% case reproduces the equity amount.</p>
+<p id="p-991bc7af"><strong>Conclusion.</strong> A sponsor targeting 15%–25% could pay about <strong>$58 to $74</strong> per share. The market price is <strong>$99.08</strong>. A take-private is <strong>not feasible</strong> at any reasonable premium. This “LBO floor” is the lowest bar on the football field (Module 10).</p>
+<h2 id="which-assumptions-would-change-the-answer">9.7 Which assumptions would change the answer?</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Lever</th>
+<th>Direction needed</th>
+<th>Realistic for Colgate?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Exit multiple</td>
+<td>Raise to entry (20.5x)</td>
+<td>Possible, but sponsors rarely underwrite expansion</td>
+</tr>
+<tr class="even">
+<td>Leverage</td>
+<td>Above 6.0x</td>
+<td>Unlikely; coverage already 2.2x</td>
+</tr>
+<tr class="odd">
+<td>Interest rate</td>
+<td>Below 8.0%</td>
+<td>Depends on credit markets</td>
+</tr>
+<tr class="even">
+<td>EBITDA growth</td>
+<td>Faster margin expansion (cost cuts)</td>
+<td>The main sponsor lever; would need large savings</td>
+</tr>
+</tbody>
+</table>
+<p id="p-0dc48abd">Test these on the <code>LBO</code> tab and <code>Inputs</code> (exit multiple). Even with a 20.5x exit, the IRR is only about 7%, far below 15%.</p>
+
+<section id="visuals" class="visuals" data-chapter="c3-09-lbo-feasibility"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">Max sponsor equity = exit equity ÷ (1 + target IRR)^years; work back to a price per share.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>A compact check, not a full LBO model.</li><li>Debt sizing at 6.0x is an assumption.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">An LBO feasibility check asks one question: could a sponsor pay today&#x27;s price and still earn its target return?</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c3-09-lbo-feasibility">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Compute the entry price and the entry EV/EBITDA multiple.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">$99.08 × 1.25 = <strong>$123.85</strong>; EV $105,679mm / LTM adjusted EBITDA $5,148mm = <strong>20.5x</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does a higher entry price fall almost entirely on sponsor equity?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Debt is sized on EBITDA (6.0x), not on price; the equity plug absorbs the rest.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What share of funding is sponsor equity, and what is typical?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body"><strong>70.5%</strong>; by the author&#x27;s rule of thumb, buyouts usually use roughly 40%–60%.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Can Colgate service 6.0x debt? Use the coverage ratios.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Yes: EBITDA/interest starts at 2.2x and rises to 3.5x; debt/EBITDA falls from 5.4x to 3.1x.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Name the three sources of LBO returns and how each performs here.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">EBITDA growth (modest, ~3.6% a year); debt paydown ($11.1bn, small vs equity); multiple change (negative: 20.5x in, 15.0x out).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Compute MOIC from exit equity of $75,331mm and entry equity of $77,552mm.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">75,331 / 77,552 = <strong>0.97x</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does exit equity not depend on the entry price in this model?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Debt raised is a fixed multiple of LTM EBITDA, and the operating case does not change with price; so debt paydown and exit equity are the same at any price.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Compute the maximum sponsor equity for a 20% IRR.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">75,331 / 1.20^5 = 75,331 / 2.488 ≈ <strong>$30,274mm</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What does the LBO analysis add to the football field?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">A valuation floor: the most a financial buyer could pay ($58–$74 per share), well below the market price.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Which single lever would most help a sponsor, and why is it hard here?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Cost reduction to lift EBITDA. Colgate already runs a 24% EBITDA margin and an ongoing productivity program, so large extra savings are hard to underwrite.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c3-09-lbo-feasibility-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c3-09-lbo-feasibility" data-key="03-premium-core/09-lbo-feasibility" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Premium_Core_IB_Modeling_Colgate.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/CL_Premium_Core.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c3-08-ma-accretion-dilution.html"><span class="ch-nav-link__label">← Course 3 · Module 08</span><span class="ch-nav-link__title">M&amp;A Accretion / Dilution</span></a><a class="ch-nav-link" data-dir="next" href="c3-10-football-field.html"><span class="ch-nav-link__label">Course 3 · Module 10 →</span><span class="ch-nav-link__title">Football Field and Synthesis</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

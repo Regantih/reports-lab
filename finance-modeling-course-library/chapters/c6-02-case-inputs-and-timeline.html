@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 6 · Module 02 · Case Inputs and the Model Timeline — Finance Modeling Course Library</title>
+<meta name="description" content="ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c6-02-case-inputs-and-timeline" data-chapter-title="Case Inputs and the Model Timeline">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c6-02-case-inputs-and-timeline">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">benchmark data</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">AC vs DC</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">capex</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">P50 / P90 / P99</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">opex</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">price</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">timeline</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c6-02-case-inputs-and-timeline" data-answer-key="c">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">A 200 MWac plant runs at a 28.3% capacity factor. About how many MWh a year?</h2>
+  <p class="learn__hint">MWac × 8,760 × CF.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c6-02-case-inputs-and-timeline" value="a"><span>About 50,000</span></label><label class="predict__choice"><input type="radio" name="predict-c6-02-case-inputs-and-timeline" value="b"><span>About 250,000</span></label><label class="predict__choice"><input type="radio" name="predict-c6-02-case-inputs-and-timeline" value="c"><span>About 496,000</span></label><label class="predict__choice"><input type="radio" name="predict-c6-02-case-inputs-and-timeline" value="d"><span>About 1,750,000</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">200 × 8,760 × 28.3% = 495,816 MWh.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c6-guide.html">Course 6: Project Finance Modeling</a> &nbsp;·&nbsp; Chapter 51 of 59</div>
+    <div class="ch-header__num">Course 6 · Module 02</div>
+    <h1 class="ch-header__title">Case Inputs and the Model Timeline</h1>
+    <p class="ch-header__dek">ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Ground capex, opex, capacity factor and price inputs in public benchmark data.</li><li>Convert $/W DC to $/W AC with the inverter loading ratio.</li><li>Explain P50, P90 and P99 energy estimates.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c6-02-case-inputs-and-timeline">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 7 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers in the course workbook: convert $/W DC to $/W AC with the inverter loading ratio.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">2.1 What you will learn</a></li><li><a href="#why-a-benchmark-project">2.2 Why a benchmark project?</a></li><li><a href="#ac-and-dc-get-the-units-right-first">2.3 AC and DC: get the units right first</a></li><li><a href="#capex">2.4 Capex</a></li><li><a href="#capacity-factor-and-the-p-values">2.5 Capacity factor and the P-values</a></li><li><a href="#operating-costs">2.6 Operating costs</a></li><li><a href="#price">2.7 Price</a></li><li><a href="#the-timeline">2.8 The timeline</a></li><li><a href="#inputs-vs-scenarios">2.9 Inputs vs scenarios</a></li></ul></aside>
+    <article class="prose">
+<p id="p-7af3f1ec"><strong>Case:</strong> ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026 <strong>Workbook sheets:</strong> <code>Inputs</code>, <code>Scenarios</code>, <code>Sources</code></p>
+<hr />
+<h2 id="what-you-will-learn">2.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Ground capex, opex, capacity factor and price inputs in public benchmark data.</li>
+<li>Convert $/W DC to $/W AC with the inverter loading ratio.</li>
+<li>Explain P50, P90 and P99 energy estimates.</li>
+<li>Lay out a project finance timeline with monthly construction and semiannual operations.</li>
+<li>Separate sourced inputs from assumptions in a model.</li>
+</ol>
+<h2 id="why-a-benchmark-project">2.2 Why a benchmark project?</h2>
+<p id="p-5876557f">A real project hides most of its numbers. Its EPC price, PPA price and loan terms sit in private contracts. A teaching model needs numbers you can check.</p>
+<p id="p-f43be547">So the case uses a <strong>benchmark project</strong>: a plant whose inputs come from public national laboratory data. NREL’s Annual Technology Baseline (ATB) defines a representative utility-scale PV plant. LBNL’s Utility-Scale Solar report gives actual cost and performance data from projects that reached operation [S1][S2]. The case scales these to 200 MWac and places the plant in ERCOT.</p>
+<blockquote>
+<p id="p-d080ddb1"><strong>Rule.</strong> Every input on the <code>Inputs</code> sheet has either a source ID or the word “Assumption”. When you build your own model, keep the same rule.</p>
+</blockquote>
+<h2 id="ac-and-dc-get-the-units-right-first">2.3 AC and DC: get the units right first</h2>
+<p id="p-bee60394">A PV plant has two capacity ratings:</p>
+<ul>
+<li><strong>MW DC</strong> is the sum of the module ratings.</li>
+<li><strong>MW AC</strong> is the sum of the inverter ratings.</li>
+</ul>
+<p id="p-283e6eda">The ratio is the <strong>inverter loading ratio (ILR)</strong>. ATB uses an ILR of 1.34. Its representative plant is 100 MWdc, which is 74.6 MWac (100 / 1.34) [S1].</p>
+<p id="p-2612915b">Developers often quote cost in $/W DC. Utilities and this model use $/W AC. Convert like this:</p>
+<blockquote>
+<p id="p-ac52f792">$/W AC = $/W DC × ILR</p>
+</blockquote>
+<p id="p-51caed1b"><strong>Example.</strong> LBNL reports 2025 installed cost of $1.31/W DC. At LBNL’s sample ILR this is $1.69/W AC [S2]. Always state which basis you use. A $1.31 vs $1.69 mix-up is a 29% capex error.</p>
+<h2 id="capex">2.4 Capex</h2>
+<p id="p-cba90e50"><strong>Steps (sheet <code>Inputs</code>, Plant and capex block):</strong></p>
+<ol type="1">
+<li>Start from LBNL’s 2025 data. The capacity-weighted average installed cost was $1.69/W AC for projects that came online in 2025 [S2].</li>
+<li>Note the regional data. Projects in ERCOT averaged <strong>$1.45/W AC</strong> in 2025, the lowest of all regions [S2].</li>
+<li>Cross-check with ATB. ATB’s 2023 benchmark overnight cost was $1.56/W AC [S1].</li>
+<li>Enter <strong>$1,450/kWac</strong>. For 200 MWac, installed cost = 200,000 kW × $1,450 = <strong>$290.0mm</strong>.</li>
+<li>Split it. The EPC share is 92% ($266.8mm). The other 8% ($23.2mm) covers development, owner and interconnection costs paid at financial close. The split is an assumption.</li>
+</ol>
+<p id="p-69b66ce4">LBNL’s installed cost excludes construction finance costs [S2]. That is why the model adds fees and interest during construction (IDC) on top (Module 04).</p>
+<h2 id="capacity-factor-and-the-p-values">2.5 Capacity factor and the P-values</h2>
+<p id="p-4b31b8a7"><strong>Capacity factor</strong> is annual energy divided by the energy at full rated output for all 8,760 hours.</p>
+<blockquote>
+<p id="p-8b265c26">Annual MWh = MWac × 8,760 × capacity factor</p>
+</blockquote>
+<p id="p-846b01c8">ATB bins US sites into 10 solar resource classes by global horizontal irradiance (GHI). For one-axis trackers at ILR 1.34, the first-year AC capacity factor runs from 21.4% (Class 10) to 34.0% (Class 1) [S1]. The case uses <strong>Class 5 (GHI 4.75–5.0 kWh/m²/day), 28.3%</strong>. The site class is an assumption.</p>
+<p id="p-236071fd">Cross-check with LBNL. First-year capacity factors of new US plants averaged 25% in 2025, from 16% in the least sunny regions to 33% in the sunniest [S2]. The case value is above the national average, as expected for Texas.</p>
+<p id="p-cc871f38"><strong>Year-1 energy:</strong> 200 × 8,760 × 28.3% = <strong>495,816 MWh</strong>.</p>
+<h3 id="p50-p90-p99">2.5.1 P50, P90, P99</h3>
+<p id="p-2e792ca4">An energy yield report gives a probability distribution of annual output.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Estimate</th>
+<th>Meaning</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P50</td>
+<td>Output exceeded in 50% of years</td>
+<td>Central case; lenders size on it with a 1.25–1.30x cushion [S3]</td>
+</tr>
+<tr class="even">
+<td>P90</td>
+<td>Output exceeded in 90% of years</td>
+<td>Downside view; some lenders size on it</td>
+</tr>
+<tr class="odd">
+<td>P99 (one-year)</td>
+<td>Output exceeded in 99% of single years</td>
+<td>Stress test at about 1.00x</td>
+</tr>
+</tbody>
+</table>
+<p id="p-e1a7767b">The case sizes debt on both P50 (1.30x) and P99 (1.00x) and takes the lower amount (Module 07). P99 one-year energy is set at 90% of P50. That ratio is an assumption; a real deal takes it from the independent engineer’s report.</p>
+<h3 id="degradation">2.5.2 Degradation</h3>
+<p id="p-c740a1ef">Output falls as the plant ages. ATB assumes <strong>0.7%/yr</strong> [S1]. LBNL’s empirical study finds a higher total project-level decline of 1.5%/yr for projects of 25 MWac and above [S2]. LBNL’s number includes inverter outages, stuck trackers and soiling, not only module wear.</p>
+<p id="p-c9371d42">The sizing case uses 0.7%. Scenario 12 tests 1.5%. Module 10 shows that this gap matters a great deal.</p>
+<h2 id="operating-costs">2.6 Operating costs</h2>
+<p id="p-613aa4c0">ATB’s 2023 fixed O&amp;M is <strong>$22/kWac-yr</strong>. It splits into system-related $14.4, property-related $5.4 and administration $2.4 [S1]. This covers O&amp;M, property costs and administration.</p>
+<p id="p-33bed1a9">LBNL reports a median O&amp;M cost of about $11/kWac-yr in 2025 [S2]. But LBNL’s number follows FERC Form 1 scope. It excludes property tax, insurance, land royalties and some fees. So it is not comparable to an all-in opex line.</p>
+<p id="p-9fdaaf5a"><strong>Case input:</strong> $22 escalated at 2.5%/yr from 2023 to 2028 gives about $24.9. The model uses <strong>$25.00/kWac-yr</strong> in the first operating year, escalating 2.5%/yr. Year-1 opex = 200,000 kW × $25 = <strong>$5.0mm</strong>.</p>
+<p id="p-d5553c52">The model adds a <strong>maintenance reserve</strong> contribution of $1.50/kWac-yr until year 15, when an inverter overhaul costs $18/kWac in COD-year dollars. Both are assumptions.</p>
+<h2 id="price">2.7 Price</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Period</th>
+<th>Price</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Years 1–20</td>
+<td>$55.00/MWh flat</td>
+<td>PPA; assumption inside the LBNL range of $45–80/MWh outside CAISO and the non-ISO West [S2]</td>
+</tr>
+<tr class="even">
+<td>Years 21–30</td>
+<td>$30.00/MWh in 2028 dollars, +2%/yr</td>
+<td>Merchant; assumption. LBNL reports ERCOT standalone PV market value of $23/MWh in 2025, the lowest region; national average $41/MWh [S2]</td>
+</tr>
+</tbody>
+</table>
+<p id="p-f5f2de36">The merchant price matters for equity, not for debt. The debt is repaid in year 18, before the PPA ends.</p>
+<h2 id="the-timeline">2.8 The timeline</h2>
+<p id="p-87246822">Project finance models use different period lengths for different phases:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Period</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Construction</td>
+<td>Monthly</td>
+<td>Draws, IDC and fees accrue monthly; lenders fund monthly</td>
+</tr>
+<tr class="even">
+<td>Operations</td>
+<td>Semiannual</td>
+<td>Debt service is paid semiannually in most US term loans</td>
+</tr>
+<tr class="odd">
+<td>Tax</td>
+<td>Annual (proxied)</td>
+<td>Tax returns are annual</td>
+</tr>
+</tbody>
+</table>
+<p id="p-c1bfc816"><strong>Steps (sheets <code>Construction</code> and <code>Ops</code>):</strong></p>
+<ol type="1">
+<li>Enter financial close (FC) = 2027-01-01 and a base construction period of 12 months.</li>
+<li>Construction months run in columns E to V (18 columns). The extra six columns allow up to six months of delay.</li>
+<li>COD = EDATE(FC, 12 + delay). In the base case, COD = 2028-01-01.</li>
+<li>Operating periods run in columns E to BL (60 half-years = 30 years). Each period starts at EDATE(COD, 6 × (k – 1)).</li>
+<li>Operating year = ROUNDUP(k / 2, 0). Escalation and degradation use the operating year.</li>
+</ol>
+<blockquote>
+<p id="p-73770028"><strong>Design choice.</strong> Escalation runs from COD, not from a calendar year. So a delay shifts the whole operating profile without changing the lender’s sizing case. Real models often index to calendar years; then a delay changes nominal cash flows a little.</p>
+</blockquote>
+<h2 id="inputs-vs-scenarios">2.9 Inputs vs scenarios</h2>
+<p id="p-08354630">The <code>Inputs</code> sheet holds one value for each driver. The <code>Scenarios</code> sheet holds flex values for 14 named scenarios. The <strong>Active scenario</strong> cell on <code>Inputs</code> picks one row. Formulas on <code>Inputs</code> pull the active flex values (capacity factor, capex, rate, delay, opex, degradation, merchant price).</p>
+<p id="p-18f3d0ec">This structure keeps one model and one set of formulas for every case. Module 10 explains why some flexes change the debt and some do not.</p>
+
+<section id="visuals" class="visuals" data-chapter="c6-02-case-inputs-and-timeline"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">$/W AC = $/W DC × inverter loading ratio.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>Inputs are benchmarks, not a bid.</li><li>P99 here is one-year, not ten-year.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">Ground every input in a public benchmark or label it an assumption, and get the AC/DC units right first.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c6-02-case-inputs-and-timeline">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Convert $1.31/W DC to $/W AC at an ILR of 1.29. Which LBNL figure does this approximate?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">$1.31 × 1.29 ≈ $1.69/W AC, which is LBNL&#x27;s 2025 capacity-weighted average installed cost [S2].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What installed cost does the case use, and which source supports it?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">$1,450/kWac, the LBNL 2025 average for ERCOT projects [S2]. ATB&#x27;s 2023 benchmark of $1,560/kWac is a cross-check [S1].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Calculate year-1 P50 energy for the case.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">200 MW × 8,760 h × 28.3% = 495,816 MWh.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What is the difference between P50 and P99 one-year energy?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">P50 is the output exceeded in half of all years. P99 one-year is the output exceeded in 99% of single years. P99 is lower and is used as a stress test.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why is LBNL&#x27;s $11/kWac-yr O&amp;M median not a good input for the case&#x27;s opex line?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">It follows FERC Form 1 scope. It excludes property tax, insurance, land royalties and some fees, which the case&#x27;s all-in line includes.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">ATB assumes 0.7%/yr degradation. What does LBNL find, and why is its number higher?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">LBNL finds 1.5%/yr for projects of 25 MWac and above [S2]. It measures total project-level decline, including inverter failures, stuck trackers and soiling.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does the model use monthly periods during construction and semiannual periods in operations?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Construction draws, fees and IDC accrue month by month. Term debt service is usually paid semiannually.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Write the formula for COD in the model.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">COD = EDATE(Financial close, base construction months + delay months).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does the merchant price not affect the term loan size?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The term loan matures after 18 years, inside the 20-year PPA. Merchant years fall after the loan is repaid.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Name two inputs that are labelled &quot;Assumption&quot; and say what source would replace each in a real deal.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Examples: P99/P50 ratio (from the independent engineer&#x27;s energy yield report); PPA price (from the signed PPA); EPC share (from the EPC contract and budget); credit transfer price (from the signed transfer agreement).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c6-02-case-inputs-and-timeline-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c6-02-case-inputs-and-timeline" data-key="06-project-finance/02-case-inputs-and-timeline" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Project_Finance_Modeling_Course_Solar_ERCOT.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/PF_Solar_ERCOT.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c6-01-structure.html"><span class="ch-nav-link__label">← Course 6 · Module 01</span><span class="ch-nav-link__title">Project Finance Structure</span></a><a class="ch-nav-link" data-dir="next" href="c6-03-construction-period.html"><span class="ch-nav-link__label">Course 6 · Module 03 →</span><span class="ch-nav-link__title">The Construction Period</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

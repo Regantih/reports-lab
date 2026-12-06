@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbook guide — Course 6: Project Finance Modeling — Finance Modeling Course Library</title>
+<meta name="description" content="ERCOT Benchmark Solar, 200 MWac (benchmark project, not a real asset)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body>
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link nav-link--active" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page">
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; Course 6: Project Finance Modeling &nbsp;·&nbsp; Reference</div>
+    <div class="ch-header__num">Course 6 · Workbook guide</div>
+    <h1 class="ch-header__title">Workbook guide</h1>
+    <p class="ch-header__dek">Project Finance Modeling · Case: ERCOT Benchmark Solar, 200 MWac (benchmark project, not a real asset)</p>
+    <div class="course-dl"><a href="../downloads/Project_Finance_Modeling_Course_Solar_ERCOT.pdf">Course PDF</a><a href="../downloads/PF_Solar_ERCOT.xlsx">Workbook .xlsx</a><a class="ghost" href="c6-guide.html">Guide</a><a class="ghost" href="c6-workbook.html">Workbook guide</a><a class="ghost" href="c6-glossary.html">Glossary</a><a class="ghost" href="c6-sources.html">Sources</a></div>
+  </header>
+  <article class="prose">
+<p><strong>File:</strong> <code>models/PF_Solar_ERCOT.xlsx</code> (13 sheets, about 6,000 live formulas) <strong>Builder:</strong> <code>models/build_PF_solar.py</code> (Python, openpyxl) <strong>Scenario runner:</strong> <code>models/run_scenarios_libreoffice.py</code> (LibreOffice headless)</p>
+<hr />
+<h2 id="before-you-start">11.1 Before you start</h2>
+<ol type="1">
+<li>Make a copy of the file. Work only in the copy.</li>
+<li>Turn on iterative calculation (Excel: File &gt; Options &gt; Formulas &gt; Enable iterative calculation; 1,000 iterations; maximum change 0.0001). The file requests this setting, but check it.</li>
+<li>Go to <code>Checks</code>. Cell C4 must read TRUE.</li>
+<li>If you see errors after a change, set the Circularity switch (<code>Inputs</code> C6) to 0, recalculate, fix the cause, and set it back to 1 (Module 04).</li>
+</ol>
+<h2 id="sheet-map">11.2 Sheet map</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Sheet</th>
+<th>Purpose</th>
+<th>Time axis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Cover</td>
+<td>Purpose, colour code, sheet order, logic notes</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Inputs</td>
+<td>All inputs, sources, active scenario values, derived values</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Scenarios</td>
+<td>14 named scenarios with flex values</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Construction</td>
+<td>Monthly budget, S-curve, funding, loan balances, sources and uses</td>
+<td>Monthly, 18 columns (E–V)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Ops</td>
+<td>Generation, price, revenue, opex, MRA, CFADS (sizing and actual)</td>
+<td>Semiannual, 60 columns (E–BL)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Debt</td>
+<td>Sculpted debt service, term debt size, schedule, sizing DSCRs, DSRA size</td>
+<td>Semiannual</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Waterfall</td>
+<td>CADS, debt service, DSRA, lock-up, distributions, default flags</td>
+<td>Semiannual</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Tax</td>
+<td>Credit eligibility, ITC/PTC, basis, MACRS, sponsor tax</td>
+<td>Semiannual + tables</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Returns</td>
+<td>Dated project and equity cash flows; XIRR and XNPV</td>
+<td>18 months + COD + 60 periods</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Dashboard</td>
+<td>Key outputs for the active scenario</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Sensitivity</td>
+<td>Live row + scenario table (values written by the runner)</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Checks</td>
+<td>24 integrity tests and a master check</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Sources</td>
+<td>Source IDs S1–S13 with URLs</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Time columns line up across sheets. Column E is operating period 1 on <code>Ops</code>, <code>Debt</code>, <code>Waterfall</code> and <code>Tax</code>. Column E is construction month 1 on <code>Construction</code>. On <code>Returns</code>, columns E–V are construction months, W is COD and X–CE are operating periods 1–60.</p>
+<h2 id="inputs-sheet-block-by-block">11.3 Inputs sheet, block by block</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rows</th>
+<th>Block</th>
+<th>Key cells</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5–7</td>
+<td>Scenario control</td>
+<td>C5 active scenario; C6 circularity switch; C7 funding mode (1 equity first, 2 pro rata)</td>
+</tr>
+<tr class="even">
+<td>10–14</td>
+<td>Timing</td>
+<td>C10 financial close; C11 beginning of construction; C12 construction months; C13 PPA term; C14 loan tenor</td>
+</tr>
+<tr class="odd">
+<td>17–20</td>
+<td>Plant and capex</td>
+<td>C17 MWac; C18 $/kWac; C19 EPC share; C20 ITC-eligible share</td>
+</tr>
+<tr class="even">
+<td>23–35</td>
+<td>Operations</td>
+<td>C23 P50 capacity factor; C24 P99 ratio; C25 degradation; C27 PPA price; C29 merchant price; C31 opex; C33–C35 MRA</td>
+</tr>
+<tr class="odd">
+<td>38–51</td>
+<td>Financing</td>
+<td>C38 SOFR; C39–C42 margins and swap; C43–C44 fees; C45–C46 DSCR targets; C47 DSRA months; C48–C49 lock-up and default; C51 bridge advance</td>
+</tr>
+<tr class="even">
+<td>54–63</td>
+<td>Tax</td>
+<td>C54 tax rate; C55 credit elected; C56 ITC rate; C57–C59 PTC; C60 transfer price; C61 bonus depreciation; C62–C63 discount rates</td>
+</tr>
+<tr class="odd">
+<td>66–72</td>
+<td>Active scenario values</td>
+<td>Formulas that pull flexes from <code>Scenarios</code> – do not overwrite</td>
+</tr>
+<tr class="even">
+<td>75–82</td>
+<td>Derived values</td>
+<td>Construction months, COD, actual capex, EPC, development cost, all-in rates</td>
+</tr>
+</tbody>
+</table>
+<p>Column D gives the source ID or “Assumption” for every input.</p>
+<h2 id="walkthrough-rebuild-the-base-case-in-12-steps">11.4 Walkthrough: rebuild the base case in 12 steps</h2>
+<ol type="1">
+<li><strong>Inputs.</strong> Read each blue cell and its note. Confirm the active scenario is 1.</li>
+<li><strong>Construction rows 4–10.</strong> Follow the S-curve. Check that row 8 sums to 100%.</li>
+<li><strong>Construction rows 11–17.</strong> Add development costs, fees, IDC and DSRA funding. Note total uses in C17 ($308.2mm).</li>
+<li><strong>Construction rows 19–22.</strong> See equity fund months 1–4 and debt fund months 4–12. Switch C7 on <code>Inputs</code> to 2 and watch pro rata funding. Switch back.</li>
+<li><strong>Construction rows 32–42.</strong> Read the sources and uses summary. Confirm C41 = C36 and C42 = C37.</li>
+<li><strong>Ops rows 11–23.</strong> Trace year-1 energy, revenue, opex and CFADS. Compare sizing and actual rows: they are equal in the base case.</li>
+<li><strong>Ops rows 25–31.</strong> Follow the MRA through the year-15 overhaul in column AH (period 30).</li>
+<li><strong>Debt rows 5–12.</strong> Watch the P50 and P99 tests, the sculpted DS and the PV sum in C12 ($167.1mm).</li>
+<li><strong>Debt rows 14–19.</strong> Follow the schedule to zero in period 36 (column AN). Confirm the P50 DSCR is 1.30x in every period.</li>
+<li><strong>Waterfall.</strong> Follow cash from CFADS to distributions. Note the DSRA releases and the final release in period 36.</li>
+<li><strong>Tax.</strong> Check eligibility (rows 41–44), the ITC (row 46), the basis (row 48) and the MACRS rows 6–7. Read the sponsor tax in row 17.</li>
+<li><strong>Returns and Dashboard.</strong> Read the IRRs and NPVs. Go to <code>Checks</code> and confirm all 24 tests are TRUE.</li>
+</ol>
+<h2 id="exercises">11.5 Exercises</h2>
+<p>Do each exercise in a fresh copy. Record the Dashboard outputs before and after.</p>
+<ol type="1">
+<li><strong>Funding order.</strong> Set funding mode to 2 (pro rata). Explain the change in financing costs and equity IRR (Module 03).</li>
+<li><strong>Circularity.</strong> Set the circularity switch to 0. Which checks fail? Why does equity fall?</li>
+<li><strong>Credit choice.</strong> Set credit elected to 2 (PTC). Explain the change in equity, the bridge and the IRR (Module 06).</li>
+<li><strong>Deadline miss.</strong> Set beginning of construction to 2026-08-01. What happens to the credit and the equity? Then also set construction months to 11. What happens, and why?</li>
+<li><strong>Bonus depreciation.</strong> Set bonus to 100%. Explain why IRR rises but total tax over the life barely changes.</li>
+<li><strong>DSCR target.</strong> Set the P50 target to 1.25x. How much more debt? What happens to the minimum DSCR in scenario 3?</li>
+<li><strong>P99 binding.</strong> Lower the P99 ratio until the P99 test binds in at least one period (Debt C24 &gt; 0). What ratio is that?</li>
+<li><strong>Seasonality.</strong> Set the first-half energy share to 55%. What happens to debt size and the DSCR profile? Why?</li>
+<li><strong>Tenor.</strong> Set the tenor to 20 years and note the extra debt. Then set it to 22 years. Which check fails, and why do lenders resist a loan that runs past the PPA?</li>
+<li><strong>Your own scenario.</strong> Add a row 15 to <code>Scenarios</code> (for example, CF –5% and opex +10%). Set the active scenario to 15. Read the result.</li>
+</ol>
+<h2 id="the-checks-sheet">11.6 The Checks sheet</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Check</th>
+<th>What a FALSE result means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Sources = uses (totals)</td>
+<td>Funding does not match the budget</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Sources = uses every month</td>
+<td>A month is over- or under-funded</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>No negative draws</td>
+<td>Equity-first logic or circularity broke</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Equity drawn = commitment</td>
+<td>Loop not converged</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Tranche A at COD = term debt</td>
+<td>Loop not converged, or split ratio wrong</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Tranche B at COD = bridge</td>
+<td>Same</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>ITC proceeds ≥ bridge</td>
+<td>Bridge sized above the credit cash</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Loan repaid at maturity</td>
+<td>Schedule error</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Term debt = total principal</td>
+<td>Schedule error</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>P50 DSCR ≥ target, sizing case</td>
+<td>Sculpting error</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>P99 DSCR ≥ target, sizing case</td>
+<td>Sculpting error</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Cash for distribution never negative</td>
+<td>Waterfall order error</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>DSRA, MRA, lock-up balances never negative</td>
+<td>Reserve logic error</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Debt service paid every period</td>
+<td>Shortfall not covered</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Cash conservation</td>
+<td>Waterfall creates or loses cash</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>MRA ends at zero and covers capex</td>
+<td>MRA under-funded</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Basis + 50% ITC = eligible basis</td>
+<td>Basis reduction error</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>MACRS tables sum to 100%</td>
+<td>Table typo</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Gearing ≤ maximum</td>
+<td>Too much debt for the cap</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Tenor ≤ PPA term</td>
+<td>Loan runs into the merchant tail</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Credit eligibility passes</td>
+<td>Construction start or COD fails the 2025 law tests</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Circularity switch on</td>
+<td>IDC and fees excluded</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>Sensitivity base row = live</td>
+<td>Re-run the scenario runner after input changes</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>No formula errors</td>
+<td>An #error exists on a calculation sheet</td>
+</tr>
+</tbody>
+</table>
+<p>Checks 21 and 23 are “status” checks. They can turn FALSE on purpose in an exercise. Read them, then decide.</p>
+<h2 id="rebuilding-from-the-scripts">11.7 Rebuilding from the scripts</h2>
+<ol type="1">
+<li><code>python3 build_PF_solar.py</code> writes a fresh workbook with all formulas.</li>
+<li><code>/usr/bin/python3 run_scenarios_libreoffice.py PF_Solar_ERCOT.xlsx</code> recalculates it, fills the sensitivity table and prints every check result.</li>
+<li>Add <code>--no-scen</code> to recalculate only the active scenario and leave the table untouched.</li>
+</ol>
+
+  </article>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+</body></html>

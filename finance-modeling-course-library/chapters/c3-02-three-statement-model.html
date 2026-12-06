@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 3 · Module 02 · Building the Three-Statement Model — Finance Modeling Course Library</title>
+<meta name="description" content="Colgate-Palmolive projections, 2026E–2031E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c3-02-three-statement-model" data-chapter-title="Building the Three-Statement Model">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c3-02-three-statement-model">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">layout and colors</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">drivers from history</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">income statement</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">balance sheet</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">cash flow from the other two</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">balance check</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c3-02-three-statement-model" data-answer-key="b">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">Which flow should drive inventory days for Colgate?</h2>
+  <p class="learn__hint">Inventory is carried at cost.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c3-02-three-statement-model" value="a"><span>Revenue</span></label><label class="predict__choice"><input type="radio" name="predict-c3-02-three-statement-model" value="b"><span>Cost of sales</span></label><label class="predict__choice"><input type="radio" name="predict-c3-02-three-statement-model" value="c"><span>Operating expenses</span></label><label class="predict__choice"><input type="radio" name="predict-c3-02-three-statement-model" value="d"><span>Capex</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">Cost of sales. Inventory is carried at cost, so cost of sales is the matching flow.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c3-guide.html">Course 3: Investment Banking Modeling: Premium Core</a> &nbsp;·&nbsp; Chapter 21 of 59</div>
+    <div class="ch-header__num">Course 3 · Module 02</div>
+    <h1 class="ch-header__title">Building the Three-Statement Model</h1>
+    <p class="ch-header__dek">Colgate-Palmolive projections, 2026E–2031E</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Lay out a model so another person can audit it in minutes.</li><li>Choose a driver for each line and justify it from history.</li><li>Project the income statement, the balance sheet and the cash flow statement.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c3-02-three-statement-model">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 6 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers (workbook: Inputs (section H), Model): choose a driver for each line and justify it from history.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">2.1 What you will learn</a></li><li><a href="#layout-and-conventions">2.2 Layout and conventions</a></li><li><a href="#choosing-drivers">2.3 Choosing drivers</a></li><li><a href="#income-statement-worked-storyboard-for-2027e">2.4 Income statement: worked storyboard for 2027E</a></li><li><a href="#balance-sheet-one-driver-per-line">2.5 Balance sheet: one driver per line</a></li><li><a href="#cash-flow-statement-built-from-the-other-two">2.6 Cash flow statement: built from the other two</a></li><li><a href="#why-the-balance-sheet-balances">2.7 Why the balance sheet balances</a></li><li><a href="#when-the-model-does-not-balance">2.8 When the model does not balance</a></li><li><a href="#what-the-model-says">2.9 What the model says</a></li></ul></aside>
+    <article class="prose">
+<p id="p-65248df3"><strong>Case:</strong> Colgate-Palmolive projections, 2026E–2031E</p>
+<p id="p-9f703a6f"><strong>Workbook tabs:</strong> <code>Inputs</code> (section H), <code>Model</code></p>
+<hr />
+<h2 id="what-you-will-learn">2.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Lay out a model so another person can audit it in minutes.</li>
+<li>Choose a driver for each line and justify it from history.</li>
+<li>Project the income statement, the balance sheet and the cash flow statement.</li>
+<li>Link the three statements so the balance sheet balances every year.</li>
+<li>Find and fix the four most common balancing errors.</li>
+</ol>
+<h2 id="layout-and-conventions">2.2 Layout and conventions</h2>
+<p id="p-43d5510b">The workbook follows five rules. Use them in every model you build.</p>
+<ol type="1">
+<li><strong>One input home.</strong> Every hard-coded number sits on <code>Inputs</code>, except peer and deal data, which sit in labeled input blocks on their own tabs.</li>
+<li><strong>Colour code.</strong> Blue text on yellow = input. Black = formula. Green fill = key output. Orange fill = check.</li>
+<li><strong>Same columns on every tab.</strong> Column C = 2023, D = 2024, E = 2025, F = 2026E … K = 2031E. A formula in column G always means 2027E.</li>
+<li><strong>Source tags.</strong> Every input has a tag in column L, such as [S1] or “assumption”.</li>
+<li><strong>Checks.</strong> A <code>Checks</code> tab collects every tie-out. One cell says whether all pass.</li>
+</ol>
+<p id="p-894b3b6e"><strong>Why 2026E is a “bridge year”.</strong> The model date is 2026-12-06. Nine months of 2026 are already reported [S2]. So 2026E is anchored on those actuals. The DCF starts on 2026-12-31 and uses 2027E–2031E as its five forecast years.</p>
+<h2 id="choosing-drivers">2.3 Choosing drivers</h2>
+<p id="p-b46d344f">A driver is the one number that moves a line. Pick the simplest driver that history supports.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Line</th>
+<th>Driver</th>
+<th>2025 actual</th>
+<th>2026E</th>
+<th>2027E+</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Net sales</td>
+<td>Growth %</td>
+<td>+1.4%</td>
+<td>+5.3%</td>
+<td>4.0% → 3.0%</td>
+<td>9M 2026 growth was 6.0% incl. FX [S2]</td>
+</tr>
+<tr class="even">
+<td>Gross margin</td>
+<td>% of sales</td>
+<td>60.1%</td>
+<td>60.7%</td>
+<td>60.8% → 61.0%</td>
+<td>9M 2026 non-GAAP 60.8% [S2]</td>
+</tr>
+<tr class="odd">
+<td>SG&amp;A</td>
+<td>% of sales</td>
+<td>38.8%</td>
+<td>39.2%</td>
+<td>39.0%</td>
+<td>9M 2026 non-GAAP 39.2% [S2]</td>
+</tr>
+<tr class="even">
+<td>Other expense (recurring)</td>
+<td>% of sales</td>
+<td>–</td>
+<td>0.4%</td>
+<td>0.4%</td>
+<td>9M 2026 non-GAAP $70mm [S2]</td>
+</tr>
+<tr class="odd">
+<td>One-time charges</td>
+<td>$</td>
+<td>$919mm impairment</td>
+<td>$380mm</td>
+<td>$150mm, then 0</td>
+<td>2026 program: $327mm in 9M [S2]</td>
+</tr>
+<tr class="even">
+<td>D&amp;A</td>
+<td>% of sales</td>
+<td>3.1%</td>
+<td>3.1%</td>
+<td>3.1%</td>
+<td>Stable history [S1]</td>
+</tr>
+<tr class="odd">
+<td>Tax rate</td>
+<td>% of pre-tax income</td>
+<td>26.1% GAAP / 23.1% non-GAAP</td>
+<td>23.5%</td>
+<td>23.5%</td>
+<td>Non-GAAP rate is the recurring rate [S1]</td>
+</tr>
+<tr class="even">
+<td>Receivables</td>
+<td>Days of sales</td>
+<td>30.0</td>
+<td>30.0</td>
+<td>30.0</td>
+<td>Hold 2025 level</td>
+</tr>
+<tr class="odd">
+<td>Inventory</td>
+<td>Days of cost of sales</td>
+<td>91.2</td>
+<td>91.0</td>
+<td>91.0</td>
+<td>Hold 2025 level</td>
+</tr>
+<tr class="even">
+<td>Payables</td>
+<td>Days of cost of sales</td>
+<td>93.8</td>
+<td>93.0</td>
+<td>93.0</td>
+<td>Hold near 2025</td>
+</tr>
+<tr class="odd">
+<td>Capex</td>
+<td>% of sales</td>
+<td>2.8%</td>
+<td>2.7%</td>
+<td>2.8%</td>
+<td>2025 = 2.8%; 9M 2026 = 2.5% [S1], [S2]</td>
+</tr>
+<tr class="even">
+<td>Dividend per share</td>
+<td>$</td>
+<td>$2.08</td>
+<td>$2.12</td>
+<td>+$0.05 a year</td>
+<td>2026 declarations through Q3 [S3]</td>
+</tr>
+<tr class="odd">
+<td>Share repurchases</td>
+<td>$</td>
+<td>$1,210mm</td>
+<td>$1,250mm</td>
+<td>$1,700mm → $2,450mm</td>
+<td>Uses most free cash flow</td>
+</tr>
+</tbody>
+</table>
+<p id="p-0a794395">All projection numbers are <strong>teaching assumptions</strong>. Change them on <code>Inputs</code> and watch the outputs move.</p>
+<p id="p-45b378c8"><strong>Sanity test for 2026E.</strong> The model gives adjusted EPS of <strong>$3.89</strong> for 2026E. Reported non-GAAP EPS for 9M 2026 was $2.94 [S2]. The model therefore implies about $0.95 for Q4 2026, close to Q3’s $0.97 [S2]. The bridge year is credible.</p>
+<h2 id="income-statement-worked-storyboard-for-2027e">2.4 Income statement: worked storyboard for 2027E</h2>
+<p><img src="../img/c3/b9b3c7946e.png" /></p>
+<p id="p-40faeb31">Source: workbook <code>Model</code> column G.</p>
+<p id="p-67de18c8">Two lines in step 6 come from <strong>below</strong> the income statement: interest expense comes from the debt schedule, and interest income comes from the cash balance. Module 03 explains the loop this creates.</p>
+<h2 id="balance-sheet-one-driver-per-line">2.5 Balance sheet: one driver per line</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Line</th>
+<th>Projection formula (workbook)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cash</td>
+<td>= ending cash from the cash flow statement</td>
+</tr>
+<tr class="even">
+<td>Receivables</td>
+<td>= sales × receivable days / 365</td>
+</tr>
+<tr class="odd">
+<td>Inventories</td>
+<td>= cost of sales × inventory days / 365</td>
+</tr>
+<tr class="even">
+<td>Other current assets</td>
+<td>= sales × 3.5%</td>
+</tr>
+<tr class="odd">
+<td>PP&amp;E, net</td>
+<td>= prior PP&amp;E + capex – (D&amp;A – intangible amortization)</td>
+</tr>
+<tr class="even">
+<td>Goodwill</td>
+<td>= prior goodwill (no new deals, no impairment)</td>
+</tr>
+<tr class="odd">
+<td>Other intangibles</td>
+<td>= prior – amortization ($51mm a year, per Note 5 [S1])</td>
+</tr>
+<tr class="even">
+<td>Deferred taxes, other assets, other liabilities</td>
+<td>held flat</td>
+</tr>
+<tr class="odd">
+<td>Payables</td>
+<td>= cost of sales × payable days / 365</td>
+</tr>
+<tr class="even">
+<td>Accrued taxes, other accruals</td>
+<td>% of sales</td>
+</tr>
+<tr class="odd">
+<td>Debt</td>
+<td>from the debt schedule (Module 03)</td>
+</tr>
+<tr class="even">
+<td>CL equity</td>
+<td>= prior + net income + stock compensation – dividends – buybacks</td>
+</tr>
+<tr class="odd">
+<td>Noncontrolling interests</td>
+<td>= prior + NCI income – NCI distributions</td>
+</tr>
+</tbody>
+</table>
+<p id="p-52f1d567"><strong>Why split D&amp;A into depreciation and amortization.</strong> Depreciation reduces PP&amp;E. Amortization reduces intangibles. If you take all D&amp;A out of PP&amp;E, PP&amp;E shrinks too fast and intangibles never fall.</p>
+<h2 id="cash-flow-statement-built-from-the-other-two">2.6 Cash flow statement: built from the other two</h2>
+<p id="p-ae2142bb">The cash flow statement contains no new assumptions. It only reads changes.</p>
+<ol type="1">
+<li>Start with net income including NCI.</li>
+<li>Add back non-cash items: D&amp;A and stock-based compensation.</li>
+<li>Add or subtract each working-capital change. An asset that rises uses cash. A liability that rises frees cash.</li>
+<li>Subtract capex (investing).</li>
+<li>Subtract dividends, NCI distributions and buybacks. Add or subtract debt flows (financing).</li>
+<li>Ending cash = beginning cash + the net change. That number goes back to the balance sheet.</li>
+</ol>
+<p id="p-aa0cf38f"><strong>Colgate 2027E, in $mm</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>2027E</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Net income incl. NCI</td>
+<td>3,320</td>
+</tr>
+<tr class="even">
+<td>D&amp;A + stock compensation</td>
+<td>692 + 167</td>
+</tr>
+<tr class="odd">
+<td>Working-capital change</td>
+<td>+55</td>
+</tr>
+<tr class="even">
+<td><strong>Cash from operations</strong></td>
+<td><strong>4,235</strong></td>
+</tr>
+<tr class="odd">
+<td>Capex</td>
+<td>(625)</td>
+</tr>
+<tr class="even">
+<td>Dividends to CL holders / NCI</td>
+<td>(1,708) / (149)</td>
+</tr>
+<tr class="odd">
+<td>Buybacks</td>
+<td>(1,700)</td>
+</tr>
+<tr class="even">
+<td>Notes repaid / new notes issued</td>
+<td>(523) / +523</td>
+</tr>
+<tr class="odd">
+<td><strong>Net change in cash</strong></td>
+<td><strong>+52</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-40faeb31-2">Source: workbook <code>Model</code> column G.</p>
+<p id="p-d7f76b71">Working capital <strong>releases</strong> cash every year (+$55mm in 2027E). This happens because operating working capital is negative (–6.4% of sales). As sales grow, payables and accruals grow faster in dollars than receivables and inventory.</p>
+<h2 id="why-the-balance-sheet-balances">2.7 Why the balance sheet balances</h2>
+<p id="p-e4a7fdce">Think of each period as a set of matched entries:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Event</th>
+<th>Asset side</th>
+<th>Liability / equity side</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Earn net income</td>
+<td>Cash rises (via CFO)</td>
+<td>Equity rises</td>
+</tr>
+<tr class="even">
+<td>Pay a dividend</td>
+<td>Cash falls</td>
+<td>Equity falls</td>
+</tr>
+<tr class="odd">
+<td>Buy PP&amp;E</td>
+<td>PP&amp;E rises, cash falls</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>Depreciate</td>
+<td>PP&amp;E falls; cash unchanged (added back)</td>
+<td>Equity falls via lower net income</td>
+</tr>
+<tr class="odd">
+<td>Stock compensation</td>
+<td>Cash unchanged (added back)</td>
+<td>Net income falls, but equity rises by the same amount</td>
+</tr>
+<tr class="even">
+<td>Issue new notes</td>
+<td>Cash rises</td>
+<td>Debt rises</td>
+</tr>
+</tbody>
+</table>
+<p id="p-17fb1631">If each event touches both sides by the same amount, the balance sheet balances. The workbook proves it: the <code>Model</code> balance check reads <strong>0.00</strong> in every year, 2024A–2031E.</p>
+<h2 id="when-the-model-does-not-balance">2.8 When the model does not balance</h2>
+<p id="p-6bb02979">Use this order to debug:</p>
+<ol type="1">
+<li><strong>Find the first year that breaks.</strong> Errors carry forward. Fix the first one.</li>
+<li><strong>Is the difference constant or growing?</strong> Constant usually means a wrong opening balance. Growing usually means a missing cash flow line.</li>
+<li><strong>Check signs.</strong> An increase in receivables must reduce cash.</li>
+<li><strong>Check that every new balance sheet line has a cash flow line.</strong> A line held flat needs none. A line that moves needs one.</li>
+<li><strong>Halve the difference.</strong> If the gap equals twice an item, you used the wrong sign on that item.</li>
+</ol>
+<h2 id="what-the-model-says">2.9 What the model says</h2>
+<table>
+<thead>
+<tr class="header">
+<th>$mm</th>
+<th>2025A</th>
+<th>2026E</th>
+<th>2027E</th>
+<th>2031E</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Net sales</td>
+<td>20,382</td>
+<td>21,462</td>
+<td>22,321</td>
+<td>25,490</td>
+</tr>
+<tr class="even">
+<td>Adjusted EBITDA</td>
+<td>4,977</td>
+<td>5,194</td>
+<td>5,469</td>
+<td>6,296</td>
+</tr>
+<tr class="odd">
+<td>Adjusted EBITDA margin</td>
+<td>24.4%</td>
+<td>24.2%</td>
+<td>24.5%</td>
+<td>24.7%</td>
+</tr>
+<tr class="even">
+<td>Net income to CL</td>
+<td>2,132</td>
+<td>2,828</td>
+<td>3,171</td>
+<td>3,786</td>
+</tr>
+<tr class="odd">
+<td>Adjusted diluted EPS</td>
+<td>$3.69</td>
+<td>$3.89</td>
+<td>$4.17</td>
+<td>$5.24</td>
+</tr>
+<tr class="even">
+<td>Free cash flow (CFO – capex)</td>
+<td>3,634</td>
+<td>3,265</td>
+<td>3,610</td>
+<td>4,279</td>
+</tr>
+<tr class="odd">
+<td>CL shareholders’ equity (year-end)</td>
+<td>54</td>
+<td>95</td>
+<td>25</td>
+<td>(551)</td>
+</tr>
+</tbody>
+</table>
+<p id="p-572fc85f">Source: workbook <code>Model</code>.</p>
+<p id="p-e3b405d6">Equity turns negative from 2028E. This is not an error. Buybacks exceed net income after dividends. Several large consumer companies report negative equity for the same reason. Lenders look at EBITDA and cash flow, not book equity.</p>
+
+<section id="visuals" class="visuals" data-chapter="c3-02-three-statement-model"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">A constant balance gap that starts in one year means one item was booked on one side only.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>Drivers are assumptions anchored on history, not forecasts of the company&#x27;s plan.</li><li>It does not model debt; Module 03 does.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">Give every line one driver, build the cash flow statement from the other two, and the balance sheet balances by design.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c3-02-three-statement-model">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does the model treat 2026E as a bridge year?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Nine months of 2026 are reported. The DCF valuation date is 2026-12-31, so 2026E is a short bridge anchored on actuals, and 2027E–2031E are the forecast years.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What driver does the model use for inventory, and why cost of sales rather than sales?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Inventory days on cost of sales. Inventory is carried at cost, so cost of sales is the matching flow.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Write the PP&amp;E roll-forward formula used in the workbook.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">PP&amp;E(t) = PP&amp;E(t–1) + capex(t) – (D&amp;A(t) – intangible amortization(t)).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Stock-based compensation reduces net income but is added back in the cash flow statement. Where does the &quot;other side&quot; of the entry go?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Into equity (additional paid-in capital). The workbook adds stock compensation to CL equity, so net income down + equity up nets to zero, matching the cash add-back.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Compute 2027E gross profit from sales of $22,321mm and a 60.8% gross margin.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">22,321 × 60.8% = <strong>$13,571mm</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does working capital release cash for Colgate as it grows?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Operating working capital is negative (–6.4% of sales). Payables and accruals rise by more dollars than receivables and inventory.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">The balance sheet is off by $40mm in 2028E and by $40mm in every later year. What is the likely cause?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">A constant gap that starts in one year usually means one item booked once on one side only (for example, a one-off cash flow not mirrored on the balance sheet).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">The model&#x27;s 2026E adjusted EPS is $3.89. How do you test that number against reported data?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Subtract reported 9M 2026 non-GAAP EPS ($2.94 [S2]) to get the implied Q4 ($0.95). Compare with recent quarters (Q3 2026: $0.97 [S2]).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does CL equity turn negative, and should a lender worry?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Buybacks plus dividends exceed net income. Book equity is not a cash measure. A lender focuses on debt/EBITDA (about 1.4x) and interest cover (about 20x), which stay strong.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Name three lines held flat in the projection and one risk of doing so.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Goodwill, deferred taxes, other assets/liabilities (any three). Risk: a future impairment, acquisition, or pension change would move them, and the model would miss it.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c3-02-three-statement-model-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c3-02-three-statement-model" data-key="03-premium-core/02-three-statement-model" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Premium_Core_IB_Modeling_Colgate.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/CL_Premium_Core.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c3-01-financial-statement-analysis.html"><span class="ch-nav-link__label">← Course 3 · Module 01</span><span class="ch-nav-link__title">Financial Statement Analysis</span></a><a class="ch-nav-link" data-dir="next" href="c3-03-debt-revolver-circularity.html"><span class="ch-nav-link__label">Course 3 · Module 03 →</span><span class="ch-nav-link__title">Debt Schedule, Revolver and Circularity</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

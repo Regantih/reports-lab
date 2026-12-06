@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 6 · Module 10 · Sensitivities — Finance Modeling Course Library</title>
+<meta name="description" content="14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c6-10-sensitivities" data-chapter-title="Sensitivities">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c6-10-sensitivities">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">lender vs sponsor questions</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">resize vs actual flex</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">scenario set</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">batch run</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">table and tornado</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">main risks</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c6-10-sensitivities" data-answer-key="c">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">ATB&#x27;s 0.7%/yr and LBNL&#x27;s 1.5%/yr degradation differ. About how much equity IRR does the higher rate cost?</h2>
+  <p class="learn__hint">It is one of the largest flexes.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c6-10-sensitivities" value="a"><span>About 0.2 points</span></label><label class="predict__choice"><input type="radio" name="predict-c6-10-sensitivities" value="b"><span>About 1 point</span></label><label class="predict__choice"><input type="radio" name="predict-c6-10-sensitivities" value="c"><span>About 2.7 points</span></label><label class="predict__choice"><input type="radio" name="predict-c6-10-sensitivities" value="d"><span>About 6 points</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">About 2.7 points of equity IRR and 13 lock-up periods.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c6-guide.html">Course 6: Project Finance Modeling</a> &nbsp;·&nbsp; Chapter 59 of 59</div>
+    <div class="ch-header__num">Course 6 · Module 10</div>
+    <h1 class="ch-header__title">Sensitivities</h1>
+    <p class="ch-header__dek">14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Design a sensitivity set that answers lender and sponsor questions.</li><li>Decide which flexes change the loan at close and which only change actual cash flow.</li><li>Run scenarios live and as a batch.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c6-10-sensitivities">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 6 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers in the course workbook: decide which flexes change the loan at close and which only change actual cash flow.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">10.1 What you will learn</a></li><li><a href="#two-kinds-of-sensitivity">10.2 Two kinds of sensitivity</a></li><li><a href="#the-scenario-set">10.3 The scenario set</a></li><li><a href="#how-to-run-the-scenarios">10.4 How to run the scenarios</a></li><li><a href="#results">10.5 Results</a></li><li><a href="#what-the-table-says">10.6 What the table says</a></li><li><a href="#breakeven-thinking">10.7 Breakeven thinking</a></li></ul></aside>
+    <article class="prose">
+<p id="p-4a52ced5"><strong>Case:</strong> 14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price <strong>Workbook sheets:</strong> <code>Scenarios</code>, <code>Sensitivity</code>, <code>Inputs</code> (Active scenario)</p>
+<hr />
+<h2 id="what-you-will-learn">10.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Design a sensitivity set that answers lender and sponsor questions.</li>
+<li>Decide which flexes change the loan at close and which only change actual cash flow.</li>
+<li>Run scenarios live and as a batch.</li>
+<li>Read a sensitivity table and a tornado chart.</li>
+<li>Find the main risks in the case.</li>
+</ol>
+<h2 id="two-kinds-of-sensitivity">10.2 Two kinds of sensitivity</h2>
+<p id="p-9d6aa051">The most common modeling error in sensitivities is to resize the debt every time. Ask first: <strong>when does this risk show up?</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Risk shows up…</th>
+<th>Example</th>
+<th>Debt in the model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Before financial close</strong></td>
+<td>Interest rates move before the swap is fixed</td>
+<td>Resized: lenders size on the new rate</td>
+</tr>
+<tr class="even">
+<td><strong>After close, during construction</strong></td>
+<td>Delay, cost overrun</td>
+<td>Fixed; equity (or the EPC contractor) absorbs the change</td>
+</tr>
+<tr class="odd">
+<td><strong>After COD</strong></td>
+<td>Low output, high opex, fast degradation, low merchant price</td>
+<td>Fixed; DSCR, lock-ups and equity returns move</td>
+</tr>
+</tbody>
+</table>
+<p id="p-970fc53f">The case implements this rule with two CFADS lines (Module 05):</p>
+<ul>
+<li>Sizing-case CFADS uses base operating inputs. It sets the loan.</li>
+<li>Actual-case CFADS uses the scenario flexes. It drives the waterfall and returns.</li>
+</ul>
+<p id="p-f762dd36">The interest rate flex changes the term rate used for sizing, so it resizes the loan. The delay flex changes the construction period, which changes IDC and the equity need. All other flexes change only actual cash flow.</p>
+<h2 id="the-scenario-set">10.3 The scenario set</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Scenario</th>
+<th>Flex</th>
+<th>Why test it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Base case</td>
+<td>none</td>
+<td>Sizing case</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Capacity factor –7.5%</td>
+<td>P90-like (assumption)</td>
+<td>Lender downside</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Capacity factor –10%</td>
+<td></td>
+<td>Severe resource or curtailment shortfall</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Capacity factor +5%</td>
+<td></td>
+<td>Upside</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Capex +10%</td>
+<td>Overrun funded by equity</td>
+<td>Construction cost risk</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Capex –10%</td>
+<td></td>
+<td>Upside</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Rates +100 bp at close</td>
+<td>Term and construction rates</td>
+<td>Rate risk before the hedge</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Rates –100 bp at close</td>
+<td></td>
+<td>Upside</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Delay 3 months</td>
+<td>COD 2028-04-01</td>
+<td>Construction delay, no LDs</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Delay 6 months</td>
+<td>COD 2028-07-01</td>
+<td>Longer delay, no LDs</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Opex +15%</td>
+<td></td>
+<td>Cost risk</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Degradation 1.5%/yr</td>
+<td>LBNL empirical [S2]</td>
+<td>Technology/performance risk</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Merchant price –30%</td>
+<td>After year 20</td>
+<td>Tail risk</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Combined downside</td>
+<td>CF –5%, capex +5%, +50 bp, 3-month delay</td>
+<td>Several smaller risks together</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-to-run-the-scenarios">10.4 How to run the scenarios</h2>
+<p id="p-4e7bcd78"><strong>Live, one at a time:</strong></p>
+<ol type="1">
+<li>Type a scenario ID in <strong>Active scenario</strong> on <code>Inputs</code>.</li>
+<li>Recalculate (iteration on).</li>
+<li>Read the <code>Dashboard</code> sheet, or row 5 of <code>Sensitivity</code> (the live row).</li>
+</ol>
+<p id="p-44f2d4d4"><strong>As a batch:</strong></p>
+<ol type="1">
+<li>Run <code>/usr/bin/python3 run_scenarios_libreoffice.py PF_Solar_ERCOT.xlsx</code>.</li>
+<li>The script sets each scenario, recalculates, and writes 11 outputs per scenario as values into <code>Sensitivity</code> rows 6–19.</li>
+<li>It resets to scenario 1, recalculates, prints the Checks results and saves.</li>
+</ol>
+<p id="p-949147e5">This is the same idea as an Excel macro that loops through scenarios and pastes results. Spreadsheet data tables are a second option, but they recalculate the whole model for every cell and are slow with iteration on. Check 23 confirms that the table’s base-case row matches the live model.</p>
+<h2 id="results">10.5 Results</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Scenario</th>
+<th>Term debt $mm</th>
+<th>Equity $mm</th>
+<th>Min DSCR</th>
+<th>Lock-up periods</th>
+<th>Project IRR (AT)</th>
+<th>Equity IRR (AT)</th>
+<th>Equity NPV <span class="citation" data-cites="9">@9</span>% $mm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Base</td>
+<td>167.1</td>
+<td>74.0</td>
+<td>1.30x</td>
+<td>0</td>
+<td>6.74%</td>
+<td>8.50%</td>
+<td>–2.9</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>CF –7.5%</td>
+<td>167.1</td>
+<td>74.0</td>
+<td>1.16x</td>
+<td>0</td>
+<td>5.69%</td>
+<td>5.93%</td>
+<td>–17.3</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>CF –10%</td>
+<td>167.1</td>
+<td>74.0</td>
+<td>1.11x</td>
+<td>36</td>
+<td>5.33%</td>
+<td>4.09%</td>
+<td>–32.9</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>CF +5%</td>
+<td>167.1</td>
+<td>74.0</td>
+<td>1.38x</td>
+<td>0</td>
+<td>7.40%</td>
+<td>10.16%</td>
+<td>+6.8</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Capex +10%</td>
+<td>167.1</td>
+<td>96.3</td>
+<td>1.30x</td>
+<td>0</td>
+<td>5.81%</td>
+<td>6.12%</td>
+<td>–21.0</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Capex –10%</td>
+<td>167.1</td>
+<td>51.7</td>
+<td>1.30x</td>
+<td>0</td>
+<td>7.82%</td>
+<td>12.71%</td>
+<td>+15.3</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Rates +100 bp</td>
+<td>155.9</td>
+<td>85.3</td>
+<td>1.30x</td>
+<td>0</td>
+<td>6.74%</td>
+<td>7.07%</td>
+<td>–12.7</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Rates –100 bp</td>
+<td>179.7</td>
+<td>61.2</td>
+<td>1.30x</td>
+<td>0</td>
+<td>6.74%</td>
+<td>10.72%</td>
+<td>+8.2</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Delay 3 months</td>
+<td>167.1</td>
+<td>75.4</td>
+<td>1.30x</td>
+<td>0</td>
+<td>6.61%</td>
+<td>8.09%</td>
+<td>–5.5</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Delay 6 months</td>
+<td>167.1</td>
+<td>76.9</td>
+<td>1.30x</td>
+<td>0</td>
+<td>6.49%</td>
+<td>7.71%</td>
+<td>–8.1</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Opex +15%</td>
+<td>167.1</td>
+<td>74.0</td>
+<td>1.21x</td>
+<td>0</td>
+<td>6.20%</td>
+<td>7.19%</td>
+<td>–10.1</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Degradation 1.5%</td>
+<td>167.1</td>
+<td>74.0</td>
+<td>1.06x</td>
+<td>13</td>
+<td>5.70%</td>
+<td>5.85%</td>
+<td>–15.6</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Merchant –30%</td>
+<td>167.1</td>
+<td>74.0</td>
+<td>1.30x</td>
+<td>0</td>
+<td>6.20%</td>
+<td>7.37%</td>
+<td>–8.0</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Combined</td>
+<td>161.4</td>
+<td>92.5</td>
+<td>1.21x</td>
+<td>0</td>
+<td>5.49%</td>
+<td>4.89%</td>
+<td>–29.1</td>
+</tr>
+</tbody>
+</table>
+<p id="p-4572a3a8">No scenario triggers a default (1.05x) or needs a sponsor cure. AT = after-tax.</p>
+<p><img src="../img/c6/ch_tornado.png" /></p>
+<h2 id="what-the-table-says">10.6 What the table says</h2>
+<p id="p-19ba7bfe"><strong>1. Resource risk dominates.</strong> A 10% output shortfall cuts the equity IRR by 4.4 points and locks up every distribution for 18 years. Output risk is the sponsor’s largest exposure. This is why the energy yield report is the most scrutinised document in a solar financing.</p>
+<p id="p-ec7dc85a"><strong>2. Degradation is a hidden resource risk.</strong> ATB’s 0.7%/yr and LBNL’s empirical 1.5%/yr look like small numbers [S1][S2]. The gap costs 2.7 points of equity IRR and causes 13 lock-up periods. The lender sizes on the lower number. If the higher number is right, the sponsor pays.</p>
+<p id="p-e0d1d12c"><strong>3. Capex risk falls on equity one-for-one.</strong> A 10% overrun ($29mm) raises equity by $22.4mm, a 30% increase in the sponsor’s cheque. Debt is fixed at close, so the overrun is all equity. The ITC rises with capex, which recovers part of it: the bridge and credit proceeds grow by about $6.8mm. That is why a fixed-price EPC contract matters so much (Module 01).</p>
+<p id="p-305e598e"><strong>4. Rates move the loan, not the DSCR.</strong> At +100 bp, the loan shrinks by $11.2mm because each dollar of CFADS supports less debt. Equity fills the gap. The DSCR stays at 1.30x because the loan is resized. The project IRR does not change at all, because the project view ignores financing.</p>
+<p id="p-be5b8f8b"><strong>5. Delay is cheap here – if it is short.</strong> A 3-month delay costs 0.4 points; 6 months costs 0.8 points. The cost is extra IDC and later cash. Two real-world effects make delay worse than this model shows. First, the PPA may have a guaranteed COD with delay damages owed to the offtaker. Second, the tax credit window. The case keeps its credit through the beginning-of-construction route. A project that relied on the placed-in-service route (before 2028-01-01) would lose the whole credit with even a one-day delay past 2027-12-31 (Module 06).</p>
+<p id="p-0edd6d47"><strong>6. The merchant tail matters only to equity.</strong> A 30% lower merchant price does not touch the DSCR, because debt is repaid two years before the PPA ends. It still costs equity 1.1 points.</p>
+<p id="p-1b12e45d"><strong>7. Small risks add up.</strong> The combined case (four modest flexes) costs 3.6 points, more than any single flex except a 10% output shortfall.</p>
+<h2 id="breakeven-thinking">10.7 Breakeven thinking</h2>
+<p id="p-6986045e">A sensitivity table tells you what happens at chosen points. Lenders and sponsors also ask: <strong>how far can a driver move before something breaks?</strong></p>
+<p id="p-e1274962">Use the model to find breakevens by trial:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>How to find it</th>
+<th>Case answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Output fall that triggers a lock-up in at least one period</td>
+<td>Lower CF flex until the minimum trailing DSCR &lt; 1.15x</td>
+<td>about –7.9%</td>
+</tr>
+<tr class="even">
+<td>Output fall that triggers a lock-up from the first period</td>
+<td>Lower CF flex until period-1 DSCR &lt; 1.15x</td>
+<td>about –9.3%</td>
+</tr>
+<tr class="odd">
+<td>Output fall that triggers a default in at least one period</td>
+<td>Lower CF flex until the minimum trailing DSCR &lt; 1.05x</td>
+<td>about –13.2%</td>
+</tr>
+<tr class="even">
+<td>Installed cost that gives exactly a 9% equity IRR</td>
+<td>Lower the capex input step by step</td>
+<td>about $1,427/kWac (–1.6%)</td>
+</tr>
+</tbody>
+</table>
+<p id="p-606c8188">The DSCR breakevens were solved on the fixed debt schedule with the model’s own CFADS. The capex breakeven came from two model runs ($1,432 gives 8.89%; $1,428 gives 8.98%).</p>
+<p id="p-515b2108">Why is the first-period lock-up breakeven about –9.3%? DSCR falls from 1.30x to 1.15x when CFADS falls 11.5% (1 – 1.15/1.30). Opex does not fall with output, and CFADS is about 80% of revenue in period 1. So revenue must fall about 11.5% × 80% ≈ 9.3%. Later periods have a higher opex share, so they break first (–7.9%).</p>
+
+<section id="visuals" class="visuals" data-chapter="c6-10-sensitivities"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">Degradation and delay are the risks to check first in this case.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>Scenarios are one-at-a-time.</li><li>Merchant price paths are simplified.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">Sensitivities must separate flexes that resize the loan at close from flexes that change cash flow after close.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c6-10-sensitivities">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why should a sensitivity on capacity factor not resize the debt?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Lenders size the loan once at close. After close the schedule is fixed. Low output shows up as lower DSCR and lower equity returns, not a smaller loan.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Which two flexes in the case change the loan or the funding need at close, and how?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Interest rates (resize the term loan through the sizing rate) and delay (more IDC and fees, so a larger equity need).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Describe the batch method the case uses to fill the sensitivity table.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">A script sets each scenario ID, recalculates the model in LibreOffice with iteration on, and writes the outputs as values into the table, then resets to the base case.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What does a 10% output shortfall do to the case DSCR, lock-up and equity IRR?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Minimum DSCR falls to 1.11x; all 36 periods lock up; after-tax equity IRR falls from 8.50% to 4.09%.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does degradation deserve its own scenario?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">ATB&#x27;s 0.7%/yr and LBNL&#x27;s empirical 1.5%/yr differ widely, and the higher rate costs 2.7 points of equity IRR and 13 lock-up periods.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Who pays for a 10% capex overrun in the case, and how much does the ITC recover?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The sponsor, through more equity ($22.4mm more). The ITC rises with eligible cost and recovers about $6.8mm of the overrun through larger credit proceeds.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does the project IRR not change in the interest rate scenarios?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The project view excludes financing. Rates change only the loan and the equity.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Give two reasons delay is more costly in reality than the case shows.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Any two of: PPA delay damages to the offtaker; loss of the tax credit if the project relied on the placed-in-service deadline; extra costs during delay (the model spreads the same cost over more months).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does the merchant price scenario leave the DSCR unchanged?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The loan matures in year 18, before the PPA ends in year 20. Merchant revenue falls after the loan is repaid.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Estimate the revenue fall that would trigger a lock-up in the first period, and explain the logic.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">About 9.3%. DSCR falls from 1.30x to 1.15x when CFADS falls 11.5% (1 – 1.15/1.30). Opex is fixed, and CFADS is about 80% of period-1 revenue, so revenue must fall about 0.115 × 0.80 ≈ 9.3%.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c6-10-sensitivities-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c6-10-sensitivities" data-key="06-project-finance/10-sensitivities" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Project_Finance_Modeling_Course_Solar_ERCOT.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/PF_Solar_ERCOT.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c6-09-returns.html"><span class="ch-nav-link__label">← Course 6 · Module 09</span><span class="ch-nav-link__title">Returns: Project IRR, Equity IRR and NPV</span></a><a class="ch-nav-link" data-dir="next" href="glossary.html"><span class="ch-nav-link__label">Reference →</span><span class="ch-nav-link__title">Glossaries and sources</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

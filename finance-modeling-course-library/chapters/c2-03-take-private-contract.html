@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 2 · Module 03 · The Take-Private Contract — Finance Modeling Course Library</title>
+<meta name="description" content="Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c2-03-take-private-contract" data-chapter-title="The Take-Private Contract">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c2-03-take-private-contract">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">reverse triangular merger</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">vote vs tender</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">no-shop and fiduciary out</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">termination fees</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">committed financing</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">awards at close</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c2-03-take-private-contract" data-answer-key="c">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">Syneos would pay $115mm if it walked away. What did Parent owe Syneos if Parent failed to close?</h2>
+  <p class="learn__hint">The reverse fee is usually larger.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c2-03-take-private-contract" value="a"><span>$57mm</span></label><label class="predict__choice"><input type="radio" name="predict-c2-03-take-private-contract" value="b"><span>$115mm</span></label><label class="predict__choice"><input type="radio" name="predict-c2-03-take-private-contract" value="c"><span>$275mm</span></label><label class="predict__choice"><input type="radio" name="predict-c2-03-take-private-contract" value="d"><span>$500mm</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">The Parent Termination Fee was $275mm. It is often the seller&#x27;s main remedy if the buyer&#x27;s debt does not fund.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c2-guide.html">Course 2: Private Equity Masterclass</a> &nbsp;·&nbsp; Chapter 13 of 59</div>
+    <div class="ch-header__num">Course 2 · Module 03</div>
+    <h1 class="ch-header__title">The Take-Private Contract</h1>
+    <p class="ch-header__dek">Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Draw the reverse triangular merger structure of a take-private.</li><li>Compare a one-step merger with a tender offer.</li><li>Explain the no-shop, fiduciary out, go-shop and matching rights.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c2-03-take-private-contract">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 6 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers in the course workbook: compare a one-step merger with a tender offer.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">3.1 What you will learn</a></li><li><a href="#structure-a-reverse-triangular-merger">3.2 Structure: a reverse triangular merger</a></li><li><a href="#merger-vote-vs-tender-offer">3.3 Merger vote vs tender offer</a></li><li><a href="#deal-protection-what-the-board-gave-and-got">3.4 Deal protection: what the board gave and got</a></li><li><a href="#financing-a-deal-with-no-financing-condition">3.5 Financing a deal with no financing condition</a></li><li><a href="#what-holders-got-at-close">3.6 What holders got at close</a></li><li><a href="#fairness-opinions-and-the-price">3.7 Fairness opinions and the price</a></li><li><a href="#interests-of-management">3.8 Interests of management</a></li><li><a href="#regulatory-path">3.9 Regulatory path</a></li></ul></aside>
+    <article class="prose">
+<p id="p-fdd1de58"><strong>Case:</strong> Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10 <strong>Source:</strong> DEFM14A [S1]; closing 8-K [S6]; vote 8-K [S3]</p>
+<hr />
+<h2 id="what-you-will-learn">3.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Draw the reverse triangular merger structure of a take-private.</li>
+<li>Compare a one-step merger with a tender offer.</li>
+<li>Explain the no-shop, fiduciary out, go-shop and matching rights.</li>
+<li>Explain the company termination fee and the reverse (Parent) termination fee.</li>
+<li>Explain how financing is committed when the deal has no financing condition.</li>
+<li>Trace what happens to shares, options and RSUs at close.</li>
+</ol>
+<h2 id="structure-a-reverse-triangular-merger">3.2 Structure: a reverse triangular merger</h2>
+<p><img src="../img/c2/mm_0887201d6d.png" /></p>
+<p id="p-53acf7d1">The merger subsidiary merges <strong>into</strong> the target. The target survives as a wholly owned subsidiary of Parent [S6]. Contracts and licences stay with the same legal entity. That is why sponsors use this structure.</p>
+<h2 id="merger-vote-vs-tender-offer">3.3 Merger vote vs tender offer</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Route</th>
+<th>How it works</th>
+<th>Syneos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One-step merger</td>
+<td>Proxy statement, stockholder meeting, majority of <strong>outstanding</strong> shares must vote for</td>
+<td>Used. Record date 2023-06-26; meeting 2023-08-02 [S1], [S3]</td>
+</tr>
+<tr class="even">
+<td>Two-step tender offer</td>
+<td>Buyer offers to buy shares directly; then a short-form merger</td>
+<td>Faster when no long regulatory review. Harder with marketed debt financing</td>
+</tr>
+</tbody>
+</table>
+<p id="p-99799091">The vote standard matters. Syneos needed a majority of the <strong>103,714,183</strong> shares outstanding. An abstention counted as a vote against [S1]. On 2023-08-02, <strong>77,767,340</strong> shares voted for, 192,248 against and 184,192 abstained [S3]. So about 75.0% of all outstanding shares voted for.</p>
+<h2 id="deal-protection-what-the-board-gave-and-got">3.4 Deal protection: what the board gave and got</h2>
+<h3 id="no-shop-and-fiduciary-out">No-shop and fiduciary out</h3>
+<p id="p-6b47c524">After signing, Syneos could not solicit other offers (<strong>no-shop</strong>) [S1]. But the board kept a <strong>fiduciary out</strong>. It could talk to a party that made an unsolicited “Superior Proposal”. It could change its recommendation or terminate to accept that proposal. It could also change its recommendation for an “Intervening Event” [S1]. Parent had a right to re-negotiate (a <strong>matching right</strong>) before that [S1].</p>
+<h3 id="no-go-shop">No go-shop</h3>
+<p id="p-6cbba97e">A <strong>go-shop</strong> lets the target actively seek better offers for a short period after signing. The first Consortium 2 mark-up deleted the go-shop. The board accepted the deletion “in light of various factors, including repeated media speculation regarding the ongoing sale process”. In exchange, the company termination fee fell from <strong>2.8% to 2.5%</strong> of equity value [S1]. The logic: the market already knew Syneos was for sale, so a go-shop would add little.</p>
+<h3 id="termination-fees">Termination fees</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fee</th>
+<th>Amount</th>
+<th>Paid by</th>
+<th>Typical trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Company Termination Fee</td>
+<td><strong>$115mm</strong> (~2.5% of equity value)</td>
+<td>Syneos to Parent</td>
+<td>Board accepts a Superior Proposal or changes its recommendation [S1]</td>
+</tr>
+<tr class="even">
+<td>Parent Termination Fee (“reverse termination fee”)</td>
+<td><strong>$275mm</strong></td>
+<td>Parent to Syneos</td>
+<td>Parent breaches, or fails to close when all conditions are met (e.g. debt does not fund) [S1]</td>
+</tr>
+</tbody>
+</table>
+<p id="p-5fb13bd2">Each sponsor guaranteed its share of the Parent Termination Fee “severally (and not jointly and severally)” [S1]. The board asked for a separate fee if regulatory approval failed. Consortium 2 refused [S1].</p>
+<blockquote>
+<p id="p-f38336dc"><strong>Teaching point.</strong> The reverse termination fee caps the sponsors’ downside if their financing fails. That is why the seller cares so much about <strong>who</strong> the lenders are and how firm the debt commitment letter is.</p>
+</blockquote>
+<h2 id="financing-a-deal-with-no-financing-condition">3.5 Financing a deal with no financing condition</h2>
+<p id="p-3bbc2fad">The merger was “not conditioned on Parent’s or Merger Sub’s receipt of the Financing” [S1]. So Parent had to show committed money at signing:</p>
+<ol type="1">
+<li><strong>Equity commitment letters.</strong> Sponsors committed up to ~$3.8bn of cash. Elliott also committed to contribute certain Syneos shares it already owned (the <strong>Elliott Rollover</strong>) [S1].</li>
+<li><strong>Debt commitment letter</strong> (2023-05-10, amended 2023-06-01). Banks committed up to $4.2bn: a $2.2bn first-lien term loan, a $500mm revolver, and a $1.5bn <strong>bridge</strong> facility backstopping up to $1.5bn of secured notes [S1].</li>
+<li><strong>Marketing period.</strong> Parent could market the debt before closing. The End Date was 2023-11-10, with an automatic extension if the marketing period was running [S1].</li>
+</ol>
+<p id="p-f468177e">What happened at syndication:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Instrument</th>
+<th>Commitment (2023-05)</th>
+<th>Launched (2023-09-06)</th>
+<th>Funded (2023-09-28)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>First-lien term loan</td>
+<td>$2.2bn</td>
+<td>—</td>
+<td><strong>$2.7bn</strong> at SOFR + 4.00%, 98.50 OID [S6], [S8]</td>
+</tr>
+<tr class="even">
+<td>Secured notes / bridge</td>
+<td>$1.5bn bridge</td>
+<td>$1.7bn notes offering [S7]</td>
+<td><strong>$1.0bn</strong> 9.00% notes due 2030 [S6], [S8]</td>
+</tr>
+<tr class="odd">
+<td>Revolver</td>
+<td>$500mm</td>
+<td>—</td>
+<td>$500mm [S6]</td>
+</tr>
+</tbody>
+</table>
+<p id="p-dc87ad3d">Bloomberg reported that the loan was upsized twice by a total of $700mm and the bonds cut by the same amount. The issue price tightened from 97 to 98.5 [S13]. Strong loan demand let the sponsors shift toward cheaper floating-rate debt. The <strong>total</strong> debt raised ($3.7bn) stayed below the $4.2bn commitment (which included the revolver).</p>
+<h2 id="what-holders-got-at-close">3.6 What holders got at close</h2>
+<p id="p-ed5737f7">On 2023-09-28 [S6]:</p>
+<ol type="1">
+<li>Each share became the right to <strong>$43.00 in cash</strong>.</li>
+<li>Each in-the-money option was cashed out at $43.00 minus the strike price. Out-of-the-money options were cancelled for nothing.</li>
+<li>Each RSU and PSU (other than “Specified Awards”) became a <strong>Contingent Cash Award</strong> of $43.00 per unit. It still vests on the old schedule, subject to continued employment.</li>
+<li>“Specified Awards” were paid in cash at close, capped at $20mm in total, with a one-year claw-back.</li>
+</ol>
+<p id="p-7b9bdb77">Item 3 is a retention tool. It keeps staff tied to the company after the stock disappears.</p>
+<h2 id="fairness-opinions-and-the-price">3.7 Fairness opinions and the price</h2>
+<p id="p-3b9eea6b">Both advisers said $43.00 was fair. Their discounted cash flow (DCF) ranges used the management forecasts [S1]:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Adviser</th>
+<th>DCF range per share</th>
+<th>Discount rate</th>
+<th>Perpetuity growth</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BofA Securities</td>
+<td>$32.90 – $58.25</td>
+<td>11.00% – 13.50%</td>
+<td>2.50% – 3.50%</td>
+</tr>
+<tr class="even">
+<td>Centerview</td>
+<td>$30.50 – $47.00</td>
+<td>12.0% – 14.0%</td>
+<td>2.5% – 3.5%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-c66ad904">Centerview’s trading comparables used EV / 2023E Adjusted EBITDA of 8.0x–10.0x on $731mm. Peer medians were 12.5x (2023E) and 11.4x (2024E) [S1]. Advisers’ fees: Centerview ~$52mm and BofA $34.7mm, mostly payable only if the deal closed [S1].</p>
+<h2 id="interests-of-management">3.8 Interests of management</h2>
+<p id="p-d0394543">The proxy must disclose “golden parachute” pay. For example, the CEO’s total was <strong>$21,592,391</strong>, of which $13,689,523 was equity value [S1]. Cash severance was 3x salary plus target bonus for the CEO and 2x–2.5x for others on a qualifying termination [S1]. The proxy discloses <strong>no</strong> management rollover into Parent. Module 08 models a hypothetical one for teaching.</p>
+<h2 id="regulatory-path">3.9 Regulatory path</h2>
+<p id="p-f617276f">HSR filings went in on 2023-05-24. The waiting period expired on 2023-06-23 [S1]. Other approvals included EU competition and foreign-investment clearances [S1]. The deal closed on 2023-09-28, before the 2023-11-10 End Date [S6].</p>
+
+<section id="visuals" class="visuals" data-chapter="c2-03-take-private-contract"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">The reverse termination fee caps the sponsor&#x27;s downside; judge the lenders behind it, not only the headline price.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>It is not legal advice.</li><li>It covers the Syneos contract, not every market variant.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">A take-private contract trades price for certainty, and the two termination fees put a price on each side&#x27;s walk-away.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c2-03-take-private-contract">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">In a reverse triangular merger, which entity survives?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The target (Syneos Health, Inc.) survives as a subsidiary of Parent [S6].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What vote did the Syneos merger need, and how did an abstention count?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">A majority of all outstanding shares (103,714,183 at the record date). An abstention counted as a vote against [S1].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What is the difference between a no-shop and a go-shop?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">A no-shop bans soliciting other bids after signing. A go-shop allows active solicitation for a set period after signing.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What did the Syneos board get in exchange for giving up a go-shop?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">A lower company termination fee: 2.5% instead of 2.8% of equity value [S1].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">State both termination fees and who pays each.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Company Termination Fee $115mm, paid by Syneos to Parent; Parent Termination Fee $275mm, paid by Parent to Syneos [S1].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does a seller care about the reverse termination fee in an LBO?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">It is often the seller&#x27;s main remedy if the buyer&#x27;s debt does not fund. It caps the sponsors&#x27; exposure.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What three debt facilities did the commitment letter contain?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">A $2.2bn first-lien term loan, a $500mm revolver and a $1.5bn bridge backstopping secured notes [S1].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">How did the funded debt differ from the commitment, and why?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The term loan rose to $2.7bn and the notes fell to $1.0bn. Loan demand was strong, so the loan was upsized and the bonds cut [S6], [S13].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What happened to unvested RSUs at close?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">They became Contingent Cash Awards of $43.00 per unit that vest on the original schedule [S6].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Give the two DCF ranges from the fairness opinions.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">BofA $32.90–$58.25; Centerview $30.50–$47.00 per share [S1].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c2-03-take-private-contract-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c2-03-take-private-contract" data-key="02-private-equity/03-take-private-contract" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Private_Equity_Masterclass_Syneos.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/Syneos_LBO.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c2-02-deal-sourcing-and-process.html"><span class="ch-nav-link__label">← Course 2 · Module 02</span><span class="ch-nav-link__title">Deal Sourcing and the Sale Process</span></a><a class="ch-nav-link" data-dir="next" href="c2-04-lbo-sources-uses-opening-bs.html"><span class="ch-nav-link__label">Course 2 · Module 04 →</span><span class="ch-nav-link__title">LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

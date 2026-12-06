@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 2 · Module 05 · LBO Model 2: Operating Forecasts and Three-Statement Integration — Finance Modeling Course Library</title>
+<meta name="description" content="Syneos management forecasts 2023P–2032P (the &quot;LRP&quot;)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c2-05-lbo-operating-model-3-statements" data-chapter-title="LBO Model 2: Operating Forecasts and Three-Statement Integration">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c2-05-lbo-operating-model-3-statements">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">proxy forecasts</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">EBITDA ≠ cash</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">UFCF calibration</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">income statement</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">163(j) cap</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">cash flow statement</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">balance sheet ties</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c2-05-lbo-operating-model-3-statements" data-answer-key="c">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">In a high-rate LBO, the 163(j) cap limits deductible interest to what share of adjusted taxable income?</h2>
+  <p class="learn__hint">It is a fixed percentage.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c2-05-lbo-operating-model-3-statements" value="a"><span>10%</span></label><label class="predict__choice"><input type="radio" name="predict-c2-05-lbo-operating-model-3-statements" value="b"><span>20%</span></label><label class="predict__choice"><input type="radio" name="predict-c2-05-lbo-operating-model-3-statements" value="c"><span>30%</span></label><label class="predict__choice"><input type="radio" name="predict-c2-05-lbo-operating-model-3-statements" value="d"><span>50%</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">30% of ATI. In the Syneos model, $355.1mm of interest is capped at $126.7mm deductible, so leverage saves less tax.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c2-guide.html">Course 2: Private Equity Masterclass</a> &nbsp;·&nbsp; Chapter 15 of 59</div>
+    <div class="ch-header__num">Course 2 · Module 05</div>
+    <h1 class="ch-header__title">LBO Model 2: Operating Forecasts and Three-Statement Integration</h1>
+    <p class="ch-header__dek">Syneos management forecasts 2023P–2032P (the &quot;LRP&quot;)</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Read a proxy forecast table and load it into a model.</li><li>Explain why EBITDA is not cash, using management&#x27;s own UFCF.</li><li>Calibrate a model so its unlevered FCF ties to a disclosed number.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c2-05-lbo-operating-model-3-statements">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 7 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers (workbook: Ops, IS, CF, BS): explain why EBITDA is not cash, using management&#x27;s own UFCF.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">5.1 What you will learn</a></li><li><a href="#the-forecasts">5.2 The forecasts</a></li><li><a href="#ebitda-is-not-cash">5.3 EBITDA is not cash</a></li><li><a href="#income-statement-management-case">5.4 Income statement (management case)</a></li><li><a href="#the-section-163j-interest-cap">5.5 The section 163(j) interest cap</a></li><li><a href="#cash-flow-statement">5.6 Cash flow statement</a></li><li><a href="#how-the-three-statements-link">5.7 How the three statements link</a></li><li><a href="#the-sponsor-haircut-case">5.8 The sponsor-haircut case</a></li></ul></aside>
+    <article class="prose">
+<p id="p-dc48710a"><strong>Case:</strong> Syneos management forecasts 2023P–2032P (the “LRP”) <strong>Workbook tabs:</strong> <code>Ops</code>, <code>IS</code>, <code>CF</code>, <code>BS</code></p>
+<hr />
+<h2 id="what-you-will-learn">5.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Read a proxy forecast table and load it into a model.</li>
+<li>Explain why EBITDA is not cash, using management’s own UFCF.</li>
+<li>Calibrate a model so its unlevered FCF ties to a disclosed number.</li>
+<li>Build an LBO income statement with the section 163(j) interest cap.</li>
+<li>Link the income statement, cash flow statement and balance sheet so the balance sheet balances.</li>
+</ol>
+<h2 id="the-forecasts">5.2 The forecasts</h2>
+<p id="p-9386c06c">The proxy prints the “Company Forecasts” that management gave the board and the advisers [S1]. The table below shows the years the model uses.</p>
+<table>
+<thead>
+<tr class="header">
+<th>$mm</th>
+<th>2023P</th>
+<th>2024P</th>
+<th>2025P</th>
+<th>2026P</th>
+<th>2027P</th>
+<th>2028P</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Revenue</td>
+<td>5,154</td>
+<td>5,278</td>
+<td>5,632</td>
+<td>6,076</td>
+<td>6,638</td>
+<td>7,102</td>
+</tr>
+<tr class="even">
+<td>Adjusted EBITDA</td>
+<td>731</td>
+<td>859</td>
+<td>999</td>
+<td>1,149</td>
+<td>1,332</td>
+<td>1,425</td>
+</tr>
+<tr class="odd">
+<td>Unlevered FCF</td>
+<td>285</td>
+<td>288</td>
+<td>354</td>
+<td>498</td>
+<td>612</td>
+<td>728</td>
+</tr>
+</tbody>
+</table>
+<p id="p-3f3e8087">The forecast runs to 2032P (Adjusted EBITDA $1,699mm). The proxy says the forecasts assumed success of “Project Velocity”, a transformation programme [S1]. The forecasts excluding UFCF were also given to Parent and other bidders [S1].</p>
+<p id="p-e4fe99b2"><strong>Read the shape.</strong></p>
+<ol type="1">
+<li>Revenue grows 2.4% in 2024P, then 6.7%–9.2% a year.</li>
+<li>Adjusted EBITDA margin rises from 14.2% (2023P) to 20.1% (2028P).</li>
+<li>EBITDA almost doubles in five years. A buyer must decide how much of that to believe.</li>
+</ol>
+<h2 id="ebitda-is-not-cash">5.3 EBITDA is not cash</h2>
+<p id="p-c9e66094">The proxy defines UFCF as Adjusted EBITDA less stock-based compensation, tax, capex, restructuring and transaction/integration costs, adjusted for changes in net working capital [S1].</p>
+<p><img src="../img/c2/ch_conv.png" alt="EBITDA vs UFCF" /></p>
+<p id="p-e324205f">Conversion of Adjusted EBITDA into UFCF is only <strong>34% in 2024P</strong> and <strong>51% in 2028P</strong>. A large gap sits between the two lines. The model must explain that gap. Otherwise the LBO will over-state debt paydown.</p>
+<h3 id="calibration-procedure-workbook-ops">Calibration procedure (workbook <code>Ops</code>)</h3>
+<ol type="1">
+<li>Start from Adjusted EBITDA (management case).</li>
+<li>Deduct a cash long-term incentive that replaces stock-based compensation: 1.0% of revenue (FY2022 SBC was 1.06% of revenue [S7]).</li>
+<li>Deduct capex at 1.8% of revenue (FY2022: $93.5mm, 1.7% [S4]).</li>
+<li>Deduct the change in net working capital. NWC is held at its opening ratio: $310.6mm / LTM revenue $5,419mm = <strong>5.7%</strong> of revenue.</li>
+<li>Deduct unlevered tax at 24% on (EBITDA − LTI − depreciation − amortisation).</li>
+<li>The result is “UFCF before other costs”. In 2024 it is $579.7mm.</li>
+<li>Solve for the pre-tax “other cash costs” that bring the model to the proxy UFCF: (579.7 − 288.0) / (1 − 24%) = <strong>$383.8mm</strong> in 2024.</li>
+</ol>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>$mm</th>
+<th>2024</th>
+<th>2025</th>
+<th>2026</th>
+<th>2027</th>
+<th>2028</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Implied restructuring, transaction and other cash costs</td>
+<td>383.8</td>
+<td>383.2</td>
+<td>317.9</td>
+<td>322.7</td>
+<td>254.0</td>
+</tr>
+<tr class="even">
+<td>as % of revenue</td>
+<td>7.3%</td>
+<td>6.8%</td>
+<td>5.2%</td>
+<td>4.9%</td>
+<td>3.6%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-57566f00">The <code>Checks</code> tab confirms that model UFCF equals proxy UFCF in each year. The implied costs are large. They are the model’s way to respect management’s own cash view. A diligence team would test whether these costs truly fall away.</p>
+<blockquote>
+<p id="p-67279eac"><strong>Judgement call.</strong> The calibrated line is a plug. It mixes restructuring, integration, tax differences and working-capital timing that the proxy does not split. The model keeps the same dollar amount in the sponsor-haircut case.</p>
+</blockquote>
+<h2 id="income-statement-management-case">5.4 Income statement (management case)</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>$mm</th>
+<th>2024</th>
+<th>2025</th>
+<th>2026</th>
+<th>2027</th>
+<th>2028</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Adjusted EBITDA</td>
+<td>859.0</td>
+<td>999.0</td>
+<td>1,149.0</td>
+<td>1,332.0</td>
+<td>1,425.0</td>
+</tr>
+<tr class="even">
+<td>Less: cash LTI, other cash costs</td>
+<td>(436.6)</td>
+<td>(439.5)</td>
+<td>(378.6)</td>
+<td>(389.1)</td>
+<td>(325.1)</td>
+</tr>
+<tr class="odd">
+<td><strong>Reported EBITDA</strong></td>
+<td><strong>422.4</strong></td>
+<td><strong>559.5</strong></td>
+<td><strong>770.4</strong></td>
+<td><strong>942.9</strong></td>
+<td><strong>1,099.9</strong></td>
+</tr>
+<tr class="even">
+<td>Depreciation and amortisation</td>
+<td>(224.4)</td>
+<td>(210.1)</td>
+<td>(197.2)</td>
+<td>(196.2)</td>
+<td>(193.6)</td>
+</tr>
+<tr class="odd">
+<td><strong>EBIT</strong></td>
+<td><strong>198.0</strong></td>
+<td><strong>349.4</strong></td>
+<td><strong>573.2</strong></td>
+<td><strong>746.7</strong></td>
+<td><strong>906.3</strong></td>
+</tr>
+<tr class="even">
+<td>Net interest expense</td>
+<td>(355.1)</td>
+<td>(356.7)</td>
+<td>(351.8)</td>
+<td>(334.4)</td>
+<td>(303.9)</td>
+</tr>
+<tr class="odd">
+<td><strong>Pre-tax income</strong></td>
+<td><strong>(157.1)</strong></td>
+<td><strong>(7.3)</strong></td>
+<td><strong>221.3</strong></td>
+<td><strong>412.3</strong></td>
+<td><strong>602.4</strong></td>
+</tr>
+<tr class="even">
+<td>Cash tax</td>
+<td>(17.1)</td>
+<td>(43.6)</td>
+<td>(82.1)</td>
+<td>(111.3)</td>
+<td>(138.3)</td>
+</tr>
+<tr class="odd">
+<td><strong>Net income</strong></td>
+<td><strong>(174.2)</strong></td>
+<td><strong>(50.9)</strong></td>
+<td><strong>139.2</strong></td>
+<td><strong>301.0</strong></td>
+<td><strong>464.1</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-f22fb38b">The company pays tax in 2024 even with a pre-tax <strong>loss</strong>. The next section explains why.</p>
+<h2 id="the-section-163j-interest-cap">5.5 The section 163(j) interest cap</h2>
+<p id="p-4d831c33">US tax law limits deductible business interest to <strong>30% of adjusted taxable income</strong> (ATI) plus business interest income [S10]. Disallowed interest carries forward. Under the statute text read on 2026-12-06, ATI adds back depreciation and amortisation, so it is close to EBITDA [S10]. The model uses reported EBITDA as the ATI proxy.</p>
+<p id="p-4d5bf5fe"><strong>Procedure (workbook <code>IS</code>, tax block):</strong></p>
+<ol type="1">
+<li>Cap = 30% × reported EBITDA. In 2024: 30% × $422.4mm = <strong>$126.7mm</strong>.</li>
+<li>Interest available to deduct = this year’s net interest + carryforward.</li>
+<li>Deductible interest = lesser of step 2 and the cap.</li>
+<li>Taxable income = EBIT − deductible interest = $198.0mm − $126.7mm = $71.3mm.</li>
+<li>Tax = 24% × $71.3mm = <strong>$17.1mm</strong>.</li>
+<li>Disallowed interest of $228.4mm carries forward.</li>
+</ol>
+<p id="p-9c8892aa">The carryforward grows to $589.4mm by 2027. In 2028 the cap ($330.0mm) finally exceeds interest ($303.9mm), so the company uses $26.0mm of the carryforward. The carryforward left at exit is <strong>$563.4mm</strong>.</p>
+<blockquote>
+<p id="p-0a17eff5"><strong>Lesson.</strong> In a high-rate LBO, leverage saves less tax than the textbook “interest × tax rate”. The cap limits the tax shield. The unused carryforward may have value to a buyer at exit.</p>
+</blockquote>
+<h2 id="cash-flow-statement">5.6 Cash flow statement</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>$mm</th>
+<th>2024</th>
+<th>2025</th>
+<th>2026</th>
+<th>2027</th>
+<th>2028</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Net income</td>
+<td>(174.2)</td>
+<td>(50.9)</td>
+<td>139.2</td>
+<td>301.0</td>
+<td>464.1</td>
+</tr>
+<tr class="even">
+<td>+ D&amp;A + fee amortisation</td>
+<td>240.8</td>
+<td>226.5</td>
+<td>213.6</td>
+<td>212.6</td>
+<td>210.0</td>
+</tr>
+<tr class="odd">
+<td>− Increase in NWC</td>
+<td>8.1</td>
+<td>(20.3)</td>
+<td>(25.4)</td>
+<td>(32.2)</td>
+<td>(26.6)</td>
+</tr>
+<tr class="even">
+<td><strong>Cash flow from operations</strong></td>
+<td><strong>74.7</strong></td>
+<td><strong>155.3</strong></td>
+<td><strong>327.3</strong></td>
+<td><strong>481.4</strong></td>
+<td><strong>647.4</strong></td>
+</tr>
+<tr class="odd">
+<td>− Capex</td>
+<td>(95.0)</td>
+<td>(101.4)</td>
+<td>(109.4)</td>
+<td>(119.5)</td>
+<td>(127.8)</td>
+</tr>
+<tr class="even">
+<td><strong>Free cash flow (after interest and tax)</strong></td>
+<td><strong>(20.3)</strong></td>
+<td><strong>53.9</strong></td>
+<td><strong>218.0</strong></td>
+<td><strong>361.9</strong></td>
+<td><strong>519.6</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-2f1fae9a">FCF is negative in 2024. The revolver funds the gap ($47.3mm draw). Module 06 covers that.</p>
+<h2 id="how-the-three-statements-link">5.7 How the three statements link</h2>
+<p><img src="../img/c2/mm_508a5f91bf.png" /></p>
+<p id="p-56473d05"><strong>Balance test.</strong> Assets change by Δcash + ΔNWC + capex − D&amp;A − fee amortisation. Debt and equity change by Δdebt + net income. Because Δcash = net income + D&amp;A + fee amortisation − ΔNWC − capex + Δdebt, both sides move by the same amount. The <code>BS</code> row “Balance check” is 0.00 in every year.</p>
+<h2 id="the-sponsor-haircut-case">5.8 The sponsor-haircut case</h2>
+<p id="p-fd20aa70">Set <code>Inputs</code> case selector to <strong>2</strong>. EBITDA is cut by 5% (2024) rising to 12% (2027–2028). Other assumptions stay the same.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Output</th>
+<th>Management case</th>
+<th>Sponsor-haircut case</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2028 Adjusted EBITDA</td>
+<td>$1,425mm</td>
+<td>$1,254mm</td>
+</tr>
+<tr class="even">
+<td>Net debt at exit</td>
+<td>$2,417mm</td>
+<td>$2,949mm</td>
+</tr>
+<tr class="odd">
+<td>Sponsor MOIC / IRR</td>
+<td>2.53x / 20.4%</td>
+<td>2.05x / 15.4%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-6d713979">The sponsor case still clears 15%. But the margin for error is thin. Module 09 uses this in the IC memo.</p>
+
+<section id="visuals" class="visuals" data-chapter="c2-05-lbo-operating-model-3-statements"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">If the balance sheet does not balance, find the cash flow line that has no matching balance sheet change.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>The calibrated &#x27;other cash costs&#x27; line is a plug that mixes several items.</li><li>Tax is simplified to one rate plus the 163(j) cap.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">An LBO model starts from management&#x27;s forecast but must show that EBITDA becomes much less cash.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c2-05-lbo-operating-model-3-statements">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What were management&#x27;s 2023P and 2028P Adjusted EBITDA?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">$731mm and $1,425mm [S1].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">How does the proxy define unlevered free cash flow?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Adjusted EBITDA less SBC, tax, capex, restructuring and transaction/integration costs, adjusted for changes in NWC [S1].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What is EBITDA-to-UFCF conversion in 2024P and 2028P?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">34% ($288mm / $859mm) and 51% ($728mm / $1,425mm).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Describe the calibration that ties model UFCF to proxy UFCF.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Compute UFCF before other costs from EBITDA, LTI, capex, NWC and unlevered tax; then solve for pre-tax other cash costs = (UFCF before − proxy UFCF) / (1 − tax rate).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does the company pay tax in 2024 despite a pre-tax loss?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The 163(j) cap limits deductible interest to 30% of ATI, so taxable income ($71.3mm) is positive while book pre-tax income is negative.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Calculate the 2024 interest cap and deductible interest.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Cap = 30% × $422.4mm = $126.7mm; deductible = min($355.1mm, $126.7mm) = $126.7mm.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What is the disallowed interest carryforward at exit?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">$563.4mm.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why is 2024 free cash flow negative, and what funds it?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">High interest ($355.1mm) and large other cash costs ($383.8mm) consume operating cash. The revolver draws $47.3mm.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Explain in one sentence why the balance sheet balances.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The cash change equals net income plus non-cash items minus investment plus debt changes, so asset changes equal debt-plus-equity changes.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What are MOIC and IRR in the sponsor-haircut case?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">2.05x and 15.4%.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c2-05-lbo-operating-model-3-statements-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c2-05-lbo-operating-model-3-statements" data-key="02-private-equity/05-lbo-operating-model-3-statements" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Private_Equity_Masterclass_Syneos.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/Syneos_LBO.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c2-04-lbo-sources-uses-opening-bs.html"><span class="ch-nav-link__label">← Course 2 · Module 04</span><span class="ch-nav-link__title">LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet</span></a><a class="ch-nav-link" data-dir="next" href="c2-06-lbo-debt-schedule.html"><span class="ch-nav-link__label">Course 2 · Module 06 →</span><span class="ch-nav-link__title">LBO Model 3: Debt Schedule, Revolver and Cash Sweep</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

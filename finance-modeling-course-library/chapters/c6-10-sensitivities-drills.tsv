@@ -1,0 +1,10 @@
+Why should a sensitivity on capacity factor not resize the debt?	Lenders size the loan once at close. After close the schedule is fixed. Low output shows up as lower DSCR and lower equity returns, not a smaller loan.
+Which two flexes in the case change the loan or the funding need at close, and how?	Interest rates (resize the term loan through the sizing rate) and delay (more IDC and fees, so a larger equity need).
+Describe the batch method the case uses to fill the sensitivity table.	A script sets each scenario ID, recalculates the model in LibreOffice with iteration on, and writes the outputs as values into the table, then resets to the base case.
+What does a 10% output shortfall do to the case DSCR, lock-up and equity IRR?	Minimum DSCR falls to 1.11x; all 36 periods lock up; after-tax equity IRR falls from 8.50% to 4.09%.
+Why does degradation deserve its own scenario?	ATB's 0.7%/yr and LBNL's empirical 1.5%/yr differ widely, and the higher rate costs 2.7 points of equity IRR and 13 lock-up periods.
+Who pays for a 10% capex overrun in the case, and how much does the ITC recover?	The sponsor, through more equity ($22.4mm more). The ITC rises with eligible cost and recovers about $6.8mm of the overrun through larger credit proceeds.
+Why does the project IRR not change in the interest rate scenarios?	The project view excludes financing. Rates change only the loan and the equity.
+Give two reasons delay is more costly in reality than the case shows.	Any two of: PPA delay damages to the offtaker; loss of the tax credit if the project relied on the placed-in-service deadline; extra costs during delay (the model spreads the same cost over more months).
+Why does the merchant price scenario leave the DSCR unchanged?	The loan matures in year 18, before the PPA ends in year 20. Merchant revenue falls after the loan is repaid.
+Estimate the revenue fall that would trigger a lock-up in the first period, and explain the logic.	About 9.3%. DSCR falls from 1.30x to 1.15x when CFADS falls 11.5% (1 – 1.15/1.30). Opex is fixed, and CFADS is about 80% of period-1 revenue, so revenue must fall about 0.115 × 0.80 ≈ 9.3%.

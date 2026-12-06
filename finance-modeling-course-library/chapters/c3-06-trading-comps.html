@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 3 · Module 06 · Trading Comparables — Finance Modeling Course Library</title>
+<meta name="description" content="Colgate-Palmolive vs Procter &amp; Gamble, Church &amp; Dwight and Clorox, prices at 2026-12-04">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c3-06-trading-comps" data-chapter-title="Trading Comparables">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c3-06-trading-comps">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">peer selection</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">enterprise value</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">LTM and NTM</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">calendarization</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">multiples</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">apply to target</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">traps</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c3-06-trading-comps" data-answer-key="c">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">Peer EV = equity 13,701 + debt 5,158 − cash 184 + NCI 160. What is EV ($mm)?</h2>
+  <p class="learn__hint">Add debt and NCI, subtract cash.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c3-06-trading-comps" value="a"><span>$13,701mm</span></label><label class="predict__choice"><input type="radio" name="predict-c3-06-trading-comps" value="b"><span>$18,675mm</span></label><label class="predict__choice"><input type="radio" name="predict-c3-06-trading-comps" value="c"><span>$18,835mm</span></label><label class="predict__choice"><input type="radio" name="predict-c3-06-trading-comps" value="d"><span>$19,203mm</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">13,701 + 5,158 − 184 + 160 = $18,835mm.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c3-guide.html">Course 3: Investment Banking Modeling: Premium Core</a> &nbsp;·&nbsp; Chapter 25 of 59</div>
+    <div class="ch-header__num">Course 3 · Module 06</div>
+    <h1 class="ch-header__title">Trading Comparables</h1>
+    <p class="ch-header__dek">Colgate-Palmolive vs Procter &amp; Gamble, Church &amp; Dwight and Clorox, prices at 2026-12-04</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Select a peer group and defend each inclusion and exclusion.</li><li>Compute enterprise value from public data.</li><li>Build LTM and NTM metrics, including for companies with different fiscal years.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c3-06-trading-comps">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 7 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers (workbook: Comps): compute enterprise value from public data.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">6.1 What you will learn</a></li><li><a href="#peer-selection">6.2 Peer selection</a></li><li><a href="#enterprise-value">6.3 Enterprise value</a></li><li><a href="#ltm-and-ntm">6.4 LTM and NTM</a></li><li><a href="#calendarization">6.5 Calendarization</a></li><li><a href="#the-multiples">6.6 The multiples</a></li><li><a href="#applying-the-multiples-to-colgate">6.7 Applying the multiples to Colgate</a></li><li><a href="#traps-in-this-peer-set">6.8 Traps in this peer set</a></li></ul></aside>
+    <article class="prose">
+<p id="p-9b65f676"><strong>Case:</strong> Colgate-Palmolive vs Procter &amp; Gamble, Church &amp; Dwight and Clorox, prices at 2026-12-04</p>
+<p id="p-962be621"><strong>Workbook tab:</strong> <code>Comps</code></p>
+<hr />
+<h2 id="what-you-will-learn">6.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Select a peer group and defend each inclusion and exclusion.</li>
+<li>Compute enterprise value from public data.</li>
+<li>Build LTM and NTM metrics, including for companies with different fiscal years.</li>
+<li>Calendarize a June fiscal year to a calendar year.</li>
+<li>Summarize multiples and apply them to the target.</li>
+<li>Spot the traps: one-time items, recent acquisitions, and stale share counts.</li>
+</ol>
+<h2 id="peer-selection">6.2 Peer selection</h2>
+<p id="p-726a0de0">A good peer sells similar products, to similar customers, with similar growth and margins. Perfect peers do not exist. You choose the closest set and explain the gaps.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Company</th>
+<th>Why include</th>
+<th>Main difference from Colgate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Procter &amp; Gamble (PG)</td>
+<td>Global leader in oral care (Crest), home care, personal care</td>
+<td>Larger; fiscal year ends 30 June</td>
+</tr>
+<tr class="even">
+<td>Church &amp; Dwight (CHD)</td>
+<td>US household and personal care brands (Arm &amp; Hammer, TheraBreath)</td>
+<td>Smaller, mostly US; December year-end</td>
+</tr>
+<tr class="odd">
+<td>Clorox (CLX)</td>
+<td>US household products; bought GOJO (Purell) on 2026-04-01</td>
+<td>More US-centric, higher leverage; fiscal year ends 30 June</td>
+</tr>
+</tbody>
+</table>
+<p id="p-f641bd2f"><strong>Excluded, with reasons:</strong></p>
+<ul>
+<li><strong>Kimberly-Clark.</strong> It closed its Kenvue acquisition on <strong>2026-11-02</strong> [S13]. It issued about 281 million new shares. Its current share count and its LTM financials (still standalone) no longer match. A pro forma build would be needed.</li>
+<li><strong>Estée Lauder.</strong> Prestige beauty with depressed margins in fiscal 2026. Its multiples reflect a recovery story, not a staples business.</li>
+<li><strong>Unilever, Reckitt, Haleon.</strong> Foreign filers reporting under IFRS. They are valid peers in practice. This course keeps to US GAAP filers for clean, comparable data.</li>
+</ul>
+<p id="p-f14a5b36">Three peers is a thin set. Say so in any output. Bankers often show a “core” and an “extended” group.</p>
+<h2 id="enterprise-value">6.3 Enterprise value</h2>
+<blockquote>
+<p id="p-b7ff7c10">EV = equity value + debt – cash + noncontrolling interests</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>$mm (2026-09-30 balance sheet)</th>
+<th>PG</th>
+<th>CHD</th>
+<th>CLX</th>
+<th>CL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Price, 2026-12-04 [S11]</td>
+<td>$175.88</td>
+<td>$114.27</td>
+<td>$112.71</td>
+<td>$99.08</td>
+</tr>
+<tr class="even">
+<td>Diluted shares (mm)</td>
+<td>2,401.3</td>
+<td>237.6</td>
+<td>121.6</td>
+<td>797.7</td>
+</tr>
+<tr class="odd">
+<td>Equity value</td>
+<td>422,338</td>
+<td>27,154</td>
+<td>13,701</td>
+<td>79,038</td>
+</tr>
+<tr class="even">
+<td>+ Debt</td>
+<td>38,925</td>
+<td>2,207</td>
+<td>5,158</td>
+<td>7,716</td>
+</tr>
+<tr class="odd">
+<td>– Cash</td>
+<td>15,365</td>
+<td>447</td>
+<td>184</td>
+<td>1,527</td>
+</tr>
+<tr class="even">
+<td>+ NCI</td>
+<td>239</td>
+<td>0</td>
+<td>160</td>
+<td>352</td>
+</tr>
+<tr class="odd">
+<td><strong>Enterprise value</strong></td>
+<td><strong>446,137</strong></td>
+<td><strong>28,914</strong></td>
+<td><strong>18,835</strong></td>
+<td><strong>85,579</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-2b3bc57c">Sources: [S4], [S5], [S6], [S2]; workbook <code>Comps</code>.</p>
+<p id="p-99ded7db"><strong>Diluted shares, quick method.</strong> The comps tab uses: basic shares from the latest 10-Q cover + (weighted diluted – weighted basic shares) from the latest quarter. This approximates the TSM when option details are not at hand. For Colgate it gives 797.7mm; the full TSM in Module 05 gives 800.5mm. Know both methods, and say which you used.</p>
+<p id="p-e503dfb5"><strong>PG’s cash</strong> includes restricted cash (the only tagged figure available). PG’s debt due within one year was unusually high at 2026-09-30 ($17,028mm) [S4]. Net debt handles both effects.</p>
+<h2 id="ltm-and-ntm">6.4 LTM and NTM</h2>
+<p id="p-2a9a5f7f"><strong>LTM</strong> uses reported data: last fiscal year + year-to-date – prior year-to-date. For June year-end peers, the “year-to-date” is the first fiscal quarter (July–September 2026).</p>
+<table>
+<thead>
+<tr class="header">
+<th>$mm</th>
+<th>PG</th>
+<th>CHD</th>
+<th>CLX</th>
+<th>CL (adjusted)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LTM net sales</td>
+<td>87,922</td>
+<td>6,246</td>
+<td>7,196</td>
+<td>21,285</td>
+</tr>
+<tr class="even">
+<td>LTM EBIT</td>
+<td>19,829</td>
+<td>1,125</td>
+<td>1,050</td>
+<td>4,505</td>
+</tr>
+<tr class="odd">
+<td>LTM D&amp;A</td>
+<td>3,209</td>
+<td>259</td>
+<td>265</td>
+<td>643</td>
+</tr>
+<tr class="even">
+<td><strong>LTM EBITDA</strong></td>
+<td><strong>23,038</strong></td>
+<td><strong>1,383</strong></td>
+<td><strong>1,315</strong></td>
+<td><strong>5,148</strong></td>
+</tr>
+<tr class="odd">
+<td>LTM diluted EPS</td>
+<td>$6.64</td>
+<td>$3.26</td>
+<td>$5.55</td>
+<td>$3.89</td>
+</tr>
+</tbody>
+</table>
+<p id="p-a901b67c">Sources: [S4], [S5], [S6], [S1], [S2]. Clorox does not report an operating income line in XBRL; the workbook uses pre-tax income + interest expense as its EBIT.</p>
+<p id="p-a7d5b22e"><strong>NTM</strong> (next twelve months) needs forecasts. Bankers use consensus estimates from paid data services. This course uses no paid data. Instead:</p>
+<ul>
+<li><strong>Peers:</strong> NTM = LTM × (1 + growth). Growth is a labeled assumption: PG 3%, CHD 4%, CLX 7% (Clorox’s includes the full-year effect of GOJO).</li>
+<li><strong>Colgate:</strong> NTM = 25% × 2026E + 75% × 2027E from the course model. NTM adjusted EBITDA = <strong>$5,400mm</strong>; NTM adjusted EPS = <strong>$4.10</strong>.</li>
+</ul>
+<h2 id="calendarization">6.5 Calendarization</h2>
+<p id="p-509e0fec">PG and Clorox end their fiscal year on 30 June. Colgate ends on 31 December. To compare “2026” figures, convert the June years to the calendar year.</p>
+<blockquote>
+<p id="p-ea923c45">CY2026 = (6/12) × FY ending June 2026 + (6/12) × FY ending June 2027</p>
+</blockquote>
+<p id="p-6420d4cf"><strong>Worked example – Procter &amp; Gamble EBITDA</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Item</th>
+<th>$mm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>FY June 2026 EBITDA (EBIT 19,748 + D&amp;A 3,160) [S4]</td>
+<td>22,908</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>FY June 2027E EBITDA = 22,908 × 1.03 (assumption)</td>
+<td>23,595</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>CY2026E = 0.5 × 22,908 + 0.5 × 23,595</td>
+<td><strong>23,252</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-0b21a6e3">The weight equals the months of each fiscal year that fall inside the calendar year. For a September year-end, the weights would be 9/12 and 3/12. The workbook computes the weight from the fiscal year-end month, so it adapts.</p>
+<p id="p-7f32d77a"><strong>LTM is already calendarized</strong> when every company has a quarter ending on the same date. Here all four have a quarter ending 2026-09-30. So LTM to 2026-09-30 needs no weighting. That is one reason bankers like LTM.</p>
+<h2 id="the-multiples">6.6 The multiples</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>PG</th>
+<th>CHD</th>
+<th>CLX</th>
+<th>CL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EV / LTM sales</td>
+<td>5.07x</td>
+<td>4.63x</td>
+<td>2.62x</td>
+<td>4.02x</td>
+</tr>
+<tr class="even">
+<td>EV / LTM EBITDA</td>
+<td>19.4x</td>
+<td>20.9x</td>
+<td>14.3x</td>
+<td>16.6x</td>
+</tr>
+<tr class="odd">
+<td>EV / NTM EBITDA</td>
+<td>18.8x</td>
+<td>20.1x</td>
+<td>13.4x</td>
+<td>15.8x</td>
+</tr>
+<tr class="even">
+<td>EV / CY2026E EBITDA</td>
+<td>19.2x</td>
+<td>20.7x</td>
+<td>15.6x</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>P / LTM EPS</td>
+<td>26.5x</td>
+<td>35.1x</td>
+<td>20.3x</td>
+<td>25.5x</td>
+</tr>
+<tr class="even">
+<td>P / NTM EPS</td>
+<td>25.7x</td>
+<td>33.7x</td>
+<td>19.0x</td>
+<td>24.1x</td>
+</tr>
+<tr class="odd">
+<td>LTM EBITDA margin</td>
+<td>26.2%</td>
+<td>22.1%</td>
+<td>18.3%</td>
+<td>24.2%</td>
+</tr>
+<tr class="even">
+<td>Net debt / LTM EBITDA</td>
+<td>1.0x</td>
+<td>1.3x</td>
+<td>3.8x</td>
+<td>1.2x</td>
+</tr>
+</tbody>
+</table>
+<p id="p-9a47e2b1">Source: workbook <code>Comps</code>.</p>
+<p id="p-33758b43"><strong>Peer statistics (PG, CHD, CLX)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>EV/LTM EBITDA</th>
+<th>EV/NTM EBITDA</th>
+<th>P/LTM EPS</th>
+<th>P/NTM EPS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>25th percentile</td>
+<td>16.8x</td>
+<td>16.1x</td>
+<td>23.4x</td>
+<td>22.3x</td>
+</tr>
+<tr class="even">
+<td>Median</td>
+<td>19.4x</td>
+<td>18.8x</td>
+<td>26.5x</td>
+<td>25.7x</td>
+</tr>
+<tr class="odd">
+<td>75th percentile</td>
+<td>20.1x</td>
+<td>19.4x</td>
+<td>30.8x</td>
+<td>29.7x</td>
+</tr>
+</tbody>
+</table>
+<p id="p-6572bca7">Colgate trades at <strong>16.6x</strong> LTM EBITDA, below the peer median of 19.4x, and close to the 25th percentile.</p>
+<h2 id="applying-the-multiples-to-colgate">6.7 Applying the multiples to Colgate</h2>
+<p><img src="../img/c3/df40438cbb.png" /></p>
+<table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Low</th>
+<th>High</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EV / LTM EBITDA</td>
+<td>$100.50</td>
+<td>$121.73</td>
+</tr>
+<tr class="even">
+<td>EV / NTM EBITDA</td>
+<td>$100.74</td>
+<td>$123.45</td>
+</tr>
+<tr class="odd">
+<td>P / NTM EPS</td>
+<td>$91.72</td>
+<td>$121.94</td>
+</tr>
+</tbody>
+</table>
+<p id="p-9a47e2b1-2">Source: workbook <code>Comps</code>.</p>
+<h2 id="traps-in-this-peer-set">6.8 Traps in this peer set</h2>
+<ol type="1">
+<li><strong>One-time items.</strong> Colgate’s EBITDA is adjusted; the peers’ EBITDA is GAAP. If a peer had restructuring charges in its LTM, its GAAP EBITDA is too low and its multiple too high. The workbook has a blue “one-time items” row for each peer, set to 0. Fill it from each peer’s non-GAAP reconciliation to make the set consistent.</li>
+<li><strong>Acquisitions inside the LTM.</strong> Clorox’s LTM holds only two quarters of GOJO. Its EV includes all of the GOJO debt. So its LTM multiple is overstated. A pro forma LTM (adding GOJO’s pre-acquisition quarters) would fix it.</li>
+<li><strong>Stale share counts.</strong> Kimberly-Clark shows why you must re-check shares after a deal closes.</li>
+<li><strong>Mixing EV and equity metrics.</strong> EV pairs with sales and EBITDA. Price pairs with EPS. Never divide EV by net income.</li>
+<li><strong>Small sample.</strong> With three peers, the “25th percentile” is just an interpolation. Show the individual multiples.</li>
+</ol>
+
+<section id="visuals" class="visuals" data-chapter="c3-06-trading-comps"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">Check every peer for a recent acquisition; EV may hold all the new debt while LTM EBITDA holds only part of the target.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>Prices are at one date.</li><li>Peer choice is judgement and is defended in the text.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">Trading comps price the target off peers&#x27; multiples, but only after you align periods, share counts and one-time items.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c3-06-trading-comps">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Give one reason to include Church &amp; Dwight and one way it differs from Colgate.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Include: US household and personal care brands, including oral care (any similar reason). Differs: smaller and mostly US.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why is Kimberly-Clark excluded from this peer set?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">It closed the Kenvue acquisition on 2026-11-02 [S13]; its share count and LTM financials no longer match.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Write the EV formula and compute Clorox&#x27;s EV.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">EV = equity + debt – cash + NCI = 13,701 + 5,158 – 184 + 160 = <strong>$18,835mm</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">How does the workbook estimate diluted shares for peers, and what does the TSM give for Colgate?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Basic shares + (weighted diluted – weighted basic) from the latest quarter. The full TSM gives 800.5mm for Colgate (vs 797.7mm by the quick method).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">How do you build LTM for a company with a June fiscal year, using September 2026 data?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">FY June 2026 + Q1 FY2027 (July–September 2026) – Q1 FY2026 (July–September 2025).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Calendarize PG&#x27;s EBITDA to CY2026 using FY June 2026 = $22,908mm and 3% growth.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">FY June 2027E = 22,908 × 1.03 = 23,595; CY2026E = 0.5 × 22,908 + 0.5 × 23,595 = <strong>$23,252mm</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does LTM to 2026-09-30 need no calendarization for these four companies?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">All four have a fiscal quarter ending on 2026-09-30, so the LTM window is the same calendar period.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Colgate trades at 16.6x LTM EBITDA vs a 19.4x peer median. Give two possible reasons.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Any two: slower expected growth; larger emerging-market exposure and FX risk; the 2025 impairment and restructuring raising doubts; peer multiples inflated by GAAP one-time items.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why is Clorox&#x27;s LTM multiple likely overstated?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Its LTM EBITDA holds only two quarters of GOJO, but its EV holds all the acquisition debt.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Which multiples pair with EV, and which with price?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">EV: sales, EBITDA, EBIT. Price: EPS (P/E), book value, free cash flow per share.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c3-06-trading-comps-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c3-06-trading-comps" data-key="03-premium-core/06-trading-comps" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Premium_Core_IB_Modeling_Colgate.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/CL_Premium_Core.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c3-05-dcf.html"><span class="ch-nav-link__label">← Course 3 · Module 05</span><span class="ch-nav-link__title">Discounted Cash Flow (DCF)</span></a><a class="ch-nav-link" data-dir="next" href="c3-07-precedent-transactions.html"><span class="ch-nav-link__label">Course 3 · Module 07 →</span><span class="ch-nav-link__title">Precedent Transactions (Brief)</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 6 · Module 03 · The Construction Period — Finance Modeling Course Library</title>
+<meta name="description" content="12 months of construction, 2027-01-01 to 2028-01-01">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c6-03-construction-period" data-chapter-title="The Construction Period">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c6-03-construction-period">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">construction budget</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">S-curve</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">uses by month</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">equity first</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">tranche A and bridge</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">sources = uses</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c6-03-construction-period" data-answer-key="b">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">Why do lenders prefer equity-first funding?</h2>
+  <p class="learn__hint">Think about who is exposed if construction fails early.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c6-03-construction-period" value="a"><span>It lowers IDC</span></label><label class="predict__choice"><input type="radio" name="predict-c6-03-construction-period" value="b"><span>The sponsor&#x27;s money is at risk first</span></label><label class="predict__choice"><input type="radio" name="predict-c6-03-construction-period" value="c"><span>It raises the equity IRR</span></label><label class="predict__choice"><input type="radio" name="predict-c6-03-construction-period" value="d"><span>It removes the bridge loan</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">The sponsor&#x27;s money is at risk first. If construction fails early, lenders have not yet lent.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c6-guide.html">Course 6: Project Finance Modeling</a> &nbsp;·&nbsp; Chapter 52 of 59</div>
+    <div class="ch-header__num">Course 6 · Module 03</div>
+    <h1 class="ch-header__title">The Construction Period</h1>
+    <p class="ch-header__dek">12 months of construction, 2027-01-01 to 2028-01-01</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Build a monthly construction budget with an S-curve.</li><li>List every use of funds in a construction budget.</li><li>Fund each month with equity first or pro rata, and explain the trade-off.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c6-03-construction-period">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 6 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers in the course workbook: list every use of funds in a construction budget.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">3.1 What you will learn</a></li><li><a href="#the-construction-budget">3.2 The construction budget</a></li><li><a href="#the-s-curve">3.3 The S-curve</a></li><li><a href="#uses-of-funds-month-by-month">3.4 Uses of funds, month by month</a></li><li><a href="#sources-of-funds">3.5 Sources of funds</a></li><li><a href="#equity-first-vs-pro-rata">3.6 Equity first vs pro rata</a></li><li><a href="#storyboard-the-base-case-funding-months">3.7 Storyboard: the base-case funding months</a></li><li><a href="#sources-and-uses-table">3.8 Sources and uses table</a></li></ul></aside>
+    <article class="prose">
+<p id="p-34020d84"><strong>Case:</strong> 12 months of construction, 2027-01-01 to 2028-01-01 <strong>Workbook sheet:</strong> <code>Construction</code> (monthly, columns E–V)</p>
+<hr />
+<h2 id="what-you-will-learn">3.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Build a monthly construction budget with an S-curve.</li>
+<li>List every use of funds in a construction budget.</li>
+<li>Fund each month with equity first or pro rata, and explain the trade-off.</li>
+<li>Split debt draws between a term-convertible tranche and a tax credit bridge.</li>
+<li>Build and check a sources and uses table.</li>
+</ol>
+<h2 id="the-construction-budget">3.2 The construction budget</h2>
+<p id="p-bdaa6b80">A construction budget lists every dollar the project spends before COD. It has two groups:</p>
+<p id="p-024dfd9d"><strong>Hard and soft costs (the “overnight” cost):</strong></p>
+<ul>
+<li>EPC contract payments ($266.8mm in the case).</li>
+<li>Development, owner and interconnection costs ($23.2mm in the case).</li>
+</ul>
+<p id="p-c86299e9"><strong>Financing costs and reserves (they exist only because of the financing):</strong></p>
+<ul>
+<li>Upfront fees on the loan commitments.</li>
+<li>Commitment fees on the undrawn part of the loans.</li>
+<li>Interest during construction (IDC).</li>
+<li>Initial funding of the debt service reserve account (DSRA).</li>
+</ul>
+<p id="p-8d76fd8f">Total uses = overnight cost + financing costs + reserves. The case total is <strong>$308.2mm</strong>.</p>
+<h2 id="the-s-curve">3.3 The S-curve</h2>
+<p id="p-2ea4d711">EPC payments do not arrive in equal monthly amounts. Spending starts slowly (mobilisation), peaks mid-build (module installation), and tails off (commissioning). An <strong>S-curve</strong> captures this.</p>
+<p id="p-c88a58ee">The model uses a smooth S-curve on the share of time elapsed, x = month / N:</p>
+<blockquote>
+<p id="p-4efc8bc1">Cumulative share F(x) = 3x² – 2x³</p>
+</blockquote>
+<p id="p-47c22967">Monthly share = F(m / N) – F((m – 1) / N).</p>
+<p id="p-b4c79d0f"><strong>Steps (sheet <code>Construction</code>, rows 4–10):</strong></p>
+<ol type="1">
+<li>Row 4 counts months 1 to 18.</li>
+<li>Row 6 flags construction months: 1 if month ≤ N (N = 12 + delay).</li>
+<li>Row 7 computes the cumulative S-curve. It equals 1 from month N onward.</li>
+<li>Row 8 takes the monthly difference. The row sums to 100%.</li>
+<li>Row 10 multiplies the monthly share by the EPC cost.</li>
+</ol>
+<p id="p-f855de33"><strong>Case output:</strong> EPC spend is $5.2mm in month 1, peaks at $33.0mm in months 6 and 7, and falls to $5.2mm in month 12.</p>
+<blockquote>
+<p id="p-ee8bda3a"><strong>In a real deal</strong> the EPC contract fixes a milestone payment schedule. Replace the S-curve with that schedule. Also model retention (a share of each payment held back until completion).</p>
+</blockquote>
+<p id="p-1c902f63">When construction is delayed (Scenarios 9 and 10), N grows. The same cost spreads over more months. This is a simplification: real delays often add cost too.</p>
+<h2 id="uses-of-funds-month-by-month">3.4 Uses of funds, month by month</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Row</th>
+<th>Use</th>
+<th>Formula logic</th>
+<th>Case total ($mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10</td>
+<td>EPC cost</td>
+<td>EPC × monthly S-curve share</td>
+<td>266.8</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>Development, owner, interconnection</td>
+<td>All in month 1</td>
+<td>23.2</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>Upfront fee</td>
+<td>1.75% × (term debt + bridge commitments), month 1</td>
+<td>4.1</td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td>Commitment fee</td>
+<td>0.50% / 12 × undrawn commitments</td>
+<td>0.7</td>
+</tr>
+<tr class="odd">
+<td>14</td>
+<td>IDC, tranche A</td>
+<td>Opening balance × construction rate / 12</td>
+<td>3.5</td>
+</tr>
+<tr class="even">
+<td>15</td>
+<td>IDC, tranche B</td>
+<td>Opening balance × bridge rate / 12</td>
+<td>1.4</td>
+</tr>
+<tr class="odd">
+<td>16</td>
+<td>DSRA initial funding</td>
+<td>First semiannual debt service, in month N</td>
+<td>8.4</td>
+</tr>
+<tr class="even">
+<td>17</td>
+<td><strong>Total uses</strong></td>
+<td>Sum</td>
+<td><strong>308.2</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-7b2da886">Fees and IDC depend on the loan amounts. The loan amounts depend on total uses. Module 04 explains this loop.</p>
+<h2 id="sources-of-funds">3.5 Sources of funds</h2>
+<p id="p-bb30c9a2">The case has three sources:</p>
+<ol type="1">
+<li><strong>Sponsor equity.</strong> $74.0mm.</li>
+<li><strong>Tranche A, the construction loan that converts to the term loan.</strong> Its commitment equals the term debt sized in Module 07: $167.1mm.</li>
+<li><strong>Tranche B, the ITC bridge loan.</strong> Its commitment equals 98% of the expected cash from selling the 48E credit: 98% × $68.4mm = $67.1mm (Module 06). The credit sale repays it at COD.</li>
+</ol>
+<p id="p-f88f32e9">Equity is the balancing item:</p>
+<blockquote>
+<p id="p-522b9d9f">Equity commitment = Total uses – Tranche A – Tranche B</p>
+</blockquote>
+<h2 id="equity-first-vs-pro-rata">3.6 Equity first vs pro rata</h2>
+<p id="p-898f37c2">Lenders and sponsors must agree on the order of funding.</p>
+<p id="p-1edb2df3"><strong>Equity first.</strong> The sponsor funds every dollar until its full equity commitment is in. Then the loans fund the rest.</p>
+<p id="p-c0f83b45"><strong>Pro rata.</strong> Each month, equity and debt share the cost in fixed proportions (equity share = equity commitment / total uses).</p>
+<p id="p-66b63362"><strong>Formulas (row 19):</strong></p>
+<ul>
+<li>Equity first: Equity draw = MIN(Uses this month, MAX(Equity commitment – Equity drawn so far, 0))</li>
+<li>Pro rata: Equity draw = Uses this month × Equity commitment / Total uses</li>
+</ul>
+<p id="p-78245fa4">Debt draw = Uses – Equity draw. Tranche A and tranche B split each debt draw in proportion to their commitments.</p>
+<h3 id="which-is-better">3.6.1 Which is better?</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Equity first</th>
+<th>Pro rata</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lender risk</td>
+<td>Lower: sponsor money is spent first</td>
+<td>Higher: debt is at risk from month 1</td>
+</tr>
+<tr class="even">
+<td>IDC and commitment fees</td>
+<td>Lower: debt is drawn later</td>
+<td>Higher</td>
+</tr>
+<tr class="odd">
+<td>Sponsor IRR</td>
+<td>Lower: equity goes in earlier</td>
+<td>Higher</td>
+</tr>
+<tr class="even">
+<td>Sponsor support needed</td>
+<td>Less</td>
+<td>Lenders often require an equity LC to secure later contributions</td>
+</tr>
+</tbody>
+</table>
+<p id="p-079796de">Run both in the case. Set <strong>Construction funding mode</strong> on <code>Inputs</code> to 2 and recalculate.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Base case</th>
+<th>Equity first</th>
+<th>Pro rata</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Financing costs (fees + IDC)</td>
+<td>$9.7mm</td>
+<td>$11.0mm</td>
+</tr>
+<tr class="even">
+<td>Total uses</td>
+<td>$308.2mm</td>
+<td>$309.5mm</td>
+</tr>
+<tr class="odd">
+<td>Sponsor equity</td>
+<td>$74.0mm</td>
+<td>$75.3mm</td>
+</tr>
+<tr class="even">
+<td>After-tax equity IRR</td>
+<td>8.50%</td>
+<td>8.67%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-475eafc8">Pro rata costs $1.3mm more in fees and interest, so the sponsor puts in more equity. But the sponsor’s money goes in later, so its IRR rises by about 17 basis points. Lenders usually prefer equity first. A sponsor that wants pro rata usually posts a letter of credit for its unfunded equity.</p>
+<h2 id="storyboard-the-base-case-funding-months">3.7 Storyboard: the base-case funding months</h2>
+<p><img src="../img/c6/ch_draws.png" /></p>
+<ol type="1">
+<li><strong>Months 1–3 (Jan–Mar 2027).</strong> Equity pays everything: $32.6mm in month 1 (development costs plus the upfront fee and first EPC payment), then $14.6mm and $22.0mm.</li>
+<li><strong>Month 4 (Apr 2027).</strong> Equity reaches its $74.0mm commitment after $4.7mm. Debt funds the other $22.9mm of that month.</li>
+<li><strong>Months 5–12.</strong> Debt funds every dollar. Tranche A takes 71.4% of each draw and tranche B 28.6% (167.1 / 234.2 and 67.1 / 234.2).</li>
+<li><strong>Month 12 (Dec 2027).</strong> The last draw also funds the DSRA ($8.4mm).</li>
+<li><strong>COD (2028-01-01).</strong> Tranche A balance = $167.1mm. It converts to the term loan. Tranche B balance = $67.1mm. The 48E credit sale brings $68.4mm. The bridge is repaid. The $1.4mm left goes to the sponsor.</li>
+</ol>
+<h2 id="sources-and-uses-table">3.8 Sources and uses table</h2>
+<p><img src="../img/c6/ch_su.png" /></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Uses</th>
+<th>$mm</th>
+<th>Sources</th>
+<th>$mm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EPC</td>
+<td>266.8</td>
+<td>Sponsor equity</td>
+<td>74.0</td>
+</tr>
+<tr class="even">
+<td>Development, owner, interconnection</td>
+<td>23.2</td>
+<td>Tranche A (→ term loan)</td>
+<td>167.1</td>
+</tr>
+<tr class="odd">
+<td>Upfront and commitment fees</td>
+<td>4.8</td>
+<td>Tranche B (ITC bridge)</td>
+<td>67.1</td>
+</tr>
+<tr class="even">
+<td>IDC</td>
+<td>4.9</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>DSRA initial funding</td>
+<td>8.4</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td><strong>308.2</strong></td>
+<td><strong>Total</strong></td>
+<td><strong>308.2</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-586f2692"><strong>Checks (sheet <code>Checks</code>):</strong></p>
+<ol type="1">
+<li>Sources = uses in total (check 1).</li>
+<li>Sources = uses in every month (check 2).</li>
+<li>No negative equity or debt draw (check 3).</li>
+<li>Equity drawn = equity commitment (check 4).</li>
+<li>Tranche A at COD = sized term debt (check 5).</li>
+<li>Tranche B at COD = bridge commitment (check 6).</li>
+</ol>
+<p id="p-9c7fd5a8"><strong>Gearing.</strong> Term debt / total uses = 167.1 / 308.2 = <strong>54.2%</strong>. This looks low for project finance. It is normal for a US solar deal with a large tax credit. The credit is a third source of capital, worth 22% of uses at COD. Debt plus credit funds 76% of the cost.</p>
+
+<section id="visuals" class="visuals" data-chapter="c6-03-construction-period"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">F(x) = 3x² − 2x³ gives a simple S-curve when no milestone schedule exists.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>A real EPC schedule replaces the S-curve.</li><li>Retention is not modelled.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">Construction money goes in month by month, and the order of equity and debt draws decides cost and risk.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c6-03-construction-period">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">List the four financing-related uses in the construction budget.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Upfront fees, commitment fees, IDC, and DSRA initial funding.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Write the S-curve formula used in the model and explain what x is.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">F(x) = 3x² – 2x³, where x = month / N, the share of the construction period elapsed. The monthly share is the change in F.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">In which months does the base case spend most on EPC, and how much?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Months 6 and 7, about $33.0mm each.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">How is the equity commitment calculated?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Equity commitment = total uses – tranche A commitment – tranche B commitment.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Give the equity-first formula for a monthly equity draw.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Equity draw = MIN(uses this month, MAX(equity commitment – equity drawn so far, 0)).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why do lenders usually prefer equity first?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The sponsor&#x27;s money is at risk first. If construction fails early, lenders have not yet lent.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">In the case, how much higher are financing costs under pro rata funding, and what happens to the equity IRR?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">About $1.3mm higher ($11.0mm vs $9.7mm). The after-tax equity IRR rises from 8.50% to 8.67%, because equity goes in later.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">In which month does debt start to fund the case under equity first?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Month 4 (April 2027), when equity reaches its $74.0mm commitment.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">What happens to tranche B at COD?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">It is repaid in full from the $68.4mm cash received for the 48E credit. The $1.4mm excess goes to the sponsor.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why is a 54% gearing ratio not a sign of weak debt capacity in this case?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The 48E credit funds a further 22% of uses through the bridge. Term debt plus credit proceeds fund about 76% of the cost.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c6-03-construction-period-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c6-03-construction-period" data-key="06-project-finance/03-construction-period" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Project_Finance_Modeling_Course_Solar_ERCOT.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/PF_Solar_ERCOT.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c6-02-case-inputs-and-timeline.html"><span class="ch-nav-link__label">← Course 6 · Module 02</span><span class="ch-nav-link__title">Case Inputs and the Model Timeline</span></a><a class="ch-nav-link" data-dir="next" href="c6-04-fees-idc-circularity.html"><span class="ch-nav-link__label">Course 6 · Module 04 →</span><span class="ch-nav-link__title">Fees, Interest During Construction and Circularity</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

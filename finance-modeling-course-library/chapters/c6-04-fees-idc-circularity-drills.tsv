@@ -1,0 +1,10 @@
+What are the three financing costs in the case, and how much is each?	Upfront fee $4.1mm; commitment fees $0.7mm; IDC $4.9mm (A $3.5mm and B $1.4mm). Total $9.7mm.
+Why is interest during construction capitalised rather than paid?	The project has no revenue before COD. The lenders lend the interest and add it to the loan.
+Write the case formula for tranche A IDC in a month.	IDC = Circularity switch × Construction flag × Opening balance of A × (SOFR + 1.75%) / 12.
+Draw or list the chain of dependencies that creates the circular reference.	Total uses → equity commitment → equity draws → debt draws → loan balances → IDC and fees → total uses.
+Why does the term debt size not join the loop in this case?	It depends only on sizing-case CFADS and the term rate. Neither depends on total uses. A gearing cap would bring it into the loop.
+What does the circularity switch do, and when do you use it?	It multiplies IDC and commitment fees. Set it to 0 to break the loop and clear errors, fix the cause, then set it back to 1.
+Why can one #DIV/0! error break an iterative model permanently?	The error feeds back through the loop on every pass, so it never clears.
+Describe the copy-paste method of handling circularity.	Calculate IDC live in one row; drive the model from a pasted-value copy of it; a macro copies live to pasted until the difference is near zero; a check cell flags any gap.
+Name three checks that show the loop has converged.	Any three of: sources = uses in every month; tranche A at COD = term debt; tranche B at COD = bridge commitment; equity drawn = equity commitment.
+Why is IDC a larger share of cost for a three-year build than for this case?	Interest compounds on a growing balance for longer, and more months pass with debt outstanding before revenue starts.

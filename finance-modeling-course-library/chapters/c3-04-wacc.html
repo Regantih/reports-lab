@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 3 · Module 04 · Cost of Capital (WACC) — Finance Modeling Course Library</title>
+<meta name="description" content="Colgate-Palmolive at 2026-12-04">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c3-04-wacc" data-chapter-title="Cost of Capital (WACC)">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c3-04-wacc">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">WACC idea</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">CAPM</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">four betas</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">unlever / relever</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">cost of debt</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">market-value weights</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">value sensitivity</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c3-04-wacc" data-answer-key="c">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">Colgate&#x27;s raw regression beta is 0.267. What is the Blume-adjusted beta?</h2>
+  <p class="learn__hint">Adjusted = 0.67 × raw + 0.33.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c3-04-wacc" value="a"><span>0.27</span></label><label class="predict__choice"><input type="radio" name="predict-c3-04-wacc" value="b"><span>0.42</span></label><label class="predict__choice"><input type="radio" name="predict-c3-04-wacc" value="c"><span>0.51</span></label><label class="predict__choice"><input type="radio" name="predict-c3-04-wacc" value="d"><span>0.80</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">0.67 × 0.267 + 0.33 = 0.509.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c3-guide.html">Course 3: Investment Banking Modeling: Premium Core</a> &nbsp;·&nbsp; Chapter 23 of 59</div>
+    <div class="ch-header__num">Course 3 · Module 04</div>
+    <h1 class="ch-header__title">Cost of Capital (WACC)</h1>
+    <p class="ch-header__dek">Colgate-Palmolive at 2026-12-04</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Explain what WACC measures and why the DCF discounts unlevered cash flow at WACC.</li><li>Build the cost of equity with CAPM from public inputs.</li><li>Estimate beta four ways, and choose one with a stated reason.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c3-04-wacc">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 7 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers (workbook: Inputs (section B), WACC, Comps (peer leverage)): build the cost of equity with CAPM from public inputs.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">4.1 What you will learn</a></li><li><a href="#the-idea-in-one-line">4.2 The idea in one line</a></li><li><a href="#cost-of-equity-capm">4.3 Cost of equity: CAPM</a></li><li><a href="#beta-four-estimates-one-choice">4.4 Beta: four estimates, one choice</a></li><li><a href="#cost-of-debt">4.5 Cost of debt</a></li><li><a href="#weights-at-market-value">4.6 Weights at market value</a></li><li><a href="#how-much-does-beta-matter">4.7 How much does beta matter?</a></li><li><a href="#common-mistakes">4.8 Common mistakes</a></li></ul></aside>
+    <article class="prose">
+<p id="p-332c2446"><strong>Case:</strong> Colgate-Palmolive at 2026-12-04</p>
+<p id="p-5fd36395"><strong>Workbook tabs:</strong> <code>Inputs</code> (section B), <code>WACC</code>, <code>Comps</code> (peer leverage)</p>
+<hr />
+<h2 id="what-you-will-learn">4.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Explain what WACC measures and why the DCF discounts unlevered cash flow at WACC.</li>
+<li>Build the cost of equity with CAPM from public inputs.</li>
+<li>Estimate beta four ways, and choose one with a stated reason.</li>
+<li>Unlever and relever beta for capital structure.</li>
+<li>Build the cost of debt and the market-value weights.</li>
+<li>Show how much the beta choice moves value.</li>
+</ol>
+<h2 id="the-idea-in-one-line">4.2 The idea in one line</h2>
+<p id="p-27c38914">WACC is the return that <strong>all</strong> capital providers, lenders and shareholders together, require from the business. Unlevered free cash flow belongs to all of them. So you discount it at WACC.</p>
+<blockquote>
+<p id="p-82888eac">WACC = (E / (D + E)) × Ke + (D / (D + E)) × Kd × (1 – t)</p>
+</blockquote>
+<h2 id="cost-of-equity-capm">4.3 Cost of equity: CAPM</h2>
+<blockquote>
+<p id="p-fefd44e4">Ke = risk-free rate + β × equity risk premium</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Value</th>
+<th>Source and reasoning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Risk-free rate</td>
+<td><strong>5.08%</strong></td>
+<td>10-year US Treasury par yield on 2026-12-03 [S7]. Match the duration of long-lived cash flows.</td>
+</tr>
+<tr class="even">
+<td>Equity risk premium (ERP)</td>
+<td><strong>4.62%</strong></td>
+<td>Damodaran’s implied ERP for the S&amp;P 500 on 2026-12-01 (trailing 12-month cash yield with adjusted payout) [S8]. An implied ERP is forward-looking. Historical averages are the main alternative.</td>
+</tr>
+<tr class="odd">
+<td>Beta</td>
+<td><strong>0.795</strong></td>
+<td>Industry unlevered beta relevered at CL’s leverage (see §4.4)</td>
+</tr>
+<tr class="even">
+<td><strong>Cost of equity</strong></td>
+<td><strong>8.75%</strong></td>
+<td>5.08% + 0.795 × 4.62%</td>
+</tr>
+</tbody>
+</table>
+<h2 id="beta-four-estimates-one-choice">4.4 Beta: four estimates, one choice</h2>
+<p id="p-821441b4">Beta measures how much a stock moves with the market. You can estimate it several ways. Each has a weakness.</p>
+<h3 id="step-1-regress-colgates-own-returns">Step 1 – Regress Colgate’s own returns</h3>
+<p id="p-6883e541">The author regressed weekly CL returns on S&amp;P 500 returns using public price data [S11]:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Window</th>
+<th>Weekly returns</th>
+<th>Raw beta</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5 years to 2026-12-04</td>
+<td>261</td>
+<td>0.267</td>
+<td>0.06</td>
+</tr>
+<tr class="even">
+<td>2 years to 2026-12-04</td>
+<td>104</td>
+<td>0.153</td>
+<td>0.02</td>
+</tr>
+</tbody>
+</table>
+<p id="p-79370974">An R² of 0.06 means the market explains only 6% of CL’s weekly moves. The beta estimate is noisy. A different window or frequency could give a very different number.</p>
+<h3 id="step-2-blume-adjustment">Step 2 – Blume adjustment</h3>
+<p id="p-83cff87a">Raw betas tend to drift toward 1.0 over time. The Blume adjustment reflects this:</p>
+<blockquote>
+<p id="p-7e0a51b1">Adjusted β = 0.67 × raw β + 0.33 = 0.67 × 0.267 + 0.33 = <strong>0.509</strong></p>
+</blockquote>
+<h3 id="step-3-peer-betas-unlevered-and-relevered">Step 3 – Peer betas, unlevered and relevered</h3>
+<p id="p-1cb2a337">Leverage raises equity risk. To compare companies, remove the debt effect (“unlever”), then add Colgate’s own debt back (“relever”):</p>
+<blockquote>
+<p id="p-b74c1239">βu = βL / (1 + (1 – t) × D/E) βL = βu × (1 + (1 – t) × D/E)</p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>Company</th>
+<th>Raw 5y beta [S11]</th>
+<th>Market D/E</th>
+<th>Unlevered</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Procter &amp; Gamble</td>
+<td>0.371</td>
+<td>9.2%</td>
+<td>0.347</td>
+</tr>
+<tr class="even">
+<td>Church &amp; Dwight</td>
+<td>0.295</td>
+<td>8.1%</td>
+<td>0.278</td>
+</tr>
+<tr class="odd">
+<td>Clorox</td>
+<td>0.539</td>
+<td>37.6%</td>
+<td>0.418</td>
+</tr>
+<tr class="even">
+<td><strong>Median</strong></td>
+<td></td>
+<td></td>
+<td><strong>0.347</strong></td>
+</tr>
+<tr class="odd">
+<td>Relevered at CL D/E (9.8%)</td>
+<td></td>
+<td></td>
+<td><strong>0.372</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-2cacff63">Source: workbook <code>WACC</code> and <code>Comps</code>. Tax rate 23.5% (assumption).</p>
+<p id="p-b71b96b8">The peer betas share the same problem: low R². Averaging three noisy numbers helps a little, not a lot.</p>
+<h3 id="step-4-industry-beta-from-a-large-sample">Step 4 – Industry beta from a large sample</h3>
+<p id="p-4c4167b4">Damodaran publishes an unlevered beta for 110 US household products companies, corrected for cash: <strong>0.74</strong> (January 2026 data) [S9]. Relevered at CL’s 9.8% debt/equity:</p>
+<blockquote>
+<p id="p-8be11079">βL = 0.74 × (1 + (1 – 0.235) × 0.098) = <strong>0.795</strong></p>
+</blockquote>
+<h3 id="the-choice">The choice</h3>
+<p id="p-dcc24434">The workbook uses <strong>option 4</strong> as the base case (selector = 4 on <code>Inputs</code>). Reason: a 110-company average is less noisy than any single regression with R² below 0.1. The choice is a judgment. State it, and show the alternatives.</p>
+<h2 id="cost-of-debt">4.5 Cost of debt</h2>
+<blockquote>
+<p id="p-57ac4bb7">Pre-tax Kd = risk-free rate + credit spread = 5.08% + 0.70% = <strong>5.78%</strong></p>
+</blockquote>
+<p id="p-e69307e3">The 0.70% spread is a <strong>labeled assumption</strong> for a high-grade issuer. It is not taken from a filing. Better practice is to read the yield to maturity on Colgate’s own long bonds from a bond-pricing service.</p>
+<p id="p-935134ab"><strong>Why not the 2.9% coupon?</strong> WACC needs the cost of <strong>new</strong> money today, not the rate on old bonds. Colgate’s notes were issued when rates were lower. The 10-K shows their fair value ($7,518mm) below carrying value ($7,988mm) at 2025-12-31 [S1]. That gap exists because market yields are now above the coupons.</p>
+<blockquote>
+<p id="p-55db6b22">After-tax Kd = 5.78% × (1 – 23.5%) = <strong>4.42%</strong></p>
+</blockquote>
+<h2 id="weights-at-market-value">4.6 Weights at market value</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>$mm</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Equity: $99.08 × 797.7mm diluted shares</td>
+<td>79,038</td>
+<td>91.1%</td>
+</tr>
+<tr class="even">
+<td>Debt (book, 2026-09-30)</td>
+<td>7,716</td>
+<td>8.9%</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td><strong>86,754</strong></td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-8bb7893e">Sources: [S2], [S11]; workbook <code>Comps</code> column F.</p>
+<blockquote>
+<p id="p-fce3562e"><strong>WACC = 91.1% × 8.75% + 8.9% × 4.42% = 8.37%</strong></p>
+</blockquote>
+<p id="p-df47bf08">Use <strong>market</strong> values, not book. Colgate’s book equity is about zero (Module 01). Book weights would say Colgate is almost all debt, which is false.</p>
+<h2 id="how-much-does-beta-matter">4.7 How much does beta matter?</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Beta option</th>
+<th>Beta</th>
+<th>Cost of equity</th>
+<th>WACC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. CL raw 5-year</td>
+<td>0.267</td>
+<td>6.3%</td>
+<td>6.1%</td>
+</tr>
+<tr class="even">
+<td>2. CL Blume-adjusted</td>
+<td>0.509</td>
+<td>7.4%</td>
+<td>7.2%</td>
+</tr>
+<tr class="odd">
+<td>3. Peer median relevered</td>
+<td>0.372</td>
+<td>6.8%</td>
+<td>6.6%</td>
+</tr>
+<tr class="even">
+<td>4. Industry relevered (base)</td>
+<td>0.795</td>
+<td>8.8%</td>
+<td>8.4%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-da02a9e6">Source: workbook <code>WACC</code>, bottom table.</p>
+<p id="p-02f64d13">The range is 6.1% to 8.4%. In the DCF (Module 05), WACC of 7.4% instead of 8.4% raises perpetuity-method value from <strong>$75.79 to $92.88</strong> per share. A two-letter choice moves value by more than 20%.</p>
+<p id="p-25adc1df"><strong>What the market implies.</strong> At 2.5% perpetual growth, the DCF needs a WACC of roughly 7% to match the $99.08 price (read from the sensitivity grid). Investors appear to price Colgate as a low-risk compounder, closer to options 2 and 3.</p>
+<h2 id="common-mistakes">4.8 Common mistakes</h2>
+<ol type="1">
+<li><strong>Mismatched rates.</strong> Using a 3-month T-bill with 30-year cash flows. Use a long bond.</li>
+<li><strong>Book weights.</strong> See §4.6.</li>
+<li><strong>Mixing nominal and real.</strong> The cash flows here include inflation, so every rate must be nominal.</li>
+<li><strong>Adding a size or country premium by habit.</strong> Colgate is a $79bn company. No size premium applies. Its emerging-market exposure is real, but the course keeps one US-dollar WACC for clarity.</li>
+<li><strong>Hiding the beta choice.</strong> Always show the alternatives.</li>
+</ol>
+
+<section id="visuals" class="visuals" data-chapter="c3-04-wacc"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">Use today&#x27;s marginal cost of debt and market-value weights, never historical coupons or book equity.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>Beta estimates for Colgate are statistically weak (R² about 6%).</li><li>The equity risk premium is one source&#x27;s estimate.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">WACC is the blended return lenders and shareholders require, and the beta choice can move value per share a lot.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c3-04-wacc">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Write the WACC formula.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">WACC = E/(D+E) × Ke + D/(D+E) × Kd × (1 – t).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does an unlevered DCF use WACC and not the cost of equity?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Unlevered FCF is available to both lenders and shareholders, so it must be discounted at the blended required return of both.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Compute Colgate&#x27;s cost of equity with β = 0.795, rf = 5.08% and ERP = 4.62%.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">5.08% + 0.795 × 4.62% = <strong>8.75%</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">CL&#x27;s 5-year regression beta is 0.267 with R² = 0.06. What does the R² tell you?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The market explains only 6% of CL&#x27;s weekly return variation, so the beta estimate is statistically weak.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Apply the Blume adjustment to a raw beta of 0.267.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">0.67 × 0.267 + 0.33 = <strong>0.509</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Unlever Clorox&#x27;s 0.539 beta at a 37.6% debt/equity and a 23.5% tax rate.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">0.539 / (1 + 0.765 × 0.376) = 0.539 / 1.288 ≈ <strong>0.418</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why is Colgate&#x27;s pre-tax cost of debt 5.78% and not 2.9%?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">WACC needs today&#x27;s marginal cost: Treasury 5.08% + 0.70% assumed spread. The 2.9% is the historical weighted coupon on old notes [S1].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why must the weights use market values for Colgate in particular?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Book equity is near zero ($54mm at 2025-12-31 [S1]) because of buybacks; book weights would misstate the capital mix.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What range of WACC do the four beta options give, and what does it do to value?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">6.1% to 8.4%. Moving from 8.4% to 7.4% raises the perpetuity value per share from $75.79 to $92.88.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Roughly what WACC does the market price imply at 2.5% growth?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">About 7%.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c3-04-wacc-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c3-04-wacc" data-key="03-premium-core/04-wacc" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Premium_Core_IB_Modeling_Colgate.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/CL_Premium_Core.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c3-03-debt-revolver-circularity.html"><span class="ch-nav-link__label">← Course 3 · Module 03</span><span class="ch-nav-link__title">Debt Schedule, Revolver and Circularity</span></a><a class="ch-nav-link" data-dir="next" href="c3-05-dcf.html"><span class="ch-nav-link__label">Course 3 · Module 05 →</span><span class="ch-nav-link__title">Discounted Cash Flow (DCF)</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

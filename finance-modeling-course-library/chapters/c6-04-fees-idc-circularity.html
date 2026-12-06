@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 6 · Module 04 · Fees, Interest During Construction and Circularity — Finance Modeling Course Library</title>
+<meta name="description" content="$9.7mm of fees and IDC on $234.2mm of construction-period debt">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c6-04-fees-idc-circularity" data-chapter-title="Fees, Interest During Construction and Circularity">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c6-04-fees-idc-circularity">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">upfront fee</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">commitment fee</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">IDC</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">the loop</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">iteration or algebra</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">circularity switch</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">convergence</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c6-04-fees-idc-circularity" data-answer-key="b">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">In the base case, total financing costs during construction (fees + IDC) are about:</h2>
+  <p class="learn__hint">Upfront $4.1mm, commitment $0.7mm, IDC $4.9mm.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c6-04-fees-idc-circularity" value="a"><span>$4.9mm</span></label><label class="predict__choice"><input type="radio" name="predict-c6-04-fees-idc-circularity" value="b"><span>$9.7mm</span></label><label class="predict__choice"><input type="radio" name="predict-c6-04-fees-idc-circularity" value="c"><span>$20mm</span></label><label class="predict__choice"><input type="radio" name="predict-c6-04-fees-idc-circularity" value="d"><span>$50mm</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">$4.1mm + $0.7mm + $4.9mm = $9.7mm.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c6-guide.html">Course 6: Project Finance Modeling</a> &nbsp;·&nbsp; Chapter 53 of 59</div>
+    <div class="ch-header__num">Course 6 · Module 04</div>
+    <h1 class="ch-header__title">Fees, Interest During Construction and Circularity</h1>
+    <p class="ch-header__dek">$9.7mm of fees and IDC on $234.2mm of construction-period debt</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Calculate upfront fees, commitment fees and IDC month by month.</li><li>Explain why IDC creates a circular reference.</li><li>Handle the loop with iteration, a copy-paste routine or algebra.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c6-04-fees-idc-circularity">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 7 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers in the course workbook: explain why IDC creates a circular reference.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">4.1 What you will learn</a></li><li><a href="#the-three-financing-costs">4.2 The three financing costs</a></li><li><a href="#why-the-loop-exists">4.3 Why the loop exists</a></li><li><a href="#four-ways-to-handle-the-loop">4.4 Four ways to handle the loop</a></li><li><a href="#did-it-converge">4.5 Did it converge?</a></li><li><a href="#storyboard-one-month-of-idc">4.6 Storyboard: one month of IDC</a></li><li><a href="#how-big-is-idc-relative-to-the-project">4.7 How big is IDC relative to the project?</a></li></ul></aside>
+    <article class="prose">
+<p id="p-eefd58a9"><strong>Case:</strong> $9.7mm of fees and IDC on $234.2mm of construction-period debt <strong>Workbook sheets:</strong> <code>Construction</code> rows 12–15 and 24–28, <code>Inputs</code> (Circularity switch)</p>
+<hr />
+<h2 id="what-you-will-learn">4.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Calculate upfront fees, commitment fees and IDC month by month.</li>
+<li>Explain why IDC creates a circular reference.</li>
+<li>Handle the loop with iteration, a copy-paste routine or algebra.</li>
+<li>Use a circularity switch to recover from a broken loop.</li>
+<li>Check that the loop has converged.</li>
+</ol>
+<h2 id="the-three-financing-costs">4.2 The three financing costs</h2>
+<h3 id="upfront-fee">4.2.1 Upfront fee</h3>
+<p id="p-a4bdfdb6">Lenders charge a one-time fee on the total commitment at financial close. The case uses <strong>1.75%</strong> (assumption).</p>
+<blockquote>
+<p id="p-f80540ec">Upfront fee = 1.75% × (tranche A + tranche B) = 1.75% × ($167.1mm + $67.1mm) = <strong>$4.1mm</strong></p>
+</blockquote>
+<p id="p-9aaa5f07">It is paid in month 1 and funded like any other cost.</p>
+<h3 id="commitment-fee">4.2.2 Commitment fee</h3>
+<p id="p-4acea365">Lenders reserve money for the project before it is drawn. They charge a fee on the undrawn amount. The case uses <strong>0.50% per year</strong>, charged monthly.</p>
+<blockquote>
+<p id="p-740e7cc4">Commitment fee in month m = 0.50% / 12 × [(A commitment – A opening balance) + (B commitment – B opening balance)]</p>
+</blockquote>
+<p id="p-9cbe0f36">In months 1 to 4 nothing is drawn, so the fee is on the full $234.2mm: $97.6k per month. It falls to $6.1k in month 12. The total is <strong>$0.7mm</strong>.</p>
+<h3 id="interest-during-construction-idc">4.2.3 Interest during construction (IDC)</h3>
+<p id="p-4b8924ae">The project has no revenue during construction. It cannot pay interest from cash flow. So the lenders lend the interest too. Each month, the interest due is added to the cost and funded by a new draw. This is called <strong>capitalised interest</strong> or IDC.</p>
+<blockquote>
+<p id="p-1d64b2bd">IDC in month m = Opening balance × annual rate / 12</p>
+</blockquote>
+<p id="p-a514beb7">The model applies interest to the <strong>opening</strong> balance of each month. Draws made during the month earn interest from the next month.</p>
+<p id="p-8319d617">Case rates (sheet <code>Inputs</code>, derived block):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Loan</th>
+<th>Formula</th>
+<th>Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tranche A (construction)</td>
+<td>SOFR 3.93% [S4] + 1.75% margin</td>
+<td>5.68%</td>
+</tr>
+<tr class="even">
+<td>Tranche B (ITC bridge)</td>
+<td>SOFR 3.93% + 1.50% margin [S3]</td>
+<td>5.43%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-1843b7e9">IDC on tranche A totals <strong>$3.5mm</strong>. IDC on tranche B totals <strong>$1.4mm</strong>. IDC is zero in months 1 to 4 because equity funds those months (equity first).</p>
+<blockquote>
+<p id="p-9d8c5d8b"><strong>Note on the base rate.</strong> The model holds SOFR flat at its 2026-12-03 value of 3.93% [S4]. A real model uses the forward SOFR curve or hedges construction interest with a swap.</p>
+</blockquote>
+<h2 id="why-the-loop-exists">4.3 Why the loop exists</h2>
+<p id="p-7a8b1dea">Follow the chain of dependencies:</p>
+<ol type="1">
+<li><strong>Total uses</strong> include IDC and commitment fees.</li>
+<li><strong>IDC</strong> depends on loan balances.</li>
+<li><strong>Loan balances</strong> depend on debt draws.</li>
+<li><strong>Debt draws</strong> = uses – equity draws.</li>
+<li><strong>Equity draws</strong> depend on the equity commitment.</li>
+<li><strong>Equity commitment</strong> = total uses – tranche A – tranche B.</li>
+<li>Back to step 1.</li>
+</ol>
+<p><img src="../img/c6/bbe86da38a.png" /></p>
+<p id="p-5f7a1ecb">Every financing model with capitalised interest has this loop. It is not an error. It is a real feature of the deal: borrowing to pay interest raises the amount borrowed.</p>
+<blockquote>
+<p id="p-a3dd4e94"><strong>What does not loop in this case.</strong> The term debt size depends only on the sizing-case CFADS and the term rate (Module 07). The bridge size depends only on the credit amount. Neither depends on total uses. If you add a gearing cap (“debt ≤ 80% of total uses”), the debt size joins the loop.</p>
+</blockquote>
+<h2 id="four-ways-to-handle-the-loop">4.4 Four ways to handle the loop</h2>
+<h3 id="method-1-iterative-calculation-used-in-the-case">4.4.1 Method 1: iterative calculation (used in the case)</h3>
+<p id="p-ef723e7f">Turn on iterative calculation. The spreadsheet recalculates the loop many times until the change between passes is tiny.</p>
+<p id="p-268cea22"><strong>Settings in the case file:</strong> iteration on, 1,000 maximum iterations, maximum change 0.0001. The scenario runner uses a tighter tolerance (0.0000001) and recalculates 12 times.</p>
+<p id="p-623154b7"><strong>Strengths:</strong> simple; always live. <strong>Weaknesses:</strong> one error inside the loop (for example a #DIV/0! on the first pass) feeds back and never clears. The whole model shows errors.</p>
+<h3 id="method-2-the-circularity-switch">4.4.2 Method 2: the circularity switch</h3>
+<p id="p-5f5a3461">Every model with iteration needs a <strong>circuit breaker</strong>. In the case, the <strong>Circularity switch</strong> on <code>Inputs</code> multiplies every IDC and commitment fee formula:</p>
+<blockquote>
+<p id="p-3f6b38ff">IDC = Circularity switch × Construction flag × Opening balance × rate / 12</p>
+</blockquote>
+<p id="p-704e7a86"><strong>Recovery steps when errors appear:</strong></p>
+<ol type="1">
+<li>Set the switch to 0. IDC and commitment fees become zero. The loop breaks. Errors clear.</li>
+<li>Fix the cause (for example a division by a zero total).</li>
+<li>Set the switch back to 1. The loop restarts from clean values.</li>
+</ol>
+<p id="p-275cfdac">With the switch at 0, the case shows financing costs of only $4.1mm (the upfront fee) and equity of $68.3mm. Check 22 on the <code>Checks</code> sheet turns FALSE as a reminder.</p>
+<blockquote>
+<p id="p-04fa8c9c"><strong>Defensive formula.</strong> The pro rata equity formula is written IF(Total uses ≤ 0, 0, Uses × Equity / Total uses). On the first pass, total uses can be 0. Without the guard, a #DIV/0! enters the loop and sticks. An early version of the case model failed for exactly this reason.</p>
+</blockquote>
+<h3 id="method-3-copy-paste-macro-routine">4.4.3 Method 3: copy-paste (macro) routine</h3>
+<p id="p-a535feca">Many banks forbid iteration in models. They break the loop with a “paste” row:</p>
+<ol type="1">
+<li>Calculate IDC live in row X (this row is not used elsewhere).</li>
+<li>Feed total uses from a pasted-value row Y.</li>
+<li>A macro copies row X to row Y as values and repeats until X – Y is close to zero.</li>
+<li>A check cell flags any difference.</li>
+</ol>
+<p id="p-007c8578">This method is transparent and stable. But the model is only correct after someone runs the macro.</p>
+<h3 id="method-4-algebra-for-simple-cases">4.4.4 Method 4: algebra (for simple cases)</h3>
+<p id="p-f2397fc7">If the loan is drawn in one amount and interest is a fixed share of it, solve directly. Suppose debt funds a fixed fraction g of total uses, and fees and IDC equal a fraction f of debt:</p>
+<blockquote>
+<p id="p-3258a880">Uses = C + f × Debt, Debt = g × Uses → Uses = C / (1 – f × g)</p>
+</blockquote>
+<p id="p-30e31a5e">This works for a quick estimate. It fails when draws vary month by month, as they do here.</p>
+<h2 id="did-it-converge">4.5 Did it converge?</h2>
+<p id="p-7f7e847a">A converged loop passes three tests:</p>
+<ol type="1">
+<li><strong>Sources = uses</strong> in every month to within $10 (check 2).</li>
+<li><strong>Tranche A at COD = term debt</strong> to within $10 (check 5). If the loop had not settled, the last draw would leave A short or over.</li>
+<li><strong>Equity drawn = equity commitment</strong> (check 4).</li>
+</ol>
+<p id="p-08f2b964">When the case first ran with a loose tolerance (0.0001) and only four recalculation passes, checks 4 to 6 failed by about $80. With twelve passes and a 0.0000001 tolerance, all checks passed. This is a common real-world issue: a model can look right while its loop is still moving.</p>
+<h2 id="storyboard-one-month-of-idc">4.6 Storyboard: one month of IDC</h2>
+<p id="p-e9d3399e">Take month 8 (August 2027) in the base case.</p>
+<ol type="1">
+<li>Tranche A opening balance = July closing balance = <strong>$86.5mm</strong> (sheet <code>Construction</code>, cell L24).</li>
+<li>August IDC on A = $86.5mm × 5.68% / 12 = <strong>$0.41mm</strong>.</li>
+<li>August opening balance of B = $34.7mm. IDC on B = $34.7mm × 5.43% / 12 = <strong>$0.16mm</strong>.</li>
+<li>Undrawn commitments = ($167.1 – 86.5) + ($67.1 – 34.7) = $113.0mm. Commitment fee = $113.0mm × 0.50% / 12 = <strong>$0.05mm</strong>.</li>
+<li>August uses = EPC $31.2mm + IDC $0.57mm + fee $0.05mm = <strong>$31.8mm</strong>.</li>
+<li>Equity is exhausted, so debt funds all $31.8mm: $22.7mm from A and $9.1mm from B.</li>
+<li>These draws raise September’s opening balances, so September’s IDC rises. The loop continues until month 12.</li>
+</ol>
+<h2 id="how-big-is-idc-relative-to-the-project">4.7 How big is IDC relative to the project?</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>$mm</th>
+<th>% of overnight cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Upfront fee</td>
+<td>4.10</td>
+<td>1.4%</td>
+</tr>
+<tr class="even">
+<td>Commitment fees</td>
+<td>0.74</td>
+<td>0.3%</td>
+</tr>
+<tr class="odd">
+<td>IDC (A + B)</td>
+<td>4.88</td>
+<td>1.7%</td>
+</tr>
+<tr class="even">
+<td><strong>Total financing costs</strong></td>
+<td><strong>9.71</strong></td>
+<td><strong>3.3%</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-7f2b5fcb">IDC is small here because construction is short (12 months) and equity goes first. For a three-year offshore wind or gas plant build, IDC can reach 8–15% of cost. Then the loop matters much more.</p>
+
+<section id="visuals" class="visuals" data-chapter="c6-04-fees-idc-circularity"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">Put a circularity switch on IDC and fees; set it to 0 to clear errors, then back to 1.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>Total financing costs are small relative to capex here.</li><li>A gearing cap would add a second loop not modelled.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">Lenders lend the interest during construction, so IDC feeds back into total uses and creates a loop you must control.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c6-04-fees-idc-circularity">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What are the three financing costs in the case, and how much is each?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Upfront fee $4.1mm; commitment fees $0.7mm; IDC $4.9mm (A $3.5mm and B $1.4mm). Total $9.7mm.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why is interest during construction capitalised rather than paid?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The project has no revenue before COD. The lenders lend the interest and add it to the loan.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Write the case formula for tranche A IDC in a month.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">IDC = Circularity switch × Construction flag × Opening balance of A × (SOFR + 1.75%) / 12.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Draw or list the chain of dependencies that creates the circular reference.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Total uses → equity commitment → equity draws → debt draws → loan balances → IDC and fees → total uses.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does the term debt size not join the loop in this case?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">It depends only on sizing-case CFADS and the term rate. Neither depends on total uses. A gearing cap would bring it into the loop.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What does the circularity switch do, and when do you use it?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">It multiplies IDC and commitment fees. Set it to 0 to break the loop and clear errors, fix the cause, then set it back to 1.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why can one #DIV/0! error break an iterative model permanently?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The error feeds back through the loop on every pass, so it never clears.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Describe the copy-paste method of handling circularity.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Calculate IDC live in one row; drive the model from a pasted-value copy of it; a macro copies live to pasted until the difference is near zero; a check cell flags any gap.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Name three checks that show the loop has converged.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Any three of: sources = uses in every month; tranche A at COD = term debt; tranche B at COD = bridge commitment; equity drawn = equity commitment.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why is IDC a larger share of cost for a three-year build than for this case?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Interest compounds on a growing balance for longer, and more months pass with debt outstanding before revenue starts.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c6-04-fees-idc-circularity-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c6-04-fees-idc-circularity" data-key="06-project-finance/04-fees-idc-circularity" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Project_Finance_Modeling_Course_Solar_ERCOT.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/PF_Solar_ERCOT.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c6-03-construction-period.html"><span class="ch-nav-link__label">← Course 6 · Module 03</span><span class="ch-nav-link__title">The Construction Period</span></a><a class="ch-nav-link" data-dir="next" href="c6-05-operations-cfads.html"><span class="ch-nav-link__label">Course 6 · Module 05 →</span><span class="ch-nav-link__title">Operations and CFADS</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

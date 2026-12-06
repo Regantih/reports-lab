@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 3 · Module 05 · Discounted Cash Flow (DCF) — Finance Modeling Course Library</title>
+<meta name="description" content="Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c3-05-dcf" data-chapter-title="Discounted Cash Flow (DCF)">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c3-05-dcf">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">UFCF</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">mid-year discounting</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">perpetuity TV</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">exit-multiple TV</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">EV to equity</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">TSM shares</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">sensitivity grids</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c3-05-dcf" data-answer-key="c">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">About what share of Colgate&#x27;s DCF enterprise value comes from the terminal value?</h2>
+  <p class="learn__hint">Five forecast years, then forever.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c3-05-dcf" value="a"><span>About 25%</span></label><label class="predict__choice"><input type="radio" name="predict-c3-05-dcf" value="b"><span>About 50%</span></label><label class="predict__choice"><input type="radio" name="predict-c3-05-dcf" value="c"><span>About 75-79%</span></label><label class="predict__choice"><input type="radio" name="predict-c3-05-dcf" value="d"><span>About 95%</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">About 75% (perpetuity method) to 79% (exit method). Small changes in terminal assumptions dominate value.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c3-guide.html">Course 3: Investment Banking Modeling: Premium Core</a> &nbsp;·&nbsp; Chapter 24 of 59</div>
+    <div class="ch-header__num">Course 3 · Module 05</div>
+    <h1 class="ch-header__title">Discounted Cash Flow (DCF)</h1>
+    <p class="ch-header__dek">Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Build unlevered free cash flow (UFCF) from a three-statement model.</li><li>Discount it with the mid-year convention.</li><li>Compute terminal value two ways and cross-check them.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c3-05-dcf">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 7 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers (workbook: DCF, WACC, Model, Inputs (section C)): discount it with the mid-year convention.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">5.1 What you will learn</a></li><li><a href="#unlevered-free-cash-flow">5.2 Unlevered free cash flow</a></li><li><a href="#discounting">5.3 Discounting</a></li><li><a href="#terminal-value-two-methods">5.4 Terminal value: two methods</a></li><li><a href="#enterprise-value-to-value-per-share">5.5 Enterprise value to value per share</a></li><li><a href="#diluted-shares-treasury-stock-method">5.6 Diluted shares: treasury stock method</a></li><li><a href="#sensitivity-grids-with-live-formulas">5.7 Sensitivity grids with live formulas</a></li><li><a href="#common-mistakes">5.8 Common mistakes</a></li></ul></aside>
+    <article class="prose">
+<p id="p-aabad4ea"><strong>Case:</strong> Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E</p>
+<p id="p-6696c600"><strong>Workbook tabs:</strong> <code>DCF</code>, <code>WACC</code>, <code>Model</code>, <code>Inputs</code> (section C)</p>
+<hr />
+<h2 id="what-you-will-learn">5.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Build unlevered free cash flow (UFCF) from a three-statement model.</li>
+<li>Discount it with the mid-year convention.</li>
+<li>Compute terminal value two ways and cross-check them.</li>
+<li>Bridge enterprise value to equity value.</li>
+<li>Compute diluted shares with the treasury stock method (TSM).</li>
+<li>Build sensitivity grids with live formulas, without data tables.</li>
+</ol>
+<h2 id="unlevered-free-cash-flow">5.2 Unlevered free cash flow</h2>
+<p id="p-42e6e0d1">UFCF is the cash the business produces before any payment to lenders or shareholders.</p>
+<blockquote>
+<p id="p-fefad3be">UFCF = EBIT × (1 – t) + D&amp;A – capex – increase in operating working capital</p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th>$mm</th>
+<th>2027E</th>
+<th>2028E</th>
+<th>2029E</th>
+<th>2030E</th>
+<th>2031E</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EBIT (GAAP)</td>
+<td>4,627</td>
+<td>4,990</td>
+<td>5,165</td>
+<td>5,345</td>
+<td>5,506</td>
+</tr>
+<tr class="even">
+<td>Less: tax at 23.5%</td>
+<td>(1,087)</td>
+<td>(1,173)</td>
+<td>(1,214)</td>
+<td>(1,256)</td>
+<td>(1,294)</td>
+</tr>
+<tr class="odd">
+<td>NOPAT</td>
+<td>3,539</td>
+<td>3,817</td>
+<td>3,951</td>
+<td>4,089</td>
+<td>4,212</td>
+</tr>
+<tr class="even">
+<td>Plus: D&amp;A</td>
+<td>692</td>
+<td>716</td>
+<td>741</td>
+<td>767</td>
+<td>790</td>
+</tr>
+<tr class="odd">
+<td>Less: capex</td>
+<td>(625)</td>
+<td>(647)</td>
+<td>(669)</td>
+<td>(693)</td>
+<td>(714)</td>
+</tr>
+<tr class="even">
+<td>Less: increase in working capital</td>
+<td>+55</td>
+<td>+50</td>
+<td>+52</td>
+<td>+54</td>
+<td>+47</td>
+</tr>
+<tr class="odd">
+<td><strong>UFCF</strong></td>
+<td><strong>3,661</strong></td>
+<td><strong>3,936</strong></td>
+<td><strong>4,074</strong></td>
+<td><strong>4,217</strong></td>
+<td><strong>4,336</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-efb41a0d">Source: workbook <code>DCF</code>.</p>
+<p id="p-0a43e37a">Three design choices, each stated in the workbook:</p>
+<ol type="1">
+<li><strong>GAAP EBIT, not adjusted.</strong> The 2027E restructuring ($150mm) is a cash cost. Keeping it avoids overstating value.</li>
+<li><strong>No add-back of stock-based compensation.</strong> SBC is a real cost to shareholders: it dilutes them. Adding it back while ignoring future dilution double-counts value.</li>
+<li><strong>Tax on EBIT, not actual tax.</strong> UFCF is “as if unlevered”, so the interest tax shield is excluded here. WACC captures it through the after-tax cost of debt.</li>
+</ol>
+<h2 id="discounting">5.3 Discounting</h2>
+<blockquote>
+<p id="p-b4644a9b">Discount factor = 1 / (1 + WACC)^t</p>
+</blockquote>
+<p id="p-8eb4011c">With the <strong>mid-year convention</strong>, cash arrives evenly through each year, so t = 0.5, 1.5, 2.5, 3.5, 4.5. Switch it off on <code>Inputs</code> to use t = 1 to 5.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>2027E</th>
+<th>2028E</th>
+<th>2029E</th>
+<th>2030E</th>
+<th>2031E</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Discount period t</td>
+<td>0.5</td>
+<td>1.5</td>
+<td>2.5</td>
+<td>3.5</td>
+<td>4.5</td>
+</tr>
+<tr class="even">
+<td>Factor at 8.37%</td>
+<td>0.961</td>
+<td>0.886</td>
+<td>0.818</td>
+<td>0.755</td>
+<td>0.697</td>
+</tr>
+<tr class="odd">
+<td>PV of UFCF</td>
+<td>3,517</td>
+<td>3,489</td>
+<td>3,333</td>
+<td>3,183</td>
+<td>3,020</td>
+</tr>
+</tbody>
+</table>
+<p id="p-29931d16">Sum of PV (2027E–2031E) = <strong>$16,542mm</strong>.</p>
+<h2 id="terminal-value-two-methods">5.4 Terminal value: two methods</h2>
+<h3 id="method-a-perpetuity-growth-gordon">Method A – Perpetuity growth (Gordon)</h3>
+<blockquote>
+<p id="p-4b1a41bb">TV(2031) = UFCF(2031) × (1 + g) / (WACC – g) = 4,336 × 1.025 / (0.0837 – 0.025) = <strong>$75,727mm</strong></p>
+</blockquote>
+<h3 id="method-b-exit-multiple">Method B – Exit multiple</h3>
+<blockquote>
+<p id="p-9127e049">TV(2031) = adjusted EBITDA(2031) × multiple = 6,296 × 15.0x = <strong>$94,440mm</strong></p>
+</blockquote>
+<p id="p-1c07c566">Both TVs sit at the end of 2031, so the workbook discounts them by 5.0 years (factor 0.669).</p>
+<h3 id="cross-check-each-against-the-other">Cross-check each against the other</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Result</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Perpetuity TV / 2031E adjusted EBITDA</td>
+<td><strong>12.0x</strong></td>
+<td>The perpetuity case implies a 12.0x exit, below the 15.0x assumed</td>
+</tr>
+<tr class="even">
+<td>Growth implied by the exit TV</td>
+<td><strong>3.6%</strong></td>
+<td>15.0x implies 3.6% perpetual growth at 8.37% WACC, above long-run nominal GDP-type growth</td>
+</tr>
+</tbody>
+</table>
+<p id="p-2561f279">The two methods disagree because WACC is high relative to the multiple. Either the 15.0x exit is generous, or the 8.37% WACC is conservative. Module 04 showed the market seems to use a lower discount rate.</p>
+<h2 id="enterprise-value-to-value-per-share">5.5 Enterprise value to value per share</h2>
+<p><img src="../img/c3/e19afeadc4.png" /></p>
+<p id="p-7319f2a2">Source: workbook <code>DCF</code>. Bridge items from [S2].</p>
+<p id="p-878b8272"><strong>Bridge choices.</strong></p>
+<ul>
+<li><strong>Debt and cash from the latest balance sheet</strong> (2026-09-30). The valuation date is three months later. A precise bridge would roll them to 2026-12-31. The difference is small here.</li>
+<li><strong>Noncontrolling interests at book</strong> ($352mm). EV includes 100% of subsidiaries’ cash flows, so the minority share must come out. Market value would be better if available.</li>
+<li><strong>Marketable securities ($85mm) excluded</strong> as a conservative choice.</li>
+</ul>
+<p id="p-fd896e5a"><strong>Terminal value is most of the value.</strong> TV is 75% of EV (perpetuity) and 79% (exit). Small changes in g, WACC or the multiple dominate the answer. That is why the sensitivity grids matter.</p>
+<h2 id="diluted-shares-treasury-stock-method">5.6 Diluted shares: treasury stock method</h2>
+<p id="p-0b1c58c7">Options and RSUs will create new shares. The TSM assumes option holders pay the strike, and the company uses that cash to buy back shares at the current price.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Basic shares (2026-09-30)</td>
+<td>794.92mm</td>
+<td>[S2] cover page</td>
+</tr>
+<tr class="even">
+<td>2. Options outstanding, all in the money ($99.08 &gt; $79)</td>
+<td>12.619mm</td>
+<td>[S1] Note 8</td>
+</tr>
+<tr class="odd">
+<td>3. Proceeds = 12.619 × $79</td>
+<td>$996.9mm</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>4. Shares bought back = $996.9mm / $99.08</td>
+<td>10.062mm</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>5. Net new shares from options</td>
+<td>2.557mm</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>6. RSUs + performance RSUs (no strike)</td>
+<td>2.988mm</td>
+<td>[S1] Note 8</td>
+</tr>
+<tr class="odd">
+<td><strong>7. Diluted shares</strong></td>
+<td><strong>800.47mm</strong></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p id="p-2421e3df"><strong>Simplifications to know.</strong> The 10-K gives one weighted-average strike ($79) for all options. A tranche-by-tranche TSM can differ, because some tranches may be out of the money. The workbook uses the <strong>current price</strong> in the TSM, not the DCF output, to avoid a second circular loop. Performance RSUs are counted at target.</p>
+<h2 id="sensitivity-grids-with-live-formulas">5.7 Sensitivity grids with live formulas</h2>
+<p id="p-2030137f">The workbook builds two 5 × 5 grids. Each cell recomputes the whole DCF with its own WACC and g (or multiple), using SUMPRODUCT. No data table is needed, so the grid updates in any spreadsheet program.</p>
+<p id="p-efd3d4e4"><strong>Perpetuity method – value per share (US$)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>WACC  g</th>
+<th>1.5%</th>
+<th>2.0%</th>
+<th>2.5%</th>
+<th>3.0%</th>
+<th>3.5%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7.37%</td>
+<td>78.62</td>
+<td>85.09</td>
+<td>92.88</td>
+<td>102.46</td>
+<td>114.52</td>
+</tr>
+<tr class="even">
+<td>7.87%</td>
+<td>71.84</td>
+<td>77.19</td>
+<td>83.54</td>
+<td>91.19</td>
+<td>100.60</td>
+</tr>
+<tr class="odd">
+<td><strong>8.37%</strong></td>
+<td>66.05</td>
+<td>70.54</td>
+<td><strong>75.79</strong></td>
+<td>82.02</td>
+<td>89.54</td>
+</tr>
+<tr class="even">
+<td>8.87%</td>
+<td>61.05</td>
+<td>64.86</td>
+<td>69.27</td>
+<td>74.43</td>
+<td>80.54</td>
+</tr>
+<tr class="odd">
+<td>9.37%</td>
+<td>56.69</td>
+<td>59.96</td>
+<td>63.70</td>
+<td>68.02</td>
+<td>73.09</td>
+</tr>
+</tbody>
+</table>
+<p id="p-b27593e4"><strong>Exit-multiple method – value per share (US$)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>WACC  multiple</th>
+<th>13.0x</th>
+<th>14.0x</th>
+<th>15.0x</th>
+<th>16.0x</th>
+<th>17.0x</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7.37%</td>
+<td>84.62</td>
+<td>90.14</td>
+<td>95.65</td>
+<td>101.16</td>
+<td>106.67</td>
+</tr>
+<tr class="even">
+<td>7.87%</td>
+<td>82.74</td>
+<td>88.13</td>
+<td>93.51</td>
+<td>98.90</td>
+<td>104.28</td>
+</tr>
+<tr class="odd">
+<td><strong>8.37%</strong></td>
+<td>80.91</td>
+<td>86.17</td>
+<td><strong>91.43</strong></td>
+<td>96.70</td>
+<td>101.96</td>
+</tr>
+<tr class="even">
+<td>8.87%</td>
+<td>79.12</td>
+<td>84.27</td>
+<td>89.41</td>
+<td>94.55</td>
+<td>99.69</td>
+</tr>
+<tr class="odd">
+<td>9.37%</td>
+<td>77.38</td>
+<td>82.41</td>
+<td>87.44</td>
+<td>92.46</td>
+<td>97.49</td>
+</tr>
+</tbody>
+</table>
+<p id="p-17920882">Source: workbook <code>DCF</code>. The <code>Checks</code> tab confirms each centre cell equals the base case.</p>
+<p id="p-006b8304"><strong>How to read the grids.</strong> The perpetuity grid is far more sensitive: one step in g at 7.37% WACC moves value by $8–12. The exit grid moves about $5 per turn of multiple. Only the top-right corners reach the market price.</p>
+<h2 id="common-mistakes">5.8 Common mistakes</h2>
+<ol type="1">
+<li><strong>WACC ≤ g.</strong> The Gordon formula breaks. The <code>Checks</code> tab tests WACC &gt; g.</li>
+<li><strong>Discounting TV with the mid-year factor</strong> when TV is defined at year-end.</li>
+<li><strong>Double-counting cash.</strong> If interest income is in EBIT, cash is already partly valued. Keep interest income out of EBIT (the workbook does).</li>
+<li><strong>Forgetting NCI.</strong> EV includes the minority’s share; equity value must exclude it.</li>
+<li><strong>Using basic shares.</strong> Always use diluted shares.</li>
+</ol>
+
+<section id="visuals" class="visuals" data-chapter="c3-05-dcf"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">Cross-check the perpetuity and exit-multiple terminal values; a big gap means the WACC or the multiple is wrong.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>It uses one base case.</li><li>SBC treatment changes value; the course states its choice.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">A DCF values unlevered cash flow at WACC, and most of the value sits in the terminal value.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c3-05-dcf">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Write the UFCF formula and compute 2027E UFCF from the table.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">UFCF = EBIT(1 – t) + D&amp;A – capex – ΔNWC = 3,539 + 692 – 625 + 55 = <strong>$3,661mm</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does the course not add back stock-based compensation?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">SBC is a real economic cost that dilutes shareholders. Adding it back while not modeling future dilution overstates value.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What discount periods does the mid-year convention use for five years?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">0.5, 1.5, 2.5, 3.5, 4.5 years.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Compute the perpetuity TV with UFCF(2031) = 4,336, g = 2.5%, WACC = 8.37%.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">4,336 × 1.025 / (0.0837 – 0.025) ≈ <strong>$75,727mm</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">The perpetuity TV implies a 12.0x exit multiple; the exit TV implies 3.6% growth. What does this disagreement suggest?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The assumptions are inconsistent: either 15.0x is high for an 8.37% WACC, or the WACC is high for a 15.0x market. Revisit both.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">List the three bridge items from EV to equity value and their amounts.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Less total debt $7,716mm; plus cash $1,527mm; less NCI $352mm (2026-09-30 [S2]).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Walk through the treasury stock method for Colgate&#x27;s options.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">12.619mm options × $79 = $996.9mm proceeds; ÷ $99.08 = 10.062mm shares repurchased; net 2.557mm new shares; plus 2.988mm RSUs → 800.47mm diluted shares.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does the workbook use the current price, not the DCF value, in the TSM?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Using the output in the TSM creates a second circular reference. The current price is a standard, stable choice.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What share of EV comes from terminal value, and why does it matter?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">About 75% (perpetuity) to 79% (exit). Small changes in terminal assumptions dominate value.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">In the perpetuity grid, what WACC and g combinations exceed the $99.08 price?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">At 7.37% WACC: g = 3.0% ($102.46) and 3.5% ($114.52). At 7.87%: g = 3.5% ($100.60).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c3-05-dcf-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c3-05-dcf" data-key="03-premium-core/05-dcf" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Premium_Core_IB_Modeling_Colgate.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/CL_Premium_Core.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c3-04-wacc.html"><span class="ch-nav-link__label">← Course 3 · Module 04</span><span class="ch-nav-link__title">Cost of Capital (WACC)</span></a><a class="ch-nav-link" data-dir="next" href="c3-06-trading-comps.html"><span class="ch-nav-link__label">Course 3 · Module 06 →</span><span class="ch-nav-link__title">Trading Comparables</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

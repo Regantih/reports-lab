@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 2 · Module 07 · Returns: IRR, MOIC and Sensitivity Tables — Finance Modeling Course Library</title>
+<meta name="description" content="Syneos exit at the end of 2028 (five-year hold)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c2-07-returns-and-sensitivities" data-chapter-title="Returns: IRR, MOIC and Sensitivity Tables">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c2-07-returns-and-sensitivities">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">exit EBITDA × multiple</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">− net debt</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">exit equity</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">management and option pool</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">MOIC</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">IRR</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">sensitivity grids</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c2-07-returns-and-sensitivities" data-answer-key="c">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">The Syneos management case returns 2.53x over five years. About what IRR is that?</h2>
+  <p class="learn__hint">Use MOIC^(1/5) − 1.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c2-07-returns-and-sensitivities" value="a"><span>About 12%</span></label><label class="predict__choice"><input type="radio" name="predict-c2-07-returns-and-sensitivities" value="b"><span>About 16%</span></label><label class="predict__choice"><input type="radio" name="predict-c2-07-returns-and-sensitivities" value="c"><span>About 20%</span></label><label class="predict__choice"><input type="radio" name="predict-c2-07-returns-and-sensitivities" value="d"><span>About 25%</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">2.53^(0.2) − 1 ≈ 20.4%.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c2-guide.html">Course 2: Private Equity Masterclass</a> &nbsp;·&nbsp; Chapter 17 of 59</div>
+    <div class="ch-header__num">Course 2 · Module 07</div>
+    <h1 class="ch-header__title">Returns: IRR, MOIC and Sensitivity Tables</h1>
+    <p class="ch-header__dek">Syneos exit at the end of 2028 (five-year hold)</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Calculate exit equity from exit EBITDA, an exit multiple and net debt.</li><li>Calculate MOIC and IRR, and convert one to the other for a single exit.</li><li>Split exit equity between the sponsor, management rollover and an option pool.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c2-07-returns-and-sensitivities">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 7 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers (workbook: Returns, Sens, Lev): calculate MOIC and IRR, and convert one to the other for a single exit.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">7.1 What you will learn</a></li><li><a href="#exit-equity">7.2 Exit equity</a></li><li><a href="#who-gets-the-exit-equity">7.3 Who gets the exit equity</a></li><li><a href="#moic-and-irr">7.4 MOIC and IRR</a></li><li><a href="#sensitivity-table-a-entry-multiple-exit-multiple">7.5 Sensitivity table A: entry multiple × exit multiple</a></li><li><a href="#sensitivity-table-b-leverage-exit-multiple">7.6 Sensitivity table B: leverage × exit multiple</a></li><li><a href="#management-vs-sponsor-haircut-case">7.7 Management vs sponsor-haircut case</a></li></ul></aside>
+    <article class="prose">
+<p id="p-58c7a7ca"><strong>Case:</strong> Syneos exit at the end of 2028 (five-year hold) <strong>Workbook tabs:</strong> <code>Returns</code>, <code>Sens</code>, <code>Lev</code></p>
+<hr />
+<h2 id="what-you-will-learn">7.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Calculate exit equity from exit EBITDA, an exit multiple and net debt.</li>
+<li>Calculate MOIC and IRR, and convert one to the other for a single exit.</li>
+<li>Split exit equity between the sponsor, management rollover and an option pool.</li>
+<li>Build sensitivity tables with live formulas (no Excel data tables).</li>
+<li>Explain why entry price matters more than leverage in this deal.</li>
+</ol>
+<h2 id="exit-equity">7.2 Exit equity</h2>
+<p id="p-364252d9"><strong>Procedure (workbook <code>Returns</code>):</strong></p>
+<ol type="1">
+<li>Exit EBITDA = 2028 Adjusted EBITDA = <strong>$1,425mm</strong> (management case).</li>
+<li>Exit multiple = <strong>9.0x</strong> (assumption). It is below the 9.82x entry multiple. Peers traded at a median 11.4x 2024E [S1], but the author assumes some compression.</li>
+<li>Exit EV = 9.0 × $1,425mm = <strong>$12,825mm</strong>.</li>
+<li>Less debt at exit: $2,713.7mm. Plus cash: $296.7mm.</li>
+<li><strong>Exit equity (100%) = $10,408.1mm.</strong></li>
+</ol>
+<h2 id="who-gets-the-exit-equity">7.3 Who gets the exit equity</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>$mm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Exit equity (100%)</td>
+<td>10,408.1</td>
+</tr>
+<tr class="even">
+<td>Entry equity (sponsor $3,877.9 + rollover $25.0)</td>
+<td>3,902.9</td>
+</tr>
+<tr class="odd">
+<td>Management option pool = 8% × (10,408.1 − 3,902.9)</td>
+<td>520.4</td>
+</tr>
+<tr class="even">
+<td>Equity to ordinary holders = 10,408.1 − 520.4</td>
+<td>9,887.7</td>
+</tr>
+<tr class="odd">
+<td>Sponsor share = 3,877.9 / 3,902.9</td>
+<td>99.36%</td>
+</tr>
+<tr class="even">
+<td><strong>Sponsor proceeds</strong></td>
+<td><strong>9,824.3</strong></td>
+</tr>
+<tr class="odd">
+<td>Management proceeds (rollover share + options)</td>
+<td>583.7</td>
+</tr>
+</tbody>
+</table>
+<p id="p-23ae39cd">The option pool is struck at entry equity value. So it pays only on value <strong>above</strong> entry. Module 08 explains why.</p>
+<h2 id="moic-and-irr">7.4 MOIC and IRR</h2>
+<ul>
+<li><strong>MOIC</strong> (multiple on invested capital) = proceeds / invested = $9,824.3 / $3,877.9 = <strong>2.53x</strong>.</li>
+<li><strong>IRR</strong> (internal rate of return) is the discount rate that sets the NPV of the cash flows to zero.</li>
+</ul>
+<p id="p-8faa96b8">Sponsor cash flows:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Year</th>
+<th>2023 (close)</th>
+<th>2024</th>
+<th>2025</th>
+<th>2026</th>
+<th>2027</th>
+<th>2028</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>$mm</td>
+<td>(3,877.9)</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>9,824.3</td>
+</tr>
+</tbody>
+</table>
+<p id="p-8917b440">IRR = <strong>20.4%</strong>.</p>
+<p id="p-d50e0f41">For one investment and one exit, IRR has a closed form:</p>
+<blockquote>
+<p id="p-d0bbceb3">IRR = MOIC^(1 / years) − 1 = 2.53^(1/5) − 1 = 20.4%.</p>
+</blockquote>
+<p id="p-4842f3fd">The <code>Checks</code> tab confirms that the IRR function equals the closed form.</p>
+<p id="p-d70c53eb"><strong>Rules of thumb (single exit):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Hold</th>
+<th>2.0x</th>
+<th>2.5x</th>
+<th>3.0x</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3 years</td>
+<td>26%</td>
+<td>36%</td>
+<td>44%</td>
+</tr>
+<tr class="even">
+<td>5 years</td>
+<td>15%</td>
+<td>20%</td>
+<td>25%</td>
+</tr>
+<tr class="odd">
+<td>7 years</td>
+<td>10%</td>
+<td>14%</td>
+<td>17%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-ea3f0ba4">MOIC measures how much. IRR measures how fast. LPs need both. A quick 1.5x can show a high IRR but return little money.</p>
+<h2 id="sensitivity-table-a-entry-multiple-exit-multiple">7.5 Sensitivity table A: entry multiple × exit multiple</h2>
+<p id="p-5c3c931e">In table A, debt is fixed at $3,700mm. A higher entry price is paid with more sponsor equity. Net debt at exit does not change, because the extra price goes to goodwill, which has no cash effect.</p>
+<p id="p-ec74e9c1">So each cell is a closed formula:</p>
+<ol type="1">
+<li>Sponsor equity′ = base sponsor equity + (entry multiple − base multiple) × $731mm.</li>
+<li>Exit equity = $1,425mm × exit multiple − $2,416.9mm net debt.</li>
+<li>Option pool = 8% × max(0, exit equity − entry equity′).</li>
+<li>Sponsor proceeds = (exit equity − pool) × sponsor share′.</li>
+<li>MOIC = proceeds / sponsor equity′; IRR = MOIC^(1/5) − 1.</li>
+</ol>
+<p id="p-10d039bb"><strong>Sponsor IRR (management case):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Entry  Exit</th>
+<th>7.0x</th>
+<th>8.0x</th>
+<th>9.0x</th>
+<th>10.0x</th>
+<th>11.0x</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8.50x</td>
+<td>19.6%</td>
+<td>23.7%</td>
+<td>27.3%</td>
+<td>30.5%</td>
+<td>33.4%</td>
+</tr>
+<tr class="even">
+<td>9.00x</td>
+<td>16.9%</td>
+<td>20.9%</td>
+<td>24.4%</td>
+<td>27.5%</td>
+<td>30.4%</td>
+</tr>
+<tr class="odd">
+<td><strong>9.82x (deal)</strong></td>
+<td>13.2%</td>
+<td>17.1%</td>
+<td><strong>20.4%</strong></td>
+<td>23.5%</td>
+<td>26.2%</td>
+</tr>
+<tr class="even">
+<td>10.50x</td>
+<td>10.7%</td>
+<td>14.4%</td>
+<td>17.7%</td>
+<td>20.6%</td>
+<td>23.3%</td>
+</tr>
+<tr class="odd">
+<td>11.00x</td>
+<td>9.0%</td>
+<td>12.6%</td>
+<td>15.9%</td>
+<td>18.8%</td>
+<td>21.4%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-c6fd2730">Read it: paying 1.2 turns more (11.0x vs 9.82x) costs about <strong>4.5 points</strong> of IRR at a 9.0x exit. Selling one turn lower (8.0x) costs about <strong>3.3 points</strong>.</p>
+<h2 id="sensitivity-table-b-leverage-exit-multiple">7.6 Sensitivity table B: leverage × exit multiple</h2>
+<p id="p-e90a52fb">Leverage changes interest, tax and cash flow every year. A closed formula cannot capture that. So the <code>Lev</code> tab re-runs a compact copy of the debt, interest, 163(j) and sweep logic for five leverage levels. The base block must match the main model. The <code>Checks</code> tab confirms that its exit net debt equals the main model’s.</p>
+<p id="p-10d039bb-2"><strong>Sponsor IRR (management case):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Debt / 2023P EBITDA  Exit</th>
+<th>7.0x</th>
+<th>8.0x</th>
+<th>9.0x</th>
+<th>10.0x</th>
+<th>11.0x</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4.00x</td>
+<td>12.6%</td>
+<td>15.9%</td>
+<td>18.9%</td>
+<td>21.6%</td>
+<td>24.1%</td>
+</tr>
+<tr class="even">
+<td>4.50x</td>
+<td>12.9%</td>
+<td>16.4%</td>
+<td>19.6%</td>
+<td>22.4%</td>
+<td>25.0%</td>
+</tr>
+<tr class="odd">
+<td><strong>5.06x (deal)</strong></td>
+<td>13.2%</td>
+<td>17.1%</td>
+<td><strong>20.4%</strong></td>
+<td>23.5%</td>
+<td>26.2%</td>
+</tr>
+<tr class="even">
+<td>5.50x</td>
+<td>13.6%</td>
+<td>17.6%</td>
+<td>21.2%</td>
+<td>24.4%</td>
+<td>27.3%</td>
+</tr>
+<tr class="odd">
+<td>6.00x</td>
+<td>14.0%</td>
+<td>18.4%</td>
+<td>22.3%</td>
+<td>25.7%</td>
+<td>28.8%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-be34eda6">Two lessons:</p>
+<ol type="1">
+<li><strong>Leverage helps, but less than you expect.</strong> Going from 4.0x to 6.0x adds only about 3.4 points of IRR at 9.0x. The term loan costs 9.31%. The 163(j) cap limits the tax shield. The return on the business is not far above the cost of debt.</li>
+<li><strong>Entry price dominates.</strong> One turn of entry multiple moves IRR more than two turns of leverage.</li>
+</ol>
+<blockquote>
+<p id="p-959266b0">When debt is expensive, the “L” in LBO matters less. Returns must come from operations and from paying the right price.</p>
+</blockquote>
+<h2 id="management-vs-sponsor-haircut-case">7.7 Management vs sponsor-haircut case</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Output</th>
+<th>Management</th>
+<th>Sponsor-haircut</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Exit equity</td>
+<td>$10,408mm</td>
+<td>$8,337mm</td>
+</tr>
+<tr class="even">
+<td>Sponsor MOIC</td>
+<td>2.53x</td>
+<td>2.05x</td>
+</tr>
+<tr class="odd">
+<td>Sponsor IRR</td>
+<td>20.4%</td>
+<td>15.4%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-a759379c">Switch the case on <code>Inputs</code> and recalculate to see every table move.</p>
+
+<section id="visuals" class="visuals" data-chapter="c2-07-returns-and-sensitivities"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">IRR = MOIC^(1/years) − 1; 2.5x over five years is about 20%.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>It assumes a single exit date.</li><li>Sensitivity grids use live formulas, not Excel data tables, so very large grids are slow.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">In this deal, one turn of entry price moves IRR more than two turns of leverage.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c2-07-returns-and-sensitivities">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Compute exit EV and exit equity in the management case.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">EV = 9.0 × $1,425mm = $12,825mm; equity = $12,825 − $2,713.7 + $296.7 = $10,408.1mm.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What is the option pool value, and why is it based on the gain over entry equity?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">$520.4mm = 8% × ($10,408.1 − $3,902.9). Options struck at entry value reward only value created after close.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Calculate sponsor MOIC and IRR.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">MOIC = $9,824.3 / $3,877.9 = 2.53x; IRR = 20.4%.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Write the closed-form IRR for a single investment and a single exit.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">IRR = MOIC^(1/n) − 1, where n is the holding period in years.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why is net debt at exit unchanged across table A&#x27;s entry multiples?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Debt is fixed, and the extra price is booked as goodwill, which has no cash or tax effect in the model.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does table B need a separate compact model?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Leverage changes interest, tax (163(j)), FCF, sweep and revolver use every year, so exit net debt must be recomputed.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">At a 9.0x exit, what is the IRR at 11.0x entry, and at 4.0x leverage?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">15.9% at 11.0x entry; 18.9% at 4.0x leverage.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Which lever moves IRR more here: one turn of entry price, or two turns of leverage?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">One turn of entry price (about 4 points) moves IRR more than two turns of leverage (about 3.4 points).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does extra leverage add little IRR in this deal?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Debt costs about 9% before tax, the 163(j) cap limits deductions, and the unlevered return is only modestly above the cost of debt.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What 5-year MOIC gives roughly a 20% IRR?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">About 2.5x (2.5^(0.2) − 1 ≈ 20.1%).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c2-07-returns-and-sensitivities-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c2-07-returns-and-sensitivities" data-key="02-private-equity/07-returns-and-sensitivities" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Private_Equity_Masterclass_Syneos.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/Syneos_LBO.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c2-06-lbo-debt-schedule.html"><span class="ch-nav-link__label">← Course 2 · Module 06</span><span class="ch-nav-link__title">LBO Model 3: Debt Schedule, Revolver and Cash Sweep</span></a><a class="ch-nav-link" data-dir="next" href="c2-08-value-creation-addons-management.html"><span class="ch-nav-link__label">Course 2 · Module 08 →</span><span class="ch-nav-link__title">Value Creation, Add-ons, and Management Equity</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

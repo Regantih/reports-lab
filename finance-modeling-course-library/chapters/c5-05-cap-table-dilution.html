@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 5 · Module 05 · The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution — Finance Modeling Course Library</title>
+<meta name="description" content="Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c5-05-cap-table-dilution" data-chapter-title="The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c5-05-cap-table-dilution">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">V = pre + new money</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">pool target k</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">top-up X</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">price P</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">new shares</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">Seed to Series C</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">dilution per round</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c5-05-cap-table-dilution" data-answer-key="c">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">Pro rata rights are exercised in a round. Does the number of new shares issued change?</h2>
+  <p class="learn__hint">Think about who buys versus how many.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c5-05-cap-table-dilution" value="a"><span>Yes, more shares</span></label><label class="predict__choice"><input type="radio" name="predict-c5-05-cap-table-dilution" value="b"><span>Yes, fewer shares</span></label><label class="predict__choice"><input type="radio" name="predict-c5-05-cap-table-dilution" value="c"><span>No</span></label><label class="predict__choice"><input type="radio" name="predict-c5-05-cap-table-dilution" value="d"><span>Only if the pool changes</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">No. Pro rata changes who buys the new shares, not how many are issued.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c5-guide.html">Course 5: Venture Capital Masterclass</a> &nbsp;·&nbsp; Chapter 44 of 59</div>
+    <div class="ch-header__num">Course 5 · Module 05</div>
+    <h1 class="ch-header__title">The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution</h1>
+    <p class="ch-header__dek">Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Run a priced round in five steps, with a post-money pool target.</li><li>Derive and use the closed-form pool top-up formula.</li><li>Roll a cap table forward from Seed to Series C.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c5-05-cap-table-dilution">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 7 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers in the course workbook: derive and use the closed-form pool top-up formula.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">5.1 What you will learn</a></li><li><a href="#the-five-step-priced-round">5.2 The five-step priced round</a></li><li><a href="#the-kestrel-rounds-assumptions">5.3 The Kestrel rounds (assumptions)</a></li><li><a href="#round-by-round">5.4 Round by round</a></li><li><a href="#the-cap-table">5.5 The cap table</a></li><li><a href="#reading-the-dilution">5.6 Reading the dilution</a></li><li><a href="#common-mistakes-when-building-a-cap-table">5.7 Common mistakes when building a cap table</a></li></ul></aside>
+    <article class="prose">
+<ul>
+<li><strong>Case:</strong> Kestrel’s four priced rounds</li>
+<li><strong>Workbook tabs:</strong> <code>Rounds</code> (Steps 4–7), <code>CapTable</code></li>
+</ul>
+<hr />
+<h2 id="what-you-will-learn">5.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Run a priced round in five steps, with a post-money pool target.</li>
+<li>Derive and use the closed-form pool top-up formula.</li>
+<li>Roll a cap table forward from Seed to Series C.</li>
+<li>Measure founder and investor dilution per round.</li>
+<li>Compare Kestrel’s terms with 2026 market medians.</li>
+</ol>
+<h2 id="the-five-step-priced-round">5.2 The five-step priced round</h2>
+<p id="p-461785c1">Every priced round in the workbook uses the same five steps. The NVCA pre-money convention applies: the pool top-up and all conversions sit inside the pre-money [S1].</p>
+<p id="p-fb51d287"><strong>Inputs:</strong> pre-money (Pre), new money (N), target unissued pool as a % of post-money FD (p), pre-round FD shares before the top-up (S), and unissued pool before the top-up (U).</p>
+<ol type="1">
+<li>Post-money V = Pre + N.</li>
+<li>k = p × V / Pre.</li>
+<li>Pool top-up X = max(0, (k × S − U) / (1 − k)).</li>
+<li>Price P = Pre / (S + X).</li>
+<li>New shares M = N / P. Post FD = S + X + M.</li>
+</ol>
+<p id="p-e6e4108b"><strong>Why step 3 works.</strong> Two facts must hold after the round:</p>
+<ul>
+<li>The pool target: U + X = p × (post FD).</li>
+<li>The price identity: post FD = (S + X) × V / Pre, because new shares are N / P and P = Pre / (S + X).</li>
+</ul>
+<p id="p-63eedf25">Substitute the second into the first: U + X = k × (S + X). Solve: X = (k × S − U) / (1 − k). No circular reference is needed.</p>
+<h2 id="the-kestrel-rounds-assumptions">5.3 The Kestrel rounds (assumptions)</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Round</th>
+<th>Pre-money</th>
+<th>New money</th>
+<th>Post-money</th>
+<th>Pool target (post)</th>
+<th>Grants before round</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Seed</td>
+<td>$18.0m</td>
+<td>$4.5m</td>
+<td>$22.5m</td>
+<td>10%</td>
+<td>(in formation pool)</td>
+</tr>
+<tr class="even">
+<td>Series A</td>
+<td>$60.0m</td>
+<td>$15.0m</td>
+<td>$75.0m</td>
+<td>12%</td>
+<td>700,000</td>
+</tr>
+<tr class="odd">
+<td>Series B</td>
+<td>$180.0m</td>
+<td>$40.0m</td>
+<td>$220.0m</td>
+<td>10%</td>
+<td>1,200,000</td>
+</tr>
+<tr class="even">
+<td>Series C</td>
+<td>$450.0m</td>
+<td>$75.0m</td>
+<td>$525.0m</td>
+<td>8%</td>
+<td>1,500,000</td>
+</tr>
+</tbody>
+</table>
+<p id="p-7d56fb0f"><strong>Market check.</strong> PitchBook-NVCA reports 2026 median pre-money valuations of <strong>$18.3m</strong> (Seed), <strong>$60.3m</strong> (Series A), and <strong>$187.0m</strong> (Series B), read from chart labels in the Q3 2026 report [S6]. It reports a median Series A deal size of <strong>$17.4m</strong> [S6]. Kestrel’s Seed, A, and B sit close to these medians. Carta reports that median dilution in new rounds “continues to plummet at every stage” in 2026 [S7].</p>
+<h2 id="round-by-round">5.4 Round by round</h2>
+<p id="p-c4318805"><strong>Seed (tab <code>Rounds</code>, Step 4).</strong> S = 11,534,520 (after SAFE and note conversion, Module 04). U = 600,000.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>k = 10% × 22.5 / 18.0</td>
+<td>0.125</td>
+</tr>
+<tr class="even">
+<td>X = (0.125 × 11,534,520 − 600,000) / 0.875</td>
+<td>962,074</td>
+</tr>
+<tr class="odd">
+<td>P = $18.0m / (11,534,520 + 962,074)</td>
+<td><strong>$1.4404</strong></td>
+</tr>
+<tr class="even">
+<td>M = $4.5m / $1.4404</td>
+<td>3,124,149</td>
+</tr>
+<tr class="odd">
+<td>Post FD</td>
+<td>15,620,743</td>
+</tr>
+<tr class="even">
+<td>Effective pre-money (pre − X × P)</td>
+<td>$16.61m</td>
+</tr>
+</tbody>
+</table>
+<p id="p-7385c7c4">Allocation of the 3,124,149 new shares: SAFE A pro rata 312,415; seed lead ($3.0m) 2,082,766; other Seed investors 728,968.</p>
+<p id="p-3b263043"><strong>Series A (Step 5).</strong> S = 15,620,743. U = 1,562,074 − 700,000 = 862,074.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>k</td>
+<td>0.150</td>
+</tr>
+<tr class="even">
+<td>X</td>
+<td>1,742,397</td>
+</tr>
+<tr class="odd">
+<td>P</td>
+<td><strong>$3.4556</strong> (2.40x step-up)</td>
+</tr>
+<tr class="even">
+<td>M</td>
+<td>4,340,785</td>
+</tr>
+<tr class="odd">
+<td>Post FD</td>
+<td>21,703,925</td>
+</tr>
+<tr class="even">
+<td>Effective pre-money</td>
+<td>$53.98m</td>
+</tr>
+</tbody>
+</table>
+<p id="p-24c490a1"><strong>Series B (Step 6).</strong> U = 2,604,471 − 1,200,000 = 1,404,471. X = 1,422,035. P = <strong>$7.7835</strong> (2.25x). M = 5,139,102. Post FD = 28,265,063. Effective pre-money = $168.93m.</p>
+<p id="p-43ea8b5f"><strong>Series C (Step 7).</strong> U = 2,826,506 − 1,500,000 = 1,326,506. X = 1,446,580. P = <strong>$15.1456</strong> (1.95x). M = 4,951,940. Post FD = 34,663,583. Effective pre-money = $428.09m.</p>
+<h2 id="the-cap-table">5.5 The cap table</h2>
+<p><img src="../img/c5/ch_ownership.png" /></p>
+<p id="p-2fcfffc8"><strong>Ownership, % of fully diluted (tab <code>CapTable</code>, section B):</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Holder</th>
+<th>Formation</th>
+<th>As-converted (pre-Seed $)</th>
+<th>Post-Seed</th>
+<th>Post-A</th>
+<th>Post-B</th>
+<th>Post-C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Founders</td>
+<td>88.9%</td>
+<td>69.4%</td>
+<td>51.2%</td>
+<td>36.9%</td>
+<td>28.3%</td>
+<td>23.1%</td>
+</tr>
+<tr class="even">
+<td>Options outstanding</td>
+<td>4.4%</td>
+<td>3.5%</td>
+<td>2.6%</td>
+<td>5.1%</td>
+<td>8.1%</td>
+<td>11.0%</td>
+</tr>
+<tr class="odd">
+<td>Unissued pool</td>
+<td>6.7%</td>
+<td>5.2%</td>
+<td>10.0%</td>
+<td>12.0%</td>
+<td>10.0%</td>
+<td>8.0%</td>
+</tr>
+<tr class="even">
+<td>Angel syndicate (SAFE A + pro rata)</td>
+<td>–</td>
+<td>10.0%</td>
+<td>9.4%</td>
+<td>6.8%</td>
+<td>5.2%</td>
+<td>4.2%</td>
+</tr>
+<tr class="odd">
+<td>SAFE B investor</td>
+<td>–</td>
+<td>4.0%</td>
+<td>3.0%</td>
+<td>2.1%</td>
+<td>1.6%</td>
+<td>1.3%</td>
+</tr>
+<tr class="even">
+<td>Noteholders</td>
+<td>–</td>
+<td>8.0%</td>
+<td>5.9%</td>
+<td>4.2%</td>
+<td>3.3%</td>
+<td>2.7%</td>
+</tr>
+<tr class="odd">
+<td>Seed lead fund</td>
+<td>–</td>
+<td>–</td>
+<td>13.3%</td>
+<td>12.4%</td>
+<td>11.9%</td>
+<td>11.5%</td>
+</tr>
+<tr class="even">
+<td>Other Seed investors</td>
+<td>–</td>
+<td>–</td>
+<td>4.7%</td>
+<td>3.4%</td>
+<td>2.6%</td>
+<td>2.1%</td>
+</tr>
+<tr class="odd">
+<td>Series A lead</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>17.2%</td>
+<td>16.5%</td>
+<td>16.0%</td>
+</tr>
+<tr class="even">
+<td>Series B lead</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>12.4%</td>
+<td>12.0%</td>
+</tr>
+<tr class="odd">
+<td>Series C lead</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>8.2%</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td><strong>100%</strong></td>
+<td><strong>100%</strong></td>
+<td><strong>100%</strong></td>
+<td><strong>100%</strong></td>
+<td><strong>100%</strong></td>
+<td><strong>100%</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-61510b0e">Every column sums to 100%. The Checks tab tests each stage, and also ties each holder total to the round math.</p>
+<h2 id="reading-the-dilution">5.6 Reading the dilution</h2>
+<p id="p-f3e0e170"><strong>Founder dilution by round</strong> (1 − after / before):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Round</th>
+<th>Pre-seed conversion</th>
+<th>Seed</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Founder dilution</td>
+<td>22.0%</td>
+<td>26.2%</td>
+<td>28.0%</td>
+<td>23.2%</td>
+<td>18.5%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-337dbf36">Three lessons:</p>
+<ol type="1">
+<li><strong>Pre-seed instruments are a round.</strong> The SAFEs and note took <strong>22%</strong> of the founders’ stake before any Seed money arrived (88.9% → 69.4%).</li>
+<li><strong>Pool top-ups cost founders twice.</strong> They dilute directly, and they lower the effective pre-money. Across the four rounds, top-ups add <strong>5.57m</strong> shares.</li>
+<li><strong>Pro rata does not dilute founders more.</strong> Pro rata only changes <em>who</em> buys the new shares. It does not change how many are issued.</li>
+</ol>
+<p id="p-8f632512"><strong>What each investor keeps.</strong> A holder who never buys again keeps a fraction of its stake equal to the old FD divided by the new FD. The seed lead’s Seed shares are retained at 15,620,743 / 34,663,583 = <strong>45.1%</strong> of their post-Seed percentage by the Series C. With pro rata, the seed lead holds <strong>11.5%</strong> post-C instead of 6.0%.</p>
+<h2 id="common-mistakes-when-building-a-cap-table">5.7 Common mistakes when building a cap table</h2>
+<ol type="1">
+<li><strong>Mixing ownership bases.</strong> Pro rata uses outstanding as-converted shares plus options outstanding [S1]. Ownership in this course uses full FD. The liquidation math uses neither: it excludes the unissued pool.</li>
+<li><strong>Forgetting promised options.</strong> YC counts promised but ungranted options in the Company Capitalization [S4]. Missing them overstates founder ownership.</li>
+<li><strong>Using the headline pre-money for founder value.</strong> Use the effective pre-money.</li>
+<li><strong>Hardcoding shares.</strong> Every share count in the workbook is a formula from Inputs. Change any term and the table re-flows.</li>
+</ol>
+
+<section id="visuals" class="visuals" data-chapter="c5-05-cap-table-dilution"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">X = max(0, (kS − U)/(1 − k)), with k = pool target × post ÷ pre.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>Round terms are assumptions compared with 2026 medians.</li><li>It ignores secondary sales by founders.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">A priced round follows five steps, and the closed-form pool top-up makes the round solve without circularity.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c5-05-cap-table-dilution">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Write the five steps of a priced round with a post-money pool target.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">V = Pre + N; k = p × V / Pre; X = max(0, (kS − U)/(1 − k)); P = Pre / (S + X); M = N / P, post FD = S + X + M.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Derive X = (k × S − U) / (1 − k).</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">U + X = p × postFD and postFD = (S + X) × V / Pre, so U + X = k(S + X), hence X = (kS − U)/(1 − k).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Compute Kestrel&#x27;s Seed price from S = 11,534,520, U = 600,000, Pre = $18.0m, N = $4.5m, p = 10%.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">k = 0.125; X = 962,074; P = $18.0m / 12,496,594 = <strong>$1.4404</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What are Kestrel&#x27;s step-ups at A, B, and C?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">2.40x, 2.25x, 1.95x.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">How much of the founders&#x27; stake did the pre-seed instruments take?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">88.9% → 69.4%, a <strong>22.0%</strong> dilution.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What is the founders&#x27; ownership after each round?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">51.2% (Seed), 36.9% (A), 28.3% (B), 23.1% (C).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Does exercising pro rata dilute founders more? Explain.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">No. Pro rata changes who buys the new shares, not how many are issued.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What fraction of its post-Seed percentage does a non-participating holder keep through Series C?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">15,620,743 / 34,663,583 = <strong>45.1%</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Compare Kestrel&#x27;s Seed, A, and B pre-money valuations with the 2026 PitchBook-NVCA medians.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">$18.0m vs $18.3m; $60.0m vs $60.3m; $180.0m vs $187.0m [S6].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Name three bases for &quot;ownership&quot; that appear in this course, and where each is used.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Fully diluted (ownership tables); outstanding as-converted plus options outstanding (NVCA pro rata) [S1]; as-converted share base without the unissued pool (waterfall and YC Liquidity Capitalization) [S4].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c5-05-cap-table-dilution-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c5-05-cap-table-dilution" data-key="05-venture-capital/05-cap-table-dilution" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/VC_Masterclass_Course.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/VC_Masterclass.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c5-04-safes-and-notes.html"><span class="ch-nav-link__label">← Course 5 · Module 04</span><span class="ch-nav-link__title">SAFEs and Convertible Notes: Conversion Math, Caps, Discounts</span></a><a class="ch-nav-link" data-dir="next" href="c5-06-exit-waterfall.html"><span class="ch-nav-link__label">Course 5 · Module 06 →</span><span class="ch-nav-link__title">The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

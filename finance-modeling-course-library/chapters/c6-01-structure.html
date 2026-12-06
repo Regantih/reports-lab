@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 6 · Module 01 · Project Finance Structure — Finance Modeling Course Library</title>
+<meta name="description" content="ERCOT Benchmark Solar LLC, 200 MWac">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c6-01-structure" data-chapter-title="Project Finance Structure">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c6-01-structure">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">non-recourse</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">SPV</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">parties and contracts</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">risk allocation</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">security package</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">one dollar through the case</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c6-01-structure" data-answer-key="c">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">Which contract moves construction cost and delay risk away from lenders?</h2>
+  <p class="learn__hint">Fixed-price, date-certain.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c6-01-structure" value="a"><span>PPA</span></label><label class="predict__choice"><input type="radio" name="predict-c6-01-structure" value="b"><span>O&amp;M agreement</span></label><label class="predict__choice"><input type="radio" name="predict-c6-01-structure" value="c"><span>EPC contract</span></label><label class="predict__choice"><input type="radio" name="predict-c6-01-structure" value="d"><span>Interconnection agreement</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">The EPC contract: fixed price, date-certain with delay LDs, performance guarantees and single-point responsibility.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c6-guide.html">Course 6: Project Finance Modeling</a> &nbsp;·&nbsp; Chapter 50 of 59</div>
+    <div class="ch-header__num">Course 6 · Module 01</div>
+    <h1 class="ch-header__title">Project Finance Structure</h1>
+    <p class="ch-header__dek">ERCOT Benchmark Solar LLC, 200 MWac</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Define project finance and say how it differs from corporate finance.</li><li>Name the parties to a project financing and the contract that binds each one.</li><li>Explain how each contract moves a risk away from the lenders.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c6-01-structure">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 6 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers in the course workbook: name the parties to a project financing and the contract that binds each one.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">1.1 What you will learn</a></li><li><a href="#project-finance-in-one-sentence">1.2 Project finance in one sentence</a></li><li><a href="#the-special-purpose-vehicle-spv">1.3 The special purpose vehicle (SPV)</a></li><li><a href="#the-parties-and-their-contracts">1.4 The parties and their contracts</a></li><li><a href="#risk-allocation-the-core-table">1.5 Risk allocation: the core table</a></li><li><a href="#the-security-package">1.6 The security package</a></li><li><a href="#storyboard-one-dollar-through-the-case">1.7 Storyboard: one dollar through the case</a></li></ul></aside>
+    <article class="prose">
+<p id="p-adaefd89"><strong>Case:</strong> ERCOT Benchmark Solar LLC, 200 MWac <strong>Workbook sheets:</strong> <code>Cover</code>, <code>Inputs</code></p>
+<hr />
+<h2 id="what-you-will-learn">1.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Define project finance and say how it differs from corporate finance.</li>
+<li>Name the parties to a project financing and the contract that binds each one.</li>
+<li>Explain how each contract moves a risk away from the lenders.</li>
+<li>List the parts of a security package.</li>
+<li>Read the case structure and say which risk each party carries.</li>
+</ol>
+<h2 id="project-finance-in-one-sentence">1.2 Project finance in one sentence</h2>
+<p id="p-31be7738">Project finance is lending to one asset, owned by one company, where lenders look only to that asset’s cash flow and contracts for repayment.</p>
+<p id="p-b9e12f43">Corporate finance is different. A corporate lender looks at the whole balance sheet of the borrower. If one plant fails, other plants still pay the loan.</p>
+<p id="p-056a0243">In project finance, there are no other plants. The loan is <strong>non-recourse</strong> or <strong>limited-recourse</strong> to the sponsor. If the project fails, lenders take the project. They cannot claim the sponsor’s other assets, except for specific support the sponsor gave (for example, an equity contribution guarantee).</p>
+<p id="p-42cce2c6">This one fact drives every feature of the model:</p>
+<ul>
+<li>Lenders size debt on the project’s own cash flow, not on the sponsor’s credit.</li>
+<li>Lenders want every major risk moved to a party that can carry it, by contract.</li>
+<li>Lenders control the cash. Money flows through a fixed order of payments, the <strong>waterfall</strong>.</li>
+<li>Lenders test the cash flow every period. If coverage falls, they block distributions.</li>
+</ul>
+<h2 id="the-special-purpose-vehicle-spv">1.3 The special purpose vehicle (SPV)</h2>
+<p id="p-0ab3819c">The sponsor forms a new company for the project. In the US this is usually a limited liability company (LLC). The LLC owns the land rights, the permits, the interconnection agreement, the equipment and all contracts. It has no other business.</p>
+<p id="p-4fb96285"><strong>Why a new company?</strong></p>
+<ol type="1">
+<li><strong>Ring-fencing.</strong> The project’s debts stay inside the SPV. A problem at the sponsor does not reach the project, and the reverse.</li>
+<li><strong>Clean security.</strong> Lenders take a lien on all SPV assets and a pledge of the SPV’s ownership interests.</li>
+<li><strong>Tax flexibility.</strong> A single-member LLC is disregarded for US federal income tax. The sponsor reports the project’s income, deductions and credits on its own return. Module 06 uses this fact.</li>
+<li><strong>Sale and refinancing.</strong> The sponsor can sell the project by selling the LLC interests.</li>
+</ol>
+<p id="p-485f1081">In the case, the SPV is “ERCOT Benchmark Solar LLC”. It is a pass-through for tax. The model computes tax at the sponsor level (sheet <code>Tax</code>).</p>
+<h2 id="the-parties-and-their-contracts">1.4 The parties and their contracts</h2>
+<p id="p-db7b4375">A project financing is a web of contracts around the SPV. Each contract moves a risk to a party that is better placed to carry it.</p>
+<p><img src="../img/c6/592c7f4fe1.png" /></p>
+<h3 id="sponsors">1.4.1 Sponsors</h3>
+<p id="p-ac5fab57">The sponsor develops the project and puts in the equity. The sponsor takes the first loss. It earns the residual cash flow after all costs and debt service.</p>
+<p id="p-8025981b">Sponsors also give limited support. Common forms are:</p>
+<ul>
+<li>An <strong>equity contribution agreement</strong>, backed by a letter of credit, that commits the sponsor to fund its equity on time.</li>
+<li>A <strong>completion guarantee</strong> for cost overruns, when the EPC contract does not cover them.</li>
+<li><strong>Contingent equity</strong> for specific risks.</li>
+</ul>
+<p id="p-7bf02dff">In the case, the sponsor funds $74.0mm of equity. In the capex +10% scenario (Module 10), the sponsor also funds the overrun. That is contingent equity in action.</p>
+<h3 id="lenders">1.4.2 Lenders</h3>
+<p id="p-a5fb3fd9">Lenders provide most of the money. In US renewables, a bank group usually lends a <strong>construction loan</strong> that converts to a <strong>term loan</strong> at COD. Banks also lend a <strong>tax credit bridge loan</strong> against the expected sale of the tax credit.</p>
+<p id="p-cb85b7cc">Norton Rose Fulbright’s 2026 survey of lenders gives these market terms [S3]:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Market range (2026 survey)</th>
+<th>Case input</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Construction loan spread over SOFR</td>
+<td>150 bp for a clean deal; wider in ERCOT</td>
+<td>175 bp</td>
+</tr>
+<tr class="even">
+<td>Term loan spread</td>
+<td>162.5–187.5 bp</td>
+<td>175 bp</td>
+</tr>
+<tr class="odd">
+<td>Solar DSCR at P50</td>
+<td>1.25–1.30x</td>
+<td>1.30x</td>
+</tr>
+<tr class="even">
+<td>Covered ITC bridge</td>
+<td>98% advance, ~150 bp</td>
+<td>98%, 150 bp</td>
+</tr>
+<tr class="odd">
+<td>20-year swap rate</td>
+<td>4.10% at year-end 2025</td>
+<td>4.10%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="epc-contractor">1.4.3 EPC contractor</h3>
+<p id="p-13d29a44">The EPC (engineering, procurement and construction) contractor builds the plant. A lender-grade EPC contract is:</p>
+<ol type="1">
+<li><strong>Fixed price.</strong> Cost overruns stay with the contractor, except for change orders.</li>
+<li><strong>Date-certain.</strong> The contractor pays <strong>delay liquidated damages (LDs)</strong> for each day of delay past the guaranteed completion date.</li>
+<li><strong>Performance-guaranteed.</strong> The contractor pays <strong>performance LDs</strong> if the plant fails its capacity or output test.</li>
+<li><strong>Wrapped.</strong> One contractor takes single-point responsibility for the whole plant.</li>
+</ol>
+<p id="p-0e842212">LDs are sized to cover the project’s lost revenue and extra interest. In the case, the delay scenarios (Module 10) show what a 3- or 6-month delay costs the sponsor if no LDs are paid.</p>
+<h3 id="om-provider">1.4.4 O&amp;M provider</h3>
+<p id="p-b23ef1de">The operations and maintenance provider runs the plant after COD. The O&amp;M agreement fixes a fee and sets availability guarantees. The case groups O&amp;M with property tax, insurance, land lease and asset management in one opex line of $25/kWac-yr (Module 05).</p>
+<h3 id="offtaker-and-the-ppa">1.4.5 Offtaker and the PPA</h3>
+<p id="p-555b7fc9">The offtaker buys the power. A <strong>power purchase agreement (PPA)</strong> fixes the price per MWh for a long term. The PPA is the main reason lenders lend. It turns uncertain wholesale prices into a contracted revenue stream.</p>
+<p id="p-1aafb2de">Key PPA terms for the model:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>PPA term</th>
+<th>Case input</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Price</td>
+<td>$55.00/MWh, flat</td>
+<td>Sets revenue</td>
+</tr>
+<tr class="even">
+<td>Escalator</td>
+<td>0%/yr</td>
+<td>Flat nominal price loses real value over time</td>
+</tr>
+<tr class="odd">
+<td>Term</td>
+<td>20 years from COD</td>
+<td>Lenders keep debt maturity inside the PPA</td>
+</tr>
+<tr class="even">
+<td>Product</td>
+<td>Energy and RECs, “as generated”</td>
+<td>The project carries volume (resource) risk</td>
+</tr>
+<tr class="odd">
+<td>Credit of offtaker</td>
+<td>Assumed investment grade</td>
+<td>Weak offtakers need more coverage or credit support</td>
+</tr>
+</tbody>
+</table>
+<p id="p-f964a1d1">LBNL reports that since 2022, solar PPA prices have typically landed between $45 and $80/MWh outside CAISO and the non-ISO West [S2]. The case price of $55/MWh sits in that range. It is an assumption, not a quoted Texas contract.</p>
+<h3 id="other-parties">1.4.6 Other parties</h3>
+<ul>
+<li><strong>Grid operator.</strong> ERCOT and the local transmission utility. The interconnection agreement sets the connection point and the network upgrade costs.</li>
+<li><strong>Landowners.</strong> Long-term leases or easements for the site.</li>
+<li><strong>Equipment suppliers.</strong> Module and inverter warranties pass through to the SPV.</li>
+<li><strong>Tax credit buyer.</strong> Buys the 48E credit for cash under IRC section 6418 (Module 06).</li>
+<li><strong>Independent engineer.</strong> Reviews the design, the energy yield report and the construction progress for the lenders.</li>
+</ul>
+<h2 id="risk-allocation-the-core-table">1.5 Risk allocation: the core table</h2>
+<p id="p-5e675d22">A project financing works when each major risk sits with the party best able to control or carry it. Use this table to read any deal.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Risk</th>
+<th>Who carries it in the case</th>
+<th>Contract or mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Construction cost overrun</td>
+<td>EPC contractor first; then sponsor</td>
+<td>Fixed-price EPC; contingent equity</td>
+</tr>
+<tr class="even">
+<td>Construction delay</td>
+<td>EPC contractor (LDs); then sponsor</td>
+<td>Delay LDs; DSRA funded at COD</td>
+</tr>
+<tr class="odd">
+<td>Plant performance</td>
+<td>EPC (test period), then O&amp;M provider and suppliers</td>
+<td>Performance LDs; availability guarantees; warranties</td>
+</tr>
+<tr class="even">
+<td>Resource (sun)</td>
+<td>Project company → equity first</td>
+<td>P50/P99 sizing; DSCR cushion; lock-up</td>
+</tr>
+<tr class="odd">
+<td>Price during PPA term</td>
+<td>Offtaker</td>
+<td>Fixed-price PPA</td>
+</tr>
+<tr class="even">
+<td>Price after PPA</td>
+<td>Project company → equity</td>
+<td>Debt repaid before PPA ends</td>
+</tr>
+<tr class="odd">
+<td>Offtaker credit</td>
+<td>Lenders and equity</td>
+<td>Credit review; termination payments</td>
+</tr>
+<tr class="even">
+<td>Interest rate</td>
+<td>Hedged at close</td>
+<td>Swap fixes the term rate</td>
+</tr>
+<tr class="odd">
+<td>Tax law change</td>
+<td>Equity, with buyer indemnities</td>
+<td>Beginning-of-construction evidence; transfer agreement</td>
+</tr>
+<tr class="even">
+<td>Operating cost</td>
+<td>Project company</td>
+<td>Fixed-fee O&amp;M; escalation clauses</td>
+</tr>
+</tbody>
+</table>
+<p id="p-9c5ee11a">Lenders accept some risk. They accept resource risk at P50 with a cushion. They do not accept construction risk without a fixed-price EPC and sponsor support.</p>
+<h2 id="the-security-package">1.6 The security package</h2>
+<p id="p-71b0232c">Lenders protect themselves with a security package. A standard package for a US solar project includes:</p>
+<ol type="1">
+<li><strong>First-priority lien</strong> on all SPV assets: equipment, real property rights, receivables, bank accounts.</li>
+<li><strong>Pledge of the membership interests</strong> in the SPV, so lenders can take over the company.</li>
+<li><strong>Collateral assignment of material contracts</strong> (EPC, O&amp;M, PPA, interconnection), with <strong>consents</strong> from each counterparty. A consent lets lenders step in and cure a default before the counterparty terminates.</li>
+<li><strong>Account control agreements</strong> over all project accounts. The accounts sit with a collateral agent. Cash moves only through the waterfall.</li>
+<li><strong>Reserve accounts</strong>: the debt service reserve account (DSRA) and the maintenance reserve account (MRA). Module 08 covers them.</li>
+<li><strong>Insurance</strong> with lenders named as loss payees.</li>
+<li><strong>Negative covenants</strong>: no other debt, no asset sales, no change of business, no distributions unless tests pass.</li>
+</ol>
+<h2 id="storyboard-one-dollar-through-the-case">1.7 Storyboard: one dollar through the case</h2>
+<p id="p-193e85c0">Follow one dollar of revenue in 2028 through the structure.</p>
+<ol type="1">
+<li>The plant generates power. The offtaker pays $55 for each MWh under the PPA.</li>
+<li>The payment lands in the <strong>revenue account</strong>, controlled by the collateral agent.</li>
+<li>The agent pays operating costs first: O&amp;M, insurance, property tax, land lease.</li>
+<li>The agent moves the MRA contribution into the maintenance reserve.</li>
+<li>What remains is CFADS. In 2028 it is about 80 cents of each revenue dollar ($21.97mm of $27.27mm).</li>
+<li>The agent pays interest and scheduled principal. At a 1.30x DSCR, debt service takes 77 cents of each CFADS dollar (1 / 1.30).</li>
+<li>The agent tops up the DSRA if it is below its target.</li>
+<li>The agent tests the trailing 12-month DSCR. If it is at least 1.15x, the remaining cash goes to the sponsor.</li>
+</ol>
+<p id="p-a5993ff8">Module 08 builds this waterfall in the <code>Waterfall</code> sheet.</p>
+
+<section id="visuals" class="visuals" data-chapter="c6-01-structure"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">For each risk, name the party and the contract that carries it.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>The case is a benchmark project, not a real asset.</li><li>It is not legal advice.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">Project finance lends against one project&#x27;s cash flow, and each contract moves a risk away from the lenders.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c6-01-structure">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What does &quot;non-recourse&quot; mean for a project lender?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Lenders can look only to the project&#x27;s assets and cash flow for repayment. They cannot claim the sponsor&#x27;s other assets, except under specific support agreements.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Give three reasons a sponsor forms an SPV.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Any three of: ring-fencing of liabilities; clean security for lenders; tax pass-through flexibility; easy sale or refinancing by selling the LLC interests.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Which contract moves construction cost risk away from lenders, and what makes it lender-grade?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The EPC contract. It is fixed-price, date-certain with delay LDs, performance-guaranteed, and wrapped (single-point responsibility).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why do lenders want the debt maturity inside the PPA term?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">After the PPA ends, revenue depends on merchant prices. Lenders want the loan repaid while revenue is contracted. The case has an 18-year loan inside a 20-year PPA.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">In the case, who carries resource (sunlight) risk?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The project company, and so the equity first. Lenders protect themselves with P50 and P99 sizing tests, the DSCR cushion and the lock-up test.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Name five parts of a standard security package.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Any five of: first-priority lien on assets; pledge of membership interests; collateral assignment of contracts with consents; account control agreements; reserve accounts; insurance loss-payee clauses; negative covenants.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What is a lender consent, and why does it matter?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">A consent is the counterparty&#x27;s agreement that lenders may step in and cure a default before the contract is terminated. It keeps the contract alive in a lender takeover.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What market DSCR range does the 2026 Norton Rose Fulbright survey give for solar at P50?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">1.25–1.30x [S3].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Out of each dollar of CFADS, how much goes to debt service at a 1.30x DSCR?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">1 / 1.30 = about 77 cents.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does the case PPA price of $55/MWh count as an assumption and not a sourced fact?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">It is not a quoted contract for a real Texas project. It is chosen inside the LBNL range of $45–80/MWh for regions outside CAISO and the non-ISO West [S2].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c6-01-structure-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c6-01-structure" data-key="06-project-finance/01-structure" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Project_Finance_Modeling_Course_Solar_ERCOT.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/PF_Solar_ERCOT.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c5-10-secondaries.html"><span class="ch-nav-link__label">← Course 5 · Module 10</span><span class="ch-nav-link__title">Secondaries Basics: LP Stakes and Direct Purchases of Common</span></a><a class="ch-nav-link" data-dir="next" href="c6-02-case-inputs-and-timeline.html"><span class="ch-nav-link__label">Course 6 · Module 02 →</span><span class="ch-nav-link__title">Case Inputs and the Model Timeline</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="e.g. why does the fulcrum move when TEV rises?" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>
