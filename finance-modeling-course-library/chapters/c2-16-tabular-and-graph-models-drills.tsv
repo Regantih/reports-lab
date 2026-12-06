@@ -1,0 +1,10 @@
+What question does the tabular model answer, and why does it matter for an LBO?	How well we can predict an industry's EV/EBITDA one year ahead; the exit multiple is the largest single driver of LBO returns.
+Why must the back-test train only on years before the test year?	To avoid look-ahead bias: in real life you cannot use future data to set today's assumption.
+Which model had the lowest mean absolute error over 2018–2026, and what was it?	Persistence (no change): 2.80 turns.
+What does "80% interval coverage of 66.9%" tell you about the tree model's ranges?	The ranges are too narrow: the actual value fell outside the 80% range about one time in three instead of one in five.
+In plain words, how does TabPFN make a prediction without training on your table from scratch?	It was pre-trained on synthetic tables; it reads your training rows as context and outputs a predictive distribution in one forward pass.
+Name one strength and one weakness of TabPFN in this case.	Strength: better-calibrated ranges (76.4% coverage) with little tuning. Weakness: slow on a CPU, and no better than "no change" at the point forecast.
+On the deal map, how many steps separate the exit buyer from the sponsors and from the Term Loan B lenders? What does the difference mean?	Three steps to the sponsors, two to the lenders. Sponsors sit behind one more entity (Star Parent), so they are paid only after OpCo lenders are paid in full.
+SOFR reaches 1,007 cells and the exit multiple 252. Which moves IRR more, and how do you know?	The exit multiple; the sensitivity tables in Module 07 show about 3 points of IRR per turn. Reach counts paths, not size.
+Why does the 2023P EBITDA forecast have no path to the sponsor IRR?	The purchase price is set by the price per share; the entry multiple is computed from it and is not used by later formulas that reach the IRR.
+Which row is the hub of the workbook graph, and why audit it first?	Free cash flow available for debt service: almost every operating, tax and interest input passes through it before reaching debt and returns.

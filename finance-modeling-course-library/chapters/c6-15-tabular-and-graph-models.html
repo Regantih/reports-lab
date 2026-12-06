@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 6 · Module 15 · Tabular and Graph Models for Project Finance — Finance Modeling Course Library</title>
+<meta name="description" content="check the 28.3% P50 capacity factor against 1,793 operating US solar plants; map the SPV&#x27;s contracts and cash as a graph">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c6-15-tabular-and-graph-models" data-chapter-title="Tabular and Graph Models for Project Finance">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "1.14", "slug": "c1-14-liability-management-exercises", "title": "Liability Management Exercises", "subtitle": "An ILLUSTRATIVE uptier and drop-down sized like Hertz's first-lien loan, set against the real Serta Simmons uptier (2020) and its reversal (2024-12-31)"}, {"num": "1.15", "slug": "c1-15-thirteen-week-cash-flow", "title": "The 13-Week Cash Flow and Liquidity Runway", "subtitle": "Hertz, 2020-03-02 to 2020-05-31 – from the COVID drop to the petition"}, {"num": "1.16", "slug": "c1-16-chapter-11-petition-to-confirmation", "title": "Chapter 11 from Petition to Confirmation", "subtitle": "Hertz, petition 2020-05-22 to confirmation 2021-06-10 and effective date 2021-06-30"}, {"num": "1.17", "slug": "c1-17-tabular-and-graph-models", "title": "Tabular and Graph Models for Distressed Investing", "subtitle": "(1) Predicting bankruptcy from financial ratios with gradient-boosted trees; (2) the Hertz legal-entity, guarantee and claim-flow graph"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "2.14", "slug": "c2-14-first-round-mini-model", "title": "The First-Round Mini Model (Paper LBO)", "subtitle": "Syneos first-round bids, 2023-03-16 to 2023-03-28 [S1]"}, {"num": "2.15", "slug": "c2-15-lower-middle-market-buyout", "title": "The Lower-Middle-Market Buyout", "subtitle": "\"Bluebonnet Lab Services\", a FICTIONAL founder-owned lab-services company. Every number is ILLUSTRATIVE."}, {"num": "2.16", "slug": "c2-16-tabular-and-graph-models", "title": "Tabular and Graph Models for Private Equity", "subtitle": "the Syneos exit multiple (tabular model) and the Syneos deal and workbook (graph models)"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "3.14", "slug": "c3-14-tabular-and-graph-models", "title": "Tabular and Graph Models for Three-Statement Modeling", "subtitle": "Colgate-Palmolive drivers, tested against 4,373 US public companies; the Colgate workbook as a graph"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.14", "slug": "c4-14-valuation-for-the-buy-side", "title": "Valuation for the Buy Side: DCF and Reverse DCF", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.15", "slug": "c4-15-tabular-and-graph-models", "title": "Tabular and Graph Models for Buy-Side Modeling", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.14", "slug": "c5-14-market-sizing-moats", "title": "Market Sizing and Moats: TAM, SAM, SOM, and Why a Market Is Winnable", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.15", "slug": "c5-15-sourcing-diligence-ic-memo", "title": "Sourcing, Diligence and the IC Memo", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.16", "slug": "c5-16-boards-alignment-exits", "title": "After the Check: Boards, Alignment and Exits", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.17", "slug": "c5-17-tabular-graph-models", "title": "Tabular and Graph Models for Venture Capital", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}, {"num": "6.14", "slug": "c6-14-refinancing-and-shareholder-loans", "title": "Refinancing and Shareholder Loans", "subtitle": "refinance the $144.9mm term loan balance on 2030-12-31 into a $158.5mm loan; fund half of the sponsor's $74.0mm as a shareholder loan"}, {"num": "6.15", "slug": "c6-15-tabular-and-graph-models", "title": "Tabular and Graph Models for Project Finance", "subtitle": "check the 28.3% P50 capacity factor against 1,793 operating US solar plants; map the SPV's contracts and cash as a graph"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c6-15-tabular-and-graph-models">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">P50 needs an outside check</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">EIA-860/923 table</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">GroupKFold by state</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">GBM vs ridge vs mean</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">interval calibration</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">case plant 25.4% vs 28.3%</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">tabular foundation model</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">contract and cash graph</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c6-15-tabular-and-graph-models" data-answer-key="b">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">The GBM&#x27;s 10–90% band covers only 63% of plants in states it never saw. What does that mean?</h2>
+  <p class="learn__hint">A calibrated 10–90% band should hold 80%.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c6-15-tabular-and-graph-models" value="a"><span>The model is biased upward</span></label><label class="predict__choice"><input type="radio" name="predict-c6-15-tabular-and-graph-models" value="b"><span>The band is too narrow and over-confident</span></label><label class="predict__choice"><input type="radio" name="predict-c6-15-tabular-and-graph-models" value="c"><span>The band is too wide</span></label><label class="predict__choice"><input type="radio" name="predict-c6-15-tabular-and-graph-models" value="d"><span>The data has errors</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">Coverage below 80% means the band is too narrow. Widen it, for example with conformal prediction on held-out states, before using it as a P90 range.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c6-guide.html">Course 6: Project Finance Modeling</a> &nbsp;·&nbsp; Chapter 75 of 75</div>
+    <div class="ch-header__num">Course 6 · Module 15</div>
+    <h1 class="ch-header__title">Tabular and Graph Models for Project Finance</h1>
+    <p class="ch-header__dek">check the 28.3% P50 capacity factor against 1,793 operating US solar plants; map the SPV&#x27;s contracts and cash as a graph</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Build a capacity-factor table from EIA data and validate a gradient-boosted model by state and by build year.</li><li>Contrast a tabular foundation model with gradient-boosted trees in plain words.</li><li>Compute betweenness, dominator and cut-point results on the SPV contract graph and explain what each means for risk.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c6-15-tabular-and-graph-models">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 8 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers in the course workbook: contrast a tabular foundation model with gradient-boosted trees in plain words.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">15.1 What you will learn</a></li><li><a href="#why-a-lenders-input-needs-an-outside-check">15.2 Why a lender’s input needs an outside check</a></li><li><a href="#the-data-set">15.3 The data set</a></li><li><a href="#validation-do-not-let-nearby-plants-leak">15.4 Validation: do not let nearby plants leak</a></li><li><a href="#results">15.5 Results</a></li><li><a href="#what-the-model-says-about-the-case">15.6 What the model says about the case</a></li><li><a href="#gradient-boosted-trees-and-tabular-foundation-models">15.7 Gradient-boosted trees and tabular foundation models</a></li><li><a href="#the-graph-model-who-signs-with-whom-and-where-cash-flows">15.8 The graph model: who signs with whom, and where cash flows</a></li><li><a href="#the-model-as-a-table-the-key-schedule">15.9 The model as a table: the key schedule</a></li></ul></aside>
+    <article class="prose">
+<p id="p-f3e8b256"><strong>Case:</strong> check the 28.3% P50 capacity factor against 1,793 operating US solar plants; map the SPV’s contracts and cash as a graph <strong>Files:</strong> <code>ml/prep_data.py</code>, <code>ml/train_cf_models.py</code>, <code>ml/results.json</code>, <code>graph/pf_graph.py</code>, <code>studylab/graphs/06-project-finance.html</code> (added 2026-12-06)</p>
+<hr />
+<h2 id="what-you-will-learn">15.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Build a capacity-factor table from public EIA data and train a gradient-boosted tree model with group-aware and time-aware validation.</li>
+<li>Compare the model’s prediction with the course P50 input, and state what the model cannot tell a lender.</li>
+<li>Contrast a tabular foundation model with a gradient-boosted tree model in plain words.</li>
+<li>Compute centrality, dominator and cut-point results on the SPV’s contract graph and explain what each means for risk.</li>
+</ol>
+<h2 id="why-a-lenders-input-needs-an-outside-check">15.2 Why a lender’s input needs an outside check</h2>
+<p id="p-3c1d0ed1">The tornado chart in Module 10 shows that the capacity factor moves the equity IRR more than any other input. A 10% cut takes the after-tax equity IRR from 8.50% to 4.09% and locks up all 36 periods. In a real deal an independent engineer writes an energy yield report with P50 and P99 values. The course uses 28.3%, the NREL ATB value for resource Class 5 [S1].</p>
+<p id="p-7777009d">Operating plants give a second view. If similar plants in similar places produce much less, the analyst asks why before the lender does. A tabular model is a fast way to ask: “What do plants like this one produce?”</p>
+<h2 id="the-data-set">15.3 The data set</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sources</td>
+<td>EIA-860 2023 (plant and solar generator data) and EIA-923 2023 (net generation), final releases [S15][S16]</td>
+</tr>
+<tr class="even">
+<td>Licence</td>
+<td>U.S. government work; public domain</td>
+</tr>
+<tr class="odd">
+<td>Downloaded</td>
+<td>2026-12-06</td>
+</tr>
+<tr class="even">
+<td>Rows</td>
+<td><strong>1,793</strong> plants in <strong>45</strong> states</td>
+</tr>
+<tr class="odd">
+<td>Target</td>
+<td>2023 net AC capacity factor = net MWh / (nameplate MWac × 8,760)</td>
+</tr>
+<tr class="even">
+<td>Mean (st. dev.)</td>
+<td>21.2% (4.6 points)</td>
+</tr>
+<tr class="odd">
+<td>Texas plants</td>
+<td>97; median 24.1%; single-axis median 24.7%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-5a5a4fa8"><strong>Filters (in <code>prep_data.py</code>):</strong></p>
+<ol type="1">
+<li>Operating PV generators only.</li>
+<li>Plants with exactly one PV generator, so generation maps to one set of features.</li>
+<li>At least 5 MWac (utility scale) and in service by 2022, so 2023 is a full year.</li>
+<li>Capacity factor between 5% and 40%, to remove reporting errors.</li>
+</ol>
+<p id="p-9b0a0ea0"><strong>Features (13):</strong> latitude, longitude, operating year, MWac, inverter loading ratio (DC/AC), single-axis, dual-axis, fixed tilt, east-west fixed, bifacial, CdTe thin film, tilt and azimuth. The gradient-boosted model handles the missing values in ILR, tilt and azimuth.</p>
+<p id="p-ad06b390"><strong>Reproduce:</strong> download the two zip files from the URLs in [S15] and [S16], unzip them, then run <code>python3 prep_data.py</code> and <code>python3 train_cf_models.py</code>. The prepared table is in <code>ml/data/eia_solar_cf_2023.csv</code>.</p>
+<h2 id="validation-do-not-let-nearby-plants-leak">15.4 Validation: do not let nearby plants leak</h2>
+<p id="p-99631205">Plants in the same state share weather. A random train/test split puts a plant’s neighbours in the training set, and the score looks better than it is. The script uses two honest splits:</p>
+<ol type="1">
+<li><strong>GroupKFold by state (5 folds).</strong> All plants of a state are either in training or in test. This asks: “Does the model work in a state it has never seen?”</li>
+<li><strong>Time split.</strong> Train on plants built up to 2018 (1,035). Test on plants built 2019–2022 (758). This asks: “Does the model work on newer plants?”</li>
+</ol>
+<h2 id="results">15.5 Results</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>State held out: MAE (CF points)</th>
+<th>RMSE</th>
+<th>R²</th>
+<th>Time split: MAE</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mean of training set</td>
+<td>3.74</td>
+<td>4.77</td>
+<td>–0.05</td>
+<td>3.61</td>
+<td>–0.02</td>
+</tr>
+<tr class="even">
+<td>Ridge regression</td>
+<td>3.08</td>
+<td>4.20</td>
+<td>0.18</td>
+<td><strong>2.60</strong></td>
+<td><strong>0.38</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Gradient-boosted trees (HistGradientBoosting)</strong></td>
+<td><strong>2.66</strong></td>
+<td><strong>3.67</strong></td>
+<td><strong>0.38</strong></td>
+<td>2.72</td>
+<td>0.37</td>
+</tr>
+</tbody>
+</table>
+<p id="p-b5ef209e">How to read it:</p>
+<ol type="1">
+<li>The trees beat the mean by about 1.1 points of capacity factor in new states.</li>
+<li>On newer plants, ridge and the trees tie. The trees find no extra pattern in the newer builds.</li>
+<li>An R² of 0.38 means most of the plant-to-plant spread is not explained by these features. Curtailment, outages, soiling, clipping and local weather in 2023 are not in the table.</li>
+<li>Dropping latitude or longitude raises the MAE by 0.4–0.5 points. Dropping single-axis raises it by only 0.03 points, because location and ILR already carry much of that signal.</li>
+</ol>
+<p><img src="../img/c6/cf_pred_vs_actual.png" alt="GBM predictions vs actual, state held out" /></p>
+<p id="p-d5f748e2"><strong>Residuals.</strong> The residuals by state (below) show a pattern. The model over-predicts New York and California and under-predicts Arizona and Minnesota. A state effect remains that the features do not capture.</p>
+<p><img src="../img/c6/cf_residuals_by_state.png" alt="Residuals by state" /></p>
+<p id="p-a0aa6d8c"><strong>Calibration of the 10–90% band.</strong> Two quantile models (10% and 90%) give a band for each plant. If the band were calibrated, 80% of actual values would fall inside it. In new states only <strong>63%</strong> do. The band (average width 6.2 points) is too narrow. A lender who used it as a P90 range would be over-confident. Fixes: widen the band with conformal prediction on held-out states, or report it only for states in the training data.</p>
+<p><img src="../img/c6/cf_interval_calibration.png" alt="Interval calibration" /></p>
+<h2 id="what-the-model-says-about-the-case">15.6 What the model says about the case</h2>
+<p id="p-402107e4">The case gives no site. For a test, place the plant in West Texas (latitude 31.5, longitude –101.5, illustrative) with 200 MWac, single-axis, bifacial, ILR 1.34, built 2022.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Capacity factor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Course P50 input (NREL ATB Class 5) [S1]</td>
+<td>28.3%</td>
+</tr>
+<tr class="even">
+<td>GBM point prediction</td>
+<td><strong>25.4%</strong></td>
+</tr>
+<tr class="odd">
+<td>GBM 10–90% band</td>
+<td>23.0% – 28.3%</td>
+</tr>
+<tr class="even">
+<td>Texas single-axis plants, 2023 median</td>
+<td>24.7%</td>
+</tr>
+<tr class="odd">
+<td>LBNL 2025 fleet first-year average [S2]</td>
+<td>25%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-9355e42c">The course input sits at the <strong>top</strong> of the model’s band. Three reasons can explain the gap. (1) The ATB value is a modelled resource class, not a measured output. (2) 2023 actual output includes curtailment and outages, which are high in parts of ERCOT. (3) The model has no site-level irradiance. None of these proves the input wrong. But a 25.4% capacity factor is a 10% cut from 28.3%, which is scenario 3 in Module 10: equity IRR 4.09% and lock-up in all 36 periods. The analyst should ask the independent engineer to explain the difference.</p>
+<p id="p-c98d8852"><strong>Limits.</strong></p>
+<ol type="1">
+<li>One year of data (2023). Weather varies from year to year by several percent.</li>
+<li>Single-generator plants only; large multi-phase plants are left out.</li>
+<li>Nameplate MWac in EIA may differ from the interconnection limit.</li>
+<li>No curtailment, availability or irradiance data.</li>
+<li>A prediction of typical 2023 output is not a P50 for a 30-year life.</li>
+</ol>
+<h2 id="gradient-boosted-trees-and-tabular-foundation-models">15.7 Gradient-boosted trees and tabular foundation models</h2>
+<p id="p-88f5f9de"><strong>Gradient-boosted trees (GBM).</strong> The model builds hundreds of small decision trees, one after another. Each tree corrects the errors of the trees before it. It learns only from your table. It is fast, handles missing values and mixed features, and is the standard choice for tabular data.</p>
+<p id="p-4f591cf2"><strong>Tabular foundation model (for example TabPFN).</strong> The model is a transformer trained in advance on a very large number of synthetic tables. It does not train on your table in the usual way. You give it your training rows as context, and it predicts the test rows in one forward pass. Prior Labs describes it as a model that learns “the learning process” and applies it through in-context learning [S17].</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>GBM</th>
+<th>Tabular foundation model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Learns from</td>
+<td>Your table only</td>
+<td>Prior training on synthetic tables + your rows as context</td>
+</tr>
+<tr class="even">
+<td>Training on your data</td>
+<td>Minutes of fitting and tuning</td>
+<td>No weight updates; one forward pass</td>
+</tr>
+<tr class="odd">
+<td>Best fit</td>
+<td>Any size; strong on large tables</td>
+<td>Small to medium tables</td>
+</tr>
+<tr class="even">
+<td>Uncertainty</td>
+<td>Needs extra models (quantiles)</td>
+<td>Gives a predictive distribution</td>
+</tr>
+<tr class="odd">
+<td>Explainability</td>
+<td>Feature importance, SHAP</td>
+<td>SHAP and similar tools</td>
+</tr>
+</tbody>
+</table>
+<p id="p-784494b2"><strong>Status in this course.</strong> TabPFN was tried twice on 2026-12-06. Version 10.3.0 asks for a Prior Labs licence token before it fits. Version 2.1.3 does not import with the installed scikit-learn. The brief allowed us to skip it, so <code>results.json</code> reports GBM, ridge and the mean only. To run it yourself, accept the licence at Prior Labs, set <code>TABPFN_TOKEN</code>, and add <code>TabPFNRegressor</code> to the model list. Use the same state-grouped folds so the comparison is fair.</p>
+<h2 id="the-graph-model-who-signs-with-whom-and-where-cash-flows">15.8 The graph model: who signs with whom, and where cash flows</h2>
+<p id="p-11207d9f">A project is a set of contracts around one SPV. A graph shows this directly. <strong>Nodes</strong> are parties (17). <strong>Edges</strong> are contracts (grey), security (purple) or cash flows (blue, $mm from the base case).</p>
+<p><img src="../img/c6/graph_all.png" alt="The contract and cash graph, all phases" /></p>
+<p id="p-ac8bea4b"><strong>Storyboard: follow one year-1 dollar (<code>graph/pf_graph.py</code>).</strong></p>
+<ol type="1">
+<li>The offtaker pays $27.27mm of PPA revenue into the revenue account at the accounts bank.</li>
+<li>The accounts bank pays O&amp;M $3.27mm, land and property tax $1.23mm and admin $0.55mm. This split of the $5.00mm opex is illustrative (NREL ATB cost shares).</li>
+<li>It holds $0.30mm in the MRA.</li>
+<li>It pays senior debt service of $16.90mm (interest $9.67mm, principal $7.23mm).</li>
+<li>It tests the trailing DSCR (1.30x ≥ 1.15x) and pays $5.19mm to the sponsor, including a $0.12mm DSRA release.</li>
+<li>Separately, the sponsor saves $6.89mm of tax by using the depreciation losses.</li>
+</ol>
+<p><img src="../img/c6/graph_ops.png" alt="Year-1 cash flows only" /></p>
+<p id="p-dd50aa4c"><strong>Computed insights (networkx):</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Result</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Betweenness centrality</td>
+<td>SPV 0.775; senior lenders 0.133; EPC 0.125; accounts bank 0.075</td>
+<td>Most paths between parties run through the SPV. That is the non-recourse structure: every contract points at one entity.</td>
+</tr>
+<tr class="even">
+<td>Degree (links)</td>
+<td>SPV 14; accounts bank 7; senior lenders 5</td>
+<td>The SPV and the accounts bank carry the most relationships to monitor.</td>
+</tr>
+<tr class="odd">
+<td>Dominator of lender cash</td>
+<td>Accounts bank</td>
+<td>Every dollar that reaches the lenders passes through the accounts bank. Control of that account is the lenders’ main protection.</td>
+</tr>
+<tr class="even">
+<td>Cut points (articulation points)</td>
+<td>SPV, senior lenders, EPC</td>
+<td>Remove one and the graph splits. The EPC is a cut point because the suppliers connect only through it.</td>
+</tr>
+<tr class="odd">
+<td>Single source of revenue</td>
+<td>Offtaker</td>
+<td>If the offtaker fails, year-1 debt service of $16.90mm loses its only source.</td>
+</tr>
+<tr class="even">
+<td>Largest cash exposure in construction</td>
+<td>EPC, $266.8mm (87% of uses)</td>
+<td>The EPC’s credit and its security (bonds, parent guarantee) matter most before COD.</td>
+</tr>
+</tbody>
+</table>
+<p id="p-8f2b4cba"><strong>Interactive page.</strong> <code>studylab/graphs/06-project-finance.html</code> runs offline. Click a party to see its role, numbers, centrality and every cash flow. Use the phase buttons to show construction, COD or year-1 flows. Use the highlight buttons to trace revenue to the lenders or to the sponsor.</p>
+<h2 id="the-model-as-a-table-the-key-schedule">15.9 The model as a table: the key schedule</h2>
+<p id="p-63135664">Every project finance model is a table with time across and lines down. This is the operating schedule of the base case, by year ($mm).</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Year</th>
+<th>Energy MWh</th>
+<th>Revenue</th>
+<th>CFADS</th>
+<th>Debt service</th>
+<th>DSCR</th>
+<th>Debt at year end</th>
+<th>LLCR (start of year)</th>
+<th>Distributions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 (2028)</td>
+<td>495,816</td>
+<td>27.27</td>
+<td>21.97</td>
+<td>16.90</td>
+<td>1.30x</td>
+<td>159.9</td>
+<td>1.30x</td>
+<td>5.19</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>492,345</td>
+<td>27.08</td>
+<td>21.65</td>
+<td>16.65</td>
+<td>1.30x</td>
+<td>152.5</td>
+<td>1.30x</td>
+<td>5.12</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>488,899</td>
+<td>26.89</td>
+<td>21.32</td>
+<td>16.40</td>
+<td>1.30x</td>
+<td>144.9</td>
+<td>1.30x</td>
+<td>5.05</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>485,477</td>
+<td>26.70</td>
+<td>20.99</td>
+<td>16.15</td>
+<td>1.30x</td>
+<td>137.1</td>
+<td>1.30x</td>
+<td>4.97</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>482,078</td>
+<td>26.51</td>
+<td>20.66</td>
+<td>15.90</td>
+<td>1.30x</td>
+<td>129.1</td>
+<td>1.30x</td>
+<td>4.90</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>465,440</td>
+<td>25.60</td>
+<td>18.98</td>
+<td>14.60</td>
+<td>1.30x</td>
+<td>85.8</td>
+<td>1.30x</td>
+<td>4.51</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>449,376</td>
+<td>24.72</td>
+<td>17.23</td>
+<td>13.25</td>
+<td>1.30x</td>
+<td>35.4</td>
+<td>1.30x</td>
+<td>4.24</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>440,005</td>
+<td>24.20</td>
+<td>16.59</td>
+<td>12.76</td>
+<td>1.30x</td>
+<td>0.0</td>
+<td>1.30x</td>
+<td>10.21</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>436,925</td>
+<td>24.03</td>
+<td>16.23</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>16.23</td>
+</tr>
+<tr class="even">
+<td>21</td>
+<td>430,830</td>
+<td>19.21</td>
+<td>11.01</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>11.01</td>
+</tr>
+<tr class="odd">
+<td>30</td>
+<td>404,435</td>
+<td>21.55</td>
+<td>11.31</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>11.31</td>
+</tr>
+</tbody>
+</table>
+<p id="p-eee4b7f1">Read across a row to trace one year. Read down a column to see a trend: energy falls 0.7% a year, debt service follows CFADS, and distributions jump in year 18 when the DSRA is released and in year 19 when the loan is gone. Year 21 revenue falls when the PPA ends. A tabular model treats each row as an example. A graph model treats each column as a node that drives other columns. Both views describe the same model.</p>
+
+<section id="visuals" class="visuals" data-chapter="c6-15-tabular-and-graph-models"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">Validate plant models with whole states held out; a random split lets neighbours leak shared weather into the test score.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>One year (2023) of data; a fleet prediction is not a 30-year P50.</li><li>No curtailment, availability or irradiance features; R² is only 0.38.</li><li>TabPFN was not run (licence token required); the opex split in the graph is illustrative.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">A model trained on 1,793 operating plants puts the case plant at about 25.4% capacity factor, below the 28.3% input, and the contract graph shows every lender dollar passes through the accounts bank.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c6-15-tabular-and-graph-models">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does the course check the capacity factor against operating plants?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The capacity factor moves equity IRR more than any other input. Operating plants give an outside check before the lender asks.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What is the target variable in the EIA data set, and how is it computed?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">2023 net AC capacity factor = 2023 net generation (MWh) / (nameplate MWac × 8,760).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why is a random train/test split misleading for plant data?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Plants in the same state share weather, so neighbours in the training set make the test score look better than it is.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What MAE does the GBM reach with states held out, and how much better is it than the mean?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">2.66 CF points, versus 3.74 for the mean: about 1.1 points better.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">The 10–90% band covers 63% of plants in new states. What does that tell you, and what would you do?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The band is too narrow and over-confident in new states. Widen it with conformal prediction on held-out states, or use it only where the training data covers the state.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What does the model predict for the illustrative West Texas plant, and how does it compare with the course input?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">25.4% (band 23.0%–28.3%), versus 28.3% in the course. The input sits at the top of the band.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Give two reasons the model&#x27;s prediction can differ from an energy yield report&#x27;s P50.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Any two of: the model has no site irradiance; 2023 output includes curtailment and outages; one year of weather; a fleet average is not a 30-year P50.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">In plain words, how does a tabular foundation model differ from gradient-boosted trees?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">A GBM learns only from your table by fitting many small trees. A tabular foundation model was trained in advance on many synthetic tables and predicts from your rows as context, with no new training.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Which node dominates the lenders&#x27; cash path, and why does that matter?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The accounts bank. Every dollar to the lenders passes through it, so control of the accounts is the lenders&#x27; main protection.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why are the SPV and the EPC cut points of the graph?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Removing either splits the graph. All contracts meet at the SPV, and the suppliers connect to the project only through the EPC.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c6-15-tabular-and-graph-models-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c6-15-tabular-and-graph-models" data-key="06-project-finance/15-tabular-and-graph-models" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Project_Finance_Modeling_Course_Solar_ERCOT.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/PF_Solar_ERCOT.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c6-14-refinancing-and-shareholder-loans.html"><span class="ch-nav-link__label">← Course 6 · Module 14</span><span class="ch-nav-link__title">Refinancing and Shareholder Loans</span></a><a class="ch-nav-link" data-dir="next" href="glossary.html"><span class="ch-nav-link__label">Reference →</span><span class="ch-nav-link__title">Glossaries and sources</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <button class="tutor__mic" data-tutor-mic type="button" aria-label="Talk: ask by voice" title="Talk (ask by voice)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="Type, or tap the mic to talk" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+    <label class="tutor__speak"><input type="checkbox" data-tutor-speak> Read answers aloud</label>
+  </div>
+</div>
+<button class="tutor-launcher" data-tutor-open type="button" aria-label="Open AI Tutor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg><span>Ask the tutor</span></button>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

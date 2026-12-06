@@ -1,0 +1,10 @@
+Why does the course check the capacity factor against operating plants?	The capacity factor moves equity IRR more than any other input. Operating plants give an outside check before the lender asks.
+What is the target variable in the EIA data set, and how is it computed?	2023 net AC capacity factor = 2023 net generation (MWh) / (nameplate MWac × 8,760).
+Why is a random train/test split misleading for plant data?	Plants in the same state share weather, so neighbours in the training set make the test score look better than it is.
+What MAE does the GBM reach with states held out, and how much better is it than the mean?	2.66 CF points, versus 3.74 for the mean: about 1.1 points better.
+The 10–90% band covers 63% of plants in new states. What does that tell you, and what would you do?	The band is too narrow and over-confident in new states. Widen it with conformal prediction on held-out states, or use it only where the training data covers the state.
+What does the model predict for the illustrative West Texas plant, and how does it compare with the course input?	25.4% (band 23.0%–28.3%), versus 28.3% in the course. The input sits at the top of the band.
+Give two reasons the model's prediction can differ from an energy yield report's P50.	Any two of: the model has no site irradiance; 2023 output includes curtailment and outages; one year of weather; a fleet average is not a 30-year P50.
+In plain words, how does a tabular foundation model differ from gradient-boosted trees?	A GBM learns only from your table by fitting many small trees. A tabular foundation model was trained in advance on many synthetic tables and predicts from your rows as context, with no new training.
+Which node dominates the lenders' cash path, and why does that matter?	The accounts bank. Every dollar to the lenders passes through it, so control of the accounts is the lenders' main protection.
+Why are the SPV and the EPC cut points of the graph?	Removing either splits the graph. All contracts meet at the SPV, and the suppliers connect to the project only through the EPC.

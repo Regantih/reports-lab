@@ -42,6 +42,9 @@ RESOURCES_JSON = Path(os.environ.get("FML_RESOURCES", PROJECT / "studylab" / "da
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from learn_data import L as LEARN  # noqa: E402
+import importlib as _il, glob as _gl, os as _os
+for _f in sorted(_gl.glob(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'learn_add_c*.py'))):
+    LEARN.update(_il.import_module(_os.path.basename(_f)[:-3]).L)
 
 PREFIX = "fml"
 TITLE = "Finance Modeling Course Library"

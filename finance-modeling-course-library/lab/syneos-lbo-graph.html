@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syneos Deal Map and LBO Driver Graph — Finance Study Case Lab</title>
+<meta name="description" content="Syneos Health 2023 take-private: who funds the deal, who is paid first at exit, and which LBO inputs reach the sponsor IRR. Click a box to see its role and numbers.">
+<style>
+:root{--text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+  --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+  --text-hero: clamp(3rem, 0.5rem + 7vw, 8rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem;  --space-8: 2rem;    --space-10: 2.5rem;
+  --space-12: 3rem;   --space-16: 4rem;   --space-20: 5rem;   --space-24: 6rem;
+
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+  --radius-xl: 1rem;     --radius-full: 9999px;
+
+  --content-narrow: 680px;
+  --content-default: 980px;
+  --content-wide: 1240px;
+
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;}
+:root, [data-theme='light']{--color-bg: #f6f3ed;
+  --color-surface: #faf7f1;
+  --color-surface-2: #fdfbf6;
+  --color-surface-offset: #ece7dd;
+  --color-surface-offset-2: #e3ddd1;
+  --color-divider: #d8d3c7;
+  --color-border: #c4bfb3;
+
+  --color-text: #1a1814;
+  --color-text-muted: #6a6660;
+  --color-text-faint: #a8a49b;
+  --color-text-inverse: #faf7f1;
+
+  --color-primary: #1f4a6b;
+  --color-primary-hover: #163750;
+  --color-primary-highlight: #cbd6df;
+
+  --color-accent-copper: #a04a1a;
+  --color-accent-copper-soft: #e8d3c0;
+
+  --color-accent-euv: #5b3a8a;
+  --color-accent-euv-soft: #ddd4ea;
+
+  --color-accent-quartz: #c9b15a;
+  --color-accent-plasma: #c43d5b;
+  --color-accent-good: #2f7a55;
+
+  --shadow-sm: 0 1px 2px rgba(40, 30, 15, 0.06);
+  --shadow-md: 0 4px 14px rgba(40, 30, 15, 0.08);
+  --shadow-lg: 0 18px 40px rgba(40, 30, 15, 0.12);}
+[data-theme='dark']{--color-bg: #0e1116;
+  --color-surface: #141821;
+  --color-surface-2: #1a1f29;
+  --color-surface-offset: #1d2330;
+  --color-surface-offset-2: #232938;
+  --color-divider: #232938;
+  --color-border: #353d50;
+
+  --color-text: #d8dde6;
+  --color-text-muted: #8a92a3;
+  --color-text-faint: #5a6273;
+  --color-text-inverse: #14181f;
+
+  --color-primary: #6ba3cc;
+  --color-primary-hover: #8fbedb;
+  --color-primary-highlight: #1f3144;
+
+  --color-accent-copper: #d97a3c;
+  --color-accent-copper-soft: #3a2b20;
+  --color-accent-euv: #a487d8;
+  --color-accent-euv-soft: #2c2440;
+  --color-accent-quartz: #e0c878;
+  --color-accent-plasma: #e85f7d;
+  --color-accent-good: #6cbf94;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);}
+*, *::before, *::after{box-sizing: border-box; margin: 0; padding: 0;}
+html{-webkit-text-size-adjust: 100%; text-size-adjust: 100%;}
+body{background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;}
+a{color: var(--color-primary); text-decoration: none;}
+a:hover{color: var(--color-primary-hover); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;}
+.wrap{max-width: var(--content-default); margin: 0 auto; padding: 0 var(--space-6);}
+.wrap--wide{max-width: var(--content-wide);}
+.wrap--narrow{max-width: var(--content-narrow);}
+.topbar{position: sticky; top: 0; z-index: 30;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  border-bottom: 1px solid var(--color-divider);}
+.topbar__inner{display: flex; align-items: center; gap: var(--space-6);
+  max-width: var(--content-wide); margin: 0 auto;
+  padding: var(--space-4) var(--space-6);}
+.brand{display: inline-flex; align-items: center; gap: var(--space-3);
+  color: var(--color-text); text-decoration: none;
+  font-family: var(--font-display); font-style: italic;
+  font-size: var(--text-lg); letter-spacing: 0.005em;}
+.brand__sub{font-style: normal; color: var(--color-text-muted); font-size: var(--text-sm); font-family: var(--font-body); margin-left: 0.25em;}
+.brand__mark{width: 22px; height: 22px;
+  border: 1.5px solid var(--color-accent-copper); border-radius: 50%;
+  position: relative; flex: none;}
+.brand__mark::after{content: ""; position: absolute; inset: 5px;
+  background: var(--color-accent-copper); border-radius: 50%;}
+.nav-spacer{flex: 1;}
+.nav-link{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-text-muted); text-decoration: none;
+  padding: var(--space-2) 0;}
+.nav-link:hover{color: var(--color-accent-copper); text-decoration: none;}
+.nav-link--active{color: var(--color-text);}
+.icon-btn{appearance: none; border: 1px solid var(--color-divider);
+  background: var(--color-surface); color: var(--color-text);
+  width: 34px; height: 34px; border-radius: var(--radius-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background 180ms ease, border-color 180ms ease;}
+.icon-btn:hover{background: var(--color-surface-offset); border-color: var(--color-border);}
+.site-footer{border-top: 1px solid var(--color-divider);
+  margin-top: var(--space-16);
+  padding: var(--space-8) var(--space-6);
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.08em; color: var(--color-text-faint);}
+.site-footer__inner{max-width: var(--content-wide); margin: 0 auto;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4);}
+.site-footer a{color: var(--color-accent-copper);}
+.chip{display: inline-block; padding: 2px 8px;
+  border-radius: var(--radius-full); font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--color-surface-offset); color: var(--color-text-muted);
+  border: 1px solid var(--color-divider);}
+.chip--good{color: var(--color-accent-good); border-color: color-mix(in srgb, var(--color-accent-good) 40%, transparent); background: color-mix(in srgb, var(--color-accent-good) 10%, var(--color-surface));}
+.chip--warn{color: var(--color-accent-copper); border-color: color-mix(in srgb, var(--color-accent-copper) 40%, transparent); background: color-mix(in srgb, var(--color-accent-copper) 10%, var(--color-surface));}
+.chip--bad{color: var(--color-accent-plasma); border-color: color-mix(in srgb, var(--color-accent-plasma) 40%, transparent); background: color-mix(in srgb, var(--color-accent-plasma) 10%, var(--color-surface));}
+input[type="text"], input[type="number"], input[type="email"], textarea, select{font: inherit; color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  width: 100%;}
+input[type="number"]{font-family: var(--font-mono);}
+input:focus, textarea:focus, select:focus{outline: 2px solid color-mix(in srgb, var(--color-primary) 50%, transparent); outline-offset: 1px;
+  border-color: var(--color-primary);}
+.field{margin-bottom: var(--space-4);}
+.field--inline{display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);}
+table.data{width: 100%; border-collapse: collapse;
+  font-family: var(--font-mono); font-size: var(--text-sm);}
+table.data th, table.data td{border-bottom: 1px solid var(--color-divider);
+  padding: var(--space-2) var(--space-3); text-align: left;}
+table.data th{font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--color-text-muted); font-weight: 500;
+  background: var(--color-surface-offset);}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+table.data tr.highlight{background: color-mix(in srgb, var(--color-accent-copper) 8%, transparent);}
+.kpi-row{display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3); margin: var(--space-5) 0;}
+.kpi{background: var(--color-surface-2); border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);}
+.kpi__label{font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted);}
+.kpi__value{font-family: var(--font-mono); font-size: var(--text-lg); font-weight: 500; margin-top: 2px;}
+.kpi__value--good{color: var(--color-accent-good);}
+.kpi__value--warn{color: var(--color-accent-copper);}
+.kpi__value--bad{color: var(--color-accent-plasma);}
+.tool-toolbar{display: flex; flex-wrap: wrap; gap: var(--space-2);
+  padding: var(--space-3) 0; margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-divider);}
+.tool-toolbar .btn{padding: var(--space-2) var(--space-3);}
+.muted{color: var(--color-text-muted);}
+.row{display: flex; gap: var(--space-4); flex-wrap: wrap;}
+.row > *{flex: 1 1 220px;}
+.tools-grid{display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: var(--space-8) auto; max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper);}
+.tool-page{padding: var(--space-12) 0 var(--space-6);}
+.tool__eyebrow{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--color-text-muted); margin-bottom: 14px;}
+.tool__eyebrow a{color: var(--color-accent-copper); text-decoration: none;}
+.tool__title{font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.01em;}
+.tool__title em{color: var(--color-accent-copper); font-style: italic;}
+.tool__lede{font-size: 17px; color: var(--color-text-muted); max-width: 60ch; margin: 0 0 32px;}
+.solver{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; margin-bottom: 48px;}
+@media (max-width: 860px){ .solver { grid-template-columns: 1fr; } }
+.panel{background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  padding: 24px;}
+.panel__title{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-text-muted); margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-divider);}
+.panel__title strong{color: var(--color-accent-copper); font-weight: 500;}
+.field__label{display: block;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.06em; color: var(--color-text-muted);
+  margin-bottom: 4px; text-transform: uppercase;}
+.field__hint{font-size: 12px; color: var(--color-text-faint); margin-top: 4px; line-height: 1.4;}
+.panel input[type="text"], .panel input[type="number"], .panel select, .panel textarea{font-family: var(--font-mono); font-size: 14px;}
+.panel textarea{min-height: 120px; line-height: 1.55; resize: vertical;}
+.row--3{display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;}
+@media (max-width: 540px){ .row--3 { grid-template-columns: 1fr; } }
+.output{font-family: var(--font-mono); font-size: 13px; line-height: 1.6;}
+.output__row{display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 8px 0; border-bottom: 1px dashed var(--color-divider);}
+.output__row:last-child{border-bottom: none;}
+.output__label{color: var(--color-text-muted);}
+.output__value{color: var(--color-text); font-weight: 500;}
+.output__value--good{color: var(--color-accent-good);}
+.output__value--warn{color: var(--color-accent-copper);}
+.output__value--bad{color: var(--color-accent-plasma);}
+.output__big{font-family: var(--font-display); font-size: 36px;
+  font-weight: 500; color: var(--color-primary);
+  margin: 4px 0 12px; letter-spacing: -0.01em;}
+[data-theme='dark'] .output__big{color: var(--color-accent-copper);}
+.flag-list{list-style: none; padding: 0; margin: 0;}
+.flag-list li{display: grid; grid-template-columns: 80px 1fr; gap: 12px;
+  padding: 10px 0; border-bottom: 1px dashed var(--color-divider);
+  font-size: 13px; line-height: 1.5;}
+.flag-list li:last-child{border-bottom: none;}
+.flag-list .pill{display: inline-block;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: var(--radius-full);
+  text-align: center;}
+.pill--good{background: color-mix(in srgb, var(--color-accent-good) 18%, transparent); color: var(--color-accent-good);}
+.pill--warn{background: color-mix(in srgb, var(--color-accent-copper) 18%, transparent); color: var(--color-accent-copper);}
+.pill--bad{background: color-mix(in srgb, var(--color-accent-plasma) 18%, transparent); color: var(--color-accent-plasma);}
+.pill--info{background: var(--color-primary-highlight); color: var(--color-primary);}
+.note{background: var(--color-surface-offset);
+  border-left: 2px solid var(--color-accent-copper);
+  padding: 16px 18px; margin: 24px 0;
+  font-size: 14px; line-height: 1.55; color: var(--color-text-muted);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;}
+.note strong{color: var(--color-text);}
+.note--vault{border-left-color: var(--color-primary);}
+.note--bad{border-left-color: var(--color-accent-plasma);}
+.note__head{display: block; font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-accent-copper); margin-bottom: 6px;}
+.note--vault .note__head{color: var(--color-primary);}
+.note--bad .note__head{color: var(--color-accent-plasma);}
+.drill{border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  padding: 20px 22px;
+  background: var(--color-surface);
+  margin: 12px 0;}
+.drill__q{font-family: var(--font-display); font-size: 20px; font-weight: 500; margin: 0 0 12px;}
+.drill__a{padding-top: 12px; border-top: 1px dashed var(--color-divider); margin-top: 12px; color: var(--color-text-muted); font-size: 14px; line-height: 1.6;}
+.drill summary{cursor: pointer;}
+.assumption{font-size: 12px; color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  margin-top: 12px; padding: 10px 12px;
+  background: var(--color-surface-offset);
+  border-radius: var(--radius-sm); line-height: 1.5;}
+.assumption strong{color: var(--color-accent-copper);}
+.chip-row{display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;}
+.tools-grid{display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: 0 auto var(--space-16); max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+.panel--full{grid-column: 1 / -1;}
+.chart{width: 100%; height: auto; display: block; margin: 8px 0 4px;}
+.chart-legend{display:flex; flex-wrap:wrap; gap:16px; font-family: var(--font-mono); font-size:11px; color: var(--color-text-muted); margin-top:8px;}
+.chart-legend span{display:inline-flex; align-items:center; gap:6px;}
+.chart-legend i{width:14px; height:2px; display:inline-block;}
+table.data td.num, table.data th.num{font-variant-numeric: tabular-nums; white-space: nowrap;}
+table.data.compact th, table.data.compact td{padding: 7px 10px; font-size: 12.5px;}
+table.data.compact td:first-child, table.data.compact th:first-child{white-space: nowrap;}
+.reading{background: var(--color-surface); border:1px solid var(--color-divider); border-radius: var(--radius-md); padding: 24px; margin-top: 32px;}
+.reading h3{font-family: var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color: var(--color-text-muted); margin:0 0 16px; padding-bottom:12px; border-bottom:1px solid var(--color-divider);}
+.reading dl{margin:0; display:grid; grid-template-columns: minmax(0,220px) minmax(0,1fr); gap:12px 24px;}
+.reading dt{font-family: var(--font-mono); font-size:12px; color: var(--color-text); font-weight:500;}
+.reading dd{margin:0; color: var(--color-text-muted); font-size:14.5px; line-height:1.6;}
+.flag-list li .pill{align-self: start; justify-self: start;}
+table.data.compact{width: 100%; table-layout: auto;}
+table.data.compact th:first-child, table.data.compact td:first-child{width: 1%;}
+table.data.compact th.num, table.data.compact td.num{padding-left: 8px; padding-right: 12px;}
+.panel, .panel--full, .table-scroll{min-width: 0; max-width: 100%;}
+/* ---- case-lab additions (offline: system font stacks only) ---- */
+.tool{padding: 40px 0 24px;}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center;}
+button.chip{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;padding:6px 12px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-muted);border-radius:var(--radius-full);cursor:pointer;transition:all 150ms ease;text-transform:none;}
+button.chip:hover,button.chip[aria-pressed="true"]{background:var(--color-accent-copper);color:var(--color-text-inverse);border-color:var(--color-accent-copper);}
+button.chip--reset{border-color:var(--color-primary);color:var(--color-primary);}
+button.chip--reset:hover{background:var(--color-primary);border-color:var(--color-primary);}
+.ctl{margin-bottom:16px;}
+.ctl__row{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:center;}
+.ctl input[type=range]{width:100%;accent-color:var(--color-accent-copper);}
+.ctl input[type=number]{width:100%;padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.ctl .unit{font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);}
+.tog{display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0 10px;cursor:pointer;}
+.tog input{accent-color:var(--color-accent-copper);width:16px;height:16px;}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0 16px;}
+.kpi__value--accent{color:var(--color-accent-copper);}
+.flag{display:inline-block;padding:3px 10px;border-radius:var(--radius-full);font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;background:var(--color-accent-copper-soft);color:var(--color-accent-copper);border:1px solid var(--color-accent-copper);}
+.flag--good{background:color-mix(in srgb,var(--color-accent-good) 12%,var(--color-surface));color:var(--color-accent-good);border-color:var(--color-accent-good);}
+.flag--bad{background:color-mix(in srgb,var(--color-accent-plasma) 12%,var(--color-surface));color:var(--color-accent-plasma);border-color:var(--color-accent-plasma);}
+.table-scroll{overflow-x:auto;}
+table.data{width:100%;border-collapse:collapse;font-size:13px;}
+table.data td.num,table.data th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
+table.data tr.hl td{background:var(--color-accent-copper-soft);}
+table.data td.base{outline:2px solid var(--color-accent-copper);outline-offset:-2px;font-weight:600;}
+.explain{background:var(--color-surface);border:1px solid var(--color-divider);border-left:3px solid var(--color-accent-copper);border-radius:var(--radius-md);padding:20px 24px;margin-top:32px;}
+.explain h3,.try h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 12px;}
+.explain ul{margin:0;padding-left:18px;}
+.explain li{margin:4px 0;font-size:15px;}
+.try{margin-top:32px;}
+.try .drill{margin-bottom:12px;}
+.try .drill__q{font-size:17px;}
+.try .drill__a{color:var(--color-text);}
+.src{font-size:12.5px;margin-top:28px;}
+.panel h2.panel__title{margin-top:0;}
+.panel .sub{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-faint);margin:18px 0 10px;}
+.scen-tabs{display:flex;gap:6px;margin-bottom:12px;}
+input[type=date]{padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.tools-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px;}
+.tcard{display:block;background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:20px 22px;color:var(--color-text);transition:border-color 150ms ease,transform 150ms ease;}
+.tcard:hover{border-color:var(--color-accent-copper);text-decoration:none;transform:translateY(-1px);}
+.tcard__num{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--color-accent-copper);text-transform:uppercase;}
+.tcard__title{font-family:var(--font-display);font-size:22px;font-weight:500;margin:6px 0 8px;line-height:1.2;}
+.tcard__desc{font-size:14px;color:var(--color-text-muted);margin:0 0 10px;}
+.tcard__ch{font-family:var(--font-mono);font-size:11px;color:var(--color-text-faint);}
+.site-footer{border-top:1px solid var(--color-divider);margin-top:48px;padding:20px 0 28px;}
+.site-footer p{font-size:13px;margin:2px 0;}
+
+
+
+.gwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(260px,1fr);gap:var(--space-6);margin-top:var(--space-6)}
+@media (max-width:900px){.gwrap{grid-template-columns:1fr}}
+.gcard{background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-lg);padding:var(--space-4)}
+#g svg{width:100%;height:auto;display:block}
+.edge{stroke:var(--color-border);stroke-width:1.4;fill:none;opacity:.85}
+.edge.close{stroke:var(--color-primary)}
+.edge.exit{stroke:var(--color-accent-copper)}
+.edge.fb{stroke-dasharray:5 4}
+.edge.hl{stroke-width:3;opacity:1}
+.edge.dim{opacity:.1}
+.elab{font-family:var(--font-mono);font-size:10px;fill:var(--color-text-muted);pointer-events:none}
+.elab.dim{opacity:0}
+.nd rect{stroke-width:1.4;cursor:pointer}
+.nd text{font-family:var(--font-body);font-size:11px;fill:var(--color-text);pointer-events:none}
+.nd.input rect{fill:var(--color-accent-quartz);fill-opacity:.25;stroke:var(--color-accent-quartz)}
+.nd.kpi rect{fill:var(--color-primary-highlight);stroke:var(--color-primary)}
+.nd.output rect{fill:var(--color-accent-copper-soft);stroke:var(--color-accent-copper)}
+.nd.lender rect{fill:var(--color-accent-euv-soft);stroke:var(--color-accent-euv)}
+.nd.sel rect{stroke-width:3.2}
+.nd.dim{opacity:.22}
+.legend{display:flex;gap:var(--space-4);flex-wrap:wrap;font-size:12.5px;color:var(--color-text-muted);margin-top:var(--space-2)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.btnrow{display:flex;gap:var(--space-2);flex-wrap:wrap;margin:var(--space-3) 0}
+.gbtn{font:inherit;font-size:13px;padding:6px 12px;border-radius:var(--radius-full);border:1px solid var(--color-border);background:var(--color-surface-2);color:var(--color-text);cursor:pointer}
+.gbtn[aria-pressed=true]{background:var(--color-primary);color:var(--color-text-inverse);border-color:var(--color-primary)}
+#info h3{font-family:var(--font-display);font-size:var(--text-lg);margin-bottom:var(--space-2)}
+#info .v{font-family:var(--font-mono);font-size:var(--text-lg);color:var(--color-accent-copper);margin-bottom:var(--space-2)}
+#info p,#info li{font-size:14px}
+#info ol,#info ul{margin-left:1.2em}
+.whatbox{border-left:4px solid var(--color-accent-copper);background:var(--color-surface-offset);padding:var(--space-4);border-radius:var(--radius-md);margin-top:var(--space-6)}
+.whatbox h2{font-size:var(--text-lg);margin-bottom:var(--space-2)}
+.whatbox ol{margin-left:1.2em}
+table.sh{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:var(--space-2)}
+table.sh td,table.sh th{border-bottom:1px solid var(--color-divider);padding:4px 6px;text-align:left}
+table.sh .num{text-align:right;font-family:var(--font-mono)}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar__inner">
+  <a class="brand" href="../lab/index.html"><span class="brand__mark"></span><span>Finance Study<span class="brand__sub"> &middot; graph models</span></span></a>
+  <span class="nav-spacer"></span>
+  <a class="nav-link" href="../reports-lab/finance-modeling-course-library/index.html">Course library</a>
+  <a class="nav-link" href="../lab/index.html">Lab</a>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+</div></header>
+<main class="wrap wrap--wide">
+<section class="tool">
+  <div class="tool__eyebrow">Graph model &middot; Course 02 Private Equity (Syneos LBO) &middot; Module 16 — Tabular and Graph Models</div>
+  <h1 class="tool__title">Syneos <em>Deal Map</em> and LBO Driver Graph</h1>
+  <p class="tool__lede">Two views of one deal. The deal map shows who put money in at close and who is paid at exit, in order. The driver graph shows how the workbook's inputs reach the sponsor IRR. Values are the management case in the course workbook (2026-12-06). Click a box to see its role and its numbers.</p>
+  <div class="btnrow">
+    <button class="gbtn" data-mode="close" aria-pressed="true">Deal map: money in at close</button>
+    <button class="gbtn" data-mode="exit">Deal map: who is paid at exit</button>
+    <button class="gbtn" data-mode="drivers">Model drivers: paths to IRR</button>
+    <button class="gbtn" data-mode="clear">Clear highlight</button>
+  </div>
+  <div class="gwrap">
+    <div class="gcard"><div id="g" role="img" aria-label="Directed graph of the Syneos take-private"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <aside class="gcard" id="info" aria-live="polite"><h3>Click a box</h3><p>The panel shows the box's role and value. In the deal map it lists the money that goes in and out. In the driver graph it lists the inputs above the box and the outputs below it.</p>
+      <h3 style="margin-top:1rem">How far each input travels</h3>
+      <table class="sh"><tr><th>Input</th><th class="num">Cells reached</th></tr><tr><td>Notes size ($1.0bn)</td><td class='num'>1,107</td></tr><tr><td>Tax rate</td><td class='num'>1,051</td></tr><tr><td>Case selector</td><td class='num'>1,037</td></tr><tr><td>SOFR</td><td class='num'>1,007</td></tr><tr><td>Cash sweep %</td><td class='num'>910</td></tr><tr><td>Term loan size</td><td class='num'>730</td></tr><tr><td>Offer price per share</td><td class='num'>414</td></tr><tr><td>Option pool %</td><td class='num'>335</td></tr><tr><td>Exit multiple</td><td class='num'>252</td></tr></table>
+      <p class="muted" style="font-size:12.5px;margin-top:.5rem">Formula cells downstream of each input in the core model (overlay tabs and Checks excluded). Reach is not effect: the exit multiple travels least and moves IRR most.</p>
+    </aside>
+  </div>
+  <div class="whatbox">
+    <h2>What this shows</h2>
+    <ol><li>At close, the sponsors and management fund Star Parent. Star Parent pays the public shareholders through the merger sub. The new lenders fund Syneos, and Syneos repays the old lenders.</li><li>At exit, cash flows back up one path. The term loan and the notes are repaid first. The equity reaches the sponsors two steps later, and the fund LPs one step after that.</li><li>The workbook has 2,446 formula cells and 7,550 links. 70 of 90 inputs have a path to the sponsor IRR.</li><li>Wide reach is not the same as a big effect. SOFR reaches 1,007 cells. The exit multiple reaches only 252 cells, but one turn of exit multiple moves IRR by about 3 points (Module 07).</li><li>Two arrows run backwards (dashed). This year’s cash flow sets next year’s debt and interest. That loop is why the model charges interest on opening balances.</li></ol>
+  </div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap wrap--wide"><p><strong>Teaching tool, not investment advice.</strong></p><p class="muted">Runs in your browser with no network calls. Numbers come from the Course 02 workbook (Syneos_LBO.xlsx) and the public filings it cites (DEFM14A 2023-06-27; 8-K 2023-09-28). Management rollover and option pool are hypothetical teaching inputs.</p></div></footer>
+<script id="graph-data" type="application/json">{"title": "Syneos take-private: deal map and LBO model driver graph", "course": "02-private-equity", "case": "Syneos Health, Inc. 2023 take-private (Elliott, Patient Square, Veritas)", "as_of": "2026-12-06", "deal": {"nodes": [{"id": "pub", "label": "Public shareholders", "kind": "output", "x": 80, "y": 120, "value": 4600, "unit": "$mm", "role": "Sold every share for $43.00 in cash at close (S1). Equity purchase price about $4,600mm (derived)."}, {"id": "old", "label": "Old lenders", "kind": "output", "x": 80, "y": 260, "value": 2658.993, "unit": "$mm", "role": "Term A $1,350mm, revolver $159mm, AR facility $550mm, 3.625% notes $600mm repaid at close (S5, S6)."}, {"id": "adv", "label": "Advisers and fees", "kind": "output", "x": 80, "y": 400, "value": 235.7, "unit": "$mm", "role": "Banker, legal and financing fees. Centerview about $52mm and BofA $34.7mm (S1); the rest are assumptions."}, {"id": "spon", "label": "Sponsors", "kind": "input", "x": 560, "y": 40, "value": 3877.917, "unit": "$mm", "role": "Elliott, Patient Square and Veritas. Equity is the plug in sources and uses. Their LPs sit above them."}, {"id": "mgmt", "label": "Management", "kind": "input", "x": 820, "y": 40, "value": 25.0, "unit": "$mm", "role": "HYPOTHETICAL $25mm rollover plus an 8% option pool on the gain (assumptions; none disclosed)."}, {"id": "parent", "label": "Star Parent, Inc.", "kind": "kpi", "x": 560, "y": 170, "value": 3902.917, "unit": "$mm", "role": "Buyer holding company (S1). Holds 100% of Syneos after the merger."}, {"id": "merger", "label": "Star Merger Sub, Inc.", "kind": "kpi", "x": 330, "y": 170, "value": null, "unit": "", "role": "Merged into Syneos at close; Syneos survived (reverse triangular merger, S1)."}, {"id": "opco", "label": "Syneos Health, Inc.", "kind": "kpi", "x": 560, "y": 330, "value": 12825, "unit": "$mm", "role": "Operating company and borrower. Exit EV $12,825mm = 9.0x x $1,425mm 2028 EBITDA."}, {"id": "tlb", "label": "Term Loan B lenders", "kind": "lender", "x": 860, "y": 230, "value": 2700.0, "unit": "$mm", "role": "$2.7bn TLB, S+400, 98.5 OID, due 2030 (S6, S8). First claim at exit with the notes. End-2028 balance $1,714mm."}, {"id": "notes", "label": "Secured noteholders", "kind": "lender", "x": 860, "y": 330, "value": 1000.0, "unit": "$mm", "role": "$1.0bn 9.00% senior secured notes due 2030 (S6). Repaid at exit."}, {"id": "rcf", "label": "Revolver banks", "kind": "lender", "x": 860, "y": 430, "value": 500.0, "unit": "$mm", "role": "$500mm commitment; drawn $47mm in 2024, repaid by 2026 (model)."}, {"id": "exit", "label": "Buyer at exit (2028)", "kind": "input", "x": 330, "y": 520, "value": 12825, "unit": "$mm", "role": "Assumed sale at 9.0x 2028 EBITDA. Pays for EV; lenders are repaid first."}, {"id": "lps", "label": "Fund LPs", "kind": "output", "x": 300, "y": 40, "value": null, "unit": "", "role": "Pension funds, endowments and others in the sponsors' funds. Paid after fees and carry (Module 01)."}], "edges": [{"source": "spon", "target": "parent", "label": "equity at close", "amount": 3877.917, "phase": "close", "priority": null}, {"source": "mgmt", "target": "parent", "label": "rollover (hypothetical)", "amount": 25.0, "phase": "close", "priority": null}, {"source": "parent", "target": "merger", "label": "cash for the offer", "amount": 4600, "phase": "close", "priority": null}, {"source": "merger", "target": "pub", "label": "$43.00 per share", "amount": 4600, "phase": "close", "priority": null}, {"source": "tlb", "target": "opco", "label": "term loan proceeds", "amount": 2659.5, "phase": "close", "priority": null}, {"source": "notes", "target": "opco", "label": "note proceeds", "amount": 1000.0, "phase": "close", "priority": null}, {"source": "opco", "target": "old", "label": "refinance old debt", "amount": 2658.993, "phase": "close", "priority": null}, {"source": "opco", "target": "adv", "label": "fees and costs", "amount": 235.7, "phase": "close", "priority": null}, {"source": "parent", "target": "opco", "label": "owns 100% after merger", "amount": null, "phase": "close", "priority": null}, {"source": "exit", "target": "opco", "label": "pays exit EV", "amount": 12825, "phase": "exit", "priority": null}, {"source": "opco", "target": "tlb", "label": "repay TLB", "amount": 1713.67, "phase": "exit", "priority": 1}, {"source": "opco", "target": "notes", "label": "repay notes", "amount": 1000.0, "phase": "exit", "priority": 1}, {"source": "opco", "target": "rcf", "label": "revolver (undrawn)", "amount": 0.0, "phase": "exit", "priority": 1}, {"source": "opco", "target": "parent", "label": "equity value incl. cash", "amount": 10408.0798961604, "phase": "exit", "priority": 2}, {"source": "parent", "target": "mgmt", "label": "options + rollover share", "amount": 583.748140180068, "phase": "exit", "priority": 3}, {"source": "parent", "target": "spon", "label": "sponsor proceeds", "amount": 9824.33175598031, "phase": "exit", "priority": 3}, {"source": "spon", "target": "lps", "label": "distributions after fees and carry", "amount": null, "phase": "exit", "priority": 4}]}, "drivers": {"nodes": [{"id": "price", "label": "Offer price $/sh", "kind": "input", "value": 43, "unit": "$", "role": "Cash paid per Syneos share (S1). Sets equity purchase price.", "src": "Inputs", "layer": 0, "x": 70.0, "y": 26.7, "reach": 414, "betweenness": 0.0}, {"id": "ebd28", "label": "EBITDA 2028P", "kind": "input", "value": 1425, "unit": "$mm", "role": "Proxy forecast for the exit year. Exit EV = this x exit multiple.", "src": "Inputs", "layer": 0, "x": 70.0, "y": 80.0, "reach": 464, "betweenness": 0.0}, {"id": "case", "label": "Case selector", "kind": "input", "value": 1, "unit": "", "role": "1 = management case, 2 = sponsor haircut case.", "src": "Inputs", "layer": 0, "x": 70.0, "y": 133.3, "reach": 1037, "betweenness": 0.0}, {"id": "tl", "label": "Term loan size", "kind": "input", "value": 2700, "unit": "$mm", "role": "$2.7bn TLB funded at close (S6).", "src": "Inputs", "layer": 0, "x": 70.0, "y": 186.7, "reach": 730, "betweenness": 0.0}, {"id": "sofr", "label": "SOFR", "kind": "input", "value": 0.0531, "unit": "%", "role": "Base rate for the term loan and revolver (5.31% held flat).", "src": "Inputs", "layer": 0, "x": 70.0, "y": 240.0, "reach": 1007, "betweenness": 0.0}, {"id": "spread", "label": "TL spread", "kind": "input", "value": 0.04, "unit": "%", "role": "S+400 (S8).", "src": "Inputs", "layer": 0, "x": 70.0, "y": 293.3, "reach": 1005, "betweenness": 0.0}, {"id": "notes_rate", "label": "Notes coupon", "kind": "input", "value": 0.09, "unit": "%", "role": "9.00% secured notes (S6).", "src": "Inputs", "layer": 0, "x": 70.0, "y": 346.7, "reach": 998, "betweenness": 0.0}, {"id": "sweep", "label": "Cash sweep %", "kind": "input", "value": 0.75, "unit": "%", "role": "Share of excess cash used to prepay the term loan (assumption).", "src": "Inputs", "layer": 0, "x": 70.0, "y": 400.0, "reach": 910, "betweenness": 0.0}, {"id": "tax", "label": "Tax rate", "kind": "input", "value": 0.24, "unit": "%", "role": "Cash tax rate on taxable income (assumption).", "src": "Inputs", "layer": 0, "x": 70.0, "y": 453.3, "reach": 1051, "betweenness": 0.0}, {"id": "j", "label": "163(j) cap", "kind": "input", "value": 0.3, "unit": "%", "role": "Interest deduction cap: 30% of adjusted taxable income (S10).", "src": "Inputs", "layer": 0, "x": 70.0, "y": 506.7, "reach": 990, "betweenness": 0.0}, {"id": "xm", "label": "Exit multiple", "kind": "input", "value": 9, "unit": "x", "role": "EV / 2028 EBITDA at exit (assumption, 9.0x).", "src": "Inputs", "layer": 0, "x": 70.0, "y": 560.0, "reach": 252, "betweenness": 0.0}, {"id": "mip", "label": "Option pool %", "kind": "input", "value": 0.08, "unit": "%", "role": "Management options on the gain above entry equity (assumption).", "src": "Inputs", "layer": 0, "x": 70.0, "y": 613.3, "reach": 335, "betweenness": 0.0}, {"id": "fd", "label": "Diluted shares", "kind": "input", "value": 106.976744186047, "unit": "mm", "role": "Derived fully diluted shares (unverified, from the 2.5% fee ratio).", "src": "Inputs", "layer": 1, "x": 207.1, "y": 106.7, "reach": 411, "betweenness": 0.0012}, {"id": "ebd", "label": "Adj. EBITDA (Ops)", "kind": "kpi", "value": 1425, "unit": "$mm", "role": "Case-adjusted EBITDA by year (2028 shown).", "src": "Ops", "layer": 1, "x": 207.1, "y": 320.0, "reach": 456, "betweenness": 0.0155}, {"id": "int", "label": "Net interest (IS)", "kind": "kpi", "value": 355.102142857143, "unit": "$mm", "role": "Interest expense, 2024 shown.", "src": "IS", "layer": 1, "x": 207.1, "y": 533.3, "reach": 556, "betweenness": 0.0125}, {"id": "ev", "label": "Purchase EV", "kind": "kpi", "value": 7176.717, "unit": "$mm", "role": "Equity price + net debt refinanced.", "src": "SU", "layer": 2, "x": 344.3, "y": 80.0, "reach": 64, "betweenness": 0.0013}, {"id": "speq", "label": "Sponsor equity", "kind": "kpi", "value": 3877.917, "unit": "$mm", "role": "Plug: total uses - debt - rollover.", "src": "SU", "layer": 2, "x": 344.3, "y": 240.0, "reach": 319, "betweenness": 0.0103}, {"id": "taxx", "label": "Cash tax (IS)", "kind": "kpi", "value": 17.1028596099872, "unit": "$mm", "role": "Cash tax after the 163(j) cap, 2024 shown.", "src": "IS", "layer": 2, "x": 344.3, "y": 400.0, "reach": 549, "betweenness": 0.0051}, {"id": "xev", "label": "Exit EV", "kind": "kpi", "value": 12825, "unit": "$mm", "role": "Exit EBITDA x exit multiple.", "src": "Returns", "layer": 2, "x": 344.3, "y": 560.0, "reach": 239, "betweenness": 0.0045}, {"id": "fcf", "label": "Free cash flow (CF)", "kind": "kpi", "value": -20.3291230242912, "unit": "$mm", "role": "FCF after interest and tax, 2024 shown.", "src": "CF", "layer": 3, "x": 481.4, "y": 320.0, "reach": 543, "betweenness": 0.0514}, {"id": "tlend", "label": "TL balance (Debt)", "kind": "kpi", "value": 1713.66784470783, "unit": "$mm", "role": "Term loan at end-2028 after sweep.", "src": "Debt", "layer": 4, "x": 618.6, "y": 320.0, "reach": 306, "betweenness": 0.0075}, {"id": "nd", "label": "Net debt at exit", "kind": "kpi", "value": 2416.92010383963, "unit": "$mm", "role": "Total debt - cash, end-2028.", "src": "Debt", "layer": 5, "x": 755.7, "y": 160.0, "reach": 61, "betweenness": 0.0111}, {"id": "xeq", "label": "Exit equity", "kind": "kpi", "value": 10408.0798961604, "unit": "$mm", "role": "Exit EV - debt + cash.", "src": "Returns", "layer": 5, "x": 755.7, "y": 480.0, "reach": 237, "betweenness": 0.031}, {"id": "proc", "label": "Sponsor proceeds", "kind": "kpi", "value": 9824.33175598031, "unit": "$mm", "role": "Exit equity after the option pool x sponsor share.", "src": "Returns", "layer": 6, "x": 892.9, "y": 320.0, "reach": 228, "betweenness": 0.0266}, {"id": "moic", "label": "Sponsor MOIC", "kind": "output", "value": 2.53340433948955, "unit": "x", "role": "Proceeds / sponsor equity.", "src": "Returns", "layer": 7, "x": 1030.0, "y": 160.0, "reach": 222, "betweenness": 0.0284}, {"id": "irr", "label": "Sponsor IRR", "kind": "output", "value": 0.204317236198805, "unit": "%", "role": "IRR of the sponsor cash flows.", "src": "Returns", "layer": 7, "x": 1030.0, "y": 480.0, "reach": 0, "betweenness": 0.0}], "edges": [{"source": "price", "target": "fd", "feedback": false}, {"source": "fd", "target": "speq", "feedback": false}, {"source": "fd", "target": "ev", "feedback": false}, {"source": "ebd28", "target": "ebd", "feedback": false}, {"source": "case", "target": "ebd", "feedback": false}, {"source": "tl", "target": "int", "feedback": false}, {"source": "tl", "target": "speq", "feedback": false}, {"source": "sofr", "target": "int", "feedback": false}, {"source": "spread", "target": "int", "feedback": false}, {"source": "notes_rate", "target": "int", "feedback": false}, {"source": "sweep", "target": "int", "feedback": false}, {"source": "tax", "target": "taxx", "feedback": false}, {"source": "j", "target": "taxx", "feedback": false}, {"source": "xm", "target": "xev", "feedback": false}, {"source": "mip", "target": "proc", "feedback": false}, {"source": "speq", "target": "proc", "feedback": false}, {"source": "ebd", "target": "taxx", "feedback": false}, {"source": "ebd", "target": "xev", "feedback": false}, {"source": "int", "target": "taxx", "feedback": false}, {"source": "taxx", "target": "fcf", "feedback": false}, {"source": "fcf", "target": "tlend", "feedback": false}, {"source": "tlend", "target": "nd", "feedback": false}, {"source": "tlend", "target": "xeq", "feedback": false}, {"source": "xev", "target": "xeq", "feedback": false}, {"source": "xeq", "target": "proc", "feedback": false}, {"source": "proc", "target": "irr", "feedback": false}, {"source": "proc", "target": "moic", "feedback": false}, {"source": "fcf", "target": "int", "feedback": true}, {"source": "tlend", "target": "int", "feedback": true}], "note": "Edges are computed from the workbook formulas: A -> B means B depends on A with no other shown box in between (transitive reduction applied)."}, "insights": {"cells": 2446, "edges": 7550, "core_cells": 1700, "top_inputs_by_reach": [{"key": "notes", "item": "Senior secured notes due 2030", "reach": 1107, "key_outputs": ["Sponsor IRR", "Sponsor MOIC", "Sponsor equity at close", "Net debt at exit", "Exit equity"]}, {"key": "h_ar", "item": "Accounts receivable and unbilled services", "reach": 1081, "key_outputs": ["Sponsor IRR", "Sponsor MOIC", "Net debt at exit", "Exit equity"]}, {"key": "h_prep", "item": "Prepaid expenses and other current assets", "reach": 1081, "key_outputs": ["Sponsor IRR", "Sponsor MOIC", "Net debt at exit", "Exit equity"]}, {"key": "h_ap", "item": "Accounts payable", "reach": 1081, "key_outputs": ["Sponsor IRR", "Sponsor MOIC", "Net debt at exit", "Exit equity"]}, {"key": "h_accr", "item": "Accrued expenses", "reach": 1081, "key_outputs": ["Sponsor IRR", "Sponsor MOIC", "Net debt at exit", "Exit equity"]}, {"key": "h_defrev", "item": "Deferred revenue", "reach": 1081, "key_outputs": ["Sponsor IRR", "Sponsor MOIC", "Net debt at exit", "Exit equity"]}, {"key": "h_rev_fy22", "item": "Revenue FY2022", "reach": 1071, "key_outputs": ["Sponsor IRR", "Sponsor MOIC", "Net debt at exit", "Exit equity"]}, {"key": "h_rev_h122", "item": "Revenue H1 2022", "reach": 1071, "key_outputs": ["Sponsor IRR", "Sponsor MOIC", "Net debt at exit", "Exit equity"]}, {"key": "h_rev_h123", "item": "Revenue H1 2023", "reach": 1071, "key_outputs": ["Sponsor IRR", "Sponsor MOIC", "Net debt at exit", "Exit equity"]}, {"key": "dep_pct", "item": "Depreciation, % revenue", "reach": 1061, "key_outputs": ["Sponsor IRR", "Sponsor MOIC", "Net debt at exit", "Exit equity"]}], "inputs_reaching_irr": 70, "inputs_total": 90, "inputs_not_reaching_irr": ["ebd2023", "hold", "h_equity", "old_carry", "h_ppe", "h_rou", "h_gw", "h_int", "h_dta", "h_olta", "h_leases", "h_dtl", "h_oltl", "h_mae_fy22", "h_mae_h122", "h_mae_h123", "rev2023", "basic_sh", "unaff_px"], "ebd2023_reaches_irr": false, "feedback_edges": ["fcf->int", "tlend->int"], "reach_exit_mult": 252, "reach_sofr": 1007, "reach_price": 414, "reach_selected": {"notes": 1107, "tax": 1051, "case": 1037, "sofr": 1007, "sweep": 910, "tl": 730, "price": 414, "mip": 335, "exit_mult": 252}, "top_rows_by_betweenness": [{"row": "CF!13", "label": "CF: Free cash flow available for debt service (after interest)", "betweenness": 0.0514}, {"row": "CF!11", "label": "CF: Cash flow from operations", "betweenness": 0.0455}, {"row": "CF!22", "label": "CF: Cash, ending", "betweenness": 0.0403}, {"row": "CF!20", "label": "CF: Net change in cash", "betweenness": 0.0395}, {"row": "Debt!41", "label": "Debt: Cash, ending", "betweenness": 0.0341}, {"row": "Returns!9", "label": "Returns: Exit equity value (100%)", "betweenness": 0.031}, {"row": "IS!34", "label": "IS: Net income", "betweenness": 0.0286}, {"row": "Returns!19", "label": "Returns: Sponsor MOIC", "betweenness": 0.0284}], "exit_paths": {"tlb": {"path": ["Buyer at exit (2028)", "Syneos Health, Inc.", "Term Loan B lenders"], "hops": 2}, "notes": {"path": ["Buyer at exit (2028)", "Syneos Health, Inc.", "Secured noteholders"], "hops": 2}, "mgmt": {"path": ["Buyer at exit (2028)", "Syneos Health, Inc.", "Star Parent, Inc.", "Management"], "hops": 3}, "spon": {"path": ["Buyer at exit (2028)", "Syneos Health, Inc.", "Star Parent, Inc.", "Sponsors"], "hops": 3}, "lps": {"path": ["Buyer at exit (2028)", "Syneos Health, Inc.", "Star Parent, Inc.", "Sponsors", "Fund LPs"], "hops": 4}}, "exit_order": ["Term Loan B lenders and secured noteholders (repaid from exit EV)", "Star Parent (equity value)", "Management option pool and rollover", "Sponsors", "Fund LPs (after carry)"]}, "sources": ["models/Syneos_LBO.xlsx (course workbook, management case)", "S1 DEFM14A 2023-06-27", "S5 10-Q Q2 2023", "S6 8-K 2023-09-28", "S8 Jefferies 2023-10-03"]}</script>
+<script id="graph-app">
+(function () {
+  var D = JSON.parse(document.getElementById('graph-data').textContent);
+  var NS = 'http://www.w3.org/2000/svg', W = 1100, H = 660, BW = 128, BH = 32;
+  var host = document.getElementById('g'), info = document.getElementById('info'), infoDefault = info.innerHTML;
+  var legend = document.getElementById('legend');
+  var view = null, N = {}, out = {}, inn = {}, eEls = [], lEls = [], nEls = {};
+  function money(v) { return '$' + Math.round(v).toLocaleString('en-US') + 'mm'; }
+  function fmt(n) {
+    var v = n.value; if (v === null || v === undefined) return '';
+    if (n.unit === '%') return (v * 100).toFixed(2) + '%';
+    if (n.unit === '$') return '$' + v.toFixed(2);
+    if (n.unit === 'x') return v.toFixed(2) + 'x';
+    if (n.unit === '$mm') return money(v);
+    if (n.unit === 'mm') return v.toFixed(1) + 'mm shares';
+    return String(v);
+  }
+  function walk(start, adj) { var seen = {}, st = [start]; while (st.length) { var x = st.pop(); (adj[x] || []).forEach(function (y) { if (!seen[y]) { seen[y] = 1; st.push(y); } }); } return seen; }
+  function build(which) {
+    view = which; host.innerHTML = ''; eEls = []; lEls = []; nEls = {}; N = {}; out = {}; inn = {};
+    var G = which === 'drivers' ? D.drivers : D.deal;
+    G.nodes.forEach(function (n) { N[n.id] = n; out[n.id] = []; inn[n.id] = []; });
+    var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var defs = document.createElementNS(NS, 'defs');
+    defs.innerHTML = '<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#999"/></marker>';
+    svg.appendChild(defs);
+    G.edges.forEach(function (e) {
+      var a = N[e.source], b = N[e.target], p = document.createElementNS(NS, 'path'), d, cls = 'edge';
+      if (which === 'drivers') {
+        out[e.source].push(e.target); inn[e.target].push(e.source);
+        if (e.feedback) {
+          var yb = Math.max(a.y, b.y) + 60; d = 'M' + a.x + ',' + (a.y + BH / 2) + ' C' + a.x + ',' + yb + ' ' + b.x + ',' + yb + ' ' + b.x + ',' + (b.y + BH / 2); cls += ' fb exit';
+        } else {
+          var x1 = a.x + BW / 2, y1 = a.y, x2 = b.x - BW / 2, y2 = b.y, mx = (x1 + x2) / 2;
+          d = 'M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + x2 + ',' + y2;
+        }
+      } else {
+        if (e.phase === 'exit' || e.phase === 'close') { out[e.source].push(e.target); inn[e.target].push(e.source); }
+        var dx = b.x - a.x, dy = b.y - a.y, L = Math.sqrt(dx * dx + dy * dy) || 1;
+        var off = e.phase === 'exit' ? 10 : -10, ox = -dy / L * off, oy = dx / L * off;
+        var sx = a.x + dx / L * (BW / 2.2) + ox, sy = a.y + dy / L * (BH / 1.2) + oy, tx = b.x - dx / L * (BW / 2.2) + ox, ty = b.y - dy / L * (BH / 1.2) + oy;
+        d = 'M' + sx + ',' + sy + ' L' + tx + ',' + ty; cls += ' ' + e.phase;
+        var t = document.createElementNS(NS, 'text'); t.setAttribute('x', (sx + tx) / 2 + ox); t.setAttribute('y', (sy + ty) / 2 + oy);
+        t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'elab');
+        t.textContent = e.label + (e.amount ? ' ' + money(e.amount) : ''); t.dataset.phase = e.phase; t.dataset.s = e.source; t.dataset.t = e.target; lEls.push(t);
+      }
+      p.setAttribute('d', d); p.setAttribute('class', cls); p.setAttribute('marker-end', 'url(#ar)');
+      p.dataset.s = e.source; p.dataset.t = e.target; p.dataset.phase = e.phase || ''; p.dataset.base = cls; svg.appendChild(p); eEls.push(p);
+    });
+    lEls.forEach(function (t) { svg.appendChild(t); });
+    G.nodes.forEach(function (n) {
+      var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'nd ' + n.kind); g.setAttribute('tabindex', '0');
+      g.setAttribute('role', 'button'); g.setAttribute('aria-label', n.label);
+      var r = document.createElementNS(NS, 'rect'); r.setAttribute('x', n.x - BW / 2); r.setAttribute('y', n.y - BH / 2);
+      r.setAttribute('width', BW); r.setAttribute('height', BH); r.setAttribute('rx', 8); r.setAttribute('ry', 8); g.appendChild(r);
+      var t = document.createElementNS(NS, 'text'); t.setAttribute('x', n.x); t.setAttribute('y', n.y + 4); t.setAttribute('text-anchor', 'middle');
+      t.textContent = n.label; g.appendChild(t);
+      g.addEventListener('click', function () { select(n.id); });
+      g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(n.id); } });
+      svg.appendChild(g); nEls[n.id] = g;
+    });
+    host.appendChild(svg);
+    legend.innerHTML = which === 'drivers'
+      ? '<span><span class="sw" style="background:#e6d9a3"></span>Input</span><span><span class="sw" style="background:#cbd6df"></span>Computed line</span><span><span class="sw" style="background:#e8d3c0"></span>Output</span><span>Dashed = next-year loop</span>'
+      : '<span><span class="sw" style="background:#e6d9a3"></span>Pays in</span><span><span class="sw" style="background:#cbd6df"></span>Deal entity</span><span><span class="sw" style="background:#ddd4ea"></span>Lender</span><span><span class="sw" style="background:#e8d3c0"></span>Paid out</span><span>Blue = at close, copper = at exit</span>';
+  }
+  function paint(nodeSet, edgeTest, selId, phase) {
+    Object.keys(nEls).forEach(function (k) { var c = 'nd ' + N[k].kind; if (nodeSet && !nodeSet[k]) c += ' dim'; if (k === selId) c += ' sel'; nEls[k].setAttribute('class', c); });
+    eEls.forEach(function (p) {
+      var on = edgeTest ? edgeTest(p.dataset.s, p.dataset.t, p.dataset.phase) : false;
+      var dim = (nodeSet && !on) || (phase && p.dataset.phase !== phase);
+      p.setAttribute('class', p.dataset.base + (on ? ' hl' : '') + (dim ? ' dim' : ''));
+    });
+    lEls.forEach(function (t) {
+      var show = (!phase || t.dataset.phase === phase) && (!nodeSet || (edgeTest && edgeTest(t.dataset.s, t.dataset.t, t.dataset.phase)));
+      t.setAttribute('class', 'elab' + (show ? '' : ' dim'));
+    });
+  }
+  function lab(set) { return Object.keys(set).map(function (k) { return N[k].label; }); }
+  function select(id) {
+    var n = N[id], html = '<h3>' + n.label + '</h3><div class="v">' + fmt(n) + '</div><p>' + n.role + '</p>';
+    if (view === 'drivers') {
+      var up = walk(id, inn), dn = walk(id, out), set = {}; set[id] = 1;
+      Object.keys(up).forEach(function (k) { set[k] = 1; }); Object.keys(dn).forEach(function (k) { set[k] = 1; });
+      paint(set, function (s, t) { return set[s] && set[t]; }, id, null);
+      var ui = Object.keys(up).filter(function (k) { return N[k].kind === 'input'; }).map(function (k) { return N[k].label; });
+      var dout = Object.keys(dn).filter(function (k) { return N[k].kind === 'output'; }).map(function (k) { return N[k].label; });
+      html += '<p class="muted" style="font-size:12.5px">Sheet ' + n.src + ' &middot; reaches ' + n.reach.toLocaleString('en-US') + ' formula cells &middot; betweenness ' + n.betweenness.toFixed(3) + '</p>' +
+        '<p><strong>Inputs above it:</strong> ' + (ui.length ? ui.join(', ') : 'none (it is an input)') + '</p>' +
+        '<p><strong>Outputs it reaches:</strong> ' + (dout.length ? dout.join(', ') : (n.kind === 'output' ? 'it is an output' : 'none')) + '</p>';
+    } else {
+      var set2 = {}; set2[id] = 1;
+      var ins = [], outs = [];
+      D.deal.edges.forEach(function (e) {
+        if (e.source === id || e.target === id) { set2[e.source] = 1; set2[e.target] = 1;
+          var line = e.label + (e.amount ? ': ' + money(e.amount) : '') + ' (' + e.phase + ')';
+          if (e.target === id) ins.push('from ' + N[e.source].label + ' &mdash; ' + line); else outs.push('to ' + N[e.target].label + ' &mdash; ' + line); }
+      });
+      paint(set2, function (s, t) { return s === id || t === id; }, id, null);
+      lEls.forEach(function (t) { if (t.dataset.phase !== cur) t.setAttribute('class', 'elab dim'); });
+      html += '<p><strong>Money in:</strong></p><ul>' + (ins.length ? ins.map(function (x) { return '<li>' + x + '</li>'; }).join('') : '<li>none</li>') + '</ul>' +
+        '<p><strong>Money out:</strong></p><ul>' + (outs.length ? outs.map(function (x) { return '<li>' + x + '</li>'; }).join('') : '<li>none</li>') + '</ul>';
+    }
+    info.innerHTML = html + '<p><button class="gbtn" id="back">Back</button></p>';
+    document.getElementById('back').addEventListener('click', function () { info.innerHTML = infoDefault; paint(null, null, null, view === 'drivers' ? null : cur); });
+  }
+  var cur = 'close';
+  function exitOrder() {
+    var x = D.insights.exit_paths;
+    info.innerHTML = '<h3>Who is paid at exit, in order</h3><ol>' + D.insights.exit_order.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>' +
+      '<p>Path to the sponsors: ' + x.spon.path.join(' &rarr; ') + ' (' + x.spon.hops + ' steps).</p><p>Path to the term loan lenders: ' + x.tlb.path.join(' &rarr; ') + ' (' + x.tlb.hops + ' steps).</p>' +
+      '<p>Exit EV $12,825mm: debt repaid $2,714mm, cash added $297mm, equity $10,408mm, of which sponsors $9,824mm and management $584mm.</p>';
+  }
+  function pathsToIrr() {
+    var up = walk('irr', inn), set = { irr: 1 }; Object.keys(up).forEach(function (k) { set[k] = 1; });
+    paint(set, function (s, t) { return set[s] && set[t]; }, 'irr', null);
+    info.innerHTML = '<h3>Paths to the sponsor IRR</h3><p>Every highlighted box has a formula path to the IRR. ' + D.insights.inputs_reaching_irr + ' of ' + D.insights.inputs_total + ' workbook inputs do.</p>' +
+      '<p>The 2023P EBITDA forecast has <strong>no</strong> path to the IRR. In a take-private the price per share sets the purchase price; the entry multiple is a result, not an input.</p>' +
+      '<p>A path is not a size. Use the sensitivity tables (Module 07) to see how far each input moves the IRR.</p>';
+  }
+  var btns = document.querySelectorAll('[data-mode]');
+  function setMode(m) { btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === m ? 'true' : 'false'); }); }
+  btns.forEach(function (b) { b.addEventListener('click', function () {
+    var m = b.dataset.mode;
+    if (m === 'clear') { paint(null, null, null, view === 'drivers' ? null : cur); info.innerHTML = infoDefault; return; }
+    if (m === 'drivers') { build('drivers'); pathsToIrr(); setMode(m); return; }
+    if (view !== 'deal') build('deal');
+    cur = m; paint(null, null, null, m); setMode(m);
+    if (m === 'exit') exitOrder(); else info.innerHTML = infoDefault;
+  }); });
+  build('deal'); paint(null, null, null, 'close');
+  var tg = document.querySelector('[data-theme-toggle]'), root = document.documentElement;
+  var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  tg.textContent = dark ? '\u2600' : '\u263E';
+  tg.addEventListener('click', function () { var d = root.getAttribute('data-theme') === 'dark'; root.setAttribute('data-theme', d ? 'light' : 'dark'); tg.textContent = d ? '\u263E' : '\u2600'; });
+})();
+</script>
+</body>
+</html>

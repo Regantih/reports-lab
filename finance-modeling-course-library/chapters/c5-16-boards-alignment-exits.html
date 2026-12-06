@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 5 · Module 16 · After the Check: Boards, Alignment and Exits — Finance Modeling Course Library</title>
+<meta name="description" content="Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c5-16-boards-alignment-exits" data-chapter-title="After the Check: Boards, Alignment and Exits">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "1.14", "slug": "c1-14-liability-management-exercises", "title": "Liability Management Exercises", "subtitle": "An ILLUSTRATIVE uptier and drop-down sized like Hertz's first-lien loan, set against the real Serta Simmons uptier (2020) and its reversal (2024-12-31)"}, {"num": "1.15", "slug": "c1-15-thirteen-week-cash-flow", "title": "The 13-Week Cash Flow and Liquidity Runway", "subtitle": "Hertz, 2020-03-02 to 2020-05-31 – from the COVID drop to the petition"}, {"num": "1.16", "slug": "c1-16-chapter-11-petition-to-confirmation", "title": "Chapter 11 from Petition to Confirmation", "subtitle": "Hertz, petition 2020-05-22 to confirmation 2021-06-10 and effective date 2021-06-30"}, {"num": "1.17", "slug": "c1-17-tabular-and-graph-models", "title": "Tabular and Graph Models for Distressed Investing", "subtitle": "(1) Predicting bankruptcy from financial ratios with gradient-boosted trees; (2) the Hertz legal-entity, guarantee and claim-flow graph"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "2.14", "slug": "c2-14-first-round-mini-model", "title": "The First-Round Mini Model (Paper LBO)", "subtitle": "Syneos first-round bids, 2023-03-16 to 2023-03-28 [S1]"}, {"num": "2.15", "slug": "c2-15-lower-middle-market-buyout", "title": "The Lower-Middle-Market Buyout", "subtitle": "\"Bluebonnet Lab Services\", a FICTIONAL founder-owned lab-services company. Every number is ILLUSTRATIVE."}, {"num": "2.16", "slug": "c2-16-tabular-and-graph-models", "title": "Tabular and Graph Models for Private Equity", "subtitle": "the Syneos exit multiple (tabular model) and the Syneos deal and workbook (graph models)"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "3.14", "slug": "c3-14-tabular-and-graph-models", "title": "Tabular and Graph Models for Three-Statement Modeling", "subtitle": "Colgate-Palmolive drivers, tested against 4,373 US public companies; the Colgate workbook as a graph"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.14", "slug": "c4-14-valuation-for-the-buy-side", "title": "Valuation for the Buy Side: DCF and Reverse DCF", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.15", "slug": "c4-15-tabular-and-graph-models", "title": "Tabular and Graph Models for Buy-Side Modeling", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.14", "slug": "c5-14-market-sizing-moats", "title": "Market Sizing and Moats: TAM, SAM, SOM, and Why a Market Is Winnable", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.15", "slug": "c5-15-sourcing-diligence-ic-memo", "title": "Sourcing, Diligence and the IC Memo", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.16", "slug": "c5-16-boards-alignment-exits", "title": "After the Check: Boards, Alignment and Exits", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.17", "slug": "c5-17-tabular-graph-models", "title": "Tabular and Graph Models for Venture Capital", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}, {"num": "6.14", "slug": "c6-14-refinancing-and-shareholder-loans", "title": "Refinancing and Shareholder Loans", "subtitle": "refinance the $144.9mm term loan balance on 2030-12-31 into a $158.5mm loan; fund half of the sponsor's $74.0mm as a shareholder loan"}, {"num": "6.15", "slug": "c6-15-tabular-and-graph-models", "title": "Tabular and Graph Models for Project Finance", "subtitle": "check the 28.3% P50 capacity factor against 1,793 operating US solar plants; map the SPV's contracts and cash as a graph"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c5-16-boards-alignment-exits">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">board: hire, approve, monitor, advise</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">board meeting cycle</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">preference overhang</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">sale vs IPO split</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">Series C +$20.7m in a sale at $250m</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">Qualified IPO ≥ $483.0m</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">M&amp;A process</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">lock-up 180 days</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c5-16-boards-alignment-exits" data-answer-key="b">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">At a $250m value, how does the Series C lead&#x27;s payout compare between a sale (1x preference) and an IPO split?</h2>
+  <p class="learn__hint">In a sale, Series C can take its $75m preference; in a Qualified IPO all preferred converts.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c5-16-boards-alignment-exits" value="a"><span>Same in both</span></label><label class="predict__choice"><input type="radio" name="predict-c5-16-boards-alignment-exits" value="b"><span>About $20.7m more in a sale</span></label><label class="predict__choice"><input type="radio" name="predict-c5-16-boards-alignment-exits" value="c"><span>About $20.7m more in an IPO</span></label><label class="predict__choice"><input type="radio" name="predict-c5-16-boards-alignment-exits" value="d"><span>Series C gets nothing in an IPO</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">Sale: $42.8m (the class takes its $75m preference). IPO split: $22.2m (2.83m of 31.89m shares). The Series C lead gets $20.7m more in a sale, and below $483.0m it can block the IPO.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c5-guide.html">Course 5: Venture Capital Masterclass</a> &nbsp;·&nbsp; Chapter 62 of 75</div>
+    <div class="ch-header__num">Course 5 · Module 16</div>
+    <h1 class="ch-header__title">After the Check: Boards, Alignment and Exits</h1>
+    <p class="ch-header__dek">Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Explain the board&#x27;s four jobs and run a board meeting in numbered steps.</li><li>Trace where founder and investor payouts split between a sale and an IPO at the same value.</li><li>Compute the equity value an IPO needs to pass the Qualified IPO price test.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c5-16-boards-alignment-exits">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 8 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers in the course workbook: trace where founder and investor payouts split between a sale and an IPO at the same value.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">16.1 What you will learn</a></li><li><a href="#the-boards-job">16.2 The board’s job</a></li><li><a href="#running-a-board-meeting">16.3 Running a board meeting</a></li><li><a href="#where-founder-and-investor-incentives-split">16.4 Where founder and investor incentives split</a></li><li><a href="#who-prefers-which-exit-tab-exitpaths">16.5 Who prefers which exit? (tab ExitPaths )</a></li><li><a href="#the-qualified-ipo-test">16.6 The Qualified IPO test</a></li><li><a href="#two-exit-paths-step-by-step">16.7 Two exit paths, step by step</a></li></ul></aside>
+    <article class="prose">
+<ul>
+<li><strong>Case:</strong> Kestrel after the Series C, deciding between a sale and an IPO</li>
+<li><strong>Primary sources:</strong> NVCA Model Term Sheet [S1]; NVCA Model Certificate of Incorporation [S2]; PitchBook-NVCA Venture Monitor Q3 2026 [S6]; Gompers et al. survey [S13]</li>
+<li><strong>Workbook tabs:</strong> <code>ExitPaths</code> (new), <code>Waterfall</code>, <code>Vesting</code></li>
+<li><strong>Added:</strong> 2026-12-06</li>
+</ul>
+<hr />
+<h2 id="what-you-will-learn">16.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Explain what a startup board does and run a board meeting in numbered steps.</li>
+<li>Trace where founder and investor incentives split, using dollars from the waterfall.</li>
+<li>Contrast a sale and an IPO, step by step, and compute who prefers which at a given value.</li>
+<li>Compute whether an IPO is a Qualified IPO under the charter test.</li>
+</ol>
+<h2 id="the-boards-job">16.2 The board’s job</h2>
+<p id="p-b491cd2e">A VC’s work does not stop at closing. Survey VCs say they give portfolio companies <strong>strategic guidance (87%)</strong>, connect them with <strong>investors (72%)</strong> and <strong>customers (69%)</strong>, give <strong>operational guidance (65%)</strong>, and help hire <strong>board members (58%)</strong> and <strong>employees (46%)</strong> [S13].</p>
+<p id="p-5a9a044a">The board does four things:</p>
+<ol type="1">
+<li><strong>Hire, pay and, if needed, replace the CEO.</strong></li>
+<li><strong>Approve</strong> the budget, option grants, financings and a sale.</li>
+<li><strong>Monitor</strong> cash, metrics and risk.</li>
+<li><strong>Advise</strong> on strategy and people.</li>
+</ol>
+<p id="p-c7040f19"><strong>Duty, not loyalty to a fund.</strong> A director sits on the board for the company. A VC director also works for the fund that appointed it. When the two point in different directions (sections 16.4–16.6), the director must act for the company and its stockholders as a whole. Get legal advice when a vote affects classes of stock differently. (General principle; the exact standard depends on state law and the facts.)</p>
+<p id="p-dd9ce22c"><strong>Kestrel’s board after the Series A (assumption, following the NVCA voting agreement clause [S1]).</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Seat</th>
+<th>Designated by</th>
+<th>Usual vote alignment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Seed lead fund</td>
+<td>Preferred</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Series A lead</td>
+<td>Preferred</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Common stockholders</td>
+<td>Common</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>CEO</td>
+<td>Common</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Independent, mutually agreed</td>
+<td>Swing</td>
+</tr>
+</tbody>
+</table>
+<h2 id="running-a-board-meeting">16.3 Running a board meeting</h2>
+<ol type="1">
+<li><strong>Set the calendar.</strong> Four to six meetings a year, dates fixed for the year.</li>
+<li><strong>Send the pre-read five days before.</strong> Include the KPI dashboard, cash and runway, hiring, and the decisions needed.</li>
+<li><strong>Open with decisions, not updates.</strong> Each decision has a written proposal and a recommended vote.</li>
+<li><strong>Review the numbers in a fixed format.</strong> Use the same KPI table every time: ARR, net new ARR, burn multiple, NDR, cash, months of runway (Module 09).</li>
+<li><strong>Spend half the time on one strategic topic.</strong> Example: Kestrel’s path from 10% to 19% of SAM (Module 14).</li>
+<li><strong>Vote and record.</strong> Counsel or the secretary writes minutes: who attended, what was decided, conflicts declared.</li>
+<li><strong>Hold a closed session.</strong> Directors meet without management, then the chair gives the CEO the feedback.</li>
+<li><strong>Follow up in writing</strong> within 48 hours: owners and dates for each action.</li>
+</ol>
+<h2 id="where-founder-and-investor-incentives-split">16.4 Where founder and investor incentives split</h2>
+<p id="p-10017f0b">Founders own common stock. Investors own preferred stock with a liquidation preference. A fund also needs a few very large exits (Module 01). These facts create four conflicts.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Conflict</th>
+<th>Why it appears</th>
+<th>Kestrel number</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. A good sale for founders, a poor one for the fund</strong></td>
+<td>A fund needs outliers. The course fund needs one exit near $3.68bn to return the fund (Module 01).</td>
+<td>A $250m sale pays founders <strong>$49.5m</strong>, but the Seed lead fund only <strong>1.58x</strong></td>
+</tr>
+<tr class="even">
+<td><strong>2. A small sale that pays common nothing</strong></td>
+<td>The preference stack is paid first.</td>
+<td>At $80m, founders get <strong>$0</strong>; preferred takes all of it (Module 06)</td>
+</tr>
+<tr class="odd">
+<td><strong>3. Sale versus IPO</strong></td>
+<td>Preferences apply in a sale. In a Qualified IPO all preferred converts to common [S2].</td>
+<td>At $250m, the Series C lead gets <strong>$42.8m</strong> in a sale but <strong>$22.2m</strong> in an IPO split</td>
+</tr>
+<tr class="even">
+<td><strong>4. Timing</strong></td>
+<td>A fund has a 10-year term (Module 01). Founders may want to wait.</td>
+<td>A late-life fund may push for a sale</td>
+</tr>
+</tbody>
+</table>
+<p id="p-68fbddf0"><strong>Management carve-out (concept).</strong> When a sale would pay common nothing, the board may approve a bonus pool for management, paid out of the sale proceeds before the preferred. Example (illustrative): a 10% carve-out at an $80m sale gives management <strong>$8m</strong> and leaves <strong>$72m</strong> for the preferred. The preferred agree because a sale without management cooperation may not close.</p>
+<h2 id="who-prefers-which-exit-tab-exitpaths">16.5 Who prefers which exit? (tab <code>ExitPaths</code>)</h2>
+<p id="p-fd833a11">The tab compares two outcomes at the same equity value:</p>
+<ul>
+<li><strong>Sale:</strong> proceeds follow the charter waterfall (Module 06): 1x non-participating, pari passu.</li>
+<li><strong>IPO split:</strong> every class converts. Each holder gets its as-converted share of 31,890,497 shares, with no preference.</li>
+</ul>
+<p id="p-85543695">Sale payout minus IPO payout ($m; <strong>+</strong> means the holder gets more in a sale):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Holder</th>
+<th>$25m</th>
+<th>$80m</th>
+<th>$250m</th>
+<th>$700m</th>
+<th>$2.0bn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Founders (common)</td>
+<td>−6.3</td>
+<td>−20.1</td>
+<td>−13.2</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td>Options outstanding</td>
+<td>−3.0</td>
+<td>−9.5</td>
+<td>−6.3</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<td>Angel syndicate</td>
+<td>−0.9</td>
+<td>−2.8</td>
+<td>−2.4</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td>Seed lead fund</td>
+<td>+0.5</td>
+<td>+1.6</td>
+<td>+0.1</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<td>Series A lead</td>
+<td>+1.7</td>
+<td>+5.6</td>
+<td>+0.1</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td>Series B lead</td>
+<td>+3.5</td>
+<td>+11.3</td>
+<td>+4.5</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<td>Series C lead</td>
+<td>+5.6</td>
+<td>+17.9</td>
+<td><strong>+20.7</strong></td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table>
+<p id="p-3535d09c"><strong>Reading.</strong></p>
+<ol type="1">
+<li>Below about $500m, the late-stage leads gain from a sale; founders and early holders gain from an IPO split.</li>
+<li>At $700m and above, every class converts in a sale too, so the paths pay the same. Preferences only bite in the middle and at the bottom.</li>
+<li>The Seed and Series A leads hold several classes (pro rata), so they sit near zero. They are natural swing votes on the board.</li>
+</ol>
+<h2 id="the-qualified-ipo-test">16.6 The Qualified IPO test</h2>
+<p id="p-aa9a2f98">The NVCA charter converts all preferred stock to common on a <strong>Qualified IPO</strong>. The charter sets a minimum price per share and minimum proceeds; both are blanks to negotiate [S2]. If an IPO misses the test, the preferred holders must consent to convert. That gives them a veto.</p>
+<p id="p-9bc45ff5"><strong>Kestrel test (assumptions: minimum price = 1.0x the Series C price; minimum proceeds $75m; the IPO raises $100m).</strong></p>
+<ol type="1">
+<li>IPO price ≈ pre-IPO equity value ÷ 31,890,497 as-converted shares.</li>
+<li>Series C price = <strong>$15.1456</strong>. So the IPO must value equity at 31,890,497 × $15.1456 = <strong>$483.0m</strong> or more.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Pre-IPO equity value</th>
+<th>$25m</th>
+<th>$80m</th>
+<th>$250m</th>
+<th>$700m</th>
+<th>$2.0bn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IPO price per share</td>
+<td>$0.78</td>
+<td>$2.51</td>
+<td>$7.84</td>
+<td>$21.95</td>
+<td>$62.71</td>
+</tr>
+<tr class="even">
+<td>Qualified IPO?</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p id="p-7a2e2572">At $250m, the Series C can block the IPO and push for a sale, where it gets its $75m preference back.</p>
+<h2 id="two-exit-paths-step-by-step">16.7 Two exit paths, step by step</h2>
+<p id="p-fb83aa9d"><strong>A. Sale (M&amp;A)</strong></p>
+<ol type="1">
+<li>The board decides to explore a sale and hires a banker.</li>
+<li>The banker builds a buyer list: strategic buyers and private equity sponsors.</li>
+<li>Buyers sign NDAs and submit indications of interest.</li>
+<li>The company picks a buyer and signs a letter of intent with exclusivity.</li>
+<li>The buyer runs confirmatory diligence.</li>
+<li>Lawyers negotiate the merger agreement: price, escrow, earn-out, employee retention.</li>
+<li>The board approves. The required preferred vote approves the sale as a Deemed Liquidation Event (Module 03).</li>
+<li>The drag-along makes other holders vote for the sale; proceeds follow the charter waterfall [S1].</li>
+<li>Closing: cash or stock is paid out; unvested equity follows the acceleration terms (Module 03.10).</li>
+</ol>
+<p id="p-fc797bd8"><strong>B. Initial public offering (IPO)</strong></p>
+<ol type="1">
+<li>The board picks underwriters and prepares audited financials.</li>
+<li>The company files a registration statement with the SEC and answers comments.</li>
+<li>Management runs a roadshow; underwriters build the order book.</li>
+<li>The IPO prices. If it meets the Qualified IPO test, all preferred converts to common [S2].</li>
+<li>Insiders sign a lock-up of up to <strong>180 days</strong> if the underwriter asks [S1].</li>
+<li>After the IPO, investors use their registration rights: demand rights start at the earlier of [3–5] years after closing or [6] months after the IPO [S1].</li>
+</ol>
+<p id="p-fd5822c9"><strong>Market context, 2026.</strong> PitchBook-NVCA reports that M&amp;A has become the primary route to liquidity, and that acquisition value reached a decade high of <strong>$465.3bn</strong> through Q3 2026. Only <strong>18</strong> venture-backed companies went public in Q3 2026 [S6]. Survey VCs report that about three-quarters of their successful exits were acquisitions [S13]. Some sales close far below the last private price: PitchBook-NVCA cites an expected $1.4bn sale of Miro against a $17.5bn Series C valuation [S6]. In a sale like that, the preference stack decides who gets paid.</p>
+
+<section id="visuals" class="visuals" data-chapter="c5-16-boards-alignment-exits"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">Before a board votes on an exit, put the sale and IPO payout per class side by side.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>The board duty statement is a general principle; the standard depends on state law.</li><li>The IPO split ignores IPO dilution, fees and the price discount on day one.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">Preferences pay in a sale but vanish in a Qualified IPO, so the same company value can split founders and late investors on which exit to take.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c5-16-boards-alignment-exits">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Name four things a startup board does.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Hire and replace the CEO; approve budgets, grants, financings and sales; monitor cash and risk; advise on strategy.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">List the services survey VCs say they provide after investing, with two of the percentages.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Strategic guidance 87%, connecting investors 72%, connecting customers 69%, operational guidance 65%, hiring board members 58%, hiring employees 46% [S13].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">List the eight steps of a board meeting cycle in this module.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Fixed calendar; pre-read five days before; decisions first; fixed KPI format; one strategic topic; vote and minutes; closed session; written follow-up.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">At a $250m sale, how much do Kestrel&#x27;s founders receive, and what MOIC does the Seed lead fund earn?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body"><strong>$49.5m</strong>; the Seed lead fund earns <strong>1.58x</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why do founders receive $0 at an $80m sale?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The $136.8m preference stack exceeds $80m, so preferred holders take all proceeds (Module 06).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">At $250m, how much more does the Series C lead receive in a sale than in an IPO split?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">$42.8m − $22.2m = <strong>$20.7m</strong> more in a sale.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why do the sale and the IPO split pay the same at $700m?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">At $700m every preferred class converts in the sale too, so no class takes its preference.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Compute the pre-IPO equity value Kestrel needs for its IPO price to equal the Series C price.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">31,890,497 × $15.1456 = <strong>$483.0m</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">What happens to the preferred stock in a Qualified IPO, and why does the test give the preferred a veto below it?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">All preferred converts to common [S2]. Below the test, conversion needs preferred consent, so the preferred can block the IPO.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What does the NVCA term sheet say about the IPO lock-up?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Investors agree, if the managing underwriter asks, not to sell for up to 180 days after the IPO, provided directors and officers sign the same lock-up [S1].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c5-16-boards-alignment-exits-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c5-16-boards-alignment-exits" data-key="05-venture-capital/16-boards-alignment-exits" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/VC_Masterclass_Course.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/VC_Masterclass.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c5-15-sourcing-diligence-ic-memo.html"><span class="ch-nav-link__label">← Course 5 · Module 15</span><span class="ch-nav-link__title">Sourcing, Diligence and the IC Memo</span></a><a class="ch-nav-link" data-dir="next" href="c5-17-tabular-graph-models.html"><span class="ch-nav-link__label">Course 5 · Module 17 →</span><span class="ch-nav-link__title">Tabular and Graph Models for Venture Capital</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <button class="tutor__mic" data-tutor-mic type="button" aria-label="Talk: ask by voice" title="Talk (ask by voice)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="Type, or tap the mic to talk" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+    <label class="tutor__speak"><input type="checkbox" data-tutor-speak> Read answers aloud</label>
+  </div>
+</div>
+<button class="tutor-launcher" data-tutor-open type="button" aria-label="Open AI Tutor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg><span>Ask the tutor</span></button>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

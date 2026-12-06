@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Finance Contract and Cash Graph — Finance Study Case Lab</title>
+<meta name="description" content="ERCOT Benchmark Solar (teaching case): who signs with whom, and which entity every dollar passes through.">
+<style>
+:root{--text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+  --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+  --text-hero: clamp(3rem, 0.5rem + 7vw, 8rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem;  --space-8: 2rem;    --space-10: 2.5rem;
+  --space-12: 3rem;   --space-16: 4rem;   --space-20: 5rem;   --space-24: 6rem;
+
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+  --radius-xl: 1rem;     --radius-full: 9999px;
+
+  --content-narrow: 680px;
+  --content-default: 980px;
+  --content-wide: 1240px;
+
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;}
+:root, [data-theme='light']{--color-bg: #f6f3ed;
+  --color-surface: #faf7f1;
+  --color-surface-2: #fdfbf6;
+  --color-surface-offset: #ece7dd;
+  --color-surface-offset-2: #e3ddd1;
+  --color-divider: #d8d3c7;
+  --color-border: #c4bfb3;
+
+  --color-text: #1a1814;
+  --color-text-muted: #6a6660;
+  --color-text-faint: #a8a49b;
+  --color-text-inverse: #faf7f1;
+
+  --color-primary: #1f4a6b;
+  --color-primary-hover: #163750;
+  --color-primary-highlight: #cbd6df;
+
+  --color-accent-copper: #a04a1a;
+  --color-accent-copper-soft: #e8d3c0;
+
+  --color-accent-euv: #5b3a8a;
+  --color-accent-euv-soft: #ddd4ea;
+
+  --color-accent-quartz: #c9b15a;
+  --color-accent-plasma: #c43d5b;
+  --color-accent-good: #2f7a55;
+
+  --shadow-sm: 0 1px 2px rgba(40, 30, 15, 0.06);
+  --shadow-md: 0 4px 14px rgba(40, 30, 15, 0.08);
+  --shadow-lg: 0 18px 40px rgba(40, 30, 15, 0.12);}
+[data-theme='dark']{--color-bg: #0e1116;
+  --color-surface: #141821;
+  --color-surface-2: #1a1f29;
+  --color-surface-offset: #1d2330;
+  --color-surface-offset-2: #232938;
+  --color-divider: #232938;
+  --color-border: #353d50;
+
+  --color-text: #d8dde6;
+  --color-text-muted: #8a92a3;
+  --color-text-faint: #5a6273;
+  --color-text-inverse: #14181f;
+
+  --color-primary: #6ba3cc;
+  --color-primary-hover: #8fbedb;
+  --color-primary-highlight: #1f3144;
+
+  --color-accent-copper: #d97a3c;
+  --color-accent-copper-soft: #3a2b20;
+  --color-accent-euv: #a487d8;
+  --color-accent-euv-soft: #2c2440;
+  --color-accent-quartz: #e0c878;
+  --color-accent-plasma: #e85f7d;
+  --color-accent-good: #6cbf94;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);}
+*, *::before, *::after{box-sizing: border-box; margin: 0; padding: 0;}
+html{-webkit-text-size-adjust: 100%; text-size-adjust: 100%;}
+body{background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;}
+a{color: var(--color-primary); text-decoration: none;}
+a:hover{color: var(--color-primary-hover); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;}
+.wrap{max-width: var(--content-default); margin: 0 auto; padding: 0 var(--space-6);}
+.wrap--wide{max-width: var(--content-wide);}
+.wrap--narrow{max-width: var(--content-narrow);}
+.topbar{position: sticky; top: 0; z-index: 30;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  border-bottom: 1px solid var(--color-divider);}
+.topbar__inner{display: flex; align-items: center; gap: var(--space-6);
+  max-width: var(--content-wide); margin: 0 auto;
+  padding: var(--space-4) var(--space-6);}
+.brand{display: inline-flex; align-items: center; gap: var(--space-3);
+  color: var(--color-text); text-decoration: none;
+  font-family: var(--font-display); font-style: italic;
+  font-size: var(--text-lg); letter-spacing: 0.005em;}
+.brand__sub{font-style: normal; color: var(--color-text-muted); font-size: var(--text-sm); font-family: var(--font-body); margin-left: 0.25em;}
+.brand__mark{width: 22px; height: 22px;
+  border: 1.5px solid var(--color-accent-copper); border-radius: 50%;
+  position: relative; flex: none;}
+.brand__mark::after{content: ""; position: absolute; inset: 5px;
+  background: var(--color-accent-copper); border-radius: 50%;}
+.nav-spacer{flex: 1;}
+.nav-link{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-text-muted); text-decoration: none;
+  padding: var(--space-2) 0;}
+.nav-link:hover{color: var(--color-accent-copper); text-decoration: none;}
+.nav-link--active{color: var(--color-text);}
+.icon-btn{appearance: none; border: 1px solid var(--color-divider);
+  background: var(--color-surface); color: var(--color-text);
+  width: 34px; height: 34px; border-radius: var(--radius-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background 180ms ease, border-color 180ms ease;}
+.icon-btn:hover{background: var(--color-surface-offset); border-color: var(--color-border);}
+.site-footer{border-top: 1px solid var(--color-divider);
+  margin-top: var(--space-16);
+  padding: var(--space-8) var(--space-6);
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.08em; color: var(--color-text-faint);}
+.site-footer__inner{max-width: var(--content-wide); margin: 0 auto;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4);}
+.site-footer a{color: var(--color-accent-copper);}
+.chip{display: inline-block; padding: 2px 8px;
+  border-radius: var(--radius-full); font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--color-surface-offset); color: var(--color-text-muted);
+  border: 1px solid var(--color-divider);}
+.chip--good{color: var(--color-accent-good); border-color: color-mix(in srgb, var(--color-accent-good) 40%, transparent); background: color-mix(in srgb, var(--color-accent-good) 10%, var(--color-surface));}
+.chip--warn{color: var(--color-accent-copper); border-color: color-mix(in srgb, var(--color-accent-copper) 40%, transparent); background: color-mix(in srgb, var(--color-accent-copper) 10%, var(--color-surface));}
+.chip--bad{color: var(--color-accent-plasma); border-color: color-mix(in srgb, var(--color-accent-plasma) 40%, transparent); background: color-mix(in srgb, var(--color-accent-plasma) 10%, var(--color-surface));}
+input[type="text"], input[type="number"], input[type="email"], textarea, select{font: inherit; color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  width: 100%;}
+input[type="number"]{font-family: var(--font-mono);}
+input:focus, textarea:focus, select:focus{outline: 2px solid color-mix(in srgb, var(--color-primary) 50%, transparent); outline-offset: 1px;
+  border-color: var(--color-primary);}
+.field{margin-bottom: var(--space-4);}
+.field--inline{display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);}
+table.data{width: 100%; border-collapse: collapse;
+  font-family: var(--font-mono); font-size: var(--text-sm);}
+table.data th, table.data td{border-bottom: 1px solid var(--color-divider);
+  padding: var(--space-2) var(--space-3); text-align: left;}
+table.data th{font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--color-text-muted); font-weight: 500;
+  background: var(--color-surface-offset);}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+table.data tr.highlight{background: color-mix(in srgb, var(--color-accent-copper) 8%, transparent);}
+.kpi-row{display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3); margin: var(--space-5) 0;}
+.kpi{background: var(--color-surface-2); border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);}
+.kpi__label{font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted);}
+.kpi__value{font-family: var(--font-mono); font-size: var(--text-lg); font-weight: 500; margin-top: 2px;}
+.kpi__value--good{color: var(--color-accent-good);}
+.kpi__value--warn{color: var(--color-accent-copper);}
+.kpi__value--bad{color: var(--color-accent-plasma);}
+.tool-toolbar{display: flex; flex-wrap: wrap; gap: var(--space-2);
+  padding: var(--space-3) 0; margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-divider);}
+.tool-toolbar .btn{padding: var(--space-2) var(--space-3);}
+.muted{color: var(--color-text-muted);}
+.row{display: flex; gap: var(--space-4); flex-wrap: wrap;}
+.row > *{flex: 1 1 220px;}
+.tools-grid{display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: var(--space-8) auto; max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper);}
+.tool-page{padding: var(--space-12) 0 var(--space-6);}
+.tool__eyebrow{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--color-text-muted); margin-bottom: 14px;}
+.tool__eyebrow a{color: var(--color-accent-copper); text-decoration: none;}
+.tool__title{font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.01em;}
+.tool__title em{color: var(--color-accent-copper); font-style: italic;}
+.tool__lede{font-size: 17px; color: var(--color-text-muted); max-width: 60ch; margin: 0 0 32px;}
+.solver{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; margin-bottom: 48px;}
+@media (max-width: 860px){ .solver { grid-template-columns: 1fr; } }
+.panel{background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  padding: 24px;}
+.panel__title{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-text-muted); margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-divider);}
+.panel__title strong{color: var(--color-accent-copper); font-weight: 500;}
+.field__label{display: block;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.06em; color: var(--color-text-muted);
+  margin-bottom: 4px; text-transform: uppercase;}
+.field__hint{font-size: 12px; color: var(--color-text-faint); margin-top: 4px; line-height: 1.4;}
+.panel input[type="text"], .panel input[type="number"], .panel select, .panel textarea{font-family: var(--font-mono); font-size: 14px;}
+.panel textarea{min-height: 120px; line-height: 1.55; resize: vertical;}
+.row--3{display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;}
+@media (max-width: 540px){ .row--3 { grid-template-columns: 1fr; } }
+.output{font-family: var(--font-mono); font-size: 13px; line-height: 1.6;}
+.output__row{display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 8px 0; border-bottom: 1px dashed var(--color-divider);}
+.output__row:last-child{border-bottom: none;}
+.output__label{color: var(--color-text-muted);}
+.output__value{color: var(--color-text); font-weight: 500;}
+.output__value--good{color: var(--color-accent-good);}
+.output__value--warn{color: var(--color-accent-copper);}
+.output__value--bad{color: var(--color-accent-plasma);}
+.output__big{font-family: var(--font-display); font-size: 36px;
+  font-weight: 500; color: var(--color-primary);
+  margin: 4px 0 12px; letter-spacing: -0.01em;}
+[data-theme='dark'] .output__big{color: var(--color-accent-copper);}
+.flag-list{list-style: none; padding: 0; margin: 0;}
+.flag-list li{display: grid; grid-template-columns: 80px 1fr; gap: 12px;
+  padding: 10px 0; border-bottom: 1px dashed var(--color-divider);
+  font-size: 13px; line-height: 1.5;}
+.flag-list li:last-child{border-bottom: none;}
+.flag-list .pill{display: inline-block;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: var(--radius-full);
+  text-align: center;}
+.pill--good{background: color-mix(in srgb, var(--color-accent-good) 18%, transparent); color: var(--color-accent-good);}
+.pill--warn{background: color-mix(in srgb, var(--color-accent-copper) 18%, transparent); color: var(--color-accent-copper);}
+.pill--bad{background: color-mix(in srgb, var(--color-accent-plasma) 18%, transparent); color: var(--color-accent-plasma);}
+.pill--info{background: var(--color-primary-highlight); color: var(--color-primary);}
+.note{background: var(--color-surface-offset);
+  border-left: 2px solid var(--color-accent-copper);
+  padding: 16px 18px; margin: 24px 0;
+  font-size: 14px; line-height: 1.55; color: var(--color-text-muted);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;}
+.note strong{color: var(--color-text);}
+.note--vault{border-left-color: var(--color-primary);}
+.note--bad{border-left-color: var(--color-accent-plasma);}
+.note__head{display: block; font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-accent-copper); margin-bottom: 6px;}
+.note--vault .note__head{color: var(--color-primary);}
+.note--bad .note__head{color: var(--color-accent-plasma);}
+.drill{border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  padding: 20px 22px;
+  background: var(--color-surface);
+  margin: 12px 0;}
+.drill__q{font-family: var(--font-display); font-size: 20px; font-weight: 500; margin: 0 0 12px;}
+.drill__a{padding-top: 12px; border-top: 1px dashed var(--color-divider); margin-top: 12px; color: var(--color-text-muted); font-size: 14px; line-height: 1.6;}
+.drill summary{cursor: pointer;}
+.assumption{font-size: 12px; color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  margin-top: 12px; padding: 10px 12px;
+  background: var(--color-surface-offset);
+  border-radius: var(--radius-sm); line-height: 1.5;}
+.assumption strong{color: var(--color-accent-copper);}
+.chip-row{display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;}
+.tools-grid{display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: 0 auto var(--space-16); max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+.panel--full{grid-column: 1 / -1;}
+.chart{width: 100%; height: auto; display: block; margin: 8px 0 4px;}
+.chart-legend{display:flex; flex-wrap:wrap; gap:16px; font-family: var(--font-mono); font-size:11px; color: var(--color-text-muted); margin-top:8px;}
+.chart-legend span{display:inline-flex; align-items:center; gap:6px;}
+.chart-legend i{width:14px; height:2px; display:inline-block;}
+table.data td.num, table.data th.num{font-variant-numeric: tabular-nums; white-space: nowrap;}
+table.data.compact th, table.data.compact td{padding: 7px 10px; font-size: 12.5px;}
+table.data.compact td:first-child, table.data.compact th:first-child{white-space: nowrap;}
+.reading{background: var(--color-surface); border:1px solid var(--color-divider); border-radius: var(--radius-md); padding: 24px; margin-top: 32px;}
+.reading h3{font-family: var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color: var(--color-text-muted); margin:0 0 16px; padding-bottom:12px; border-bottom:1px solid var(--color-divider);}
+.reading dl{margin:0; display:grid; grid-template-columns: minmax(0,220px) minmax(0,1fr); gap:12px 24px;}
+.reading dt{font-family: var(--font-mono); font-size:12px; color: var(--color-text); font-weight:500;}
+.reading dd{margin:0; color: var(--color-text-muted); font-size:14.5px; line-height:1.6;}
+.flag-list li .pill{align-self: start; justify-self: start;}
+table.data.compact{width: 100%; table-layout: auto;}
+table.data.compact th:first-child, table.data.compact td:first-child{width: 1%;}
+table.data.compact th.num, table.data.compact td.num{padding-left: 8px; padding-right: 12px;}
+.panel, .panel--full, .table-scroll{min-width: 0; max-width: 100%;}
+/* ---- case-lab additions (offline: system font stacks only) ---- */
+.tool{padding: 40px 0 24px;}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center;}
+button.chip{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;padding:6px 12px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-muted);border-radius:var(--radius-full);cursor:pointer;transition:all 150ms ease;text-transform:none;}
+button.chip:hover,button.chip[aria-pressed="true"]{background:var(--color-accent-copper);color:var(--color-text-inverse);border-color:var(--color-accent-copper);}
+button.chip--reset{border-color:var(--color-primary);color:var(--color-primary);}
+button.chip--reset:hover{background:var(--color-primary);border-color:var(--color-primary);}
+.ctl{margin-bottom:16px;}
+.ctl__row{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:center;}
+.ctl input[type=range]{width:100%;accent-color:var(--color-accent-copper);}
+.ctl input[type=number]{width:100%;padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.ctl .unit{font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);}
+.tog{display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0 10px;cursor:pointer;}
+.tog input{accent-color:var(--color-accent-copper);width:16px;height:16px;}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0 16px;}
+.kpi__value--accent{color:var(--color-accent-copper);}
+.flag{display:inline-block;padding:3px 10px;border-radius:var(--radius-full);font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;background:var(--color-accent-copper-soft);color:var(--color-accent-copper);border:1px solid var(--color-accent-copper);}
+.flag--good{background:color-mix(in srgb,var(--color-accent-good) 12%,var(--color-surface));color:var(--color-accent-good);border-color:var(--color-accent-good);}
+.flag--bad{background:color-mix(in srgb,var(--color-accent-plasma) 12%,var(--color-surface));color:var(--color-accent-plasma);border-color:var(--color-accent-plasma);}
+.table-scroll{overflow-x:auto;}
+table.data{width:100%;border-collapse:collapse;font-size:13px;}
+table.data td.num,table.data th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
+table.data tr.hl td{background:var(--color-accent-copper-soft);}
+table.data td.base{outline:2px solid var(--color-accent-copper);outline-offset:-2px;font-weight:600;}
+.explain{background:var(--color-surface);border:1px solid var(--color-divider);border-left:3px solid var(--color-accent-copper);border-radius:var(--radius-md);padding:20px 24px;margin-top:32px;}
+.explain h3,.try h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 12px;}
+.explain ul{margin:0;padding-left:18px;}
+.explain li{margin:4px 0;font-size:15px;}
+.try{margin-top:32px;}
+.try .drill{margin-bottom:12px;}
+.try .drill__q{font-size:17px;}
+.try .drill__a{color:var(--color-text);}
+.src{font-size:12.5px;margin-top:28px;}
+.panel h2.panel__title{margin-top:0;}
+.panel .sub{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-faint);margin:18px 0 10px;}
+.scen-tabs{display:flex;gap:6px;margin-bottom:12px;}
+input[type=date]{padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.tools-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px;}
+.tcard{display:block;background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:20px 22px;color:var(--color-text);transition:border-color 150ms ease,transform 150ms ease;}
+.tcard:hover{border-color:var(--color-accent-copper);text-decoration:none;transform:translateY(-1px);}
+.tcard__num{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--color-accent-copper);text-transform:uppercase;}
+.tcard__title{font-family:var(--font-display);font-size:22px;font-weight:500;margin:6px 0 8px;line-height:1.2;}
+.tcard__desc{font-size:14px;color:var(--color-text-muted);margin:0 0 10px;}
+.tcard__ch{font-family:var(--font-mono);font-size:11px;color:var(--color-text-faint);}
+.site-footer{border-top:1px solid var(--color-divider);margin-top:48px;padding:20px 0 28px;}
+.site-footer p{font-size:13px;margin:2px 0;}
+
+
+.gwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;margin-top:18px;}
+@media (max-width:900px){.gwrap{grid-template-columns:1fr;}}
+.gpanel{background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:14px 16px;}
+#g{width:100%;height:auto;display:block;background:var(--color-surface-2);border:1px solid var(--color-divider);border-radius:var(--radius-md);}
+.node rect{stroke:var(--color-border);stroke-width:1.2;cursor:pointer;}
+.node text{font-size:12px;fill:#1a1814;pointer-events:none;font-family:var(--font-body);}
+.node.sel rect{stroke:var(--color-accent-copper);stroke-width:3;}
+.node.dim{opacity:.25}
+.edge{fill:none;stroke-linecap:round;}
+.edge.cash{stroke:var(--color-primary);}
+.edge.contract{stroke:var(--color-text-faint);stroke-dasharray:4 4;}
+.edge.security{stroke:var(--color-accent-euv);stroke-dasharray:2 3;}
+.edge.dim{opacity:.08}
+.edge.hl{stroke:var(--color-accent-copper)!important;opacity:1;}
+.elab{font-size:10.5px;fill:var(--color-text-muted);font-family:var(--font-mono);pointer-events:none;}
+.elab.dim{opacity:0}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;}
+.btn{appearance:none;border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text);padding:5px 11px;border-radius:999px;font-size:13px;cursor:pointer;}
+.btn.on{background:var(--color-primary);color:var(--color-text-inverse);border-color:var(--color-primary);}
+.kv{font-size:13.5px;margin:4px 0;}
+.kv b{font-family:var(--font-mono);font-weight:500;}
+.muted{color:var(--color-text-muted);}
+.flows{font-size:12.5px;margin:6px 0 0 0;padding-left:18px;}
+.explain{margin-top:22px;background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:16px 20px;}
+.explain h3{font-family:var(--font-display);font-weight:500;margin-bottom:6px;}
+.explain li{margin:4px 0 4px 18px;font-size:14.5px;}
+h1.gt{font-family:var(--font-display);font-weight:500;font-size:var(--text-xl);margin-top:26px;line-height:1.15;}
+.lede{color:var(--color-text-muted);max-width:820px;margin-top:8px;}
+.legend{font-size:12px;color:var(--color-text-muted);display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:5px;}
+</style></head>
+<body>
+<header class="topbar"><div class="topbar__inner">
+  <a class="brand" href="../lab/index.html"><span class="brand__mark"></span><span>Finance Study<span class="brand__sub"> &middot; graph models</span></span></a>
+  <span class="nav-spacer"></span>
+  <a class="nav-link" href="../lab/index.html">Lab</a>
+  <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">&#9680;</button>
+</div></header>
+<main class="wrap wrap--wide">
+<h1 class="gt">Project finance: the contract and <em>cash</em> graph</h1>
+<p class="lede">ERCOT Benchmark Solar is a 200 MWac teaching project, not a real asset. Each box is a party. Solid blue lines carry cash ($mm, base case of the course workbook). Grey dashed lines are contracts. Purple dotted lines are security. Click a box to see its role and numbers.</p>
+<div class="btns" id="phaseBtns">
+ <button class="btn on" data-ph="all">All</button><button class="btn" data-ph="construction">1. Construction</button><button class="btn" data-ph="cod">2. COD (2028-01-01)</button><button class="btn" data-ph="ops">3. Year-1 operations</button><button class="btn" data-ph="contract">Contracts and security</button>
+</div>
+<div class="btns"><button class="btn" id="pSenior">Highlight: revenue to lenders</button><button class="btn" id="pSponsor">Highlight: revenue to sponsor</button><button class="btn" id="pClear">Clear</button></div>
+<div class="legend"><span><i style="border-color:var(--color-primary)"></i>cash</span><span><i style="border-color:var(--color-text-faint);border-top-style:dashed"></i>contract</span><span><i style="border-color:var(--color-accent-euv);border-top-style:dotted"></i>security</span></div>
+<div class="gwrap">
+ <svg id="g" viewBox="0 0 1140 700" role="img" aria-label="Contract and cash graph"></svg>
+ <aside class="gpanel" id="info"><h3 style="font-family:var(--font-display);font-weight:500">Click a party</h3><p class="muted" style="font-size:14px">The panel shows what the party does, its numbers, its centrality and every cash flow in and out.</p></aside>
+</div>
+<div class="explain"><h3>What this shows</h3><ul>
+<li>The SPV signs every contract. Its betweenness centrality is 0.775, the highest in the graph. If you remove it, the graph falls apart. This is the non-recourse structure in graph form.</li>
+<li>All year-1 revenue ($27.27mm) goes into one account. The accounts bank pays opex ($5.00mm), then debt service ($16.90mm), then distributions ($5.19mm). It is the dominator of the lender cash path: every dollar to lenders passes through it.</li>
+<li>One offtaker is the only source of contracted revenue. If it fails, the year-1 debt service of $16.90mm has no source.</li>
+<li>During construction, the EPC contractor receives $266.8mm. That is 87% of total uses and the largest single exposure.</li>
+<li>The opex split between O&amp;M, land and admin is illustrative (NREL ATB cost shares). Other numbers come from the course workbook.</li>
+</ul></div>
+</main>
+<footer class="site-footer"><div class="wrap wrap--wide"><p><strong>Teaching tool, not investment advice.</strong></p><p class="muted">Runs in your browser with no network calls. Data: courses/06-project-finance/models/PF_Solar_ERCOT.xlsx, graph built with networkx (graph/pf_graph.py), 2026-12-06.</p></div></footer>
+<script id="gdata" type="application/json">{"title": "ERCOT Benchmark Solar: contract and cash-flow graph (teaching case)", "units": "$mm", "as_of": "2026-12-06", "source": "courses/06-project-finance/models/PF_Solar_ERCOT.xlsx base case", "nodes": [{"id": "sponsor", "label": "Sponsor HoldCo", "kind": "equity", "role": "Owns 100% of the SPV. Puts in equity first during construction, takes distributions after debt service, and uses the tax losses.", "numbers": ["Equity in: $73.96mm", "Year-1 distributions: $5.19mm", "Year-1 tax benefit: $6.89mm", "After-tax equity IRR: 8.50%"], "x": 480, "y": 60, "betweenness": 0.013, "degree": 4}, {"id": "spv", "label": "Project company (SPV LLC)", "kind": "spv", "role": "Owns the plant and signs every contract. Non-recourse: lenders look only to its cash and assets.", "numbers": ["Total uses: $308.16mm", "Capacity: 200 MWac", "COD: 2028-01-01"], "x": 250, "y": 330, "betweenness": 0.775, "degree": 14}, {"id": "accounts", "label": "Accounts bank and collateral agent", "kind": "bank", "role": "Holds the revenue account and runs the waterfall: opex, then debt service, then reserves, then distributions. Holds the DSRA and MRA.", "numbers": ["DSRA at COD: $8.45mm", "Year-1 cash in: $27.27mm", "Lock-up test: 1.15x trailing DSCR"], "x": 540, "y": 400, "betweenness": 0.075, "degree": 7}, {"id": "senior", "label": "Senior lenders", "kind": "lender", "role": "Fund the construction loan, which converts to an 18-year term loan sculpted to 1.30x P50 DSCR. Secured on all SPV assets and the sponsor's membership interests.", "numbers": ["Term debt: $167.14mm", "Rate: 5.85% fixed", "Year-1 debt service: $16.90mm", "Fees + IDC: $8.37mm"], "x": 870, "y": 110, "betweenness": 0.133, "degree": 5}, {"id": "bridge", "label": "ITC bridge lender", "kind": "lender", "role": "Lends against the expected credit sale during construction. Repaid at COD from the tax credit buyer's cash.", "numbers": ["Bridge: $67.07mm", "Advance: 98% of credit price", "IDC: $1.35mm"], "x": 880, "y": 520, "betweenness": 0.0, "degree": 1}, {"id": "taxbuyer", "label": "Tax credit buyer (\u00a76418)", "kind": "tax", "role": "Buys the 48E ITC for cash at COD. The cash is not taxable income to the seller.", "numbers": ["ITC: $76.04mm", "Price paid: $68.43mm (90 cents)"], "x": 730, "y": 620, "betweenness": 0.0, "degree": 1}, {"id": "offtaker", "label": "PPA offtaker", "kind": "revenue", "role": "Buys the power for 20 years at a fixed price. Its credit is the main source of lender comfort.", "numbers": ["Price: $55/MWh flat", "Year-1 energy: 495,816 MWh", "Year-1 revenue: $27.27mm"], "x": 965, "y": 330, "betweenness": 0.004, "degree": 3}, {"id": "ercot", "label": "ERCOT market", "kind": "revenue", "role": "The grid the plant delivers into. After the PPA ends (year 21) the plant sells at market prices.", "numbers": ["Merchant price after PPA: $30/MWh (2028 $), +2%/yr", "Basis and curtailment risk: not modelled"], "x": 1010, "y": 640, "betweenness": 0.0, "degree": 2}, {"id": "epc", "label": "EPC contractor", "kind": "contractor", "role": "Builds the plant for a fixed price by a fixed date. Pays delay damages if late.", "numbers": ["EPC price: $266.8mm", "Share of total uses: 87%", "Construction: 12 months"], "x": 230, "y": 565, "betweenness": 0.125, "degree": 2}, {"id": "supplier", "label": "Module and tracker suppliers", "kind": "contractor", "role": "Supply panels, trackers and inverters under the EPC contract. The SPV takes warranty assignments.", "numbers": ["Paid by the EPC contractor (not a direct SPV flow)"], "x": 80, "y": 655, "betweenness": 0.0, "degree": 1}, {"id": "om", "label": "O&M contractor", "kind": "contractor", "role": "Operates and maintains the plant under a fixed-fee agreement with availability guarantees.", "numbers": ["Year-1 fee: $3.27mm (illustrative 65% of opex)"], "x": 150, "y": 215, "betweenness": 0.0, "degree": 2}, {"id": "land", "label": "Landowners and county", "kind": "contractor", "role": "Lease the site and levy property tax.", "numbers": ["Year-1 lease + property tax: $1.23mm (illustrative 25% of opex)"], "x": 150, "y": 450, "betweenness": 0.0, "degree": 2}, {"id": "admin", "label": "Asset manager / admin", "kind": "contractor", "role": "Runs the SPV: reporting, compliance, lender reports.", "numbers": ["Year-1 cost: $0.55mm (illustrative 11% of opex)"], "x": 150, "y": 110, "betweenness": 0.0, "degree": 2}, {"id": "tsp", "label": "Developer and interconnecting utility", "kind": "contractor", "role": "Development, owner and interconnection costs paid at financial close.", "numbers": ["Paid at close: $23.2mm"], "x": 530, "y": 655, "betweenness": 0.0, "degree": 1}, {"id": "ie", "label": "Independent engineer", "kind": "adviser", "role": "Reviews the energy yield, budget and construction progress for the lenders. Signs off draws.", "numbers": ["Energy case: P50 28.3% CF, P99 90% of P50"], "x": 1055, "y": 200, "betweenness": 0.0, "degree": 1}, {"id": "insurer", "label": "Insurers", "kind": "adviser", "role": "Property, construction all-risk and business interruption cover. Lenders are loss payees.", "numbers": ["Premiums sit inside opex (assumption)"], "x": 1055, "y": 450, "betweenness": 0.0, "degree": 2}, {"id": "irs", "label": "IRS (tax rules)", "kind": "tax", "role": "Sets credit eligibility (48E, beginning of construction) and depreciation (MACRS).", "numbers": ["ITC rate: 30%", "Basis reduction: 50% of ITC"], "x": 360, "y": 655, "betweenness": 0.0, "degree": 2}], "edges": [{"source": "sponsor", "target": "spv", "type": "cash", "label": "Equity draws (months 1-4)", "amount": 73.96, "phase": "construction"}, {"source": "senior", "target": "spv", "type": "cash", "label": "Construction loan draws (tranche A)", "amount": 167.14, "phase": "construction"}, {"source": "bridge", "target": "spv", "type": "cash", "label": "ITC bridge draws (tranche B)", "amount": 67.07, "phase": "construction"}, {"source": "spv", "target": "epc", "type": "cash", "label": "EPC milestone payments", "amount": 266.8, "phase": "construction"}, {"source": "spv", "target": "tsp", "type": "cash", "label": "Development, owner and interconnection costs", "amount": 23.2, "phase": "construction"}, {"source": "spv", "target": "senior", "type": "cash", "label": "Upfront fee, commitment fee, IDC", "amount": 8.37, "phase": "construction"}, {"source": "spv", "target": "bridge", "type": "cash", "label": "Bridge IDC", "amount": 1.35, "phase": "construction"}, {"source": "spv", "target": "accounts", "type": "cash", "label": "DSRA funding at COD", "amount": 8.45, "phase": "construction"}, {"source": "epc", "target": "supplier", "type": "cash", "label": "Equipment purchases (inside EPC price)", "amount": 0, "phase": "construction"}, {"source": "taxbuyer", "target": "spv", "type": "cash", "label": "Cash for the ITC at COD", "amount": 68.43, "phase": "cod"}, {"source": "spv", "target": "bridge", "type": "cash", "label": "Bridge repaid at COD", "amount": 67.07, "phase": "cod"}, {"source": "spv", "target": "sponsor", "type": "cash", "label": "Excess credit cash to sponsor", "amount": 1.36, "phase": "cod"}, {"source": "offtaker", "target": "accounts", "type": "cash", "label": "PPA revenue into revenue account", "amount": 27.27, "phase": "ops"}, {"source": "accounts", "target": "om", "type": "cash", "label": "O&M fee", "amount": 3.27, "phase": "ops"}, {"source": "accounts", "target": "land", "type": "cash", "label": "Lease and property tax", "amount": 1.23, "phase": "ops"}, {"source": "accounts", "target": "admin", "type": "cash", "label": "Admin and asset management", "amount": 0.55, "phase": "ops"}, {"source": "accounts", "target": "senior", "type": "cash", "label": "Senior debt service (interest 9.67 + principal 7.23)", "amount": 16.9, "phase": "ops"}, {"source": "accounts", "target": "sponsor", "type": "cash", "label": "Distributions after lock-up test", "amount": 5.19, "phase": "ops"}, {"source": "irs", "target": "sponsor", "type": "cash", "label": "Tax benefit of losses (against other income)", "amount": 6.89, "phase": "ops"}, {"source": "spv", "target": "offtaker", "type": "contract", "label": "PPA: 20 years, $55/MWh", "amount": 0, "phase": "contract"}, {"source": "spv", "target": "epc", "type": "contract", "label": "EPC: fixed price, date-certain, delay damages", "amount": 0, "phase": "contract"}, {"source": "epc", "target": "supplier", "type": "contract", "label": "Supply contracts; warranties assigned to SPV", "amount": 0, "phase": "contract"}, {"source": "spv", "target": "om", "type": "contract", "label": "O&M agreement with availability guarantee", "amount": 0, "phase": "contract"}, {"source": "spv", "target": "land", "type": "contract", "label": "Site lease", "amount": 0, "phase": "contract"}, {"source": "spv", "target": "admin", "type": "contract", "label": "Asset management agreement", "amount": 0, "phase": "contract"}, {"source": "spv", "target": "tsp", "type": "contract", "label": "Interconnection agreement", "amount": 0, "phase": "contract"}, {"source": "spv", "target": "ercot", "type": "contract", "label": "Market registration; delivers energy", "amount": 0, "phase": "contract"}, {"source": "spv", "target": "taxbuyer", "type": "contract", "label": "Credit transfer agreement (\u00a76418)", "amount": 0, "phase": "contract"}, {"source": "spv", "target": "insurer", "type": "contract", "label": "Insurance policies", "amount": 0, "phase": "contract"}, {"source": "spv", "target": "senior", "type": "contract", "label": "Credit agreement", "amount": 0, "phase": "contract"}, {"source": "spv", "target": "bridge", "type": "contract", "label": "Bridge loan agreement", "amount": 0, "phase": "contract"}, {"source": "spv", "target": "irs", "type": "contract", "label": "Credit eligibility and depreciation rules", "amount": 0, "phase": "contract"}, {"source": "spv", "target": "accounts", "type": "contract", "label": "Accounts agreement (waterfall)", "amount": 0, "phase": "contract"}, {"source": "senior", "target": "spv", "type": "security", "label": "Lien on plant, contracts and accounts", "amount": 0, "phase": "contract"}, {"source": "sponsor", "target": "senior", "type": "security", "label": "Pledge of SPV membership interests", "amount": 0, "phase": "contract"}, {"source": "insurer", "target": "senior", "type": "security", "label": "Lenders named loss payee", "amount": 0, "phase": "contract"}, {"source": "ie", "target": "senior", "type": "contract", "label": "Lenders' technical adviser", "amount": 0, "phase": "contract"}, {"source": "offtaker", "target": "ercot", "type": "contract", "label": "Settles energy in ERCOT", "amount": 0, "phase": "contract"}], "insights": {"betweenness_top": [["spv", 0.775], ["senior", 0.133], ["epc", 0.125], ["accounts", 0.075], ["sponsor", 0.013]], "degree_top": [["spv", 14], ["accounts", 7], ["senior", 5], ["sponsor", 4], ["offtaker", 3]], "articulation_points": ["epc", "senior", "spv"], "dominator_of_senior_cash": "accounts", "dominator_of_sponsor_cash": "SRC", "year1_paths": {"senior": [["offtaker", "accounts", "senior"]], "sponsor": [["offtaker", "accounts", "sponsor"], ["irs", "sponsor"]], "om": [["offtaker", "accounts", "om"]]}, "throughput_mm_top": [["spv", 753.2], ["epc", 266.8], ["senior", 192.41], ["bridge", 135.49], ["sponsor", 87.4]], "senior_ds_cut_if_node_fails_mm": {"offtaker": 16.9, "accounts": 16.9, "om": 0.0, "ercot": 0.0, "irs": 0.0}, "year1_waterfall_mm": {"revenue": 27.27, "opex": 5.0, "mra": 0.3, "debt_service": 16.9, "dsra_release": 0.12, "distributions": 5.19}, "text": ["Every dollar of year-1 revenue reaches lenders and the sponsor through one node: the accounts bank (the dominator of the lender cash path). The only other year-1 cash to the sponsor is the tax benefit.", "The SPV has the highest betweenness: remove it and the graph falls apart into separate pieces. That is the non-recourse point in graph form.", "One offtaker is the only source of contracted revenue: if it fails, year-1 senior debt service of $16.90mm loses its source.", "The EPC contractor takes $266.8mm, 87% of total uses: the largest single counterparty exposure during construction."]}}</script>
+<script id="gjs">
+(function(){
+var D=JSON.parse(document.getElementById('gdata').textContent);
+var KIND={"equity": "#e8d3c0", "spv": "#cbd6df", "bank": "#ddd4ea", "lender": "#d6e6dc", "tax": "#f1e6c2", "revenue": "#f3d6dd", "contractor": "#ece7dd", "adviser": "#e3ddd1"};
+var svg=document.getElementById('g'),NS='http://www.w3.org/2000/svg',W=150,H=46;
+var byId={};D.nodes.forEach(function(n){byId[n.id]=n;});
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+var defs=el('defs',{});
+[['ac','#1f4a6b'],['ah','#a04a1a'],['ag','#a8a49b'],['ap','#5b3a8a']].forEach(function(m){var mk=el('marker',{id:m[0],viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:9,markerHeight:9,markerUnits:'userSpaceOnUse',orient:'auto-start-reverse'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:m[1]},mk);});
+var gE=el('g',{}),gL=el('g',{}),gN=el('g',{});
+var pairCount={};
+function border(n,tx,ty){var dx=tx-n.x,dy=ty-n.y;if(dx===0&&dy===0)return[n.x,n.y];var sx=(W/2)/Math.abs(dx||1e-9),sy=(H/2)/Math.abs(dy||1e-9),s=Math.min(sx,sy);return[n.x+dx*s,n.y+dy*s];}
+var edges=D.edges.map(function(e,i){
+  var a=byId[e.source],b=byId[e.target];var key=[e.source,e.target].sort().join('|');var c=pairCount[key]=(pairCount[key]||0)+1;
+  var off=(c-1)*22*(c%2?1:-1)+(e.source<e.target?0:0);
+  var p1=border(a,b.x,b.y),p2=border(b,a.x,a.y);
+  var mx=(p1[0]+p2[0])/2,my=(p1[1]+p2[1])/2,dx=p2[0]-p1[0],dy=p2[1]-p1[1],L=Math.sqrt(dx*dx+dy*dy)||1;
+  var cx=mx-dy/L*(off+(c>1?0:8)),cy=my+dx/L*(off+(c>1?0:8));
+  var w=e.type==='cash'?Math.max(1.5,Math.min(9,1.2+Math.sqrt(e.amount||0)*0.5)):1.3;
+  var mk=e.type==='cash'?'ac':(e.type==='security'?'ap':'ag');
+  var path=el('path',{d:'M'+p1[0]+','+p1[1]+' Q'+cx+','+cy+' '+p2[0]+','+p2[1],'class':'edge '+e.type,'stroke-width':w,'marker-end':'url(#'+mk+')'},gE);
+  var t=null;if(e.type==='cash'&&e.amount>0){t=el('text',{x:(p1[0]+2*cx+p2[0])/4,y:(p1[1]+2*cy+p2[1])/4-3,'class':'elab','text-anchor':'middle'},gL);t.textContent='$'+e.amount.toFixed(e.amount<10?2:1);}
+  var tt=el('title',{},path);tt.textContent=a.label+' → '+b.label+': '+e.label+(e.amount?(' ($'+e.amount+'mm)'):'');
+  return {e:e,path:path,lab:t,mk:mk};
+});
+var nodes=D.nodes.map(function(n){
+  var g=el('g',{'class':'node',tabindex:0,transform:'translate('+(n.x-W/2)+','+(n.y-H/2)+')'},gN);
+  el('rect',{width:W,height:H,rx:8,fill:KIND[n.kind]||'#eee'},g);
+  var words=n.label.split(' '),l1='',l2='';words.forEach(function(w){if((l1+' '+w).trim().length<=20&&!l2)l1=(l1+' '+w).trim();else l2=(l2+' '+w).trim();});
+  var t=el('text',{x:W/2,y:l2?19:28,'text-anchor':'middle'},g);t.textContent=l1;
+  if(l2){var t2=el('text',{x:W/2,y:34,'text-anchor':'middle'},g);t2.textContent=l2.length>22?l2.slice(0,21)+'…':l2;}
+  g.addEventListener('click',function(){select(n.id);});
+  g.addEventListener('keydown',function(ev){if(ev.key==='Enter')select(n.id);});
+  return {n:n,g:g};
+});
+var phase='all';
+function visible(e){if(phase==='all')return true;if(phase==='contract')return e.type!=='cash';return e.type==='cash'&&e.phase===phase;}
+function apply(hlSet,nodeSet){
+  edges.forEach(function(x){var v=visible(x.e),h=hlSet&&hlSet[x.e.source+'>'+x.e.target]&&x.e.type==='cash'&&(x.e.phase==='ops');
+    x.path.classList.toggle('dim',!v||(hlSet&&!h));x.path.classList.toggle('hl',!!h);x.path.setAttribute('marker-end','url(#'+(h?'ah':x.mk)+')');
+    if(x.lab)x.lab.classList.toggle('dim',!v||(hlSet&&!h));});
+  nodes.forEach(function(x){x.g.classList.toggle('dim',!!(nodeSet&&!nodeSet[x.n.id]));});
+}
+function highlight(paths){var hs={},ns={};paths.forEach(function(p){for(var i=0;i<p.length;i++){ns[p[i]]=1;if(i)hs[p[i-1]+'>'+p[i]]=1;}});apply(hs,ns);}
+function fmt(v){return '$'+v.toFixed(2)+'mm';}
+function select(id){
+  nodes.forEach(function(x){x.g.classList.toggle('sel',x.n.id===id);});
+  var n=byId[id],ins=[],outs=[];
+  D.edges.forEach(function(e){if(e.type!=='cash')return;if(e.target===id)ins.push(e);if(e.source===id)outs.push(e);});
+  var con=D.edges.filter(function(e){return e.type!=='cash'&&(e.source===id||e.target===id);});
+  var h='<h3 style="font-family:var(--font-display);font-weight:500">'+n.label+'</h3><p style="font-size:14px;margin:6px 0">'+n.role+'</p>';
+  n.numbers.forEach(function(s){h+='<div class="kv">'+s+'</div>';});
+  h+='<div class="kv muted">Betweenness <b>'+n.betweenness.toFixed(3)+'</b> · links <b>'+n.degree+'</b></div>';
+  function li(arr,dir){return arr.map(function(e){var o=byId[dir==='in'?e.source:e.target];return '<li>'+(dir==='in'?'from ':'to ')+o.label+': '+e.label+(e.amount?(' — <b>'+fmt(e.amount)+'</b>'):'')+' <span class="muted">['+e.phase+']</span></li>';}).join('');}
+  if(ins.length)h+='<div class="kv" style="margin-top:8px"><strong>Cash in</strong></div><ul class="flows">'+li(ins,'in')+'</ul>';
+  if(outs.length)h+='<div class="kv" style="margin-top:8px"><strong>Cash out</strong></div><ul class="flows">'+li(outs,'out')+'</ul>';
+  if(con.length)h+='<div class="kv" style="margin-top:8px"><strong>Contracts and security</strong></div><ul class="flows">'+con.map(function(e){var o=byId[e.source===id?e.target:e.source];return '<li>'+o.label+': '+e.label+'</li>';}).join('')+'</ul>';
+  document.getElementById('info').innerHTML=h;
+  var nb={};nb[id]=1;D.edges.forEach(function(e){if(visible(e)&&(e.source===id||e.target===id)){nb[e.source]=1;nb[e.target]=1;}});
+  apply(null,nb);
+  edges.forEach(function(x){if(x.e.source!==id&&x.e.target!==id){x.path.classList.add('dim');if(x.lab)x.lab.classList.add('dim');}});
+}
+Array.prototype.forEach.call(document.querySelectorAll('#phaseBtns .btn'),function(b){b.addEventListener('click',function(){
+  Array.prototype.forEach.call(document.querySelectorAll('#phaseBtns .btn'),function(x){x.classList.remove('on');});b.classList.add('on');phase=b.getAttribute('data-ph');apply(null,null);});});
+document.getElementById('pSenior').addEventListener('click',function(){highlight(D.insights.year1_paths.senior);});
+document.getElementById('pSponsor').addEventListener('click',function(){highlight(D.insights.year1_paths.sponsor);});
+document.getElementById('pClear').addEventListener('click',function(){apply(null,null);nodes.forEach(function(x){x.g.classList.remove('sel');});});
+document.getElementById('themeBtn').addEventListener('click',function(){var r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');});
+apply(null,null);
+})();
+</script>
+</body></html>

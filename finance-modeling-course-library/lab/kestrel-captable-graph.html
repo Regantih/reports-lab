@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Cap Table as a Graph — Finance Study Case Lab</title>
+<meta name="description" content="Kestrel Analytics (fictional): rounds, share classes and holders as a graph. Click a node to see who bought what and how a $250m sale flows through each share class.">
+<style>
+:root{--text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+  --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+  --text-hero: clamp(3rem, 0.5rem + 7vw, 8rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem;  --space-8: 2rem;    --space-10: 2.5rem;
+  --space-12: 3rem;   --space-16: 4rem;   --space-20: 5rem;   --space-24: 6rem;
+
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+  --radius-xl: 1rem;     --radius-full: 9999px;
+
+  --content-narrow: 680px;
+  --content-default: 980px;
+  --content-wide: 1240px;
+
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;}
+:root, [data-theme='light']{--color-bg: #f6f3ed;
+  --color-surface: #faf7f1;
+  --color-surface-2: #fdfbf6;
+  --color-surface-offset: #ece7dd;
+  --color-surface-offset-2: #e3ddd1;
+  --color-divider: #d8d3c7;
+  --color-border: #c4bfb3;
+
+  --color-text: #1a1814;
+  --color-text-muted: #6a6660;
+  --color-text-faint: #a8a49b;
+  --color-text-inverse: #faf7f1;
+
+  --color-primary: #1f4a6b;
+  --color-primary-hover: #163750;
+  --color-primary-highlight: #cbd6df;
+
+  --color-accent-copper: #a04a1a;
+  --color-accent-copper-soft: #e8d3c0;
+
+  --color-accent-euv: #5b3a8a;
+  --color-accent-euv-soft: #ddd4ea;
+
+  --color-accent-quartz: #c9b15a;
+  --color-accent-plasma: #c43d5b;
+  --color-accent-good: #2f7a55;
+
+  --shadow-sm: 0 1px 2px rgba(40, 30, 15, 0.06);
+  --shadow-md: 0 4px 14px rgba(40, 30, 15, 0.08);
+  --shadow-lg: 0 18px 40px rgba(40, 30, 15, 0.12);}
+[data-theme='dark']{--color-bg: #0e1116;
+  --color-surface: #141821;
+  --color-surface-2: #1a1f29;
+  --color-surface-offset: #1d2330;
+  --color-surface-offset-2: #232938;
+  --color-divider: #232938;
+  --color-border: #353d50;
+
+  --color-text: #d8dde6;
+  --color-text-muted: #8a92a3;
+  --color-text-faint: #5a6273;
+  --color-text-inverse: #14181f;
+
+  --color-primary: #6ba3cc;
+  --color-primary-hover: #8fbedb;
+  --color-primary-highlight: #1f3144;
+
+  --color-accent-copper: #d97a3c;
+  --color-accent-copper-soft: #3a2b20;
+  --color-accent-euv: #a487d8;
+  --color-accent-euv-soft: #2c2440;
+  --color-accent-quartz: #e0c878;
+  --color-accent-plasma: #e85f7d;
+  --color-accent-good: #6cbf94;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);}
+*, *::before, *::after{box-sizing: border-box; margin: 0; padding: 0;}
+html{-webkit-text-size-adjust: 100%; text-size-adjust: 100%;}
+body{background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;}
+a{color: var(--color-primary); text-decoration: none;}
+a:hover{color: var(--color-primary-hover); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;}
+.wrap{max-width: var(--content-default); margin: 0 auto; padding: 0 var(--space-6);}
+.wrap--wide{max-width: var(--content-wide);}
+.wrap--narrow{max-width: var(--content-narrow);}
+.topbar{position: sticky; top: 0; z-index: 30;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  border-bottom: 1px solid var(--color-divider);}
+.topbar__inner{display: flex; align-items: center; gap: var(--space-6);
+  max-width: var(--content-wide); margin: 0 auto;
+  padding: var(--space-4) var(--space-6);}
+.brand{display: inline-flex; align-items: center; gap: var(--space-3);
+  color: var(--color-text); text-decoration: none;
+  font-family: var(--font-display); font-style: italic;
+  font-size: var(--text-lg); letter-spacing: 0.005em;}
+.brand__sub{font-style: normal; color: var(--color-text-muted); font-size: var(--text-sm); font-family: var(--font-body); margin-left: 0.25em;}
+.brand__mark{width: 22px; height: 22px;
+  border: 1.5px solid var(--color-accent-copper); border-radius: 50%;
+  position: relative; flex: none;}
+.brand__mark::after{content: ""; position: absolute; inset: 5px;
+  background: var(--color-accent-copper); border-radius: 50%;}
+.nav-spacer{flex: 1;}
+.nav-link{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-text-muted); text-decoration: none;
+  padding: var(--space-2) 0;}
+.nav-link:hover{color: var(--color-accent-copper); text-decoration: none;}
+.nav-link--active{color: var(--color-text);}
+.icon-btn{appearance: none; border: 1px solid var(--color-divider);
+  background: var(--color-surface); color: var(--color-text);
+  width: 34px; height: 34px; border-radius: var(--radius-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background 180ms ease, border-color 180ms ease;}
+.icon-btn:hover{background: var(--color-surface-offset); border-color: var(--color-border);}
+.site-footer{border-top: 1px solid var(--color-divider);
+  margin-top: var(--space-16);
+  padding: var(--space-8) var(--space-6);
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.08em; color: var(--color-text-faint);}
+.site-footer__inner{max-width: var(--content-wide); margin: 0 auto;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4);}
+.site-footer a{color: var(--color-accent-copper);}
+.chip{display: inline-block; padding: 2px 8px;
+  border-radius: var(--radius-full); font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--color-surface-offset); color: var(--color-text-muted);
+  border: 1px solid var(--color-divider);}
+.chip--good{color: var(--color-accent-good); border-color: color-mix(in srgb, var(--color-accent-good) 40%, transparent); background: color-mix(in srgb, var(--color-accent-good) 10%, var(--color-surface));}
+.chip--warn{color: var(--color-accent-copper); border-color: color-mix(in srgb, var(--color-accent-copper) 40%, transparent); background: color-mix(in srgb, var(--color-accent-copper) 10%, var(--color-surface));}
+.chip--bad{color: var(--color-accent-plasma); border-color: color-mix(in srgb, var(--color-accent-plasma) 40%, transparent); background: color-mix(in srgb, var(--color-accent-plasma) 10%, var(--color-surface));}
+input[type="text"], input[type="number"], input[type="email"], textarea, select{font: inherit; color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  width: 100%;}
+input[type="number"]{font-family: var(--font-mono);}
+input:focus, textarea:focus, select:focus{outline: 2px solid color-mix(in srgb, var(--color-primary) 50%, transparent); outline-offset: 1px;
+  border-color: var(--color-primary);}
+.field{margin-bottom: var(--space-4);}
+.field--inline{display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);}
+table.data{width: 100%; border-collapse: collapse;
+  font-family: var(--font-mono); font-size: var(--text-sm);}
+table.data th, table.data td{border-bottom: 1px solid var(--color-divider);
+  padding: var(--space-2) var(--space-3); text-align: left;}
+table.data th{font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--color-text-muted); font-weight: 500;
+  background: var(--color-surface-offset);}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+table.data tr.highlight{background: color-mix(in srgb, var(--color-accent-copper) 8%, transparent);}
+.kpi-row{display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3); margin: var(--space-5) 0;}
+.kpi{background: var(--color-surface-2); border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);}
+.kpi__label{font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted);}
+.kpi__value{font-family: var(--font-mono); font-size: var(--text-lg); font-weight: 500; margin-top: 2px;}
+.kpi__value--good{color: var(--color-accent-good);}
+.kpi__value--warn{color: var(--color-accent-copper);}
+.kpi__value--bad{color: var(--color-accent-plasma);}
+.tool-toolbar{display: flex; flex-wrap: wrap; gap: var(--space-2);
+  padding: var(--space-3) 0; margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-divider);}
+.tool-toolbar .btn{padding: var(--space-2) var(--space-3);}
+.muted{color: var(--color-text-muted);}
+.row{display: flex; gap: var(--space-4); flex-wrap: wrap;}
+.row > *{flex: 1 1 220px;}
+.tools-grid{display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: var(--space-8) auto; max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper);}
+.tool-page{padding: var(--space-12) 0 var(--space-6);}
+.tool__eyebrow{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--color-text-muted); margin-bottom: 14px;}
+.tool__eyebrow a{color: var(--color-accent-copper); text-decoration: none;}
+.tool__title{font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.01em;}
+.tool__title em{color: var(--color-accent-copper); font-style: italic;}
+.tool__lede{font-size: 17px; color: var(--color-text-muted); max-width: 60ch; margin: 0 0 32px;}
+.solver{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; margin-bottom: 48px;}
+@media (max-width: 860px){ .solver { grid-template-columns: 1fr; } }
+.panel{background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  padding: 24px;}
+.panel__title{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-text-muted); margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-divider);}
+.panel__title strong{color: var(--color-accent-copper); font-weight: 500;}
+.field__label{display: block;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.06em; color: var(--color-text-muted);
+  margin-bottom: 4px; text-transform: uppercase;}
+.field__hint{font-size: 12px; color: var(--color-text-faint); margin-top: 4px; line-height: 1.4;}
+.panel input[type="text"], .panel input[type="number"], .panel select, .panel textarea{font-family: var(--font-mono); font-size: 14px;}
+.panel textarea{min-height: 120px; line-height: 1.55; resize: vertical;}
+.row--3{display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;}
+@media (max-width: 540px){ .row--3 { grid-template-columns: 1fr; } }
+.output{font-family: var(--font-mono); font-size: 13px; line-height: 1.6;}
+.output__row{display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 8px 0; border-bottom: 1px dashed var(--color-divider);}
+.output__row:last-child{border-bottom: none;}
+.output__label{color: var(--color-text-muted);}
+.output__value{color: var(--color-text); font-weight: 500;}
+.output__value--good{color: var(--color-accent-good);}
+.output__value--warn{color: var(--color-accent-copper);}
+.output__value--bad{color: var(--color-accent-plasma);}
+.output__big{font-family: var(--font-display); font-size: 36px;
+  font-weight: 500; color: var(--color-primary);
+  margin: 4px 0 12px; letter-spacing: -0.01em;}
+[data-theme='dark'] .output__big{color: var(--color-accent-copper);}
+.flag-list{list-style: none; padding: 0; margin: 0;}
+.flag-list li{display: grid; grid-template-columns: 80px 1fr; gap: 12px;
+  padding: 10px 0; border-bottom: 1px dashed var(--color-divider);
+  font-size: 13px; line-height: 1.5;}
+.flag-list li:last-child{border-bottom: none;}
+.flag-list .pill{display: inline-block;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: var(--radius-full);
+  text-align: center;}
+.pill--good{background: color-mix(in srgb, var(--color-accent-good) 18%, transparent); color: var(--color-accent-good);}
+.pill--warn{background: color-mix(in srgb, var(--color-accent-copper) 18%, transparent); color: var(--color-accent-copper);}
+.pill--bad{background: color-mix(in srgb, var(--color-accent-plasma) 18%, transparent); color: var(--color-accent-plasma);}
+.pill--info{background: var(--color-primary-highlight); color: var(--color-primary);}
+.note{background: var(--color-surface-offset);
+  border-left: 2px solid var(--color-accent-copper);
+  padding: 16px 18px; margin: 24px 0;
+  font-size: 14px; line-height: 1.55; color: var(--color-text-muted);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;}
+.note strong{color: var(--color-text);}
+.note--vault{border-left-color: var(--color-primary);}
+.note--bad{border-left-color: var(--color-accent-plasma);}
+.note__head{display: block; font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-accent-copper); margin-bottom: 6px;}
+.note--vault .note__head{color: var(--color-primary);}
+.note--bad .note__head{color: var(--color-accent-plasma);}
+.drill{border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  padding: 20px 22px;
+  background: var(--color-surface);
+  margin: 12px 0;}
+.drill__q{font-family: var(--font-display); font-size: 20px; font-weight: 500; margin: 0 0 12px;}
+.drill__a{padding-top: 12px; border-top: 1px dashed var(--color-divider); margin-top: 12px; color: var(--color-text-muted); font-size: 14px; line-height: 1.6;}
+.drill summary{cursor: pointer;}
+.assumption{font-size: 12px; color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  margin-top: 12px; padding: 10px 12px;
+  background: var(--color-surface-offset);
+  border-radius: var(--radius-sm); line-height: 1.5;}
+.assumption strong{color: var(--color-accent-copper);}
+.chip-row{display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;}
+.tools-grid{display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: 0 auto var(--space-16); max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+.panel--full{grid-column: 1 / -1;}
+.chart{width: 100%; height: auto; display: block; margin: 8px 0 4px;}
+.chart-legend{display:flex; flex-wrap:wrap; gap:16px; font-family: var(--font-mono); font-size:11px; color: var(--color-text-muted); margin-top:8px;}
+.chart-legend span{display:inline-flex; align-items:center; gap:6px;}
+.chart-legend i{width:14px; height:2px; display:inline-block;}
+table.data td.num, table.data th.num{font-variant-numeric: tabular-nums; white-space: nowrap;}
+table.data.compact th, table.data.compact td{padding: 7px 10px; font-size: 12.5px;}
+table.data.compact td:first-child, table.data.compact th:first-child{white-space: nowrap;}
+.reading{background: var(--color-surface); border:1px solid var(--color-divider); border-radius: var(--radius-md); padding: 24px; margin-top: 32px;}
+.reading h3{font-family: var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color: var(--color-text-muted); margin:0 0 16px; padding-bottom:12px; border-bottom:1px solid var(--color-divider);}
+.reading dl{margin:0; display:grid; grid-template-columns: minmax(0,220px) minmax(0,1fr); gap:12px 24px;}
+.reading dt{font-family: var(--font-mono); font-size:12px; color: var(--color-text); font-weight:500;}
+.reading dd{margin:0; color: var(--color-text-muted); font-size:14.5px; line-height:1.6;}
+.flag-list li .pill{align-self: start; justify-self: start;}
+table.data.compact{width: 100%; table-layout: auto;}
+table.data.compact th:first-child, table.data.compact td:first-child{width: 1%;}
+table.data.compact th.num, table.data.compact td.num{padding-left: 8px; padding-right: 12px;}
+.panel, .panel--full, .table-scroll{min-width: 0; max-width: 100%;}
+/* ---- case-lab additions (offline: system font stacks only) ---- */
+.tool{padding: 40px 0 24px;}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center;}
+button.chip{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;padding:6px 12px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-muted);border-radius:var(--radius-full);cursor:pointer;transition:all 150ms ease;text-transform:none;}
+button.chip:hover,button.chip[aria-pressed="true"]{background:var(--color-accent-copper);color:var(--color-text-inverse);border-color:var(--color-accent-copper);}
+button.chip--reset{border-color:var(--color-primary);color:var(--color-primary);}
+button.chip--reset:hover{background:var(--color-primary);border-color:var(--color-primary);}
+.ctl{margin-bottom:16px;}
+.ctl__row{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:center;}
+.ctl input[type=range]{width:100%;accent-color:var(--color-accent-copper);}
+.ctl input[type=number]{width:100%;padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.ctl .unit{font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);}
+.tog{display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0 10px;cursor:pointer;}
+.tog input{accent-color:var(--color-accent-copper);width:16px;height:16px;}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0 16px;}
+.kpi__value--accent{color:var(--color-accent-copper);}
+.flag{display:inline-block;padding:3px 10px;border-radius:var(--radius-full);font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;background:var(--color-accent-copper-soft);color:var(--color-accent-copper);border:1px solid var(--color-accent-copper);}
+.flag--good{background:color-mix(in srgb,var(--color-accent-good) 12%,var(--color-surface));color:var(--color-accent-good);border-color:var(--color-accent-good);}
+.flag--bad{background:color-mix(in srgb,var(--color-accent-plasma) 12%,var(--color-surface));color:var(--color-accent-plasma);border-color:var(--color-accent-plasma);}
+.table-scroll{overflow-x:auto;}
+table.data{width:100%;border-collapse:collapse;font-size:13px;}
+table.data td.num,table.data th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
+table.data tr.hl td{background:var(--color-accent-copper-soft);}
+table.data td.base{outline:2px solid var(--color-accent-copper);outline-offset:-2px;font-weight:600;}
+.explain{background:var(--color-surface);border:1px solid var(--color-divider);border-left:3px solid var(--color-accent-copper);border-radius:var(--radius-md);padding:20px 24px;margin-top:32px;}
+.explain h3,.try h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 12px;}
+.explain ul{margin:0;padding-left:18px;}
+.explain li{margin:4px 0;font-size:15px;}
+.try{margin-top:32px;}
+.try .drill{margin-bottom:12px;}
+.try .drill__q{font-size:17px;}
+.try .drill__a{color:var(--color-text);}
+.src{font-size:12.5px;margin-top:28px;}
+.panel h2.panel__title{margin-top:0;}
+.panel .sub{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-faint);margin:18px 0 10px;}
+.scen-tabs{display:flex;gap:6px;margin-bottom:12px;}
+input[type=date]{padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.tools-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px;}
+.tcard{display:block;background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:20px 22px;color:var(--color-text);transition:border-color 150ms ease,transform 150ms ease;}
+.tcard:hover{border-color:var(--color-accent-copper);text-decoration:none;transform:translateY(-1px);}
+.tcard__num{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--color-accent-copper);text-transform:uppercase;}
+.tcard__title{font-family:var(--font-display);font-size:22px;font-weight:500;margin:6px 0 8px;line-height:1.2;}
+.tcard__desc{font-size:14px;color:var(--color-text-muted);margin:0 0 10px;}
+.tcard__ch{font-family:var(--font-mono);font-size:11px;color:var(--color-text-faint);}
+.site-footer{border-top:1px solid var(--color-divider);margin-top:48px;padding:20px 0 28px;}
+.site-footer p{font-size:13px;margin:2px 0;}
+
+
+
+.graph-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;margin-bottom:32px}
+@media (max-width:980px){.graph-wrap{grid-template-columns:1fr}}
+.svgbox{background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:8px;overflow-x:auto}
+svg text{font-family:var(--font-body);fill:var(--color-text);font-size:12px}
+svg .colhead{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;fill:var(--color-text-muted)}
+.node rect{stroke:var(--color-border);stroke-width:1;cursor:pointer;rx:6}
+.node.kind-exit rect{fill:var(--color-accent-copper-soft)}
+.node.kind-class rect{fill:var(--color-primary-highlight)}
+.node.kind-holder rect{fill:var(--color-surface-2)}
+.node.kind-round rect{fill:var(--color-accent-euv-soft)}
+.node.sel rect{stroke:var(--color-accent-copper);stroke-width:2.5}
+.node.dim{opacity:.28}
+.edge{fill:none;stroke-linecap:round}
+.edge.pays{stroke:var(--color-accent-good);opacity:.55}
+.edge.invested{stroke:var(--color-accent-euv);opacity:.55}
+.edge.created{stroke:var(--color-text-faint);stroke-dasharray:4 4;opacity:.7}
+.edge.hl{opacity:1}
+.edge.dim{opacity:.07}
+.edge.hidden{display:none}
+.elabel{font-family:var(--font-mono);font-size:10px;fill:var(--color-text-muted)}
+.elabel.hidden{display:none}
+.modebar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.modebar button{appearance:none;border:1px solid var(--color-border);background:var(--color-surface-2);color:var(--color-text);font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:var(--radius-full);cursor:pointer}
+.modebar button[aria-pressed="true"]{background:var(--color-primary);color:var(--color-text-inverse);border-color:var(--color-primary)}
+.info h3{font-family:var(--font-display);font-weight:500;font-size:22px;margin:0 0 6px}
+.info .kind{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-copper)}
+.info p{font-size:14px;margin:6px 0 12px}
+.info ul{margin:6px 0 0 18px;font-size:13px}
+.explain{background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:20px 24px;margin:0 0 24px}
+.explain h3{font-family:var(--font-display);font-weight:500;font-size:20px;margin:0 0 8px}
+.explain li{margin:4px 0 4px 18px;font-size:15px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--color-text-muted);margin:8px 4px 0}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:var(--lc)}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar__inner">
+  <a class="brand" href="../lab/index.html"><span class="brand__mark"></span><span>Finance Study<span class="brand__sub"> &middot; the case lab</span></span></a>
+  <span class="nav-spacer"></span>
+  <a class="nav-link" href="../index.html">Course library</a>
+  <a class="nav-link" href="../lab/index.html">Lab</a>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">&#9680;</button>
+</div></header>
+<main class="wrap wrap--wide">
+<section class="tool tool-page">
+  <div class="tool__eyebrow">Graph 05 &middot; Supports: Course 05 &middot; Module 17 &mdash; Tabular and Graph Models for Venture Capital</div>
+  <h1 class="tool__title">Kestrel Cap Table as a <em>Graph</em></h1>
+  <p class="tool__lede">Kestrel Analytics is the fictional course company. Each box is a round, a share class, a holder, or the exit. Click any box to see its role and numbers. The page highlights every path that touches it.</p>
+  <div class="modebar" role="group" aria-label="View">
+    <button type="button" data-mode="money" aria-pressed="true">Money at the $250m sale</button>
+    <button type="button" data-mode="rounds" aria-pressed="false">Who bought in which round</button>
+    <button type="button" data-mode="all" aria-pressed="false">All links</button>
+    <button type="button" data-clear>Clear selection</button>
+  </div>
+  <div class="graph-wrap">
+    <div class="svgbox"><svg id="g" viewBox="0 0 1120 660" width="100%" role="img" aria-label="Graph of Kestrel rounds, share classes, holders and exit"></svg>
+      <div class="legend"><span style="--lc:var(--color-accent-good)">Sale proceeds ($, line width = size)</span><span style="--lc:var(--color-accent-euv)">Cash invested in a round</span><span style="--lc:var(--color-text-faint)">Round created the class</span></div>
+    </div>
+    <aside class="panel info" id="info" aria-live="polite"></aside>
+  </div>
+  <div class="explain"><h3>What this shows</h3><ul>
+    <li>A $250m sale pays each share class first. Each class then pays its holders in proportion to their shares.</li>
+    <li>At $250m, Series B and Series C take their 1x preference ($40m and $75m). The other classes convert to common.</li>
+    <li>The Seed lead fund has the highest betweenness (0.57). It bought in 4 rounds and shares a round with 5 of the other 7 investors. Its pro rata rights connect the syndicate.</li>
+    <li>The Seed lead receives $31.4m through four classes. $14.7m of it comes through Series B and C, where its pro rata money only comes back at cost.</li>
+    <li>Founders have one path: exit &rarr; Common &rarr; founders, worth $49.5m. Every preference above them is paid first.</li>
+  </ul></div>
+  <p class="src muted">Numbers: courses/05-venture-capital/models/VC_Masterclass.xlsx (tabs CapTable, WF_Engine, Waterfall), 1x non-participating preferred, pari passu. Graph built with networkx; JSON: studylab/graphs/05-venture-capital.json. Kestrel data is fictional by design.</p>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap wrap--wide"><p><strong>Teaching tool, not investment advice.</strong></p><p class="muted">Runs offline in your browser. Nothing is sent anywhere.</p></div></footer>
+<script id="graph-data" type="application/json">{"nodes":[{"id":"Exit: sale at $250m","kind":"exit","role":"Equity proceeds to shareholders after debt and fees (scenario 3 on the Waterfall tab).","numbers":{"equity value $":250000000}},{"id":"Formation","kind":"round","role":"Founders 8.0m shares; option pool 1.0m (assumption)","numbers":{}},{"id":"Pre-seed SAFEs and note","kind":"round","role":"SAFE A $1.0m at $10.0m post cap; SAFE B $0.5m at $12.5m; note $0.75m, 6%, 20% discount, $8.0m pre cap","numbers":{}},{"id":"Seed round","kind":"round","role":"$4.5m at $18.0m pre; price $1.4404","numbers":{}},{"id":"Series A round","kind":"round","role":"$15m at $60m pre; price $3.4556","numbers":{}},{"id":"Series B round","kind":"round","role":"$40m at $180m pre; price $7.7835","numbers":{}},{"id":"Series C round","kind":"round","role":"$75m at $450m pre; price $15.1456","numbers":{}},{"id":"Common","kind":"class","role":"Common stock: founders and option holders. Paid only after the preferred.","numbers":{"shares":11800000,"liquidation preference $":0,"proceeds at $250m sale $":73075225}},{"id":"Seed-1 (SAFE A)","kind":"class","role":"1x non-participating preferred: takes the greater of its preference or its as-converted share.","numbers":{"shares":1153452,"liquidation preference $":1000000,"proceeds at $250m sale $":7143116,"original issue price $":0.867}},{"id":"Seed-2 (SAFE B)","kind":"class","role":"1x non-participating preferred: takes the greater of its preference or its as-converted share.","numbers":{"shares":461381,"liquidation preference $":500000,"proceeds at $250m sale $":2857246,"original issue price $":1.0837}},{"id":"Seed-3 (Note)","kind":"class","role":"1x non-participating preferred: takes the greater of its preference or its as-converted share.","numbers":{"shares":919688,"liquidation preference $":817500,"proceeds at $250m sale $":5695455,"original issue price $":0.8889}},{"id":"Seed","kind":"class","role":"1x non-participating preferred: takes the greater of its preference or its as-converted share.","numbers":{"shares":3124149,"liquidation preference $":4500000,"proceeds at $250m sale $":19347277,"original issue price $":1.4404}},{"id":"Series A","kind":"class","role":"1x non-participating preferred: takes the greater of its preference or its as-converted share.","numbers":{"shares":4340785,"liquidation preference $":15000000,"proceeds at $250m sale $":26881681,"original issue price $":3.4556}},{"id":"Series B","kind":"class","role":"1x non-participating preferred: takes the greater of its preference or its as-converted share.","numbers":{"shares":5139102,"liquidation preference $":40000000,"proceeds at $250m sale $":40000000,"original issue price $":7.7835}},{"id":"Series C","kind":"class","role":"1x non-participating preferred: takes the greater of its preference or its as-converted share.","numbers":{"shares":4951940,"liquidation preference $":75000000,"proceeds at $250m sale $":75000000,"original issue price $":15.1456}},{"id":"Founders (common)","kind":"holder","role":"Two founders; common stock only.","numbers":{"cash invested $":0,"proceeds at $250m sale $":49542525,"MOIC at $250m":null,"cash by class (check) $":0}},{"id":"Options outstanding","kind":"holder","role":"Employees holding granted options (strike ignored in this teaching model).","numbers":{"cash invested $":0,"proceeds at $250m sale $":23532699,"MOIC at $250m":null,"cash by class (check) $":0}},{"id":"Angel syndicate (SAFE A + pro rata)","kind":"holder","role":"Bought SAFE A, then used its YC pro rata side letter in the Seed.","numbers":{"cash invested $":1450000,"proceeds at $250m sale $":9077843,"MOIC at $250m":6.26,"cash by class (check) $":1450000}},{"id":"SAFE B investor","kind":"holder","role":"One SAFE at a $12.5m post-money cap.","numbers":{"cash invested $":500000,"proceeds at $250m sale $":2857246,"MOIC at $250m":5.71,"cash by class (check) $":500000}},{"id":"Noteholders","kind":"holder","role":"Convertible note holders; converted at the $8.0m pre-money cap.","numbers":{"cash invested $":750000,"proceeds at $250m sale $":5695455,"MOIC at $250m":7.59,"cash by class (check) $":750000}},{"id":"Seed lead fund","kind":"holder","role":"Led the Seed, then exercised NVCA pro rata in A, B and C.","numbers":{"cash invested $":19831915,"proceeds at $250m sale $":31406860,"MOIC at $250m":1.58,"cash by class (check) $":19831915}},{"id":"Other Seed investors","kind":"holder","role":"Seed participants without later pro rata.","numbers":{"cash invested $":1050000,"proceeds at $250m sale $":4514365,"MOIC at $250m":4.3,"cash by class (check) $":1050000}},{"id":"Series A lead","kind":"holder","role":"Led the A; pro rata in B and C.","numbers":{"cash invested $":33237132,"proceeds at $250m sale $":43442052,"MOIC at $250m":1.31,"cash by class (check) $":33237132}},{"id":"Series B lead","kind":"holder","role":"Led the B; pro rata in C.","numbers":{"cash invested $":37122693,"proceeds at $250m sale $":37122693,"MOIC at $250m":1.0,"cash by class (check) $":37122693}},{"id":"Series C lead","kind":"holder","role":"Led the C.","numbers":{"cash invested $":42808261,"proceeds at $250m sale $":42808261,"MOIC at $250m":1.0,"cash by class (check) $":42808261}}],"edges":[{"source":"Exit: sale at $250m","target":"Common","kind":"pays","label":"$73.1m","weight":73075225},{"source":"Exit: sale at $250m","target":"Seed-1 (SAFE A)","kind":"pays","label":"$7.1m","weight":7143116},{"source":"Exit: sale at $250m","target":"Seed-2 (SAFE B)","kind":"pays","label":"$2.9m","weight":2857246},{"source":"Exit: sale at $250m","target":"Seed-3 (Note)","kind":"pays","label":"$5.7m","weight":5695455},{"source":"Exit: sale at $250m","target":"Seed","kind":"pays","label":"$19.3m","weight":19347277},{"source":"Exit: sale at $250m","target":"Series A","kind":"pays","label":"$26.9m","weight":26881681},{"source":"Exit: sale at $250m","target":"Series B","kind":"pays","label":"$40.0m","weight":40000000},{"source":"Exit: sale at $250m","target":"Series C","kind":"pays","label":"$75.0m","weight":75000000},{"source":"Formation","target":"Common","kind":"created","label":"created","weight":null},{"source":"Pre-seed SAFEs and note","target":"Seed-1 (SAFE A)","kind":"created","label":"created","weight":null},{"source":"Pre-seed SAFEs and note","target":"Seed-2 (SAFE B)","kind":"created","label":"created","weight":null},{"source":"Pre-seed SAFEs and note","target":"Seed-3 (Note)","kind":"created","label":"created","weight":null},{"source":"Seed round","target":"Seed","kind":"created","label":"created","weight":null},{"source":"Series A round","target":"Series A","kind":"created","label":"created","weight":null},{"source":"Series B round","target":"Series B","kind":"created","label":"created","weight":null},{"source":"Series C round","target":"Series C","kind":"created","label":"created","weight":null},{"source":"Common","target":"Founders (common)","kind":"pays","label":"$49.5m","weight":49542525},{"source":"Common","target":"Options outstanding","kind":"pays","label":"$23.5m","weight":23532699},{"source":"Seed-1 (SAFE A)","target":"Angel syndicate (SAFE A + pro rata)","kind":"pays","label":"$7.1m","weight":7143116},{"source":"Seed-2 (SAFE B)","target":"SAFE B investor","kind":"pays","label":"$2.9m","weight":2857246},{"source":"Seed-3 (Note)","target":"Noteholders","kind":"pays","label":"$5.7m","weight":5695455},{"source":"Seed","target":"Angel syndicate (SAFE A + pro rata)","kind":"pays","label":"$1.9m","weight":1934728},{"source":"Seed","target":"Seed lead fund","kind":"pays","label":"$12.9m","weight":12898185},{"source":"Seed","target":"Other Seed investors","kind":"pays","label":"$4.5m","weight":4514365},{"source":"Series A","target":"Seed lead fund","kind":"pays","label":"$3.8m","weight":3793584},{"source":"Series A","target":"Series A lead","kind":"pays","label":"$23.1m","weight":23088098},{"source":"Series B","target":"Seed lead fund","kind":"pays","label":"$5.3m","weight":5311165},{"source":"Series B","target":"Series A lead","kind":"pays","label":"$7.3m","weight":7346418},{"source":"Series B","target":"Series B lead","kind":"pays","label":"$27.3m","weight":27342417},{"source":"Series C","target":"Seed lead fund","kind":"pays","label":"$9.4m","weight":9403927},{"source":"Series C","target":"Series A lead","kind":"pays","label":"$13.0m","weight":13007536},{"source":"Series C","target":"Series B lead","kind":"pays","label":"$9.8m","weight":9780276},{"source":"Series C","target":"Series C lead","kind":"pays","label":"$42.8m","weight":42808261},{"source":"Founders (common)","target":"Formation","kind":"invested","label":"founder / employee shares","weight":0},{"source":"Options outstanding","target":"Formation","kind":"invested","label":"founder / employee shares","weight":0},{"source":"Angel syndicate (SAFE A + pro rata)","target":"Pre-seed SAFEs and note","kind":"invested","label":"$1.00m","weight":1000000},{"source":"Angel syndicate (SAFE A + pro rata)","target":"Seed round","kind":"invested","label":"$0.45m","weight":450000},{"source":"SAFE B investor","target":"Pre-seed SAFEs and note","kind":"invested","label":"$0.50m","weight":500000},{"source":"Noteholders","target":"Pre-seed SAFEs and note","kind":"invested","label":"$0.75m","weight":750000},{"source":"Seed lead fund","target":"Seed round","kind":"invested","label":"$3.00m","weight":3000000},{"source":"Seed lead fund","target":"Series A round","kind":"invested","label":"$2.12m","weight":2116823},{"source":"Seed lead fund","target":"Series B round","kind":"invested","label":"$5.31m","weight":5311165},{"source":"Seed lead fund","target":"Series C round","kind":"invested","label":"$9.40m","weight":9403927},{"source":"Other Seed investors","target":"Seed round","kind":"invested","label":"$1.05m","weight":1050000},{"source":"Series A lead","target":"Series A round","kind":"invested","label":"$12.88m","weight":12883177},{"source":"Series A lead","target":"Series B round","kind":"invested","label":"$7.35m","weight":7346418},{"source":"Series A lead","target":"Series C round","kind":"invested","label":"$13.01m","weight":13007536},{"source":"Series B lead","target":"Series B round","kind":"invested","label":"$27.34m","weight":27342417},{"source":"Series B lead","target":"Series C round","kind":"invested","label":"$9.78m","weight":9780276},{"source":"Series C lead","target":"Series C round","kind":"invested","label":"$42.81m","weight":42808261}]}</script>
+<script id="app">
+(function(){
+  var D = JSON.parse(document.getElementById('graph-data').textContent);
+  var svg = document.getElementById('g'), info = document.getElementById('info');
+  var NS = 'http://www.w3.org/2000/svg';
+  var COLX = {exit: 20, 'class': 300, holder: 590, round: 900};
+  var W = {exit: 170, 'class': 190, holder: 230, round: 200}, H = 34;
+  var HEAD = {exit: 'EXIT', 'class': 'SHARE CLASS', holder: 'HOLDER', round: 'ROUND'};
+  var byKind = {exit: [], 'class': [], holder: [], round: []};
+  D.nodes.forEach(function(n){ byKind[n.kind].push(n); });
+  var pos = {};
+  Object.keys(byKind).forEach(function(k){
+    var list = byKind[k], gap = (620 - 40) / Math.max(list.length, 1);
+    list.forEach(function(n, i){ pos[n.id] = {x: COLX[k], y: 50 + gap * i + (gap - H) / 2, w: W[k]}; });
+    var t = document.createElementNS(NS, 'text'); t.setAttribute('x', COLX[k]); t.setAttribute('y', 22); t.setAttribute('class', 'colhead'); t.textContent = HEAD[k]; svg.appendChild(t);
+  });
+  function fmt(v){ if (v === null || v === undefined) return 'n/a'; if (typeof v !== 'number') return String(v);
+    if (Math.abs(v) >= 1e6) return '$' + (v / 1e6).toFixed(2) + 'm'; if (Math.abs(v) >= 1000) return v.toLocaleString('en-US'); return String(v); }
+  function fmtKey(k, v){ if (/shares/.test(k)) return Math.round(v).toLocaleString('en-US'); if (/MOIC/.test(k)) return v === null ? 'n/a' : v.toFixed(2) + 'x'; if (/price/.test(k)) return '$' + v.toFixed(4); return fmt(v); }
+  var maxW = 0; D.edges.forEach(function(e){ if (e.kind === 'pays' && e.weight) maxW = Math.max(maxW, e.weight); });
+  var gEdges = document.createElementNS(NS, 'g'); svg.appendChild(gEdges);
+  var gLabels = document.createElementNS(NS, 'g'); svg.appendChild(gLabels);
+  var gNodes = document.createElementNS(NS, 'g'); svg.appendChild(gNodes);
+  var edgeEls = [];
+  D.edges.forEach(function(e, i){
+    var a = pos[e.source], b = pos[e.target], x1, y1, x2, y2;
+    y1 = a.y + H / 2; y2 = b.y + H / 2;
+    if (a.x < b.x) { x1 = a.x + a.w; x2 = b.x; } else { x1 = a.x; x2 = b.x + b.w; }
+    var p = document.createElementNS(NS, 'path'), dx = (x2 - x1) * 0.45;
+    var d = 'M' + x1 + ',' + y1 + ' C' + (x1 + dx) + ',' + y1 + ' ' + (x2 - dx) + ',' + y2 + ' ' + x2 + ',' + y2;
+    if (e.kind === 'created') { var lift = 40 + (i % 5) * 6; d = 'M' + x1 + ',' + y1 + ' C' + (x1 - 120) + ',' + (y1 - lift) + ' ' + (x2 + 120) + ',' + (y2 - lift) + ' ' + x2 + ',' + y2; }
+    p.setAttribute('d', d); p.setAttribute('class', 'edge ' + e.kind);
+    var sw = 1.5; if (e.kind === 'pays' && e.weight) sw = 1 + 9 * Math.sqrt(e.weight / maxW); if (e.kind === 'invested' && e.weight) sw = 1 + 6 * Math.sqrt(e.weight / 45e6);
+    p.setAttribute('stroke-width', sw.toFixed(2));
+    var tt = document.createElementNS(NS, 'title'); tt.textContent = e.source + ' \u2192 ' + e.target + (e.label ? ': ' + e.label : ''); p.appendChild(tt);
+    gEdges.appendChild(p);
+    var lb = document.createElementNS(NS, 'text'); lb.setAttribute('class', 'elabel hidden');
+    lb.setAttribute('x', (x1 + x2) / 2); lb.setAttribute('y', (y1 + y2) / 2 - 3); lb.setAttribute('text-anchor', 'middle'); lb.textContent = e.label || '';
+    gLabels.appendChild(lb);
+    edgeEls.push({e: e, el: p, lb: lb});
+  });
+  var nodeEls = {};
+  D.nodes.forEach(function(n){
+    var p = pos[n.id], g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'node kind-' + n.kind); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', n.id);
+    var r = document.createElementNS(NS, 'rect'); r.setAttribute('x', p.x); r.setAttribute('y', p.y); r.setAttribute('width', p.w); r.setAttribute('height', H); r.setAttribute('rx', 6);
+    var t = document.createElementNS(NS, 'text'); t.setAttribute('x', p.x + 8); t.setAttribute('y', p.y + 21);
+    t.textContent = n.id.length > 32 ? n.id.slice(0, 31) + '\u2026' : n.id;
+    g.appendChild(r); g.appendChild(t); gNodes.appendChild(g);
+    g.addEventListener('click', function(){ select(n.id); });
+    g.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(n.id); } });
+    nodeEls[n.id] = g;
+  });
+  var mode = 'money', sel = null;
+  function visible(e){ if (mode === 'all') return true; if (mode === 'money') return e.kind === 'pays'; return e.kind === 'invested' || e.kind === 'created'; }
+  function related(id){
+    // edges on any path through the node: one step in and out, plus exit->class feeding a holder, and round->class for a holder's classes
+    var set = {}, nodes = {}; nodes[id] = 1;
+    var node = D.nodes.filter(function(n){ return n.id === id; })[0];
+    edgeEls.forEach(function(o, i){ var e = o.e; if (e.source === id || e.target === id) { set[i] = 1; nodes[e.source] = 1; nodes[e.target] = 1; } });
+    if (node.kind === 'holder') {
+      var cls = {}; edgeEls.forEach(function(o){ if (o.e.target === id && o.e.kind === 'pays') cls[o.e.source] = 1; });
+      edgeEls.forEach(function(o, i){ if ((o.e.kind === 'pays' && o.e.source === 'Exit: sale at $250m' && cls[o.e.target]) || (o.e.kind === 'created' && cls[o.e.target])) { set[i] = 1; nodes[o.e.source] = 1; } });
+    }
+    if (node.kind === 'exit') { edgeEls.forEach(function(o, i){ if (o.e.kind === 'pays') { set[i] = 1; nodes[o.e.source] = 1; nodes[o.e.target] = 1; } }); }
+    return {edges: set, nodes: nodes};
+  }
+  function draw(){
+    var R = sel ? related(sel) : null;
+    edgeEls.forEach(function(o, i){
+      var vis = visible(o.e) || (R && R.edges[i]);
+      o.el.classList.toggle('hidden', !vis);
+      o.el.classList.toggle('hl', !!(R && R.edges[i]));
+      o.el.classList.toggle('dim', !!(R && !R.edges[i]));
+      o.lb.classList.toggle('hidden', !(R && R.edges[i] && o.e.kind !== 'created'));
+    });
+    Object.keys(nodeEls).forEach(function(k){ nodeEls[k].classList.toggle('sel', k === sel); nodeEls[k].classList.toggle('dim', !!(R && !R.nodes[k])); });
+    renderInfo();
+  }
+  function renderInfo(){
+    if (!sel) { info.innerHTML = '<div class="kind">How to use</div><h3>Click a box</h3><p>Start with <strong>Seed lead fund</strong>. You will see four paths from the sale to the fund, one per share class it holds.</p><p>Then click <strong>Series C</strong>. At $250m it takes its $75m preference and pays two holders.</p>'; return; }
+    var n = D.nodes.filter(function(x){ return x.id === sel; })[0];
+    var h = '<div class="kind">' + n.kind + '</div><h3>' + esc(n.id) + '</h3><p>' + esc(n.role) + '</p>';
+    var keys = Object.keys(n.numbers || {});
+    if (keys.length) { h += '<table class="data"><tbody>'; keys.forEach(function(k){ h += '<tr><td>' + esc(k) + '</td><td class="num">' + fmtKey(k, n.numbers[k]) + '</td></tr>'; }); h += '</tbody></table>'; }
+    var ins = edgeEls.filter(function(o){ return o.e.target === sel && o.e.kind !== 'created'; }), outs = edgeEls.filter(function(o){ return o.e.source === sel && o.e.kind !== 'created'; });
+    if (ins.length) { h += '<p style="margin-top:12px"><strong>In</strong></p><ul>'; ins.forEach(function(o){ h += '<li>' + esc(o.e.source) + ': ' + esc(o.e.label) + '</li>'; }); h += '</ul>'; }
+    if (outs.length) { h += '<p style="margin-top:12px"><strong>Out</strong></p><ul>'; outs.forEach(function(o){ h += '<li>' + esc(o.e.target) + ': ' + esc(o.e.label) + '</li>'; }); h += '</ul>'; }
+    info.innerHTML = h;
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function select(id){ sel = (sel === id) ? null : id; draw(); }
+  document.querySelectorAll('[data-mode]').forEach(function(b){ b.addEventListener('click', function(){ mode = b.getAttribute('data-mode'); document.querySelectorAll('[data-mode]').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); draw(); }); });
+  document.querySelector('[data-clear]').addEventListener('click', function(){ sel = null; draw(); });
+  var tb = document.querySelector('[data-theme-toggle]'), root = document.documentElement;
+  root.setAttribute('data-theme', (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+  tb.addEventListener('click', function(){ root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
+  draw();
+})();
+</script>
+</body>
+</html>

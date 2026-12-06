@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 1 · Module 17 · Tabular and Graph Models for Distressed Investing — Finance Modeling Course Library</title>
+<meta name="description" content="(1) Predicting bankruptcy from financial ratios with gradient-boosted trees; (2) the Hertz legal-entity, guarantee and claim-flow graph">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c1-17-tabular-and-graph-models" data-chapter-title="Tabular and Graph Models for Distressed Investing">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "1.14", "slug": "c1-14-liability-management-exercises", "title": "Liability Management Exercises", "subtitle": "An ILLUSTRATIVE uptier and drop-down sized like Hertz's first-lien loan, set against the real Serta Simmons uptier (2020) and its reversal (2024-12-31)"}, {"num": "1.15", "slug": "c1-15-thirteen-week-cash-flow", "title": "The 13-Week Cash Flow and Liquidity Runway", "subtitle": "Hertz, 2020-03-02 to 2020-05-31 – from the COVID drop to the petition"}, {"num": "1.16", "slug": "c1-16-chapter-11-petition-to-confirmation", "title": "Chapter 11 from Petition to Confirmation", "subtitle": "Hertz, petition 2020-05-22 to confirmation 2021-06-10 and effective date 2021-06-30"}, {"num": "1.17", "slug": "c1-17-tabular-and-graph-models", "title": "Tabular and Graph Models for Distressed Investing", "subtitle": "(1) Predicting bankruptcy from financial ratios with gradient-boosted trees; (2) the Hertz legal-entity, guarantee and claim-flow graph"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "2.14", "slug": "c2-14-first-round-mini-model", "title": "The First-Round Mini Model (Paper LBO)", "subtitle": "Syneos first-round bids, 2023-03-16 to 2023-03-28 [S1]"}, {"num": "2.15", "slug": "c2-15-lower-middle-market-buyout", "title": "The Lower-Middle-Market Buyout", "subtitle": "\"Bluebonnet Lab Services\", a FICTIONAL founder-owned lab-services company. Every number is ILLUSTRATIVE."}, {"num": "2.16", "slug": "c2-16-tabular-and-graph-models", "title": "Tabular and Graph Models for Private Equity", "subtitle": "the Syneos exit multiple (tabular model) and the Syneos deal and workbook (graph models)"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "3.14", "slug": "c3-14-tabular-and-graph-models", "title": "Tabular and Graph Models for Three-Statement Modeling", "subtitle": "Colgate-Palmolive drivers, tested against 4,373 US public companies; the Colgate workbook as a graph"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.14", "slug": "c4-14-valuation-for-the-buy-side", "title": "Valuation for the Buy Side: DCF and Reverse DCF", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.15", "slug": "c4-15-tabular-and-graph-models", "title": "Tabular and Graph Models for Buy-Side Modeling", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.14", "slug": "c5-14-market-sizing-moats", "title": "Market Sizing and Moats: TAM, SAM, SOM, and Why a Market Is Winnable", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.15", "slug": "c5-15-sourcing-diligence-ic-memo", "title": "Sourcing, Diligence and the IC Memo", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.16", "slug": "c5-16-boards-alignment-exits", "title": "After the Check: Boards, Alignment and Exits", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.17", "slug": "c5-17-tabular-graph-models", "title": "Tabular and Graph Models for Venture Capital", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}, {"num": "6.14", "slug": "c6-14-refinancing-and-shareholder-loans", "title": "Refinancing and Shareholder Loans", "subtitle": "refinance the $144.9mm term loan balance on 2030-12-31 into a $158.5mm loan; fund half of the sponsor's $74.0mm as a shareholder loan"}, {"num": "6.15", "slug": "c6-15-tabular-and-graph-models", "title": "Tabular and Graph Models for Project Finance", "subtitle": "check the 28.3% P50 capacity factor against 1,793 operating US solar plants; map the SPV's contracts and cash as a graph"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c1-17-tabular-and-graph-models">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">ratios table</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">gradient-boosted trees</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">group-aware validation</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">ROC AUC, PR AUC, Brier</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">calibration</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">TabPFN</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">claims-flow graph</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">betweenness and paths</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c1-17-tabular-and-graph-models" data-answer-key="b">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">A bankruptcy model is tested on a file where 6.9% of firms fail. What PR AUC would a useless model score?</h2>
+  <p class="learn__hint">PR AUC&#x27;s floor is not 0.5.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c1-17-tabular-and-graph-models" value="a"><span>0.500</span></label><label class="predict__choice"><input type="radio" name="predict-c1-17-tabular-and-graph-models" value="b"><span>0.069</span></label><label class="predict__choice"><input type="radio" name="predict-c1-17-tabular-and-graph-models" value="c"><span>0.000</span></label><label class="predict__choice"><input type="radio" name="predict-c1-17-tabular-and-graph-models" value="d"><span>0.931</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">About 0.069, the base rate. The course&#x27;s GBM scores 0.885 on the forward test (0.781 inside file 5 only), far above that floor.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c1-guide.html">Course 1: Restructuring &amp; Distressed Investing</a> &nbsp;·&nbsp; Chapter 14 of 75</div>
+    <div class="ch-header__num">Course 1 · Module 17</div>
+    <h1 class="ch-header__title">Tabular and Graph Models for Distressed Investing</h1>
+    <p class="ch-header__dek">(1) Predicting bankruptcy from financial ratios with gradient-boosted trees; (2) the Hertz legal-entity, guarantee and claim-flow graph</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Compute and explain ROC AUC, PR AUC and the Brier score for a bankruptcy model.</li><li>Contrast a tabular foundation model with gradient-boosted trees.</li><li>Trace who is paid through which Hertz entity using graph paths and centrality.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c1-17-tabular-and-graph-models">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 8 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers in the course workbook: contrast a tabular foundation model with gradient-boosted trees.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">17.1 What you will learn</a></li><li><a href="#why-tables-and-graphs">17.2 Why tables and graphs?</a></li><li><a href="#tabular-model-the-data">17.3 Tabular model: the data</a></li><li><a href="#tabular-model-method">17.4 Tabular model: method</a></li><li><a href="#tabular-model-results">17.5 Tabular model: results</a></li><li><a href="#tabpfn-a-tabular-foundation-model">17.6 TabPFN: a tabular foundation model</a></li><li><a href="#limits-of-the-tabular-model">17.7 Limits of the tabular model</a></li><li><a href="#graph-model-the-hertz-claims-flow-graph">17.8 Graph model: the Hertz claims-flow graph</a></li><li><a href="#the-model-as-a-table">17.9 The model as a table</a></li><li><a href="#limits-of-the-graph-model">17.10 Limits of the graph model</a></li></ul></aside>
+    <article class="prose">
+<p id="p-5d9214fb"><strong>Case:</strong> (1) Predicting bankruptcy from financial ratios with gradient-boosted trees; (2) the Hertz legal-entity, guarantee and claim-flow graph <strong>Files:</strong> <code>ml/bankruptcy_gbm.py</code>, <code>ml/leakage_check.py</code>, <code>ml/results.json</code>, <code>ml/calibration_and_auc.png</code>, <code>ml/permutation_importance.png</code>, <code>ml/hertz_claims_graph.py</code>, <code>studylab/graphs/01-distressed-investing.json</code> and <code>.html</code></p>
+<hr />
+<h2 id="what-you-will-learn">17.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Train and validate a gradient-boosted tree model that predicts bankruptcy from ratios, using group-aware validation.</li>
+<li>Compute and explain ROC AUC, PR AUC, Brier score and calibration for a rare-event model.</li>
+<li>Contrast a tabular foundation model (TabPFN) with gradient-boosted trees in plain words.</li>
+<li>Trace who gets paid through which legal entity with a directed graph, and compute centrality and paths.</li>
+<li>State the limits of each model before you use it on a real credit.</li>
+</ol>
+<h2 id="why-tables-and-graphs">17.2 Why tables and graphs?</h2>
+<p id="p-91d3b67c">A distressed analyst works with two shapes of data.</p>
+<ol type="1">
+<li><strong>Tables.</strong> One row per company-year, one column per ratio. The question is “how likely is this borrower to fail?” Tabular machine learning answers it.</li>
+<li><strong>Graphs.</strong> Entities, guarantees, liens and claims connected by arrows. The question is “who gets paid from which pot of value?” A graph answers it.</li>
+</ol>
+<p id="p-f96d2a89">Modules 01-05 did both by hand. This module does them with code, on public data.</p>
+<h2 id="tabular-model-the-data">17.3 Tabular model: the data</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dataset</td>
+<td>Polish Companies Bankruptcy, Tomczak (2016), UCI Machine Learning Repository, id 365 [S27]</td>
+</tr>
+<tr class="even">
+<td>Licence</td>
+<td>CC BY 4.0</td>
+</tr>
+<tr class="odd">
+<td>Rows</td>
+<td>43,405 firm-year statements in five files (7,027 / 10,173 / 10,503 / 9,792 / 5,910)</td>
+</tr>
+<tr class="even">
+<td>Bankrupt share</td>
+<td>4.8% overall; 6.9% in file 5</td>
+</tr>
+<tr class="odd">
+<td>Features</td>
+<td>64 financial ratios (profitability, leverage, liquidity, activity, size)</td>
+</tr>
+<tr class="even">
+<td>Period</td>
+<td>Bankrupt firms 2000-2012; operating firms 2007-2013</td>
+</tr>
+<tr class="odd">
+<td>Fetched</td>
+<td>2026-12-06</td>
+</tr>
+</tbody>
+</table>
+<p id="p-d9e283b6"><strong>The five files.</strong> File <em>k</em> holds ratios from year <em>k</em> of a five-year window. The label says whether the firm went bankrupt by the end of the window. File 5 is the one-year-ahead question. File 1 is the five-year-ahead question.</p>
+<p id="p-b554374c"><strong>Why not Hertz data?</strong> One company cannot train a model. A model needs hundreds of failures. The Polish set is public, licensed and large. It is not U.S. issuers, and Module 17.7 says what that costs.</p>
+<h2 id="tabular-model-method">17.4 Tabular model: method</h2>
+<p id="p-ad25dfaf"><strong>Two models.</strong></p>
+<ol type="1">
+<li><strong>Baseline:</strong> logistic regression on five Altman-style ratios: working capital / total assets, retained earnings / total assets, EBIT / total assets, book equity / total liabilities, sales / total assets. Ratios are winsorised at the 1st and 99th percentiles. Classes are weighted to balance them.</li>
+<li><strong>Gradient-boosted trees (GBM):</strong> scikit-learn <code>HistGradientBoostingClassifier</code> on all 64 ratios, with missing values handled natively, 250 trees at most, early stopping.</li>
+</ol>
+<p id="p-73e17d99"><strong>Validation – group-aware, not random.</strong></p>
+<ol type="1">
+<li><strong>Leave-one-file-out.</strong> Train on four files, test on the fifth. Repeat five times.</li>
+<li><strong>Forward test.</strong> Train on files 1-4, test on file 5 (bankrupt within one year). This is closest to a lender’s question.</li>
+<li><strong>Leakage check.</strong> Five-fold cross-validation inside file 5 only, and a count of identical ratio rows across files.</li>
+</ol>
+<p id="p-d73b7ab2">A random split would put the same firm’s statements in train and test. That inflates the score. Splitting by file reduces that risk. It does not remove it, because the data has no firm ID (Module 17.7).</p>
+<h2 id="tabular-model-results">17.5 Tabular model: results</h2>
+<p id="p-e47256ea"><strong>Forward test, file 5 (n = 5,910; 410 bankrupt; base rate 6.9%)</strong> — <code>ml/results.json</code>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Logit, 5 Altman ratios</th>
+<th>GBM, 64 ratios</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ROC AUC</td>
+<td>0.790</td>
+<td><strong>0.981</strong></td>
+</tr>
+<tr class="even">
+<td>PR AUC (average precision)</td>
+<td>0.279</td>
+<td><strong>0.885</strong></td>
+</tr>
+<tr class="odd">
+<td>Brier score</td>
+<td>0.213</td>
+<td><strong>0.028</strong></td>
+</tr>
+<tr class="even">
+<td>Share of bankrupt firms in the riskiest 10%</td>
+<td>43.7%</td>
+<td><strong>89.0%</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-793e23e8"><strong>Leave-one-file-out ROC AUC (GBM):</strong> 0.982, 0.954, 0.967, 0.973, 0.981 for held-out files 1-5. Logit: 0.65-0.79.</p>
+<p id="p-35490fd4"><strong>Leakage check:</strong> GBM trained and tested inside file 5 only (five folds) gives ROC AUC <strong>0.953</strong> and PR AUC <strong>0.781</strong>. Only 1.1% of file-5 ratio rows also appear exactly in files 1-4.</p>
+<p id="p-0067ba06"><strong>How to read these numbers.</strong></p>
+<ol type="1">
+<li><strong>ROC AUC</strong> is the chance that a random bankrupt firm scores higher than a random survivor. 0.5 is a coin; 1.0 is perfect.</li>
+<li><strong>PR AUC</strong> matters more for rare events. A model that flags everyone has PR AUC equal to the base rate (0.069 here). The GBM’s 0.885 is far above it.</li>
+<li><strong>Brier score</strong> is the mean squared error of the probabilities. Lower is better. The logit’s Brier is high because class weighting pushes its probabilities up. Its ranking is usable; its probabilities are not.</li>
+<li><strong>Calibration</strong> (<code>ml/calibration_and_auc.png</code>, left panel): the GBM’s predicted probabilities track the observed share bankrupt across deciles. The weighted logit sits far to the right of the diagonal. It over-predicts.</li>
+<li><strong>The within-file score (0.953) is lower than the forward score (0.981).</strong> Part of the gap is more training data (37,495 rows vs. about 4,700). Part may be firm-level overlap across files. Treat 0.95 as the safer estimate.</li>
+</ol>
+<p id="p-c410e837"><em>[Calibration and leave-one-file-out AUC not available]</em></p>
+<p id="p-8d2aa4cd"><strong>What the GBM uses</strong> (<code>ml/permutation_importance.png</code>). The top ratios by drop in PR AUC when shuffled are operating profit / financial expenses (interest cover), (current assets − inventory) / short-term liabilities (quick ratio), operating expenses / total liabilities, and total costs / sales. Cover and liquidity first. That matches Module 01: a company fails when cash runs out before lenders stop waiting.</p>
+<p id="p-a3a91d0c"><em>[Permutation importance not available]</em></p>
+<h2 id="tabpfn-a-tabular-foundation-model">17.6 TabPFN: a tabular foundation model</h2>
+<p id="p-4712aa37"><strong>What it is.</strong> TabPFN is “a pre-trained transformer trained on billions of synthetic datasets” [S28]. It does not train on your data in the usual way. It reads your training rows as context and predicts the test rows “in one forward pass” [S28].</p>
+<p id="p-a61b13ad"><strong>How it differs from a GBM, in plain words.</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Gradient-boosted trees</th>
+<th>Tabular foundation model (TabPFN)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Learning</td>
+<td>Fits hundreds of small trees to <em>your</em> data, one after another</td>
+<td>Already learned “how to learn” from synthetic tables; your data is the prompt</td>
+</tr>
+<tr class="even">
+<td>Training time</td>
+<td>Seconds to minutes; tuning takes longer</td>
+<td>No training; one forward pass</td>
+</tr>
+<tr class="odd">
+<td>Best at</td>
+<td>Large tables, many rows</td>
+<td>Small and medium tables, where trees overfit</td>
+</tr>
+<tr class="even">
+<td>Probabilities</td>
+<td>Often need calibration</td>
+<td>Designed to return calibrated probabilities [S28]</td>
+</tr>
+<tr class="odd">
+<td>Limits</td>
+<td>Needs tuning; extrapolates poorly</td>
+<td>Row and column limits; needs a GPU or the vendor API for large data; licence terms</td>
+</tr>
+</tbody>
+</table>
+<p id="p-c6614385"><strong>Did it run here?</strong> No. The <code>tabpfn</code> package (version 10.3.0) installed on CPU. The model weights require a Prior Labs licence token. Two attempts on 2026-12-06 stopped at that step. So this course reports the GBM only and explains TabPFN from its documentation [S28].</p>
+<p id="p-4abb85d0"><strong>When to try it.</strong> A credit team with a few hundred defaults, not tens of thousands, is where a foundation model may beat a GBM. Run both on the same group-aware split before you trust either.</p>
+<h2 id="limits-of-the-tabular-model">17.7 Limits of the tabular model</h2>
+<ol type="1">
+<li><strong>No firm ID.</strong> The same firm can appear in several files. Leave-one-file-out reduces but does not remove leakage.</li>
+<li><strong>Population.</strong> Small and mid-size Polish companies, 2000-2013. Not U.S. issuers, not rated bonds, not a rental-car fleet.</li>
+<li><strong>Label.</strong> Bankruptcy within the window. Not default on one bond. Not recovery.</li>
+<li><strong>Hertz would score oddly.</strong> Its balance sheet is dominated by fleet assets and ABS debt. Ratios like total liabilities / total assets mean something different there.</li>
+<li><strong>A score is not a price.</strong> The model ranks risk. Module 03 turns a recovery view into a bond price; this model does not.</li>
+</ol>
+<h2 id="graph-model-the-hertz-claims-flow-graph">17.8 Graph model: the Hertz claims-flow graph</h2>
+<p id="p-ee716db6"><code>ml/hertz_claims_graph.py</code> builds a directed graph in networkx. The output is <code>studylab/graphs/01-distressed-investing.json</code>. Open <code>studylab/graphs/01-distressed-investing.html</code> to click through it offline.</p>
+<p id="p-677b298c"><strong>Nodes (19).</strong> Four asset groups (U.S. fleet, U.S. operating business, European operations, Donlen). Six legal entities (HVF II, Hertz Holdings Netherlands BV, U.S. Subsidiary Guarantors, The Hertz Corporation, Rental Car Intermediate Holdings, Hertz Global Holdings). Nine claim groups (fleet ABS, HHN euro notes, DIP, admin, Classes 3, 4, 5, 7 and 11).</p>
+<p id="p-a2bdc48e"><strong>Edges (23).</strong> Each arrow shows which way value flows. Each has a kind (pays, owns, collateral, guarantee, residual, sale) and a priority at its payer (1 = paid first).</p>
+<p id="p-7419e00d"><strong>Computed insights (<code>ml/graph_results.json</code>).</strong></p>
+<ol type="1">
+<li><strong>Centrality.</strong> The Hertz Corporation has the highest betweenness, <strong>0.208</strong>. The next entity, the intermediate holdco, has 0.052. Every corporate claim is paid through THC.</li>
+<li><strong>Paths for the HHN notes.</strong> The HHN euro notes reach all four asset groups by <strong>6 paths</strong>: European value directly through HHN, and everything else through the THC guarantee (Class 6).</li>
+<li><strong>Paths for U.S. unsecured notes.</strong> Class 5 reaches European value only through a residual hop (HHN’s equity), after the HHN notes are paid. That is structural seniority (Module 02), now computed.</li>
+<li><strong>The silo.</strong> Fleet ABS holders reach only the fleet, by <strong>1 path</strong>.</li>
+<li><strong>Depth for old equity.</strong> Old equity sits <strong>3 residual hops</strong> below the U.S. business (THC → intermediate holdco → listed parent). At the final plan, $7,139mm reaches THC, about $6,224mm of claims rank ahead, and about $914mm is left: the same residual as <code>Waterfall</code> D19.</li>
+</ol>
+<h2 id="the-model-as-a-table">17.9 The model as a table</h2>
+<p id="p-3189dab8">The graph and the waterfall are one model seen two ways. This table is the waterfall at the final plan (Sc.5), with the graph path for each claim.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Priority at THC</th>
+<th>Claim</th>
+<th>Allowed $mm</th>
+<th>Paid $mm</th>
+<th>Recovery</th>
+<th>Path from the U.S. business</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0 (outside)</td>
+<td>Fleet ABS</td>
+<td>~13,540 at petition</td>
+<td>from the cars</td>
+<td>100%</td>
+<td>fleet → HVF II → ABS</td>
+</tr>
+<tr class="even">
+<td>0 (structural)</td>
+<td>HHN notes / Class 6</td>
+<td>790.1</td>
+<td>790.1</td>
+<td>100%</td>
+<td>Europe → HHN → notes; and THC guarantee</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>DIP</td>
+<td>1,000.0</td>
+<td>1,000.0</td>
+<td>100%</td>
+<td>U.S. business → THC → DIP</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Admin / priority (assumption)</td>
+<td>250.0</td>
+<td>250.0</td>
+<td>100%</td>
+<td>→ THC → admin</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Class 3 first lien</td>
+<td>1,271.9</td>
+<td>1,271.9</td>
+<td>100%</td>
+<td>→ THC (and guarantors) → Class 3</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Class 4 second lien</td>
+<td>362.8</td>
+<td>362.8</td>
+<td>100%</td>
+<td>→ THC (and guarantors) → Class 4</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Class 5 unsecured + ALOC</td>
+<td>2,859.5</td>
+<td>2,859.5</td>
+<td>100%</td>
+<td>→ THC (and guarantors) → Class 5</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>Class 7 general unsecured</td>
+<td>480.3</td>
+<td>480.3</td>
+<td>100%</td>
+<td>→ THC → Class 7</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>Class 11 old equity</td>
+<td>residual</td>
+<td>~914</td>
+<td>–</td>
+<td>→ THC → intermediate holdco → parent → shareholders</td>
+</tr>
+</tbody>
+</table>
+<p id="p-7732419f">Sources: workbook <code>CapTable</code> and <code>Waterfall</code>; [S1], [S7], [S9].</p>
+<h2 id="limits-of-the-graph-model">17.10 Limits of the graph model</h2>
+<ol type="1">
+<li>One box stands for a group of entities. Hertz had many more subsidiaries.</li>
+<li>The graph shows who <em>can</em> be paid from what. It does not split European value; the sources read do not give it.</li>
+<li>Guarantee edges show a right to claim, not a value. The waterfall supplies the values.</li>
+</ol>
+
+<section id="visuals" class="visuals" data-chapter="c1-17-tabular-and-graph-models"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">Split by group or time, never at random, before you trust a credit model&#x27;s score.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>The bankruptcy data are small Polish firms with no firm ID, so firm-level leakage across files cannot be ruled out.</li><li>TabPFN did not run (licence token needed); the graph shows who can be paid, not how much.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">A table of ratios ranks which borrowers may fail, and a graph of entities and claims shows who gets paid from which pot of value.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c1-17-tabular-and-graph-models">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does the tabular model split by file rather than at random?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">A random split can put the same firm in train and test and inflate the score; splitting by file is group-aware (it reduces, but cannot remove, firm-level leakage without a firm ID).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What are the forward-test ROC AUC and PR AUC of the GBM, and of the logit?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">GBM 0.981 and 0.885; logit 0.790 and 0.279.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why is PR AUC more useful than ROC AUC for a 6.9% event rate?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">A useless model scores ROC AUC 0.5 regardless of the base rate, but its PR AUC equals the base rate (0.069); PR AUC shows how clean the top of the list is.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why is the logit&#x27;s Brier score high even though it ranks firms reasonably?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Class weighting pushes its probabilities up, so they are miscalibrated; ranking (AUC) does not depend on calibration.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What does the within-file-5 cross-validation show, and which number is the safer estimate?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">ROC AUC 0.953 and PR AUC 0.781, lower than the forward test; part of the gap may be cross-file overlap, so 0.95 is the safer estimate.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Which two ratios does the GBM rely on most, and what do they measure?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Operating profit / financial expenses (interest cover) and (current assets − inventory) / short-term liabilities (quick ratio).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Explain in two sentences how TabPFN differs from a gradient-boosted tree model.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">A GBM fits many small trees to your data. TabPFN is a transformer pre-trained on synthetic tables that reads your training rows as context and predicts in one forward pass [S28].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why did TabPFN not run in this course?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The package installed, but the model weights need a Prior Labs licence token; two attempts stopped there.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Which entity has the highest betweenness in the Hertz graph, and what does that mean?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The Hertz Corporation (0.208); every corporate claim is paid through it, so its value and its legal position decide every corporate recovery.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">How many value paths reach the HHN euro notes, and why more than reach the U.S. unsecured notes directly?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Six; the HHN notes have a direct claim on HHN (European value) and a guarantee claim on THC (everything else), while Class 5 reaches European value only after the HHN notes through HHN&#x27;s equity.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c1-17-tabular-and-graph-models-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c1-17-tabular-and-graph-models" data-key="01-distressed-investing/17-tabular-and-graph-models" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Restructuring_Distressed_Investing_Hertz.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/HTZ_Distressed_Investing.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c1-16-chapter-11-petition-to-confirmation.html"><span class="ch-nav-link__label">← Course 1 · Module 16</span><span class="ch-nav-link__title">Chapter 11 from Petition to Confirmation</span></a><a class="ch-nav-link" data-dir="next" href="c2-01-fund-structure-and-economics.html"><span class="ch-nav-link__label">Course 2 · Module 01 →</span><span class="ch-nav-link__title">Fund Structure and Economics</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <button class="tutor__mic" data-tutor-mic type="button" aria-label="Talk: ask by voice" title="Talk (ask by voice)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="Type, or tap the mic to talk" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+    <label class="tutor__speak"><input type="checkbox" data-tutor-speak> Read answers aloud</label>
+  </div>
+</div>
+<button class="tutor-launcher" data-tutor-open type="button" aria-label="Open AI Tutor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg><span>Ask the tutor</span></button>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

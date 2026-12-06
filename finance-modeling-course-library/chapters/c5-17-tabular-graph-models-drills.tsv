@@ -1,0 +1,10 @@
+Why does this module leave the total offering amount out of the features?	The offering amount is almost the same as the amount sold, so it would leak the target.
+Describe the train, validation and test periods.	Train 2023Q1–2025Q2; validate 2025Q3–2025Q4; test 2026Q1–2026Q3.
+What does the group-aware test remove, and why?	Test rows from issuers that filed earlier, so the model cannot score well by remembering a company.
+Compare the test MAE of the industry-median baseline and the gradient-boosted model.	0.754 versus 0.489.
+An MAE of 0.49 in log10 means a typical error of about what multiple?	10^0.49 ≈ 3x.
+The 80% interval covers 71.9% of test rounds. What does that tell you?	The intervals are too narrow: the model is overconfident by about 8 percentage points.
+Which feature matters most, and by how much more than the next one?	Number of investors (MAE +0.256), about 3x the next feature, minimum investment (+0.087).
+In plain words, how does a tabular foundation model differ from gradient-boosted trees?	Trees are fitted to each new dataset. A tabular foundation model is pre-trained on many synthetic datasets and predicts from your rows as context, with no weight training.
+Which investor has the highest betweenness centrality in the Kestrel graph, and why?	The Seed lead fund (0.571). Its pro rata rights put it in four rounds with five of the other seven investors.
+At a $250m sale, how much does the Seed lead receive through the Series B and C classes, and why is that only its money back?	$14.7m. At $250m the Series B and C classes take their 1x preference, so each share returns its purchase price.

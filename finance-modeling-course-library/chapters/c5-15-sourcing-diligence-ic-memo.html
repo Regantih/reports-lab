@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 5 · Module 15 · Sourcing, Diligence and the IC Memo — Finance Modeling Course Library</title>
+<meta name="description" content="Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c5-15-sourcing-diligence-ic-memo" data-chapter-title="Sourcing, Diligence and the IC Memo">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "1.14", "slug": "c1-14-liability-management-exercises", "title": "Liability Management Exercises", "subtitle": "An ILLUSTRATIVE uptier and drop-down sized like Hertz's first-lien loan, set against the real Serta Simmons uptier (2020) and its reversal (2024-12-31)"}, {"num": "1.15", "slug": "c1-15-thirteen-week-cash-flow", "title": "The 13-Week Cash Flow and Liquidity Runway", "subtitle": "Hertz, 2020-03-02 to 2020-05-31 – from the COVID drop to the petition"}, {"num": "1.16", "slug": "c1-16-chapter-11-petition-to-confirmation", "title": "Chapter 11 from Petition to Confirmation", "subtitle": "Hertz, petition 2020-05-22 to confirmation 2021-06-10 and effective date 2021-06-30"}, {"num": "1.17", "slug": "c1-17-tabular-and-graph-models", "title": "Tabular and Graph Models for Distressed Investing", "subtitle": "(1) Predicting bankruptcy from financial ratios with gradient-boosted trees; (2) the Hertz legal-entity, guarantee and claim-flow graph"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "2.14", "slug": "c2-14-first-round-mini-model", "title": "The First-Round Mini Model (Paper LBO)", "subtitle": "Syneos first-round bids, 2023-03-16 to 2023-03-28 [S1]"}, {"num": "2.15", "slug": "c2-15-lower-middle-market-buyout", "title": "The Lower-Middle-Market Buyout", "subtitle": "\"Bluebonnet Lab Services\", a FICTIONAL founder-owned lab-services company. Every number is ILLUSTRATIVE."}, {"num": "2.16", "slug": "c2-16-tabular-and-graph-models", "title": "Tabular and Graph Models for Private Equity", "subtitle": "the Syneos exit multiple (tabular model) and the Syneos deal and workbook (graph models)"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "3.14", "slug": "c3-14-tabular-and-graph-models", "title": "Tabular and Graph Models for Three-Statement Modeling", "subtitle": "Colgate-Palmolive drivers, tested against 4,373 US public companies; the Colgate workbook as a graph"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.14", "slug": "c4-14-valuation-for-the-buy-side", "title": "Valuation for the Buy Side: DCF and Reverse DCF", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.15", "slug": "c4-15-tabular-and-graph-models", "title": "Tabular and Graph Models for Buy-Side Modeling", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.14", "slug": "c5-14-market-sizing-moats", "title": "Market Sizing and Moats: TAM, SAM, SOM, and Why a Market Is Winnable", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.15", "slug": "c5-15-sourcing-diligence-ic-memo", "title": "Sourcing, Diligence and the IC Memo", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.16", "slug": "c5-16-boards-alignment-exits", "title": "After the Check: Boards, Alignment and Exits", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.17", "slug": "c5-17-tabular-graph-models", "title": "Tabular and Graph Models for Venture Capital", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}, {"num": "6.14", "slug": "c6-14-refinancing-and-shareholder-loans", "title": "Refinancing and Shareholder Loans", "subtitle": "refinance the $144.9mm term loan balance on 2030-12-31 into a $158.5mm loan; fund half of the sponsor's $74.0mm as a shareholder loan"}, {"num": "6.15", "slug": "c6-15-tabular-and-graph-models", "title": "Tabular and Graph Models for Project Finance", "subtitle": "check the 28.3% P50 capacity factor against 1,793 operating US solar plants; map the SPV's contracts and cash as a graph"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c5-15-sourcing-diligence-ic-memo">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">101 opportunities per close</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">28 meetings, 10 partner reviews</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">1.7 term sheets per close</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">deal sources: network 31%, outbound 28%</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">team ranked first (47%)</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">diligence checklist</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">IC memo: 12 parts</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">Kestrel scorecard 3.55</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c5-15-sourcing-diligence-ic-memo" data-answer-key="b">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">The course fund makes 30 initial investments over 3 years. On survey averages, how many opportunities must it consider each year?</h2>
+  <p class="learn__hint">About 101 opportunities are considered for each closed deal.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c5-15-sourcing-diligence-ic-memo" value="a"><span>About 300</span></label><label class="predict__choice"><input type="radio" name="predict-c5-15-sourcing-diligence-ic-memo" value="b"><span>About 1,000</span></label><label class="predict__choice"><input type="radio" name="predict-c5-15-sourcing-diligence-ic-memo" value="c"><span>About 3,000</span></label><label class="predict__choice"><input type="radio" name="predict-c5-15-sourcing-diligence-ic-memo" value="d"><span>About 10,000</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">30 ÷ 3 = 10 closes a year; 10 × 101 = 1,010 opportunities a year (3,030 over three years).</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c5-guide.html">Course 5: Venture Capital Masterclass</a> &nbsp;·&nbsp; Chapter 61 of 75</div>
+    <div class="ch-header__num">Course 5 · Module 15</div>
+    <h1 class="ch-header__title">Sourcing, Diligence and the IC Memo</h1>
+    <p class="ch-header__dek">Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Compute the opportunities a fund must see to close its planned number of deals.</li><li>Contrast inbound and outbound sourcing using the survey&#x27;s deal-source mix.</li><li>Apply a founder, market, product and reference checklist and write an IC memo with a price test.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c5-15-sourcing-diligence-ic-memo">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 8 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers in the course workbook: contrast inbound and outbound sourcing using the survey&#x27;s deal-source mix.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">15.1 What you will learn</a></li><li><a href="#the-deal-funnel">15.2 The deal funnel</a></li><li><a href="#inbound-versus-outbound-sourcing">15.3 Inbound versus outbound sourcing</a></li><li><a href="#what-decides-the-investment">15.4 What decides the investment</a></li><li><a href="#the-diligence-checklist">15.5 The diligence checklist</a></li><li><a href="#the-ic-memo-template">15.6 The IC memo template</a></li><li><a href="#kestrel-a-teaching-ic-memo-all-company-facts-are-fictional">15.7 Kestrel: a teaching IC memo (all company facts are fictional)</a></li><li><a href="#common-memo-failures">15.8 Common memo failures</a></li></ul></aside>
+    <article class="prose">
+<ul>
+<li><strong>Case:</strong> the Series A lead decides whether to invest $12.9m in Kestrel’s $15m Series A at a $60m pre-money</li>
+<li><strong>Primary source:</strong> Gompers, Gornall, Kaplan and Strebulaev, “How Do Venture Capitalists Make Decisions?”, survey of 885 VCs at 681 firms, NBER Working Paper 22587 [S13]</li>
+<li><strong>Workbook tabs:</strong> <code>Funnel</code> (new), plus <code>Metrics</code>, <code>VCMethod</code>, <code>MarketSize</code>, <code>Waterfall</code></li>
+<li><strong>Added:</strong> 2026-12-06</li>
+</ul>
+<hr />
+<h2 id="what-you-will-learn">15.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Compute how many opportunities a fund must see to close its planned number of deals.</li>
+<li>Contrast inbound and outbound sourcing and state where closed deals come from.</li>
+<li>Apply a founder, market, product and reference diligence checklist to one company.</li>
+<li>Write an IC memo that states the decision, the price test, the risks and the conditions.</li>
+</ol>
+<h2 id="the-deal-funnel">15.2 The deal funnel</h2>
+<p id="p-4ac4f9ba">The survey asked VCs how many potential deals reach each stage for every deal they close [S13].</p>
+<table>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Per 1 closed deal (all VCs)</th>
+<th>Conversion from prior stage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Opportunities considered</td>
+<td>101</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>Met management</td>
+<td>28</td>
+<td>28%</td>
+</tr>
+<tr class="odd">
+<td>Reviewed with partners</td>
+<td>10</td>
+<td>36%</td>
+</tr>
+<tr class="even">
+<td>Exercised due diligence</td>
+<td>4.8</td>
+<td>48%</td>
+</tr>
+<tr class="odd">
+<td>Offered term sheet</td>
+<td>1.7</td>
+<td>35%</td>
+</tr>
+<tr class="even">
+<td>Closed</td>
+<td>1</td>
+<td>59%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-95ca62c6">Two facts stand out:</p>
+<ol type="1">
+<li>About <strong>1 in 100</strong> opportunities closes. The biggest cut is the first one: three of four never get a meeting [S13].</li>
+<li>VCs offer <strong>1.7 term sheets per closed deal</strong>. So about 40% of term sheets lose to another investor or fall apart [S13].</li>
+</ol>
+<p id="p-7454eb06"><strong>The course fund, in numbers (tab <code>Funnel</code>).</strong> The $100m fund makes <strong>30</strong> initial investments over <strong>3</strong> years (Module 01).</p>
+<ol type="1">
+<li>Closed deals per year = 30 ÷ 3 = <strong>10</strong>.</li>
+<li>Opportunities per year = 10 × 101 = <strong>1,010</strong>. Over three years: <strong>3,030</strong>.</li>
+<li>Management meetings per year = 10 × 28 = <strong>280</strong>, about 5–6 a week.</li>
+<li>Due diligence projects per year = 10 × 4.8 = <strong>48</strong>.</li>
+<li>Term sheets per year = 10 × 1.7 = <strong>17</strong>.</li>
+</ol>
+<p id="p-d79a42b5">Survey VCs report about <strong>22 hours a week</strong> on networking and sourcing and <strong>18 hours a week</strong> with portfolio companies, in a 55-hour week [S13]. The funnel explains why.</p>
+<h2 id="inbound-versus-outbound-sourcing">15.3 Inbound versus outbound sourcing</h2>
+<p id="p-94f3b9b5">Where did the deals closed in the past 12 months come from? [S13]</p>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Share of closed deals (all VCs)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Professional network</td>
+<td>31%</td>
+</tr>
+<tr class="even">
+<td>Proactively self-generated (outbound)</td>
+<td>28%</td>
+</tr>
+<tr class="odd">
+<td>Referred by other investors</td>
+<td>20%</td>
+</tr>
+<tr class="even">
+<td>Inbound from management</td>
+<td>10%</td>
+</tr>
+<tr class="odd">
+<td>Referred by a portfolio company</td>
+<td>8%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-cf968023">Late-stage VCs self-generate <strong>42%</strong> of deals; early-stage VCs <strong>23%</strong> [S13].</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Inbound</th>
+<th>Outbound</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>How it starts</td>
+<td>The founder contacts the fund</td>
+<td>The fund finds the company first (lists, data, events, theses)</td>
+</tr>
+<tr class="even">
+<td>Cost per lead</td>
+<td>Low</td>
+<td>High: people time and data</td>
+</tr>
+<tr class="odd">
+<td>Adverse selection</td>
+<td>Higher: the best companies may not need to ask</td>
+<td>Lower: the fund picks the target</td>
+</tr>
+<tr class="even">
+<td>Competition</td>
+<td>Often a broad process</td>
+<td>Can be a proprietary first look</td>
+</tr>
+<tr class="odd">
+<td>Best use</td>
+<td>Brand and content that attract the right founders</td>
+<td>A clear thesis, such as Module 14’s “plant analytics for mid-size manufacturers”</td>
+</tr>
+</tbody>
+</table>
+<p id="p-750985ff"><strong>Rule.</strong> Use a thesis to drive outbound, and use referrals to filter inbound. Only 10% of closed deals arrive inbound from management [S13].</p>
+<h2 id="what-decides-the-investment">15.4 What decides the investment</h2>
+<p id="p-7c17df19">In the survey, VCs marked these factors as important (and as the single most important) [S13]:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Factor</th>
+<th>Important</th>
+<th>Most important</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Team</td>
+<td>95%</td>
+<td>47%</td>
+</tr>
+<tr class="even">
+<td>Business model</td>
+<td>83%</td>
+<td>10%</td>
+</tr>
+<tr class="odd">
+<td>Product</td>
+<td>74%</td>
+<td>13%</td>
+</tr>
+<tr class="even">
+<td>Market</td>
+<td>68%</td>
+<td>8%</td>
+</tr>
+<tr class="odd">
+<td>Valuation</td>
+<td>56%</td>
+<td>1%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-4b0b0dc2">The median deal took <strong>83 days</strong> from first meeting to close. Firms spent about <strong>118 hours</strong> on due diligence and called about <strong>10 references</strong> [S13].</p>
+<h2 id="the-diligence-checklist">15.5 The diligence checklist</h2>
+<p id="p-b80c66fe">Work through four areas. For each item, write the <strong>evidence</strong> and the <strong>source</strong> in the memo.</p>
+<p id="p-e75f2fc0"><strong>A. Founders</strong></p>
+<ol type="1">
+<li>Founder–market fit: why these people, in this market, now.</li>
+<li>Track record: prior companies, roles, outcomes. Check public records.</li>
+<li>Cap table and vesting: founder ownership and unvested shares (Module 03.10, Module 05).</li>
+<li>Hiring: the first ten hires and who left.</li>
+<li>Conflicts: other jobs, side companies, IP assigned to the company.</li>
+</ol>
+<p id="p-569ce08d"><strong>B. Market</strong></p>
+<ol type="1">
+<li>Bottom-up TAM, SAM, SOM with every input sourced (Module 14).</li>
+<li>Share of SAM needed at exit to earn the target return.</li>
+<li>Competitors and substitutes, including “do nothing”.</li>
+<li>Why now: a change in cost, regulation or technology.</li>
+</ol>
+<p id="p-bb472988"><strong>C. Product and moat</strong></p>
+<ol type="1">
+<li>Live demo with a real customer’s data.</li>
+<li>Usage data: active users, plants live, alerts acted on.</li>
+<li>Moat test (Module 14.9): network effect, switching cost, multi-tenanting.</li>
+<li>Technical risk: what must still be built.</li>
+</ol>
+<p id="p-1e206921"><strong>D. References</strong></p>
+<ol type="1">
+<li>Customer references chosen by the fund, not only by the founder.</li>
+<li>Former employees and former investors.</li>
+<li>Churned customers: why they left.</li>
+<li>Back-channel references from the fund’s own network.</li>
+</ol>
+<p id="p-fa3ffc22"><strong>E. Numbers and terms</strong> (Modules 02–09)</p>
+<ol type="1">
+<li>ARR roll-forward, burn multiple, NDR cohort table, CAC payback (Module 09).</li>
+<li>VC method: maximum post-money for the target IRR (Module 08).</li>
+<li>Waterfall at three exit values, using the proposed preference (Module 06).</li>
+<li>Protective provisions, board seats, pro rata (Module 03).</li>
+</ol>
+<h2 id="the-ic-memo-template">15.6 The IC memo template</h2>
+<p id="p-477a2b5b">An IC memo is a decision document. Keep it to a few pages. Use this order.</p>
+<ol type="1">
+<li><strong>Recommendation.</strong> Invest / pass, amount, price, ownership, in two sentences.</li>
+<li><strong>The company in one paragraph.</strong> What it sells, to whom, at what price.</li>
+<li><strong>Why we win.</strong> Thesis, sourcing path, and our edge in this deal.</li>
+<li><strong>Team.</strong> Evidence from section 15.5 A.</li>
+<li><strong>Market.</strong> Bottom-up SAM and the share needed at exit.</li>
+<li><strong>Product and moat.</strong> The one moat we believe and its evidence.</li>
+<li><strong>Metrics.</strong> Six numbers with trends.</li>
+<li><strong>Valuation and returns.</strong> VC method, waterfall at a low, base and high exit, MOIC and IRR.</li>
+<li><strong>Terms.</strong> Preference, board, pro rata, protective provisions, vesting.</li>
+<li><strong>Risks and mitigants.</strong> The top five, each with what would prove it wrong.</li>
+<li><strong>Conditions.</strong> What must be true at signing.</li>
+<li><strong>Scorecard.</strong> Weighted score against the hurdle.</li>
+</ol>
+<h2 id="kestrel-a-teaching-ic-memo-all-company-facts-are-fictional">15.7 Kestrel: a teaching IC memo (all company facts are fictional)</h2>
+<p id="p-b95e5bfe"><strong>1. Recommendation.</strong> Lead the Series A: <strong>$12.9m</strong> of the $15m round at a <strong>$60m pre-money</strong> ($75m post). The lead owns <strong>17.2%</strong> of fully diluted shares after closing. Recommendation: <strong>invest, with conditions</strong>.</p>
+<p id="p-07e3debb"><strong>2. Company.</strong> Kestrel sells plant-floor predictive-maintenance analytics to US manufacturers with 50–999 employees, at $25,000 per plant per year (assumptions).</p>
+<p id="p-8836ba2c"><strong>3. Why we win.</strong> Outbound thesis on industrial AI for mid-size plants. A portfolio founder referred the company (referred deals are 8% of closed deals [S13]).</p>
+<p id="p-d10f8efd"><strong>4. Team.</strong> Two technical founders; one sold a prior plant-software company (assumed). Founders hold 36.9% after the A, vesting over 48 months with a double trigger (Module 03.10).</p>
+<p id="p-b1ace2e9"><strong>5. Market.</strong> SAM <strong>$466.5m</strong>; TAM <strong>$1.10bn</strong> (Module 14). The price needs <strong>19.2% of SAM</strong>. We believe the price-expansion path: new modules should lift price per plant toward $48,000.</p>
+<p id="p-d38602ff"><strong>6. Moat.</strong> Switching cost from sensor installs and work-order integrations. Data network effect is real but likely to flatten (NFX caution [S15]).</p>
+<p id="p-7b122744"><strong>7. Metrics (Module 09).</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ARR, end of Q-1</td>
+<td>$5.535m</td>
+</tr>
+<tr class="even">
+<td>ARR growth, TTM</td>
+<td>101.6%</td>
+</tr>
+<tr class="odd">
+<td>Burn multiple, TTM</td>
+<td>1.79x (improving every quarter, 3.0x → 1.6x)</td>
+</tr>
+<tr class="even">
+<td>NDR proxy, TTM</td>
+<td>108.7%</td>
+</tr>
+<tr class="odd">
+<td>CAC payback</td>
+<td>16.9 months</td>
+</tr>
+<tr class="even">
+<td>LTV / CAC</td>
+<td>6.9x</td>
+</tr>
+</tbody>
+</table>
+<p id="p-bbc37bb2"><strong>8. Valuation and returns.</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VC-method maximum post-money at 40% IRR</td>
+<td>$50.3m</td>
+<td>Module 08</td>
+</tr>
+<tr class="even">
+<td>Actual post-money</td>
+<td>$75m (1.49x the maximum)</td>
+<td>Module 08</td>
+</tr>
+<tr class="odd">
+<td>Implied IRR at $75m if the forecast is met</td>
+<td>29.2%</td>
+<td>Module 08</td>
+</tr>
+<tr class="even">
+<td>Series A lead MOIC at $80m / $250m / $700m / $2.0bn sale</td>
+<td>0.58x / 1.31x / 3.65x / 10.44x</td>
+<td>Waterfall (includes later pro rata)</td>
+</tr>
+</tbody>
+</table>
+<p id="p-27281cb1"><strong>9. Terms.</strong> 1x non-participating preference, pari passu; one board seat; NVCA pro rata; standard protective provisions.</p>
+<p id="p-88e56182"><strong>10. Risks and mitigants.</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Risk</th>
+<th>Mitigant</th>
+<th>What would prove us wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Market too small at today’s price</td>
+<td>Module roadmap; NDR target 120%</td>
+<td>NDR stays below 110% for four quarters</td>
+</tr>
+<tr class="even">
+<td>Price above our VC-method maximum</td>
+<td>Pro rata reserves; 1x preference</td>
+<td>Exit below $250m</td>
+</tr>
+<tr class="odd">
+<td>Data moat flattens</td>
+<td>Focus on switching cost</td>
+<td>Customers run two vendors</td>
+</tr>
+<tr class="even">
+<td>Burn rises with sales hires</td>
+<td>Hiring plan tied to burn multiple &lt; 1.5x</td>
+<td>Burn multiple above 2.0x</td>
+</tr>
+<tr class="odd">
+<td>Key founder leaves</td>
+<td>Vesting with double trigger</td>
+<td>Founder departure before month 24</td>
+</tr>
+</tbody>
+</table>
+<p id="p-b208823b"><strong>11. Conditions.</strong> Customer-level NDR cohort table; ten reference calls including two churned customers; IP assignment from both founders.</p>
+<p id="p-a715e693"><strong>12. Scorecard (tab <code>Funnel</code>).</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Factor</th>
+<th>Weight</th>
+<th>Score (1–5)</th>
+<th>Weighted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Team</td>
+<td>35%</td>
+<td>4</td>
+<td>1.40</td>
+</tr>
+<tr class="even">
+<td>Market</td>
+<td>15%</td>
+<td>3</td>
+<td>0.45</td>
+</tr>
+<tr class="odd">
+<td>Product and moat</td>
+<td>15%</td>
+<td>4</td>
+<td>0.60</td>
+</tr>
+<tr class="even">
+<td>Business model and metrics</td>
+<td>20%</td>
+<td>4</td>
+<td>0.80</td>
+</tr>
+<tr class="odd">
+<td>Valuation and terms</td>
+<td>15%</td>
+<td>2</td>
+<td>0.30</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td>100%</td>
+<td></td>
+<td><strong>3.55</strong></td>
+</tr>
+</tbody>
+</table>
+<p id="p-2aa9e0bb">The hurdle is <strong>3.50</strong> (assumption). Result: <strong>invest, with conditions</strong>. The weights follow the survey’s ranking, with team first [S13]. The weights are the fund’s choice, not a rule.</p>
+<h2 id="common-memo-failures">15.8 Common memo failures</h2>
+<ol type="1">
+<li>The memo describes the company but never states the price test.</li>
+<li>Market size is top-down only.</li>
+<li>Risks have no “what would prove us wrong” line.</li>
+<li>The waterfall is missing, so the memo shows ownership, not dollars.</li>
+<li>References come only from the founder’s list.</li>
+</ol>
+
+<section id="visuals" class="visuals" data-chapter="c5-15-sourcing-diligence-ic-memo"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">Every risk in the memo needs a line that says what evidence would prove the fund wrong.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>Survey figures describe 2015-2016 and averages across firms.</li><li>The Kestrel memo, scores and weights are fictional teaching assumptions.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">A fund closes about one deal per hundred it sees, so sourcing sets the pipeline and the IC memo must turn diligence into a price test and a decision.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c5-15-sourcing-diligence-ic-memo">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">For every deal a VC closes, how many opportunities does it consider, on survey averages?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">About <strong>101</strong> [S13].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Compute the opportunities per year the course fund must see to close 30 deals over 3 years.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">30 ÷ 3 = 10 closes a year; 10 × 101 = <strong>1,010</strong> opportunities a year.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What share of closed deals comes inbound from management? What share is self-generated?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body"><strong>10%</strong> inbound; <strong>28%</strong> self-generated [S13].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Contrast inbound and outbound sourcing on adverse selection.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Inbound carries more adverse selection: the strongest companies may not need to ask. Outbound lets the fund pick the target.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Which factor did VCs most often rank as the single most important? What share chose it?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body"><strong>Team</strong>, chosen by <strong>47%</strong> of respondents [S13].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does a ratio of 1.7 term sheets per closed deal matter to a lead investor?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">About 40% of term sheets do not close, so a lead must win the deal, not just offer terms [S13].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">List four items in founder diligence.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Any four of: founder–market fit; track record; cap table and vesting; hiring; conflicts and IP.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What does Kestrel&#x27;s IC memo say the price requires in market share, and which path does it pick?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body"><strong>19.2%</strong> of SAM at exit; the memo picks price expansion through new modules.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">Compute the weighted score in the Kestrel scorecard and compare it with the hurdle.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">0.35×4 + 0.15×3 + 0.15×4 + 0.20×4 + 0.15×2 = <strong>3.55</strong>, above the <strong>3.50</strong> hurdle.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Name three common IC memo failures.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Any three of: no price test; top-down market only; risks without disproof tests; no waterfall; founder-chosen references only.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c5-15-sourcing-diligence-ic-memo-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c5-15-sourcing-diligence-ic-memo" data-key="05-venture-capital/15-sourcing-diligence-ic-memo" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/VC_Masterclass_Course.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/VC_Masterclass.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c5-14-market-sizing-moats.html"><span class="ch-nav-link__label">← Course 5 · Module 14</span><span class="ch-nav-link__title">Market Sizing and Moats: TAM, SAM, SOM, and Why a Market Is Winnable</span></a><a class="ch-nav-link" data-dir="next" href="c5-16-boards-alignment-exits.html"><span class="ch-nav-link__label">Course 5 · Module 16 →</span><span class="ch-nav-link__title">After the Check: Boards, Alignment and Exits</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <button class="tutor__mic" data-tutor-mic type="button" aria-label="Talk: ask by voice" title="Talk (ask by voice)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="Type, or tap the mic to talk" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+    <label class="tutor__speak"><input type="checkbox" data-tutor-speak> Read answers aloud</label>
+  </div>
+</div>
+<button class="tutor-launcher" data-tutor-open type="button" aria-label="Open AI Tutor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg><span>Ask the tutor</span></button>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

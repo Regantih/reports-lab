@@ -1,0 +1,10 @@
+Why does the tabular model split by file rather than at random?	A random split can put the same firm in train and test and inflate the score; splitting by file is group-aware (it reduces, but cannot remove, firm-level leakage without a firm ID).
+What are the forward-test ROC AUC and PR AUC of the GBM, and of the logit?	GBM 0.981 and 0.885; logit 0.790 and 0.279.
+Why is PR AUC more useful than ROC AUC for a 6.9% event rate?	A useless model scores ROC AUC 0.5 regardless of the base rate, but its PR AUC equals the base rate (0.069); PR AUC shows how clean the top of the list is.
+Why is the logit's Brier score high even though it ranks firms reasonably?	Class weighting pushes its probabilities up, so they are miscalibrated; ranking (AUC) does not depend on calibration.
+What does the within-file-5 cross-validation show, and which number is the safer estimate?	ROC AUC 0.953 and PR AUC 0.781, lower than the forward test; part of the gap may be cross-file overlap, so 0.95 is the safer estimate.
+Which two ratios does the GBM rely on most, and what do they measure?	Operating profit / financial expenses (interest cover) and (current assets − inventory) / short-term liabilities (quick ratio).
+Explain in two sentences how TabPFN differs from a gradient-boosted tree model.	A GBM fits many small trees to your data. TabPFN is a transformer pre-trained on synthetic tables that reads your training rows as context and predicts in one forward pass.
+Why did TabPFN not run in this course?	The package installed, but the model weights need a Prior Labs licence token; two attempts stopped there.
+Which entity has the highest betweenness in the Hertz graph, and what does that mean?	The Hertz Corporation (0.208); every corporate claim is paid through it, so its value and its legal position decide every corporate recovery.
+How many value paths reach the HHN euro notes, and why more than reach the U.S. unsecured notes directly?	Six; the HHN notes have a direct claim on HHN (European value) and a guarantee claim on THC (everything else), while Class 5 reaches European value only after the HHN notes through HHN's equity.

@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airbnb KPI Driver Graph — Finance Study Case Lab</title>
+<meta name="description" content="Airbnb (ABNB) KPI driver graph: click a node to see its role and value; highlight every path from an assumption to the Base price target or the Base DCF value.">
+<style>
+:root{--text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+  --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+  --text-hero: clamp(3rem, 0.5rem + 7vw, 8rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem;  --space-8: 2rem;    --space-10: 2.5rem;
+  --space-12: 3rem;   --space-16: 4rem;   --space-20: 5rem;   --space-24: 6rem;
+
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+  --radius-xl: 1rem;     --radius-full: 9999px;
+
+  --content-narrow: 680px;
+  --content-default: 980px;
+  --content-wide: 1240px;
+
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;}
+:root, [data-theme='light']{--color-bg: #f6f3ed;
+  --color-surface: #faf7f1;
+  --color-surface-2: #fdfbf6;
+  --color-surface-offset: #ece7dd;
+  --color-surface-offset-2: #e3ddd1;
+  --color-divider: #d8d3c7;
+  --color-border: #c4bfb3;
+
+  --color-text: #1a1814;
+  --color-text-muted: #6a6660;
+  --color-text-faint: #a8a49b;
+  --color-text-inverse: #faf7f1;
+
+  --color-primary: #1f4a6b;
+  --color-primary-hover: #163750;
+  --color-primary-highlight: #cbd6df;
+
+  --color-accent-copper: #a04a1a;
+  --color-accent-copper-soft: #e8d3c0;
+
+  --color-accent-euv: #5b3a8a;
+  --color-accent-euv-soft: #ddd4ea;
+
+  --color-accent-quartz: #c9b15a;
+  --color-accent-plasma: #c43d5b;
+  --color-accent-good: #2f7a55;
+
+  --shadow-sm: 0 1px 2px rgba(40, 30, 15, 0.06);
+  --shadow-md: 0 4px 14px rgba(40, 30, 15, 0.08);
+  --shadow-lg: 0 18px 40px rgba(40, 30, 15, 0.12);}
+[data-theme='dark']{--color-bg: #0e1116;
+  --color-surface: #141821;
+  --color-surface-2: #1a1f29;
+  --color-surface-offset: #1d2330;
+  --color-surface-offset-2: #232938;
+  --color-divider: #232938;
+  --color-border: #353d50;
+
+  --color-text: #d8dde6;
+  --color-text-muted: #8a92a3;
+  --color-text-faint: #5a6273;
+  --color-text-inverse: #14181f;
+
+  --color-primary: #6ba3cc;
+  --color-primary-hover: #8fbedb;
+  --color-primary-highlight: #1f3144;
+
+  --color-accent-copper: #d97a3c;
+  --color-accent-copper-soft: #3a2b20;
+  --color-accent-euv: #a487d8;
+  --color-accent-euv-soft: #2c2440;
+  --color-accent-quartz: #e0c878;
+  --color-accent-plasma: #e85f7d;
+  --color-accent-good: #6cbf94;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);}
+*, *::before, *::after{box-sizing: border-box; margin: 0; padding: 0;}
+html{-webkit-text-size-adjust: 100%; text-size-adjust: 100%;}
+body{background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;}
+a{color: var(--color-primary); text-decoration: none;}
+a:hover{color: var(--color-primary-hover); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;}
+.wrap{max-width: var(--content-default); margin: 0 auto; padding: 0 var(--space-6);}
+.wrap--wide{max-width: var(--content-wide);}
+.wrap--narrow{max-width: var(--content-narrow);}
+.topbar{position: sticky; top: 0; z-index: 30;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  border-bottom: 1px solid var(--color-divider);}
+.topbar__inner{display: flex; align-items: center; gap: var(--space-6);
+  max-width: var(--content-wide); margin: 0 auto;
+  padding: var(--space-4) var(--space-6);}
+.brand{display: inline-flex; align-items: center; gap: var(--space-3);
+  color: var(--color-text); text-decoration: none;
+  font-family: var(--font-display); font-style: italic;
+  font-size: var(--text-lg); letter-spacing: 0.005em;}
+.brand__sub{font-style: normal; color: var(--color-text-muted); font-size: var(--text-sm); font-family: var(--font-body); margin-left: 0.25em;}
+.brand__mark{width: 22px; height: 22px;
+  border: 1.5px solid var(--color-accent-copper); border-radius: 50%;
+  position: relative; flex: none;}
+.brand__mark::after{content: ""; position: absolute; inset: 5px;
+  background: var(--color-accent-copper); border-radius: 50%;}
+.nav-spacer{flex: 1;}
+.nav-link{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-text-muted); text-decoration: none;
+  padding: var(--space-2) 0;}
+.nav-link:hover{color: var(--color-accent-copper); text-decoration: none;}
+.nav-link--active{color: var(--color-text);}
+.icon-btn{appearance: none; border: 1px solid var(--color-divider);
+  background: var(--color-surface); color: var(--color-text);
+  width: 34px; height: 34px; border-radius: var(--radius-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background 180ms ease, border-color 180ms ease;}
+.icon-btn:hover{background: var(--color-surface-offset); border-color: var(--color-border);}
+.site-footer{border-top: 1px solid var(--color-divider);
+  margin-top: var(--space-16);
+  padding: var(--space-8) var(--space-6);
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.08em; color: var(--color-text-faint);}
+.site-footer__inner{max-width: var(--content-wide); margin: 0 auto;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4);}
+.site-footer a{color: var(--color-accent-copper);}
+.chip{display: inline-block; padding: 2px 8px;
+  border-radius: var(--radius-full); font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--color-surface-offset); color: var(--color-text-muted);
+  border: 1px solid var(--color-divider);}
+.chip--good{color: var(--color-accent-good); border-color: color-mix(in srgb, var(--color-accent-good) 40%, transparent); background: color-mix(in srgb, var(--color-accent-good) 10%, var(--color-surface));}
+.chip--warn{color: var(--color-accent-copper); border-color: color-mix(in srgb, var(--color-accent-copper) 40%, transparent); background: color-mix(in srgb, var(--color-accent-copper) 10%, var(--color-surface));}
+.chip--bad{color: var(--color-accent-plasma); border-color: color-mix(in srgb, var(--color-accent-plasma) 40%, transparent); background: color-mix(in srgb, var(--color-accent-plasma) 10%, var(--color-surface));}
+input[type="text"], input[type="number"], input[type="email"], textarea, select{font: inherit; color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  width: 100%;}
+input[type="number"]{font-family: var(--font-mono);}
+input:focus, textarea:focus, select:focus{outline: 2px solid color-mix(in srgb, var(--color-primary) 50%, transparent); outline-offset: 1px;
+  border-color: var(--color-primary);}
+.field{margin-bottom: var(--space-4);}
+.field--inline{display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);}
+table.data{width: 100%; border-collapse: collapse;
+  font-family: var(--font-mono); font-size: var(--text-sm);}
+table.data th, table.data td{border-bottom: 1px solid var(--color-divider);
+  padding: var(--space-2) var(--space-3); text-align: left;}
+table.data th{font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--color-text-muted); font-weight: 500;
+  background: var(--color-surface-offset);}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+table.data tr.highlight{background: color-mix(in srgb, var(--color-accent-copper) 8%, transparent);}
+.kpi-row{display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3); margin: var(--space-5) 0;}
+.kpi{background: var(--color-surface-2); border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);}
+.kpi__label{font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted);}
+.kpi__value{font-family: var(--font-mono); font-size: var(--text-lg); font-weight: 500; margin-top: 2px;}
+.kpi__value--good{color: var(--color-accent-good);}
+.kpi__value--warn{color: var(--color-accent-copper);}
+.kpi__value--bad{color: var(--color-accent-plasma);}
+.tool-toolbar{display: flex; flex-wrap: wrap; gap: var(--space-2);
+  padding: var(--space-3) 0; margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-divider);}
+.tool-toolbar .btn{padding: var(--space-2) var(--space-3);}
+.muted{color: var(--color-text-muted);}
+.row{display: flex; gap: var(--space-4); flex-wrap: wrap;}
+.row > *{flex: 1 1 220px;}
+.tools-grid{display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: var(--space-8) auto; max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper);}
+.tool-page{padding: var(--space-12) 0 var(--space-6);}
+.tool__eyebrow{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--color-text-muted); margin-bottom: 14px;}
+.tool__eyebrow a{color: var(--color-accent-copper); text-decoration: none;}
+.tool__title{font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.01em;}
+.tool__title em{color: var(--color-accent-copper); font-style: italic;}
+.tool__lede{font-size: 17px; color: var(--color-text-muted); max-width: 60ch; margin: 0 0 32px;}
+.solver{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; margin-bottom: 48px;}
+@media (max-width: 860px){ .solver { grid-template-columns: 1fr; } }
+.panel{background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  padding: 24px;}
+.panel__title{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-text-muted); margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-divider);}
+.panel__title strong{color: var(--color-accent-copper); font-weight: 500;}
+.field__label{display: block;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.06em; color: var(--color-text-muted);
+  margin-bottom: 4px; text-transform: uppercase;}
+.field__hint{font-size: 12px; color: var(--color-text-faint); margin-top: 4px; line-height: 1.4;}
+.panel input[type="text"], .panel input[type="number"], .panel select, .panel textarea{font-family: var(--font-mono); font-size: 14px;}
+.panel textarea{min-height: 120px; line-height: 1.55; resize: vertical;}
+.row--3{display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;}
+@media (max-width: 540px){ .row--3 { grid-template-columns: 1fr; } }
+.output{font-family: var(--font-mono); font-size: 13px; line-height: 1.6;}
+.output__row{display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 8px 0; border-bottom: 1px dashed var(--color-divider);}
+.output__row:last-child{border-bottom: none;}
+.output__label{color: var(--color-text-muted);}
+.output__value{color: var(--color-text); font-weight: 500;}
+.output__value--good{color: var(--color-accent-good);}
+.output__value--warn{color: var(--color-accent-copper);}
+.output__value--bad{color: var(--color-accent-plasma);}
+.output__big{font-family: var(--font-display); font-size: 36px;
+  font-weight: 500; color: var(--color-primary);
+  margin: 4px 0 12px; letter-spacing: -0.01em;}
+[data-theme='dark'] .output__big{color: var(--color-accent-copper);}
+.flag-list{list-style: none; padding: 0; margin: 0;}
+.flag-list li{display: grid; grid-template-columns: 80px 1fr; gap: 12px;
+  padding: 10px 0; border-bottom: 1px dashed var(--color-divider);
+  font-size: 13px; line-height: 1.5;}
+.flag-list li:last-child{border-bottom: none;}
+.flag-list .pill{display: inline-block;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: var(--radius-full);
+  text-align: center;}
+.pill--good{background: color-mix(in srgb, var(--color-accent-good) 18%, transparent); color: var(--color-accent-good);}
+.pill--warn{background: color-mix(in srgb, var(--color-accent-copper) 18%, transparent); color: var(--color-accent-copper);}
+.pill--bad{background: color-mix(in srgb, var(--color-accent-plasma) 18%, transparent); color: var(--color-accent-plasma);}
+.pill--info{background: var(--color-primary-highlight); color: var(--color-primary);}
+.note{background: var(--color-surface-offset);
+  border-left: 2px solid var(--color-accent-copper);
+  padding: 16px 18px; margin: 24px 0;
+  font-size: 14px; line-height: 1.55; color: var(--color-text-muted);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;}
+.note strong{color: var(--color-text);}
+.note--vault{border-left-color: var(--color-primary);}
+.note--bad{border-left-color: var(--color-accent-plasma);}
+.note__head{display: block; font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-accent-copper); margin-bottom: 6px;}
+.note--vault .note__head{color: var(--color-primary);}
+.note--bad .note__head{color: var(--color-accent-plasma);}
+.drill{border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  padding: 20px 22px;
+  background: var(--color-surface);
+  margin: 12px 0;}
+.drill__q{font-family: var(--font-display); font-size: 20px; font-weight: 500; margin: 0 0 12px;}
+.drill__a{padding-top: 12px; border-top: 1px dashed var(--color-divider); margin-top: 12px; color: var(--color-text-muted); font-size: 14px; line-height: 1.6;}
+.drill summary{cursor: pointer;}
+.assumption{font-size: 12px; color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  margin-top: 12px; padding: 10px 12px;
+  background: var(--color-surface-offset);
+  border-radius: var(--radius-sm); line-height: 1.5;}
+.assumption strong{color: var(--color-accent-copper);}
+.chip-row{display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;}
+.tools-grid{display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: 0 auto var(--space-16); max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+.panel--full{grid-column: 1 / -1;}
+.chart{width: 100%; height: auto; display: block; margin: 8px 0 4px;}
+.chart-legend{display:flex; flex-wrap:wrap; gap:16px; font-family: var(--font-mono); font-size:11px; color: var(--color-text-muted); margin-top:8px;}
+.chart-legend span{display:inline-flex; align-items:center; gap:6px;}
+.chart-legend i{width:14px; height:2px; display:inline-block;}
+table.data td.num, table.data th.num{font-variant-numeric: tabular-nums; white-space: nowrap;}
+table.data.compact th, table.data.compact td{padding: 7px 10px; font-size: 12.5px;}
+table.data.compact td:first-child, table.data.compact th:first-child{white-space: nowrap;}
+.reading{background: var(--color-surface); border:1px solid var(--color-divider); border-radius: var(--radius-md); padding: 24px; margin-top: 32px;}
+.reading h3{font-family: var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color: var(--color-text-muted); margin:0 0 16px; padding-bottom:12px; border-bottom:1px solid var(--color-divider);}
+.reading dl{margin:0; display:grid; grid-template-columns: minmax(0,220px) minmax(0,1fr); gap:12px 24px;}
+.reading dt{font-family: var(--font-mono); font-size:12px; color: var(--color-text); font-weight:500;}
+.reading dd{margin:0; color: var(--color-text-muted); font-size:14.5px; line-height:1.6;}
+.flag-list li .pill{align-self: start; justify-self: start;}
+table.data.compact{width: 100%; table-layout: auto;}
+table.data.compact th:first-child, table.data.compact td:first-child{width: 1%;}
+table.data.compact th.num, table.data.compact td.num{padding-left: 8px; padding-right: 12px;}
+.panel, .panel--full, .table-scroll{min-width: 0; max-width: 100%;}
+/* ---- case-lab additions (offline: system font stacks only) ---- */
+.tool{padding: 40px 0 24px;}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center;}
+button.chip{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;padding:6px 12px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-muted);border-radius:var(--radius-full);cursor:pointer;transition:all 150ms ease;text-transform:none;}
+button.chip:hover,button.chip[aria-pressed="true"]{background:var(--color-accent-copper);color:var(--color-text-inverse);border-color:var(--color-accent-copper);}
+button.chip--reset{border-color:var(--color-primary);color:var(--color-primary);}
+button.chip--reset:hover{background:var(--color-primary);border-color:var(--color-primary);}
+.ctl{margin-bottom:16px;}
+.ctl__row{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:center;}
+.ctl input[type=range]{width:100%;accent-color:var(--color-accent-copper);}
+.ctl input[type=number]{width:100%;padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.ctl .unit{font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);}
+.tog{display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0 10px;cursor:pointer;}
+.tog input{accent-color:var(--color-accent-copper);width:16px;height:16px;}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0 16px;}
+.kpi__value--accent{color:var(--color-accent-copper);}
+.flag{display:inline-block;padding:3px 10px;border-radius:var(--radius-full);font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;background:var(--color-accent-copper-soft);color:var(--color-accent-copper);border:1px solid var(--color-accent-copper);}
+.flag--good{background:color-mix(in srgb,var(--color-accent-good) 12%,var(--color-surface));color:var(--color-accent-good);border-color:var(--color-accent-good);}
+.flag--bad{background:color-mix(in srgb,var(--color-accent-plasma) 12%,var(--color-surface));color:var(--color-accent-plasma);border-color:var(--color-accent-plasma);}
+.table-scroll{overflow-x:auto;}
+table.data{width:100%;border-collapse:collapse;font-size:13px;}
+table.data td.num,table.data th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
+table.data tr.hl td{background:var(--color-accent-copper-soft);}
+table.data td.base{outline:2px solid var(--color-accent-copper);outline-offset:-2px;font-weight:600;}
+.explain{background:var(--color-surface);border:1px solid var(--color-divider);border-left:3px solid var(--color-accent-copper);border-radius:var(--radius-md);padding:20px 24px;margin-top:32px;}
+.explain h3,.try h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 12px;}
+.explain ul{margin:0;padding-left:18px;}
+.explain li{margin:4px 0;font-size:15px;}
+.try{margin-top:32px;}
+.try .drill{margin-bottom:12px;}
+.try .drill__q{font-size:17px;}
+.try .drill__a{color:var(--color-text);}
+.src{font-size:12.5px;margin-top:28px;}
+.panel h2.panel__title{margin-top:0;}
+.panel .sub{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-faint);margin:18px 0 10px;}
+.scen-tabs{display:flex;gap:6px;margin-bottom:12px;}
+input[type=date]{padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.tools-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px;}
+.tcard{display:block;background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:20px 22px;color:var(--color-text);transition:border-color 150ms ease,transform 150ms ease;}
+.tcard:hover{border-color:var(--color-accent-copper);text-decoration:none;transform:translateY(-1px);}
+.tcard__num{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--color-accent-copper);text-transform:uppercase;}
+.tcard__title{font-family:var(--font-display);font-size:22px;font-weight:500;margin:6px 0 8px;line-height:1.2;}
+.tcard__desc{font-size:14px;color:var(--color-text-muted);margin:0 0 10px;}
+.tcard__ch{font-family:var(--font-mono);font-size:11px;color:var(--color-text-faint);}
+.site-footer{border-top:1px solid var(--color-divider);margin-top:48px;padding:20px 0 28px;}
+.site-footer p{font-size:13px;margin:2px 0;}
+
+
+.gwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(260px,1fr);gap:var(--space-6);margin-top:var(--space-6)}
+@media (max-width:900px){.gwrap{grid-template-columns:1fr}}
+.gcard{background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-lg);padding:var(--space-4)}
+#g svg{width:100%;height:auto;display:block}
+.edge{stroke:var(--color-border);stroke-width:1.4;fill:none;opacity:.8}
+.edge.hl{stroke:var(--color-accent-copper);stroke-width:2.6;opacity:1}
+.edge.dim{opacity:.12}
+.nd rect{stroke-width:1.4;rx:8;ry:8;cursor:pointer}
+.nd text{font-family:var(--font-body);font-size:11px;fill:var(--color-text);pointer-events:none}
+.nd.input rect{fill:var(--color-accent-quartz);fill-opacity:.25;stroke:var(--color-accent-quartz)}
+.nd.kpi rect{fill:var(--color-primary-highlight);stroke:var(--color-primary)}
+.nd.output rect{fill:var(--color-accent-copper-soft);stroke:var(--color-accent-copper)}
+.nd.sel rect{stroke-width:3.2}
+.nd.dim{opacity:.22}
+.legend{display:flex;gap:var(--space-4);flex-wrap:wrap;font-size:12.5px;color:var(--color-text-muted);margin-top:var(--space-2)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.btnrow{display:flex;gap:var(--space-2);flex-wrap:wrap;margin:var(--space-3) 0}
+.gbtn{font:inherit;font-size:13px;padding:6px 12px;border-radius:var(--radius-full);border:1px solid var(--color-border);background:var(--color-surface-2);color:var(--color-text);cursor:pointer}
+.gbtn[aria-pressed=true]{background:var(--color-primary);color:var(--color-text-inverse);border-color:var(--color-primary)}
+#info h3{font-family:var(--font-display);font-size:var(--text-lg);margin-bottom:var(--space-2)}
+#info .v{font-family:var(--font-mono);font-size:var(--text-lg);color:var(--color-accent-copper);margin-bottom:var(--space-2)}
+#info p,#info li{font-size:14px}
+#info ul{margin-left:1.1em}
+.whatbox{border-left:4px solid var(--color-accent-copper);background:var(--color-surface-offset);padding:var(--space-4);border-radius:var(--radius-md);margin-top:var(--space-6)}
+.whatbox h2{font-size:var(--text-lg);margin-bottom:var(--space-2)}
+.whatbox ol{margin-left:1.2em}
+table.sh{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:var(--space-2)}
+table.sh td,table.sh th{border-bottom:1px solid var(--color-divider);padding:4px 6px;text-align:left}
+table.sh .num{text-align:right;font-family:var(--font-mono)}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar__inner">
+  <a class="brand" href="../lab/index.html"><span class="brand__mark"></span><span>Finance Study<span class="brand__sub"> &middot; graph models</span></span></a>
+  <span class="nav-spacer"></span>
+  <a class="nav-link" href="../reports-lab/finance-modeling-course-library/index.html">Course library</a>
+  <a class="nav-link" href="../lab/index.html">Lab</a>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+</div></header>
+<main class="wrap wrap--wide">
+<section class="tool">
+  <div class="tool__eyebrow">Graph model &middot; Course 04 Buy-Side Modeling (Airbnb) &middot; Module 15 — Tabular and Graph Models</div>
+  <h1 class="tool__title">Airbnb KPI <em>Driver</em> Graph</h1>
+  <p class="tool__lede">Each box is one number in the course workbook (Base case, values as of 2026-12-06). An arrow means "this number is an input to that number". Yellow boxes are assumptions. Blue boxes are computed KPIs. Copper boxes are outputs. Click a box to see its role, its value and everything it moves.</p>
+  <div class="btnrow">
+    <button class="gbtn" data-mode="pt">Paths to the price target</button>
+    <button class="gbtn" data-mode="dcf">Paths to the DCF value</button>
+    <button class="gbtn" data-mode="sbc">Where does SBC go?</button>
+    <button class="gbtn" data-mode="clear">Clear</button>
+  </div>
+  <div class="gwrap">
+    <div class="gcard"><div id="g" role="img" aria-label="Directed graph of Airbnb KPI drivers"></div>
+      <div class="legend"><span><span class="sw" style="background:#e6d9a3"></span>Assumption (input)</span><span><span class="sw" style="background:#cbd6df"></span>Computed KPI</span><span><span class="sw" style="background:#e8d3c0"></span>Output</span><span>Copper arrows = highlighted path</span></div>
+    </div>
+    <aside class="gcard" id="info" aria-live="polite"><h3>Click a box</h3><p>The panel shows the number's role, its value, the assumptions above it and the outputs below it.</p>
+      <h3 style="margin-top:1rem">Price-target shocks (Base)</h3>
+      <table class="sh"><tr><th>Shock</th><th class="num">Change in PT ($)</th></tr><tr><td>Nights growth FY2028E -1 pt</td><td class='num'>-1.78</td></tr><tr><td>ADR growth FY2028E -1 pt</td><td class='num'>-1.87</td></tr><tr><td>Take rate FY2028E -0.10 pt</td><td class='num'>-1.42</td></tr><tr><td>Adj. EBITDA margin FY2028E -1 pt</td><td class='num'>-5.15</td></tr><tr><td>Target multiple -1.0x</td><td class='num'>-11.22</td></tr></table>
+      <p class="muted" style="font-size:12.5px;margin-top:.5rem">Computed by rerunning the FY2028E price-target chain with one input changed. Base PT $209.47.</p>
+    </aside>
+  </div>
+  <div class="whatbox">
+    <h2>What this shows</h2>
+    <ol>
+      <li>Every volume, price and monetization assumption passes through Revenue. Revenue has the highest betweenness in the graph.</li>
+      <li>The take-rate assumption reaches the price target by one path only: take rate, revenue, Adj. EBITDA, target EV, price target.</li>
+      <li>The SBC assumption has no path to the price target. The target uses Adj. EBITDA, and Adj. EBITDA excludes SBC.</li>
+      <li>The SBC assumption does reach the DCF value. Treating SBC as a cost moves the Base DCF from $152 to $99 per share.</li>
+      <li>So check SBC with a second method. A multiple on Adj. EBITDA alone does not see it.</li>
+    </ol>
+  </div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap wrap--wide"><p><strong>Teaching tool, not investment advice.</strong></p><p class="muted">Runs in your browser with no network calls. Values come from the Course 04 workbook (ABNB_BuySide_Model.xlsx, sheets Inputs, Annual, Valuation, DCF).</p></div></footer>
+<script id="graph-data" type="application/json">{"title": "Airbnb KPI driver graph: from assumptions to the Base price target and the Base DCF value", "course": "04-buy-side-modeling", "case": "Airbnb, Inc. (ABNB)", "as_of": "2026-12-06", "price_usd": 180.46, "nodes": [{"id": "ng", "label": "Nights growth", "kind": "input", "value": 0.07, "unit": "%", "role": "Assumption: y/y growth in Nights and Seats Booked, FY2028E Base.", "src": "Inputs", "layer": 0, "x": 70.0, "y": 476.2, "reach": 13, "betweenness": 0.0}, {"id": "ag", "label": "ADR growth", "kind": "input", "value": 0.02, "unit": "%", "role": "Assumption: y/y growth in average daily rate, FY2028E Base.", "src": "Inputs", "layer": 0, "x": 70.0, "y": 351.5, "reach": 13, "betweenness": 0.0}, {"id": "tr", "label": "Take-rate change", "kind": "input", "value": 0, "unit": "pts", "role": "Assumption: change in implied take rate vs FY2027E, Base.", "src": "Inputs", "layer": 0, "x": 70.0, "y": 185.4, "reach": 12, "betweenness": 0.0}, {"id": "mg", "label": "Margin change", "kind": "input", "value": 0.005, "unit": "pts", "role": "Assumption: change in Adj. EBITDA margin vs FY2027E, Base.", "src": "Inputs", "layer": 0, "x": 70.0, "y": 102.3, "reach": 6, "betweenness": 0.0}, {"id": "fg", "label": "FCF margin change", "kind": "input", "value": 0, "unit": "pts", "role": "Assumption: change in FCF margin vs FY2027E, Base.", "src": "Inputs", "layer": 0, "x": 70.0, "y": 434.6, "reach": 3, "betweenness": 0.0}, {"id": "sbc_pct", "label": "SBC % of revenue", "kind": "input", "value": 0.125, "unit": "%", "role": "Assumption: stock-based compensation as a share of revenue.", "src": "Inputs", "layer": 0, "x": 70.0, "y": 268.5, "reach": 6, "betweenness": 0.0}, {"id": "tax", "label": "Tax rate", "kind": "input", "value": 0.17, "unit": "%", "role": "Assumption: effective tax rate FY2027E-FY2028E.", "src": "Inputs", "layer": 0, "x": 70.0, "y": 393.1, "reach": 5, "betweenness": 0.0}, {"id": "shr", "label": "Share reduction", "kind": "input", "value": 0.008, "unit": "%/qtr", "role": "Assumption: net diluted share count reduction per quarter.", "src": "Inputs", "layer": 0, "x": 70.0, "y": 310.0, "reach": 4, "betweenness": 0.0}, {"id": "bb", "label": "Buyback payout", "kind": "input", "value": 0.9, "unit": "%", "role": "Assumption: share of FCF spent on buybacks.", "src": "Inputs", "layer": 0, "x": 70.0, "y": 60.8, "reach": 3, "betweenness": 0.0}, {"id": "drv27", "label": "FY2027E drivers", "kind": "input", "value": null, "unit": "", "role": "All Base drivers for Q4 2026E and FY2027E (nights, ADR, take rate, margins, FCF margin). They set the FY2027E starting point and the cash built by 2027-12-31.", "src": "Inputs", "layer": 0, "x": 70.0, "y": 226.9, "reach": 17, "betweenness": 0.0}, {"id": "mult", "label": "Target multiple", "kind": "input", "value": 17, "unit": "x", "role": "Assumption: target EV / FY2028E Adj. EBITDA, Base.", "src": "Inputs", "layer": 0, "x": 70.0, "y": 143.8, "reach": 3, "betweenness": 0.0}, {"id": "wacc", "label": "WACC", "kind": "input", "value": 0.100739, "unit": "%", "role": "Discount rate: 10-year Treasury + beta x ERP, weighted with debt.", "src": "DCF", "layer": 0, "x": 70.0, "y": 559.2, "reach": 1, "betweenness": 0.0}, {"id": "tg", "label": "Terminal growth", "kind": "input", "value": 0.03, "unit": "%", "role": "Assumption: growth of owner FCF after FY2031E.", "src": "Inputs", "layer": 0, "x": 70.0, "y": 517.7, "reach": 1, "betweenness": 0.0}, {"id": "nights", "label": "Nights FY2028E", "kind": "kpi", "value": 688.769957, "unit": "mm", "role": "Volume: nights and seats booked.", "src": "Annual", "layer": 1, "x": 207.1, "y": 526.0, "reach": 12, "betweenness": 0.014}, {"id": "adr", "label": "ADR FY2028E", "kind": "kpi", "value": 188.001559, "unit": "$", "role": "Price: gross booking value per night.", "src": "Annual", "layer": 1, "x": 207.1, "y": 418.0, "reach": 12, "betweenness": 0.014}, {"id": "gbv", "label": "GBV FY2028E", "kind": "kpi", "value": 129489.825816, "unit": "$mm", "role": "Gross Booking Value = nights x ADR.", "src": "Annual", "layer": 2, "x": 344.3, "y": 445.0, "reach": 11, "betweenness": 0.051}, {"id": "take", "label": "Take rate FY2028E", "kind": "kpi", "value": 0.134155, "unit": "%", "role": "Monetization: revenue / GBV.", "src": "Annual", "layer": 1, "x": 207.1, "y": 94.0, "reach": 11, "betweenness": 0.018}, {"id": "rev", "label": "Revenue FY2028E", "kind": "kpi", "value": 17371.696996, "unit": "$mm", "role": "Revenue = GBV x take rate.", "src": "Annual", "layer": 3, "x": 481.4, "y": 310.0, "reach": 10, "betweenness": 0.085}, {"id": "ae", "label": "Adj. EBITDA FY2028E", "kind": "kpi", "value": 6434.659944, "unit": "$mm", "role": "Revenue x Adj. EBITDA margin.", "src": "Annual", "layer": 4, "x": 618.6, "y": 130.0, "reach": 5, "betweenness": 0.044}, {"id": "sbc", "label": "SBC FY2028E", "kind": "kpi", "value": 2171.462124, "unit": "$mm", "role": "Stock-based compensation: a real cost that Adj. EBITDA excludes.", "src": "Annual", "layer": 4, "x": 618.6, "y": 310.0, "reach": 5, "betweenness": 0.028}, {"id": "ni", "label": "Net income FY2028E", "kind": "kpi", "value": 3911.95419, "unit": "$mm", "role": "Adj. EBITDA - SBC - D&A + net interest - tax.", "src": "Annual", "layer": 5, "x": 755.7, "y": 310.0, "reach": 2, "betweenness": 0.027}, {"id": "shares", "label": "Diluted shares", "kind": "kpi", "value": 573.499036, "unit": "mm", "role": "Diluted shares at Q4 2027E after buybacks.", "src": "Valuation", "layer": 1, "x": 207.1, "y": 310.0, "reach": 3, "betweenness": 0.003}, {"id": "eps", "label": "EPS FY2028E", "kind": "kpi", "value": 6.959281, "unit": "$", "role": "Net income / average diluted shares.", "src": "Annual", "layer": 6, "x": 892.9, "y": 310.0, "reach": 1, "betweenness": 0.013}, {"id": "fcf", "label": "FCF FY2028E", "kind": "kpi", "value": 5811.76564, "unit": "$mm", "role": "Company-defined free cash flow FY2028E (SBC added back). Feeds the DCF only.", "src": "Annual", "layer": 4, "x": 618.6, "y": 490.0, "reach": 2, "betweenness": 0.013}, {"id": "fcfc", "label": "FCF to 2027-12-31", "kind": "kpi", "value": 5900.307502, "unit": "$mm", "role": "Cumulative company FCF, Q4 2026E-Q4 2027E (Base).", "src": "Valuation", "layer": 1, "x": 207.1, "y": 202.0, "reach": 3, "betweenness": 0.002}, {"id": "netcash", "label": "Net cash 2027-12-31", "kind": "kpi", "value": 10739.03075, "unit": "$mm", "role": "Net cash today + FCF - buybacks.", "src": "Valuation", "layer": 2, "x": 344.3, "y": 175.0, "reach": 2, "betweenness": 0.006}, {"id": "tev", "label": "Target EV", "kind": "kpi", "value": 109389.219042, "unit": "$mm", "role": "FY2028E Adj. EBITDA x target multiple.", "src": "Valuation", "layer": 5, "x": 755.7, "y": 130.0, "reach": 2, "betweenness": 0.019}, {"id": "ofcf", "label": "Owner FCF FY2028E", "kind": "kpi", "value": 3207.043515, "unit": "$mm", "role": "FCF - SBC - after-tax net interest (DCF cash flow).", "src": "DCF", "layer": 5, "x": 755.7, "y": 490.0, "reach": 1, "betweenness": 0.016}, {"id": "pt", "label": "Base price target", "kind": "output", "value": 209.465478, "unit": "$", "role": "(Target EV + net cash) / diluted shares, at 2027-12-31.", "src": "Valuation", "layer": 6, "x": 892.9, "y": 130.0, "reach": 1, "betweenness": 0.012}, {"id": "dcf", "label": "Base DCF value", "kind": "output", "value": 99.226386, "unit": "$", "role": "Owner FCF FY2027E-FY2031E + terminal value, discounted at WACC.", "src": "DCF", "layer": 6, "x": 892.9, "y": 490.0, "reach": 0, "betweenness": 0.0}, {"id": "pe", "label": "P/E at target", "kind": "output", "value": 30.098724, "unit": "x", "role": "Base price target / FY2028E EPS: a cross-check, not a driver.", "src": "Valuation", "layer": 7, "x": 1030.0, "y": 310.0, "reach": 0, "betweenness": 0.0}], "edges": [{"source": "ng", "target": "nights"}, {"source": "ag", "target": "adr"}, {"source": "tr", "target": "take"}, {"source": "mg", "target": "ae"}, {"source": "fg", "target": "fcf"}, {"source": "sbc_pct", "target": "sbc"}, {"source": "tax", "target": "ni"}, {"source": "tax", "target": "ofcf"}, {"source": "shr", "target": "shares"}, {"source": "bb", "target": "netcash"}, {"source": "drv27", "target": "fcfc"}, {"source": "drv27", "target": "nights"}, {"source": "drv27", "target": "adr"}, {"source": "drv27", "target": "take"}, {"source": "drv27", "target": "ae"}, {"source": "mult", "target": "tev"}, {"source": "wacc", "target": "dcf"}, {"source": "tg", "target": "dcf"}, {"source": "nights", "target": "gbv"}, {"source": "adr", "target": "gbv"}, {"source": "gbv", "target": "rev"}, {"source": "take", "target": "rev"}, {"source": "rev", "target": "ae"}, {"source": "rev", "target": "sbc"}, {"source": "rev", "target": "fcf"}, {"source": "ae", "target": "ni"}, {"source": "ae", "target": "tev"}, {"source": "sbc", "target": "ni"}, {"source": "sbc", "target": "ofcf"}, {"source": "ni", "target": "eps"}, {"source": "shares", "target": "eps"}, {"source": "shares", "target": "pt"}, {"source": "eps", "target": "pe"}, {"source": "fcf", "target": "ofcf"}, {"source": "fcfc", "target": "netcash"}, {"source": "netcash", "target": "pt"}, {"source": "tev", "target": "pt"}, {"source": "ofcf", "target": "dcf"}, {"source": "pt", "target": "pe"}], "insights": {"reach_downstream_nodes_by_input": {"drv27": 17, "ng": 13, "ag": 13, "tr": 12, "mg": 6, "sbc_pct": 6, "tax": 5, "shr": 4, "fg": 3, "bb": 3, "mult": 3, "wacc": 1, "tg": 1}, "betweenness_top5": [{"node": "rev", "label": "Revenue FY2028E", "betweenness": 0.085}, {"node": "gbv", "label": "GBV FY2028E", "betweenness": 0.051}, {"node": "ae", "label": "Adj. EBITDA FY2028E", "betweenness": 0.044}, {"node": "sbc", "label": "SBC FY2028E", "betweenness": 0.028}, {"node": "ni", "label": "Net income FY2028E", "betweenness": 0.027}], "inputs_that_reach_price_target": ["ag", "bb", "drv27", "mg", "mult", "ng", "shr", "tr"], "inputs_that_reach_dcf_only": ["fg", "sbc_pct", "tax", "tg", "wacc"], "sbc_pct_has_path_to_price_target": false, "sbc_pct_has_path_to_dcf_value": true, "paths_take_rate_to_pt": ["tr -> take -> rev -> ae -> tev -> pt"], "pt_shocks": [{"input": "ng", "shock": "Nights growth FY2028E -1 pt", "delta_pt_usd": -1.78}, {"input": "ag", "shock": "ADR growth FY2028E -1 pt", "delta_pt_usd": -1.87}, {"input": "tr", "shock": "Take rate FY2028E -0.10 pt", "delta_pt_usd": -1.42}, {"input": "mg", "shock": "Adj. EBITDA margin FY2028E -1 pt", "delta_pt_usd": -5.15}, {"input": "mult", "shock": "Target multiple -1.0x", "delta_pt_usd": -11.22}], "dcf_value_after_sbc": 99.23, "dcf_value_before_sbc": 151.95, "headline": "Revenue and Adj. EBITDA are the hubs: every volume, price and monetization input passes through them. The SBC input has no path to the EBITDA-multiple price target but does reach the DCF value: treating SBC as a cost moves the Base DCF from $152 to $99 per share while the price target stays at $209."}, "source": "Course 04 workbook ABNB_BuySide_Model.xlsx (sheets Inputs, Annual, Valuation, DCF). Teaching tool, not investment advice."}</script>
+<script id="graph-app">
+(function () {
+  var D = JSON.parse(document.getElementById('graph-data').textContent);
+  var N = {}, i;
+  for (i = 0; i < D.nodes.length; i++) N[D.nodes[i].id] = D.nodes[i];
+  var out = {}, inn = {};
+  D.nodes.forEach(function (n) { out[n.id] = []; inn[n.id] = []; });
+  D.edges.forEach(function (e) { out[e.source].push(e.target); inn[e.target].push(e.source); });
+  function walk(start, adj) { var seen = {}, st = [start]; while (st.length) { var x = st.pop(); (adj[x] || []).forEach(function (y) { if (!seen[y]) { seen[y] = 1; st.push(y); } }); } return seen; }
+  function fmt(n) {
+    var v = n.value; if (v === null || v === undefined) return 'several inputs';
+    if (n.unit === '%' || n.unit === '%/qtr') return (v * 100).toFixed(2) + '%';
+    if (n.unit === 'pts') return (v * 100 >= 0 ? '+' : '') + (v * 100).toFixed(2) + ' pts';
+    if (n.unit === '$') return '$' + v.toFixed(2);
+    if (n.unit === 'x') return v.toFixed(1) + 'x';
+    if (n.unit === '$mm') return '$' + Math.round(v).toLocaleString('en-US') + 'mm';
+    if (n.unit === 'mm') return v.toFixed(1) + 'mm';
+    return String(v);
+  }
+  var NS = 'http://www.w3.org/2000/svg', W = 1100, H = 620, BW = 118, BH = 30;
+  var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  var defs = document.createElementNS(NS, 'defs');
+  defs.innerHTML = '<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#999"/></marker>';
+  svg.appendChild(defs);
+  var eEls = [], nEls = {};
+  D.edges.forEach(function (e) {
+    var a = N[e.source], b = N[e.target];
+    var x1 = a.x + BW / 2, y1 = a.y, x2 = b.x - BW / 2, y2 = b.y, mx = (x1 + x2) / 2;
+    var p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', 'M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + x2 + ',' + y2);
+    p.setAttribute('class', 'edge'); p.setAttribute('marker-end', 'url(#ar)');
+    p.dataset.s = e.source; p.dataset.t = e.target; svg.appendChild(p); eEls.push(p);
+  });
+  D.nodes.forEach(function (n) {
+    var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'nd ' + n.kind); g.setAttribute('tabindex', '0');
+    g.setAttribute('role', 'button'); g.setAttribute('aria-label', n.label);
+    var r = document.createElementNS(NS, 'rect'); r.setAttribute('x', n.x - BW / 2); r.setAttribute('y', n.y - BH / 2);
+    r.setAttribute('width', BW); r.setAttribute('height', BH); g.appendChild(r);
+    var t = document.createElementNS(NS, 'text'); t.setAttribute('x', n.x); t.setAttribute('y', n.y + 4); t.setAttribute('text-anchor', 'middle');
+    t.textContent = n.label; g.appendChild(t);
+    g.addEventListener('click', function () { select(n.id); });
+    g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(n.id); } });
+    svg.appendChild(g); nEls[n.id] = g;
+  });
+  document.getElementById('g').appendChild(svg);
+  function paint(nodeSet, edgeTest, selId) {
+    Object.keys(nEls).forEach(function (k) {
+      var c = 'nd ' + N[k].kind; if (nodeSet && !nodeSet[k]) c += ' dim'; if (k === selId) c += ' sel'; nEls[k].setAttribute('class', c);
+    });
+    eEls.forEach(function (p) {
+      var on = edgeTest ? edgeTest(p.dataset.s, p.dataset.t) : false;
+      p.setAttribute('class', 'edge' + (on ? ' hl' : (nodeSet ? ' dim' : '')));
+    });
+  }
+  var info = document.getElementById('info'), infoDefault = info.innerHTML;
+  function names(set) { return Object.keys(set).map(function (k) { return N[k].label; }); }
+  function select(id) {
+    var n = N[id], up = walk(id, inn), dn = walk(id, out), set = {};
+    set[id] = 1; Object.keys(up).forEach(function (k) { set[k] = 1; }); Object.keys(dn).forEach(function (k) { set[k] = 1; });
+    paint(set, function (s, t) { return set[s] && set[t] && ((up[s] || s === id) && (up[t] || t === id) || (dn[t] && (dn[s] || s === id))); }, id);
+    var ins = names(up).filter(function (l) { return true; });
+    var upIn = Object.keys(up).filter(function (k) { return N[k].kind === 'input'; }).map(function (k) { return N[k].label; });
+    var dnOut = Object.keys(dn).filter(function (k) { return N[k].kind === 'output'; }).map(function (k) { return N[k].label; });
+    info.innerHTML = '<h3>' + n.label + '</h3><div class="v">' + fmt(n) + '</div><p>' + n.role + '</p>' +
+      '<p class="muted" style="font-size:12.5px">Workbook sheet: ' + n.src + ' &middot; moves ' + n.reach + ' numbers below it &middot; betweenness ' + n.betweenness.toFixed(3) + '</p>' +
+      '<p><strong>Assumptions above it:</strong> ' + (upIn.length ? upIn.join(', ') : 'none (it is an assumption)') + '</p>' +
+      '<p><strong>Outputs it reaches:</strong> ' + (dnOut.length ? dnOut.join(', ') : (n.kind === 'output' ? 'it is an output' : 'none')) + '</p>' +
+      '<p><button class="gbtn" id="back">Back to the shock table</button></p>';
+    document.getElementById('back').addEventListener('click', clear);
+    setMode(null);
+  }
+  function pathsTo(target) {
+    var up = walk(target, inn), set = {}; set[target] = 1; Object.keys(up).forEach(function (k) { set[k] = 1; });
+    paint(set, function (s, t) { return set[s] && set[t]; }, target);
+  }
+  function sbc() {
+    var dn = walk('sbc_pct', out), set = { sbc_pct: 1 }; Object.keys(dn).forEach(function (k) { set[k] = 1; });
+    paint(set, function (s, t) { return set[s] && set[t]; }, 'sbc_pct');
+    info.innerHTML = '<h3>Where does SBC go?</h3><p>The SBC assumption reaches: ' + names(dn).join(', ') + '.</p><p>It does <strong>not</strong> reach the Base price target. The target multiplies Adj. EBITDA, which excludes SBC.</p><p>In the DCF, SBC is a cost. Base DCF: $' + D.insights.dcf_value_after_sbc.toFixed(2) + ' per share after SBC vs $' + D.insights.dcf_value_before_sbc.toFixed(2) + ' before SBC.</p><p><button class="gbtn" id="back">Back to the shock table</button></p>';
+    document.getElementById('back').addEventListener('click', clear);
+  }
+  function clear() { paint(null, null, null); info.innerHTML = infoDefault; setMode(null); }
+  var btns = document.querySelectorAll('[data-mode]');
+  function setMode(m) { btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === m ? 'true' : 'false'); }); }
+  btns.forEach(function (b) { b.addEventListener('click', function () {
+    var m = b.dataset.mode; if (m === 'clear') return clear();
+    info.innerHTML = infoDefault;
+    if (m === 'pt') pathsTo('pt'); if (m === 'dcf') pathsTo('dcf'); if (m === 'sbc') sbc(); setMode(m);
+  }); });
+  var tg = document.querySelector('[data-theme-toggle]'), root = document.documentElement;
+  var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  tg.textContent = dark ? '\u2600' : '\u263E';
+  tg.addEventListener('click', function () { var d = root.getAttribute('data-theme') === 'dark'; root.setAttribute('data-theme', d ? 'light' : 'dark'); tg.textContent = d ? '\u263E' : '\u2600'; });
+})();
+</script>
+</body>
+</html>

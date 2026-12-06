@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 6 · Module 14 · Refinancing and Shareholder Loans — Finance Modeling Course Library</title>
+<meta name="description" content="refinance the $144.9mm term loan balance on 2030-12-31 into a $158.5mm loan; fund half of the sponsor&#x27;s $74.0mm as a shareholder loan">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c6-14-refinancing-and-shareholder-loans" data-chapter-title="Refinancing and Shareholder Loans">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "1.14", "slug": "c1-14-liability-management-exercises", "title": "Liability Management Exercises", "subtitle": "An ILLUSTRATIVE uptier and drop-down sized like Hertz's first-lien loan, set against the real Serta Simmons uptier (2020) and its reversal (2024-12-31)"}, {"num": "1.15", "slug": "c1-15-thirteen-week-cash-flow", "title": "The 13-Week Cash Flow and Liquidity Runway", "subtitle": "Hertz, 2020-03-02 to 2020-05-31 – from the COVID drop to the petition"}, {"num": "1.16", "slug": "c1-16-chapter-11-petition-to-confirmation", "title": "Chapter 11 from Petition to Confirmation", "subtitle": "Hertz, petition 2020-05-22 to confirmation 2021-06-10 and effective date 2021-06-30"}, {"num": "1.17", "slug": "c1-17-tabular-and-graph-models", "title": "Tabular and Graph Models for Distressed Investing", "subtitle": "(1) Predicting bankruptcy from financial ratios with gradient-boosted trees; (2) the Hertz legal-entity, guarantee and claim-flow graph"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "2.14", "slug": "c2-14-first-round-mini-model", "title": "The First-Round Mini Model (Paper LBO)", "subtitle": "Syneos first-round bids, 2023-03-16 to 2023-03-28 [S1]"}, {"num": "2.15", "slug": "c2-15-lower-middle-market-buyout", "title": "The Lower-Middle-Market Buyout", "subtitle": "\"Bluebonnet Lab Services\", a FICTIONAL founder-owned lab-services company. Every number is ILLUSTRATIVE."}, {"num": "2.16", "slug": "c2-16-tabular-and-graph-models", "title": "Tabular and Graph Models for Private Equity", "subtitle": "the Syneos exit multiple (tabular model) and the Syneos deal and workbook (graph models)"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "3.14", "slug": "c3-14-tabular-and-graph-models", "title": "Tabular and Graph Models for Three-Statement Modeling", "subtitle": "Colgate-Palmolive drivers, tested against 4,373 US public companies; the Colgate workbook as a graph"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.14", "slug": "c4-14-valuation-for-the-buy-side", "title": "Valuation for the Buy Side: DCF and Reverse DCF", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.15", "slug": "c4-15-tabular-and-graph-models", "title": "Tabular and Graph Models for Buy-Side Modeling", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.14", "slug": "c5-14-market-sizing-moats", "title": "Market Sizing and Moats: TAM, SAM, SOM, and Why a Market Is Winnable", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.15", "slug": "c5-15-sourcing-diligence-ic-memo", "title": "Sourcing, Diligence and the IC Memo", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.16", "slug": "c5-16-boards-alignment-exits", "title": "After the Check: Boards, Alignment and Exits", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.17", "slug": "c5-17-tabular-graph-models", "title": "Tabular and Graph Models for Venture Capital", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}, {"num": "6.14", "slug": "c6-14-refinancing-and-shareholder-loans", "title": "Refinancing and Shareholder Loans", "subtitle": "refinance the $144.9mm term loan balance on 2030-12-31 into a $158.5mm loan; fund half of the sponsor's $74.0mm as a shareholder loan"}, {"num": "6.15", "slug": "c6-15-tabular-and-graph-models", "title": "Tabular and Graph Models for Project Finance", "subtitle": "check the 28.3% P50 capacity factor against 1,793 operating US solar plants; map the SPV's contracts and cash as a graph"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c6-14-refinancing-and-shareholder-loans">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">why refinance after COD</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">lower DSCR, margin, longer tenor</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">re-sculpt from refi date</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">cash released</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">swap breakage</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">shareholder loan rank</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">capitalized interest</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">split check</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c6-14-refinancing-and-shareholder-loans" data-answer-key="b">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">The case refinances a $144.9mm balance on 2030-12-31 at 1.25x and 5.60% to 2046. Roughly how much cash reaches the sponsor?</h2>
+  <p class="learn__hint">New loan $158.5mm; subtract the old balance, a 1% fee and a small DSRA top-up.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c6-14-refinancing-and-shareholder-loans" value="a"><span>About $1.6mm</span></label><label class="predict__choice"><input type="radio" name="predict-c6-14-refinancing-and-shareholder-loans" value="b"><span>About $11.7mm</span></label><label class="predict__choice"><input type="radio" name="predict-c6-14-refinancing-and-shareholder-loans" value="c"><span>About $13.6mm</span></label><label class="predict__choice"><input type="radio" name="predict-c6-14-refinancing-and-shareholder-loans" value="d"><span>About $26.2mm</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">158.5 − 144.9 − 1.6 (fee) − 0.3 (extra DSRA) = $11.7mm. After-tax equity IRR rises from 8.50% to 9.05%.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c6-guide.html">Course 6: Project Finance Modeling</a> &nbsp;·&nbsp; Chapter 74 of 75</div>
+    <div class="ch-header__num">Course 6 · Module 14</div>
+    <h1 class="ch-header__title">Refinancing and Shareholder Loans</h1>
+    <p class="ch-header__dek">refinance the $144.9mm term loan balance on 2030-12-31 into a $158.5mm loan; fund half of the sponsor&#x27;s $74.0mm as a shareholder loan</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Explain why a sponsor refinances a project loan after COD and what it pays to do so.</li><li>Compute the cash released by a re-sculpted refinancing and its effect on equity IRR.</li><li>Trace a shareholder loan from drawdown through capitalized interest to repayment and state its rank in the waterfall.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c6-14-refinancing-and-shareholder-loans">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 8 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers in the course workbook: compute the cash released by a re-sculpted refinancing and its effect on equity IRR.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">14.1 What you will learn</a></li><li><a href="#why-refinance-after-cod">14.2 Why refinance after COD</a></li><li><a href="#re-sculpting-the-new-loan">14.3 Re-sculpting the new loan</a></li><li><a href="#shareholder-loans-what-they-are">14.4 Shareholder loans: what they are</a></li><li><a href="#the-shareholder-loan-in-the-waterfall">14.5 The shareholder loan in the waterfall</a></li><li><a href="#common-errors">14.6 Common errors</a></li></ul></aside>
+    <article class="prose">
+<p id="p-de220ac6"><strong>Case:</strong> refinance the $144.9mm term loan balance on 2030-12-31 into a $158.5mm loan; fund half of the sponsor’s $74.0mm as a shareholder loan <strong>Workbook sheets:</strong> <code>Refi</code> and <code>SHL</code> (added 2026-12-06; both read the base sheets and feed nothing back)</p>
+<hr />
+<h2 id="what-you-will-learn">14.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Explain why a sponsor refinances a project loan after COD and what it pays to do so.</li>
+<li>Re-sculpt a refinanced loan and compute the cash released and the change in equity IRR.</li>
+<li>Trace a shareholder loan from drawdown through capitalized interest to repayment, and state its rank in the waterfall.</li>
+</ol>
+<h2 id="why-refinance-after-cod">14.2 Why refinance after COD</h2>
+<p id="p-fd3bfa78">At financial close, lenders price construction risk. The plant may be late, over budget or perform below the energy case. After two or three years of operation, that risk is gone, and the lenders have real output data. The sponsor can then ask for better terms:</p>
+<ol type="1">
+<li><strong>Lower DSCR target.</strong> A project with an operating record can support 1.25x instead of 1.30x. NRF reports 1.25–1.30x for contracted solar at P50 [S3].</li>
+<li><strong>Lower margin.</strong> No construction risk means a tighter spread.</li>
+<li><strong>Longer tenor.</strong> The final maturity can move out, if a contracted tail remains.</li>
+</ol>
+<p id="p-ef16d26e">Each change raises the loan that the same CFADS supports. The extra loan, less the old balance and the costs, goes to the sponsor as cash. This is often called a <strong>re-gearing</strong> or a <strong>recapitalization</strong>.</p>
+<p id="p-a54beb0a"><strong>What it costs:</strong></p>
+<ol type="1">
+<li>A refinancing fee on the new loan (case: 1.00%, assumption).</li>
+<li><strong>Swap breakage.</strong> The old loan’s interest rate swap is closed out. If rates have fallen since close, the SPV pays the swap counterparty. The case assumes the swap rate is unchanged, so breakage is zero. A real refinancing must price it.</li>
+<li>A larger DSRA if the next payment is larger.</li>
+<li>Legal, rating and adviser costs (inside the fee in the case).</li>
+</ol>
+<h2 id="re-sculpting-the-new-loan">14.3 Re-sculpting the new loan</h2>
+<p id="p-6692050b">The new loan is sized the same way as the original (Module 07), but from the refinancing date:</p>
+<blockquote>
+<p id="p-0f78bf0f">New DS(k) = MIN(CFADS P50(k) / 1.25, CFADS P99(k) / 1.00) for k = 7 to 38</p>
+<p id="p-fbebd747">New loan = Σ New DS(k) / (1 + 5.60%/2)^(k – 6)</p>
+</blockquote>
+<p id="p-4f8df73d">The new rate is swap 4.10% + margin 1.50% = 5.60% (assumptions). The CFADS is the same lender case as at close. Only the target, the rate and the dates change.</p>
+<p id="p-71732d43"><strong>Storyboard: refinancing at the end of period 6 (2030-12-31).</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What happens</th>
+<th>$mm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Old loan balance after the period-6 payment</td>
+<td>144.9</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>New loan = PV of re-sculpted DS, periods 7–38, at 2.80% a half-year</td>
+<td>158.5</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Refinancing fee 1.00% × 158.5</td>
+<td>(1.6)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Extra DSRA: next new DS 8.40 – next old DS 8.07</td>
+<td>(0.3)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>Cash released to the sponsor</strong> = 158.5 – 144.9 – 1.6 – 0.3</td>
+<td><strong>11.7</strong></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Each half-year to period 36: DS is higher by 0.26–0.32</td>
+<td>(0.26–0.32) per period</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Periods 37–38 (2046): new DS of 6.49 each is paid where the old loan had already ended</td>
+<td>(13.0) total</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Period 38: extra DSRA comes back</td>
+<td>0.3</td>
+</tr>
+</tbody>
+</table>
+<p id="p-2e6a32f7">So the sponsor takes $11.7mm in 2030 and gives back about $0.3mm a half-year for 15 years, then $13.0mm in 2046. The interest on the new loan is deductible, which the model includes as a change in sponsor tax (<code>Refi</code> row 35).</p>
+<p id="p-e74bf316"><strong>Result (<code>Refi</code> C45–C49):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Base (no refi)</th>
+<th>With refi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>After-tax equity IRR</td>
+<td>8.50%</td>
+<td><strong>9.05%</strong></td>
+</tr>
+<tr class="even">
+<td>Equity NPV at 9%</td>
+<td>$(2.9)mm</td>
+<td><strong>$0.3mm</strong></td>
+</tr>
+<tr class="odd">
+<td>Minimum new-loan P50 DSCR</td>
+<td>1.30x</td>
+<td>1.25x</td>
+</tr>
+<tr class="even">
+<td>Final maturity</td>
+<td>2045-12-31</td>
+<td>2046-12-31</td>
+</tr>
+</tbody>
+</table>
+<p id="p-c246142b">The IRR rises because the sponsor receives cash early and repays it later at the loan rate (5.60%), which is below the equity IRR. Leverage moves money from late years to early years.</p>
+<p id="p-7ba94044"><strong>What the refinancing does to risk.</strong> The new DSCR target of 1.25x is still above the 1.15x lock-up level, but the cushion is thinner. Run scenario 2 (capacity factor –7.5%) after a refinancing and the actual DSCR falls to about 1.16 × 1.25 / 1.30 ≈ 1.11x. That would trigger the lock-up. A refinancing trades early cash for a higher chance of distribution blocks.</p>
+<p id="p-e194bcf4"><strong>Simplifications in the case.</strong></p>
+<ol type="1">
+<li>The refinancing overlay does not re-run the waterfall, so it ignores any new lock-ups (none in the base case).</li>
+<li>The fee is paid from the new loan and not amortized for tax.</li>
+<li>Swap breakage is zero.</li>
+</ol>
+<h2 id="shareholder-loans-what-they-are">14.4 Shareholder loans: what they are</h2>
+<p id="p-5b501fff">A sponsor can fund its share in two ways:</p>
+<ol type="1">
+<li><strong>Ordinary equity.</strong> It subscribes for membership interests (or shares). It gets dividends, paid last.</li>
+<li><strong>Shareholder loan (SHL).</strong> It lends money to the SPV. It gets interest and principal, paid after senior debt but before dividends.</li>
+</ol>
+<p id="p-ec705f8b">The sponsor often uses both. The SHL is still “equity” to the senior lenders. It is fully subordinated, unsecured and blocked by the same lock-up test. The senior lenders count it as equity when they compute gearing.</p>
+<p id="p-ab7d115d"><strong>Why use an SHL if the sponsor owns everything anyway?</strong></p>
+<ol type="1">
+<li><strong>Tax.</strong> In a corporate SPV, SHL interest may be deductible, while dividends are not. Interest limitation rules cap this in many countries. In the case, the SPV is a pass-through LLC, so the sponsor is taxed on all of it the same way. The SHL changes nothing for tax in the case.</li>
+<li><strong>Dividend blocks.</strong> Company law in many countries allows dividends only out of retained profits. An SPV with early accounting losses cannot pay dividends, but it can pay SHL interest and principal. In the case, net income is positive from year 1 (Module 6.7), so there is no dividend trap.</li>
+<li><strong>Several sponsors.</strong> If partners fund in different ratios, an SHL can give a fixed return to one of them.</li>
+<li><strong>Exit.</strong> A buyer can take over the SHL as well as the shares.</li>
+</ol>
+<h2 id="the-shareholder-loan-in-the-waterfall">14.5 The shareholder loan in the waterfall</h2>
+<p id="p-5c0e2e8c">The SHL sits after the lock-up test:</p>
+<ol type="1">
+<li>Revenue</li>
+<li>Opex and MRA contribution</li>
+<li>Senior interest and principal</li>
+<li>DSRA top-up</li>
+<li>Lock-up test (trailing 12-month DSCR ≥ 1.15x)</li>
+<li><strong>SHL interest</strong> (unpaid interest is capitalized)</li>
+<li><strong>SHL principal</strong></li>
+<li>Dividends</li>
+</ol>
+<p id="p-c4f87bc6"><strong>Storyboard: 50% of sponsor funding as an 8% SHL (assumptions).</strong></p>
+<ol type="1">
+<li><strong>Drawdown.</strong> The sponsor’s equity draws in months 1–4 total $74.0mm. Half, $37.0mm, is drawn as an SHL.</li>
+<li><strong>Capitalized interest in construction.</strong> No cash is free to pay interest before COD. Interest accrues monthly and adds to the balance: $2.8mm. Balance at COD = <strong>$39.8mm</strong> (<code>SHL</code> C9).</li>
+<li><strong>Period 1.</strong> Cash for subordinated claims = $2.54mm. Interest due = 39.8 × 4% = $1.59mm, paid in full. Principal = 2.54 – 1.59 = $0.94mm. Dividends = 0.</li>
+<li><strong>Periods 2–27.</strong> All free cash goes to the SHL. The balance falls from $38.8mm to $1.6mm.</li>
+<li><strong>Period 28 (second half of 2041).</strong> The last $1.62mm of principal is paid. Dividends start with $0.48mm.</li>
+<li><strong>Period 29 onward.</strong> All free cash is dividends.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Instrument</th>
+<th>Cash in</th>
+<th>IRR, pre-tax (XIRR)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Shareholder loan</td>
+<td>$37.0mm</td>
+<td>8.18%</td>
+</tr>
+<tr class="even">
+<td>Ordinary equity</td>
+<td>$37.0mm</td>
+<td>6.85%</td>
+</tr>
+<tr class="odd">
+<td><strong>Total sponsor</strong></td>
+<td><strong>$74.0mm</strong></td>
+<td><strong>7.18%</strong> (= <code>Returns</code> pre-tax equity IRR)</td>
+</tr>
+</tbody>
+</table>
+<p id="p-4b55b6a8">The SHL IRR is above 8.00% because XIRR is an annual effective rate and the SHL compounds every half-year (1.04² – 1 = 8.16%), plus monthly compounding in construction.</p>
+<p id="p-c41cdf9b"><strong>The key check.</strong> SHL interest + SHL principal + dividends = distributions in every period (check 30). The SHL and the ordinary equity cash flows add up to the equity cash flow on <code>Returns</code> (check 31). The SHL only splits the sponsor’s cash. It does not create cash.</p>
+<h2 id="common-errors">14.6 Common errors</h2>
+<ol type="1">
+<li><strong>Paying SHL interest ahead of the lock-up test.</strong> It must sit below the test, or the lenders’ cash trap leaks.</li>
+<li><strong>Forgetting capitalized interest.</strong> If no cash pays interest, add it to the balance. Otherwise the SHL is repaid too early.</li>
+<li><strong>Counting a refinancing gain without breakage.</strong> A fall in swap rates since close can wipe out the gain.</li>
+<li><strong>Refinancing on the actual case.</strong> Lenders size on their own case. If the plant underperforms, they use the lower output in the new P50.</li>
+<li><strong>Ignoring the thinner cushion.</strong> A lower DSCR target raises the chance of lock-up.</li>
+</ol>
+
+<section id="visuals" class="visuals" data-chapter="c6-14-refinancing-and-shareholder-loans"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">New loan = PV of (CFADS ÷ new DSCR) from the refi date at the new rate; cash released = new loan − old balance − fees − breakage − extra DSRA.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>Refinancing terms (1.25x, 1.50% margin, zero breakage) are assumptions, not market quotes.</li><li>The overlay does not re-run the waterfall, so it ignores new lock-ups.</li><li>In the pass-through case the shareholder loan has no tax effect.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">After COD the same CFADS supports a larger, cheaper loan, so a refinancing pulls cash forward to the sponsor, while a shareholder loan only splits the sponsor&#x27;s cash by rank.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c6-14-refinancing-and-shareholder-loans">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Name three loan terms that improve when a project refinances after COD, and why.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Lower DSCR target, lower margin and longer tenor. Construction risk is gone and there is an operating record.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What is swap breakage, and when does the SPV pay it?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The cost of closing out the old loan&#x27;s interest rate swap. The SPV pays it when market swap rates are below the fixed rate it locked in.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Write the formula for the re-sculpted debt service and the new loan amount in the case.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">New DS(k) = MIN(CFADS P50(k) / 1.25, CFADS P99(k) / 1.00) for periods 7–38. New loan = Σ New DS(k) / 1.028^(k – 6).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Work out the cash released to the sponsor in the case refinancing.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">158.5 – 144.9 – 1.6 fee – 0.3 extra DSRA = $11.7mm.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does the refinancing raise the after-tax equity IRR from 8.50% to 9.05%?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The sponsor receives $11.7mm early and repays it later at 5.60%, which is below the equity IRR, so the return on the remaining equity rises.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What risk does the sponsor take on with a 1.25x target?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">A thinner cushion over the 1.15x lock-up level. A 7.5% fall in output would push the DSCR to about 1.11x and block distributions.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Where does a shareholder loan rank in the waterfall?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">After senior debt service, the DSRA top-up and the lock-up test; before dividends.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">What is the SHL balance at COD in the case, and why is it above the $37.0mm drawn?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">$39.8mm. Interest of $2.8mm accrues monthly during construction and is capitalized.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does the SHL change nothing for tax in the case?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The SPV is a pass-through LLC. The sponsor is taxed on the SPV&#x27;s income whether cash leaves as interest or as dividends.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">State the check that proves the SHL split is correct.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">SHL interest paid + SHL principal + dividends = distributions in every period, and SHL flows + ordinary equity flows = the <code>Returns</code> equity cash flow.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c6-14-refinancing-and-shareholder-loans-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c6-14-refinancing-and-shareholder-loans" data-key="06-project-finance/14-refinancing-and-shareholder-loans" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/Project_Finance_Modeling_Course_Solar_ERCOT.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/PF_Solar_ERCOT.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c6-10-sensitivities.html"><span class="ch-nav-link__label">← Course 6 · Module 10</span><span class="ch-nav-link__title">Sensitivities</span></a><a class="ch-nav-link" data-dir="next" href="c6-15-tabular-and-graph-models.html"><span class="ch-nav-link__label">Course 6 · Module 15 →</span><span class="ch-nav-link__title">Tabular and Graph Models for Project Finance</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <button class="tutor__mic" data-tutor-mic type="button" aria-label="Talk: ask by voice" title="Talk (ask by voice)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="Type, or tap the mic to talk" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+    <label class="tutor__speak"><input type="checkbox" data-tutor-speak> Read answers aloud</label>
+  </div>
+</div>
+<button class="tutor-launcher" data-tutor-open type="button" aria-label="Open AI Tutor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg><span>Ask the tutor</span></button>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>

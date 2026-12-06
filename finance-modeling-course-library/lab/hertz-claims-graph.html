@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hertz Claims Graph — Finance Study Graph Models</title>
+<meta name="description" content="Hertz 2020-21 Chapter 11: legal entities, guarantees, collateral and the path each claim is paid by. Click a box to see its role and numbers.">
+<style>
+:root{--text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+  --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+  --text-hero: clamp(3rem, 0.5rem + 7vw, 8rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem;  --space-8: 2rem;    --space-10: 2.5rem;
+  --space-12: 3rem;   --space-16: 4rem;   --space-20: 5rem;   --space-24: 6rem;
+
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+  --radius-xl: 1rem;     --radius-full: 9999px;
+
+  --content-narrow: 680px;
+  --content-default: 980px;
+  --content-wide: 1240px;
+
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;}
+:root, [data-theme='light']{--color-bg: #f6f3ed;
+  --color-surface: #faf7f1;
+  --color-surface-2: #fdfbf6;
+  --color-surface-offset: #ece7dd;
+  --color-surface-offset-2: #e3ddd1;
+  --color-divider: #d8d3c7;
+  --color-border: #c4bfb3;
+
+  --color-text: #1a1814;
+  --color-text-muted: #6a6660;
+  --color-text-faint: #a8a49b;
+  --color-text-inverse: #faf7f1;
+
+  --color-primary: #1f4a6b;
+  --color-primary-hover: #163750;
+  --color-primary-highlight: #cbd6df;
+
+  --color-accent-copper: #a04a1a;
+  --color-accent-copper-soft: #e8d3c0;
+
+  --color-accent-euv: #5b3a8a;
+  --color-accent-euv-soft: #ddd4ea;
+
+  --color-accent-quartz: #c9b15a;
+  --color-accent-plasma: #c43d5b;
+  --color-accent-good: #2f7a55;
+
+  --shadow-sm: 0 1px 2px rgba(40, 30, 15, 0.06);
+  --shadow-md: 0 4px 14px rgba(40, 30, 15, 0.08);
+  --shadow-lg: 0 18px 40px rgba(40, 30, 15, 0.12);}
+[data-theme='dark']{--color-bg: #0e1116;
+  --color-surface: #141821;
+  --color-surface-2: #1a1f29;
+  --color-surface-offset: #1d2330;
+  --color-surface-offset-2: #232938;
+  --color-divider: #232938;
+  --color-border: #353d50;
+
+  --color-text: #d8dde6;
+  --color-text-muted: #8a92a3;
+  --color-text-faint: #5a6273;
+  --color-text-inverse: #14181f;
+
+  --color-primary: #6ba3cc;
+  --color-primary-hover: #8fbedb;
+  --color-primary-highlight: #1f3144;
+
+  --color-accent-copper: #d97a3c;
+  --color-accent-copper-soft: #3a2b20;
+  --color-accent-euv: #a487d8;
+  --color-accent-euv-soft: #2c2440;
+  --color-accent-quartz: #e0c878;
+  --color-accent-plasma: #e85f7d;
+  --color-accent-good: #6cbf94;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);}
+*, *::before, *::after{box-sizing: border-box; margin: 0; padding: 0;}
+html{-webkit-text-size-adjust: 100%; text-size-adjust: 100%;}
+body{background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;}
+a{color: var(--color-primary); text-decoration: none;}
+a:hover{color: var(--color-primary-hover); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;}
+.wrap{max-width: var(--content-default); margin: 0 auto; padding: 0 var(--space-6);}
+.wrap--wide{max-width: var(--content-wide);}
+.wrap--narrow{max-width: var(--content-narrow);}
+.topbar{position: sticky; top: 0; z-index: 30;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  border-bottom: 1px solid var(--color-divider);}
+.topbar__inner{display: flex; align-items: center; gap: var(--space-6);
+  max-width: var(--content-wide); margin: 0 auto;
+  padding: var(--space-4) var(--space-6);}
+.brand{display: inline-flex; align-items: center; gap: var(--space-3);
+  color: var(--color-text); text-decoration: none;
+  font-family: var(--font-display); font-style: italic;
+  font-size: var(--text-lg); letter-spacing: 0.005em;}
+.brand__sub{font-style: normal; color: var(--color-text-muted); font-size: var(--text-sm); font-family: var(--font-body); margin-left: 0.25em;}
+.brand__mark{width: 22px; height: 22px;
+  border: 1.5px solid var(--color-accent-copper); border-radius: 50%;
+  position: relative; flex: none;}
+.brand__mark::after{content: ""; position: absolute; inset: 5px;
+  background: var(--color-accent-copper); border-radius: 50%;}
+.nav-spacer{flex: 1;}
+.nav-link{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-text-muted); text-decoration: none;
+  padding: var(--space-2) 0;}
+.nav-link:hover{color: var(--color-accent-copper); text-decoration: none;}
+.nav-link--active{color: var(--color-text);}
+.icon-btn{appearance: none; border: 1px solid var(--color-divider);
+  background: var(--color-surface); color: var(--color-text);
+  width: 34px; height: 34px; border-radius: var(--radius-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background 180ms ease, border-color 180ms ease;}
+.icon-btn:hover{background: var(--color-surface-offset); border-color: var(--color-border);}
+.site-footer{border-top: 1px solid var(--color-divider);
+  margin-top: var(--space-16);
+  padding: var(--space-8) var(--space-6);
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.08em; color: var(--color-text-faint);}
+.site-footer__inner{max-width: var(--content-wide); margin: 0 auto;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4);}
+.site-footer a{color: var(--color-accent-copper);}
+.chip{display: inline-block; padding: 2px 8px;
+  border-radius: var(--radius-full); font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--color-surface-offset); color: var(--color-text-muted);
+  border: 1px solid var(--color-divider);}
+.chip--good{color: var(--color-accent-good); border-color: color-mix(in srgb, var(--color-accent-good) 40%, transparent); background: color-mix(in srgb, var(--color-accent-good) 10%, var(--color-surface));}
+.chip--warn{color: var(--color-accent-copper); border-color: color-mix(in srgb, var(--color-accent-copper) 40%, transparent); background: color-mix(in srgb, var(--color-accent-copper) 10%, var(--color-surface));}
+.chip--bad{color: var(--color-accent-plasma); border-color: color-mix(in srgb, var(--color-accent-plasma) 40%, transparent); background: color-mix(in srgb, var(--color-accent-plasma) 10%, var(--color-surface));}
+input[type="text"], input[type="number"], input[type="email"], textarea, select{font: inherit; color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  width: 100%;}
+input[type="number"]{font-family: var(--font-mono);}
+input:focus, textarea:focus, select:focus{outline: 2px solid color-mix(in srgb, var(--color-primary) 50%, transparent); outline-offset: 1px;
+  border-color: var(--color-primary);}
+.field{margin-bottom: var(--space-4);}
+.field--inline{display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);}
+table.data{width: 100%; border-collapse: collapse;
+  font-family: var(--font-mono); font-size: var(--text-sm);}
+table.data th, table.data td{border-bottom: 1px solid var(--color-divider);
+  padding: var(--space-2) var(--space-3); text-align: left;}
+table.data th{font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--color-text-muted); font-weight: 500;
+  background: var(--color-surface-offset);}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+table.data tr.highlight{background: color-mix(in srgb, var(--color-accent-copper) 8%, transparent);}
+.kpi-row{display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3); margin: var(--space-5) 0;}
+.kpi{background: var(--color-surface-2); border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);}
+.kpi__label{font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted);}
+.kpi__value{font-family: var(--font-mono); font-size: var(--text-lg); font-weight: 500; margin-top: 2px;}
+.kpi__value--good{color: var(--color-accent-good);}
+.kpi__value--warn{color: var(--color-accent-copper);}
+.kpi__value--bad{color: var(--color-accent-plasma);}
+.tool-toolbar{display: flex; flex-wrap: wrap; gap: var(--space-2);
+  padding: var(--space-3) 0; margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-divider);}
+.tool-toolbar .btn{padding: var(--space-2) var(--space-3);}
+.muted{color: var(--color-text-muted);}
+.row{display: flex; gap: var(--space-4); flex-wrap: wrap;}
+.row > *{flex: 1 1 220px;}
+.tools-grid{display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: var(--space-8) auto; max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper);}
+.tool-page{padding: var(--space-12) 0 var(--space-6);}
+.tool__eyebrow{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--color-text-muted); margin-bottom: 14px;}
+.tool__eyebrow a{color: var(--color-accent-copper); text-decoration: none;}
+.tool__title{font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.01em;}
+.tool__title em{color: var(--color-accent-copper); font-style: italic;}
+.tool__lede{font-size: 17px; color: var(--color-text-muted); max-width: 60ch; margin: 0 0 32px;}
+.solver{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; margin-bottom: 48px;}
+@media (max-width: 860px){ .solver { grid-template-columns: 1fr; } }
+.panel{background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  padding: 24px;}
+.panel__title{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-text-muted); margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-divider);}
+.panel__title strong{color: var(--color-accent-copper); font-weight: 500;}
+.field__label{display: block;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.06em; color: var(--color-text-muted);
+  margin-bottom: 4px; text-transform: uppercase;}
+.field__hint{font-size: 12px; color: var(--color-text-faint); margin-top: 4px; line-height: 1.4;}
+.panel input[type="text"], .panel input[type="number"], .panel select, .panel textarea{font-family: var(--font-mono); font-size: 14px;}
+.panel textarea{min-height: 120px; line-height: 1.55; resize: vertical;}
+.row--3{display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;}
+@media (max-width: 540px){ .row--3 { grid-template-columns: 1fr; } }
+.output{font-family: var(--font-mono); font-size: 13px; line-height: 1.6;}
+.output__row{display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 8px 0; border-bottom: 1px dashed var(--color-divider);}
+.output__row:last-child{border-bottom: none;}
+.output__label{color: var(--color-text-muted);}
+.output__value{color: var(--color-text); font-weight: 500;}
+.output__value--good{color: var(--color-accent-good);}
+.output__value--warn{color: var(--color-accent-copper);}
+.output__value--bad{color: var(--color-accent-plasma);}
+.output__big{font-family: var(--font-display); font-size: 36px;
+  font-weight: 500; color: var(--color-primary);
+  margin: 4px 0 12px; letter-spacing: -0.01em;}
+[data-theme='dark'] .output__big{color: var(--color-accent-copper);}
+.flag-list{list-style: none; padding: 0; margin: 0;}
+.flag-list li{display: grid; grid-template-columns: 80px 1fr; gap: 12px;
+  padding: 10px 0; border-bottom: 1px dashed var(--color-divider);
+  font-size: 13px; line-height: 1.5;}
+.flag-list li:last-child{border-bottom: none;}
+.flag-list .pill{display: inline-block;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: var(--radius-full);
+  text-align: center;}
+.pill--good{background: color-mix(in srgb, var(--color-accent-good) 18%, transparent); color: var(--color-accent-good);}
+.pill--warn{background: color-mix(in srgb, var(--color-accent-copper) 18%, transparent); color: var(--color-accent-copper);}
+.pill--bad{background: color-mix(in srgb, var(--color-accent-plasma) 18%, transparent); color: var(--color-accent-plasma);}
+.pill--info{background: var(--color-primary-highlight); color: var(--color-primary);}
+.note{background: var(--color-surface-offset);
+  border-left: 2px solid var(--color-accent-copper);
+  padding: 16px 18px; margin: 24px 0;
+  font-size: 14px; line-height: 1.55; color: var(--color-text-muted);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;}
+.note strong{color: var(--color-text);}
+.note--vault{border-left-color: var(--color-primary);}
+.note--bad{border-left-color: var(--color-accent-plasma);}
+.note__head{display: block; font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-accent-copper); margin-bottom: 6px;}
+.note--vault .note__head{color: var(--color-primary);}
+.note--bad .note__head{color: var(--color-accent-plasma);}
+.drill{border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  padding: 20px 22px;
+  background: var(--color-surface);
+  margin: 12px 0;}
+.drill__q{font-family: var(--font-display); font-size: 20px; font-weight: 500; margin: 0 0 12px;}
+.drill__a{padding-top: 12px; border-top: 1px dashed var(--color-divider); margin-top: 12px; color: var(--color-text-muted); font-size: 14px; line-height: 1.6;}
+.drill summary{cursor: pointer;}
+.assumption{font-size: 12px; color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  margin-top: 12px; padding: 10px 12px;
+  background: var(--color-surface-offset);
+  border-radius: var(--radius-sm); line-height: 1.5;}
+.assumption strong{color: var(--color-accent-copper);}
+.chip-row{display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;}
+.tools-grid{display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: 0 auto var(--space-16); max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+.panel--full{grid-column: 1 / -1;}
+.chart{width: 100%; height: auto; display: block; margin: 8px 0 4px;}
+.chart-legend{display:flex; flex-wrap:wrap; gap:16px; font-family: var(--font-mono); font-size:11px; color: var(--color-text-muted); margin-top:8px;}
+.chart-legend span{display:inline-flex; align-items:center; gap:6px;}
+.chart-legend i{width:14px; height:2px; display:inline-block;}
+table.data td.num, table.data th.num{font-variant-numeric: tabular-nums; white-space: nowrap;}
+table.data.compact th, table.data.compact td{padding: 7px 10px; font-size: 12.5px;}
+table.data.compact td:first-child, table.data.compact th:first-child{white-space: nowrap;}
+.reading{background: var(--color-surface); border:1px solid var(--color-divider); border-radius: var(--radius-md); padding: 24px; margin-top: 32px;}
+.reading h3{font-family: var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color: var(--color-text-muted); margin:0 0 16px; padding-bottom:12px; border-bottom:1px solid var(--color-divider);}
+.reading dl{margin:0; display:grid; grid-template-columns: minmax(0,220px) minmax(0,1fr); gap:12px 24px;}
+.reading dt{font-family: var(--font-mono); font-size:12px; color: var(--color-text); font-weight:500;}
+.reading dd{margin:0; color: var(--color-text-muted); font-size:14.5px; line-height:1.6;}
+.flag-list li .pill{align-self: start; justify-self: start;}
+table.data.compact{width: 100%; table-layout: auto;}
+table.data.compact th:first-child, table.data.compact td:first-child{width: 1%;}
+table.data.compact th.num, table.data.compact td.num{padding-left: 8px; padding-right: 12px;}
+.panel, .panel--full, .table-scroll{min-width: 0; max-width: 100%;}
+/* ---- case-lab additions (offline: system font stacks only) ---- */
+.tool{padding: 40px 0 24px;}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center;}
+button.chip{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;padding:6px 12px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-muted);border-radius:var(--radius-full);cursor:pointer;transition:all 150ms ease;text-transform:none;}
+button.chip:hover,button.chip[aria-pressed="true"]{background:var(--color-accent-copper);color:var(--color-text-inverse);border-color:var(--color-accent-copper);}
+button.chip--reset{border-color:var(--color-primary);color:var(--color-primary);}
+button.chip--reset:hover{background:var(--color-primary);border-color:var(--color-primary);}
+.ctl{margin-bottom:16px;}
+.ctl__row{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:center;}
+.ctl input[type=range]{width:100%;accent-color:var(--color-accent-copper);}
+.ctl input[type=number]{width:100%;padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.ctl .unit{font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);}
+.tog{display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0 10px;cursor:pointer;}
+.tog input{accent-color:var(--color-accent-copper);width:16px;height:16px;}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0 16px;}
+.kpi__value--accent{color:var(--color-accent-copper);}
+.flag{display:inline-block;padding:3px 10px;border-radius:var(--radius-full);font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;background:var(--color-accent-copper-soft);color:var(--color-accent-copper);border:1px solid var(--color-accent-copper);}
+.flag--good{background:color-mix(in srgb,var(--color-accent-good) 12%,var(--color-surface));color:var(--color-accent-good);border-color:var(--color-accent-good);}
+.flag--bad{background:color-mix(in srgb,var(--color-accent-plasma) 12%,var(--color-surface));color:var(--color-accent-plasma);border-color:var(--color-accent-plasma);}
+.table-scroll{overflow-x:auto;}
+table.data{width:100%;border-collapse:collapse;font-size:13px;}
+table.data td.num,table.data th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
+table.data tr.hl td{background:var(--color-accent-copper-soft);}
+table.data td.base{outline:2px solid var(--color-accent-copper);outline-offset:-2px;font-weight:600;}
+.explain{background:var(--color-surface);border:1px solid var(--color-divider);border-left:3px solid var(--color-accent-copper);border-radius:var(--radius-md);padding:20px 24px;margin-top:32px;}
+.explain h3,.try h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 12px;}
+.explain ul{margin:0;padding-left:18px;}
+.explain li{margin:4px 0;font-size:15px;}
+.try{margin-top:32px;}
+.try .drill{margin-bottom:12px;}
+.try .drill__q{font-size:17px;}
+.try .drill__a{color:var(--color-text);}
+.src{font-size:12.5px;margin-top:28px;}
+.panel h2.panel__title{margin-top:0;}
+.panel .sub{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-faint);margin:18px 0 10px;}
+.scen-tabs{display:flex;gap:6px;margin-bottom:12px;}
+input[type=date]{padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.tools-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px;}
+.tcard{display:block;background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:20px 22px;color:var(--color-text);transition:border-color 150ms ease,transform 150ms ease;}
+.tcard:hover{border-color:var(--color-accent-copper);text-decoration:none;transform:translateY(-1px);}
+.tcard__num{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--color-accent-copper);text-transform:uppercase;}
+.tcard__title{font-family:var(--font-display);font-size:22px;font-weight:500;margin:6px 0 8px;line-height:1.2;}
+.tcard__desc{font-size:14px;color:var(--color-text-muted);margin:0 0 10px;}
+.tcard__ch{font-family:var(--font-mono);font-size:11px;color:var(--color-text-faint);}
+.site-footer{border-top:1px solid var(--color-divider);margin-top:48px;padding:20px 0 28px;}
+.site-footer p{font-size:13px;margin:2px 0;}
+
+
+.gwrap{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(260px,1fr);gap:18px;margin-top:18px;}
+@media (max-width:900px){.gwrap{grid-template-columns:1fr;}}
+.gcard{background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:14px;}
+#g svg{width:100%;height:auto;display:block;}
+.node rect{stroke:var(--color-border);stroke-width:1;rx:6;cursor:pointer;}
+.node text{font-family:var(--font-body);font-size:12px;fill:#1a1814;pointer-events:none;}
+.node.asset rect{fill:#e6d9a3;} .node.entity rect{fill:#cbd6df;} .node.claim rect{fill:#e8d3c0;}
+.node.sel rect{stroke:var(--color-accent-copper);stroke-width:3;}
+.node.dim{opacity:.28;} .edge.dim{opacity:.12;}
+.edge path{fill:none;stroke:#8a8478;stroke-width:1.4;}
+.edge.guarantee path{stroke-dasharray:6 4;} .edge.residual path{stroke-dasharray:2 3;}
+.edge.hl path{stroke:var(--color-accent-copper);stroke-width:2.6;}
+.edge text{font-family:var(--font-mono);font-size:9px;fill:var(--color-text-muted);}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;margin-top:8px;color:var(--color-text-muted);}
+.legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--color-border);}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.gbtn{font:inherit;font-size:13px;padding:6px 12px;border-radius:var(--radius-full);border:1px solid var(--color-border);background:var(--color-surface-2);color:var(--color-text);cursor:pointer;}
+.gbtn:hover,.gbtn.on{border-color:var(--color-accent-copper);color:var(--color-accent-copper);}
+#info h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 8px;}
+#info .big{font-family:var(--font-display);font-size:20px;margin:2px 0 8px;line-height:1.25;}
+#info p,#info li{font-size:14px;} #info ul{padding-left:18px;margin:4px 0 8px;}
+.whatbox{background:var(--color-surface);border:1px solid var(--color-divider);border-left:3px solid var(--color-accent-copper);border-radius:var(--radius-md);padding:18px 22px;margin-top:24px;}
+.whatbox h2{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 10px;}
+.whatbox li{font-size:15px;margin:4px 0 4px 18px;}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar__inner">
+  <a class="brand" href="../lab/index.html"><span class="brand__mark"></span><span>Finance Study<span class="brand__sub"> &middot; graph models</span></span></a>
+  <span class="nav-spacer"></span>
+  <a class="nav-link" href="../reports-lab/finance-modeling-course-library/index.html">Course library</a>
+  <a class="nav-link" href="../lab/index.html">Lab</a>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">&#9680;</button>
+</div></header>
+<main class="wrap wrap--wide">
+<section class="tool">
+  <div class="tool__eyebrow">Graph model &middot; Course 01 Restructuring &amp; Distressed Investing (Hertz) &middot; Module 17 — Tabular and Graph Models</div>
+  <h1 class="tool__title">Hertz Claims <em>Flow</em> Graph</h1>
+  <p class="tool__lede">Each box is an asset group, a legal entity or a class of claims in the Hertz Chapter 11 (petition 2020-05-22, effective 2021-06-30). An arrow shows which way value flows. Numbers are final-plan values from the course workbook. Click a box to see its role, its numbers and every path through it.</p>
+  <div class="btnrow">
+    <button class="gbtn" data-mode="hhnn">Who pays the HHN euro notes?</button>
+    <button class="gbtn" data-mode="euops">Where does European value go?</button>
+    <button class="gbtn" data-mode="eq">Path to old equity</button>
+    <button class="gbtn" data-mode="abs">The fleet ABS silo</button>
+    <button class="gbtn" data-mode="clear">Clear</button>
+  </div>
+  <div class="gwrap">
+    <div class="gcard"><div id="g" role="img" aria-label="Directed graph of Hertz entities and claims"></div>
+      <div class="legend"><span><span class="sw" style="background:#e6d9a3"></span>Asset group</span><span><span class="sw" style="background:#cbd6df"></span>Legal entity</span><span><span class="sw" style="background:#e8d3c0"></span>Claim / class</span><span>Solid = pays or owns &middot; dashed = guarantee &middot; dotted = residual (equity) value</span><span>Small number on an arrow = priority at that payer (1 = first)</span></div>
+    </div>
+    <aside class="gcard" id="info" aria-live="polite"><h3>Click a box</h3><p>The panel shows the box's role, its numbers, the source, the assets that can reach it and who pays it.</p>
+      <h3 style="margin-top:1rem">Graph facts (networkx)</h3>
+      <ul><li>THC betweenness 0.208 (highest).</li><li>HHN euro notes: 6 value paths.</li><li>Fleet ABS: 1 path.</li><li>Old equity: 3 residual hops below the U.S. business.</li></ul>
+    </aside>
+  </div>
+  <div class="whatbox">
+    <h2>What this shows</h2>
+    <ol>
+      <li>THC is the hub. Every corporate claim is paid through it. Only the fleet ABS is paid somewhere else.</li>
+      <li>The fleet ABS holders are paid from the cars first. They are outside the corporate waterfall.</li>
+      <li>The HHN euro notes have two ways to be paid: from HHN directly and from the THC guarantee. U.S. unsecured notes reach European value only after the HHN notes are paid.</li>
+      <li>Old equity is last. Value must pass three residual steps to reach it: THC, the intermediate holding company and the listed parent.</li>
+      <li>At the final plan, $7,139mm reaches THC. Claims of about $6,224mm rank ahead of old equity. About $914mm is left for old shareholders.</li>
+    </ol>
+  </div>
+  <p class="muted" style="font-size:12.5px;margin-top:14px">Sources: Hertz SEC filings and plan (course sources S1-S13); values from models/HTZ_Distressed_Investing.xlsx. Simplified: one box per group of entities. European value is not split out in the sources read.</p>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap wrap--wide"><p><strong>Teaching tool, not investment advice.</strong></p><p class="muted">Runs in your browser. Nothing is sent anywhere.</p></div></footer>
+<script id="graph">
+var DATA = {"nodes": [{"id": "fleet", "label": "U.S. rental fleet", "kind": "asset", "col": 0, "role": "Cars leased to Hertz under the operating lease. Collateral for the fleet ABS.", "numbers": "ABS of ~$13.54bn secured on it at petition", "source": "S1", "x": 95, "y": 70}, {"id": "usops", "label": "U.S. operating business", "kind": "asset", "col": 0, "role": "Rental stations, brands, Hertz Car Sales. The going-concern value that the plan TEV measures.", "numbers": "Final plan TEV $6,929mm (all value, net of fleet ABS)", "source": "S13", "x": 95, "y": 380}, {"id": "euops", "label": "European operations", "kind": "asset", "col": 0, "role": "Rental business owned below Hertz Holdings Netherlands BV. Not in Chapter 11.", "numbers": "Value not split out in sources read", "source": "–", "x": 95, "y": 220}, {"id": "donlen", "label": "Donlen (fleet leasing)", "kind": "asset", "col": 0, "role": "Sold during the case. Cash went to the estate.", "numbers": "Cash price ~$891mm (closed 2021-03-30)", "source": "S10", "x": 95, "y": 530}, {"id": "hvf2", "label": "HVF II (ABS issuer)", "kind": "entity", "col": 1, "role": "Non-debtor special-purpose issuer. Lends ABS cash to HVF, which buys cars and leases them to Hertz.", "numbers": "Amortization event 2020-05-05 after missed April rent", "source": "S2", "x": 310, "y": 70}, {"id": "hhn", "label": "Hertz Holdings Netherlands BV", "kind": "entity", "col": 1, "role": "Non-debtor issuer of the euro notes. Owns the European subsidiaries.", "numbers": "EUR 725mm notes (~$805mm at 1.11)", "source": "S1", "x": 310, "y": 220}, {"id": "usg", "label": "U.S. Subsidiary Guarantors", "kind": "entity", "col": 1, "role": "Debtor subsidiaries that guarantee the first-lien, second-lien and unsecured funded debt.", "numbers": "Class 5 ran against THC and the Subsidiary Guarantors", "source": "S7", "x": 310, "y": 430}, {"id": "thc", "label": "The Hertz Corporation (THC)", "kind": "entity", "col": 2, "role": "Main debtor. Borrower under the RCF, term loan and DIP; issuer of the notes; guarantor of the HHN notes.", "numbers": "Distributable value $7,139mm at the final plan (model)", "source": "Workbook Waterfall", "x": 520, "y": 330}, {"id": "rcih", "label": "Rental Car Intermediate Holdings", "kind": "entity", "col": 3, "role": "Holding company between the listed parent and THC. Gets only what is left after THC creditors.", "numbers": "Residual only", "source": "S12", "x": 520, "y": 640}, {"id": "hgh", "label": "Hertz Global Holdings (listed)", "kind": "entity", "col": 4, "role": "Listed parent. Its shares were the old equity (Class 11).", "numbers": "156,206,478 old shares", "source": "S6", "x": 690, "y": 640}, {"id": "abs", "label": "Fleet ABS noteholders", "kind": "claim", "col": 3, "role": "Paid from the cars before anyone else. Outside the corporate waterfall.", "numbers": "~$13.54bn at petition; paid in full at exit", "source": "S1, S9", "x": 775, "y": 40}, {"id": "hhnn", "label": "HHN euro noteholders", "kind": "claim", "col": 2, "role": "Two claims: direct on HHN, and a guarantee claim on THC (Class 6).", "numbers": "Class 6 allowed $790.1mm; paid in cash in full", "source": "S7", "x": 775, "y": 150}, {"id": "dip", "label": "DIP lenders", "kind": "claim", "col": 4, "role": "Super-priority lenders during the case.", "numbers": "~$1,000mm repaid at exit; facility $1.65bn", "source": "S3, S9", "x": 775, "y": 245}, {"id": "admin", "label": "Admin and priority claims", "kind": "claim", "col": 4, "role": "Professional fees, post-petition costs, priority taxes. ASSUMPTION in the workbook.", "numbers": "$250mm (assumption)", "source": "assumption", "x": 775, "y": 300}, {"id": "c3", "label": "Class 3 first lien", "kind": "claim", "col": 4, "role": "RCF and term loan. Secured on non-fleet assets. Guaranteed by U.S. subsidiaries.", "numbers": "$1,271.9mm allowed; 100% recovery", "source": "S7", "x": 775, "y": 355}, {"id": "c4", "label": "Class 4 second lien notes", "kind": "claim", "col": 4, "role": "7.625% second priority secured notes 2022.", "numbers": "$362.8mm allowed; 100% recovery", "source": "S7", "x": 775, "y": 410}, {"id": "c5", "label": "Class 5 unsecured notes + ALOC", "kind": "claim", "col": 4, "role": "Four note series and the Alternative LC Facility. The fulcrum below ~$6.0bn TEV.", "numbers": "$2,859.5mm allowed; 100% at final plan (63.6% at $4.8bn)", "source": "S7, workbook", "x": 775, "y": 465}, {"id": "c7", "label": "Class 7 general unsecured", "kind": "claim", "col": 4, "role": "Trade, promissory notes and other unsecured claims. Pari passu with Class 5.", "numbers": "$480.3mm (model); paid in full or reinstated", "source": "S7, S3", "x": 775, "y": 520}, {"id": "eq", "label": "Class 11 old equity", "kind": "claim", "col": 5, "role": "Last in line. Fulcrum at the final plan.", "numbers": "Residual $914mm, $5.85 per old share (model)", "source": "Workbook Waterfall", "x": 870, "y": 640}], "edges": [{"source": "fleet", "target": "hvf2", "kind": "collateral", "priority": 1, "label": "cars secure the ABS"}, {"source": "usops", "target": "usg", "kind": "owns", "priority": 1, "label": "U.S. operations held by THC and subsidiaries"}, {"source": "usops", "target": "thc", "kind": "owns", "priority": 1, "label": "U.S. operations held by THC and subsidiaries"}, {"source": "euops", "target": "hhn", "kind": "owns", "priority": 1, "label": "European value sits at HHN"}, {"source": "donlen", "target": "thc", "kind": "sale", "priority": 1, "label": "sale cash ~$891mm"}, {"source": "hvf2", "target": "abs", "kind": "pays", "priority": 1, "label": "ABS paid first from the cars"}, {"source": "hvf2", "target": "thc", "kind": "residual", "priority": 2, "label": "fleet value above the ABS"}, {"source": "hhn", "target": "hhnn", "kind": "pays", "priority": 1, "label": "direct claim on HHN"}, {"source": "hhn", "target": "thc", "kind": "residual", "priority": 2, "label": "HHN equity value to THC"}, {"source": "usg", "target": "thc", "kind": "residual", "priority": 3, "label": "guarantor value left after guarantee claims"}, {"source": "usg", "target": "c3", "kind": "guarantee", "priority": 1, "label": "upstream guarantee"}, {"source": "usg", "target": "c4", "kind": "guarantee", "priority": 2, "label": "upstream guarantee"}, {"source": "usg", "target": "c5", "kind": "guarantee", "priority": 3, "label": "upstream guarantee"}, {"source": "thc", "target": "dip", "kind": "pays", "priority": 1, "label": "super-priority"}, {"source": "thc", "target": "admin", "kind": "pays", "priority": 2, "label": "administrative / priority"}, {"source": "thc", "target": "c3", "kind": "pays", "priority": 3, "label": "first lien"}, {"source": "thc", "target": "c4", "kind": "pays", "priority": 4, "label": "second lien"}, {"source": "thc", "target": "c5", "kind": "pays", "priority": 5, "label": "unsecured pool, pro rata"}, {"source": "thc", "target": "c7", "kind": "pays", "priority": 5, "label": "unsecured pool, pro rata"}, {"source": "thc", "target": "hhnn", "kind": "guarantee", "priority": 5, "label": "Class 6 guarantee claim"}, {"source": "thc", "target": "rcih", "kind": "residual", "priority": 6, "label": "equity value of THC"}, {"source": "rcih", "target": "hgh", "kind": "residual", "priority": 1, "label": "equity value"}, {"source": "hgh", "target": "eq", "kind": "residual", "priority": 1, "label": "to old shareholders"}]};
+(function () {
+  var W = 1000, H = 690, BW = 150, BH = 38;
+  var NS = 'http://www.w3.org/2000/svg';
+  var byId = {};
+  DATA.nodes.forEach(function (n) { byId[n.id] = n; });
+  var out = {}, inn = {};
+  DATA.nodes.forEach(function (n) { out[n.id] = []; inn[n.id] = []; });
+  DATA.edges.forEach(function (e, i) { e.i = i; out[e.source].push(e); inn[e.target].push(e); });
+  function el(t, a) { var x = document.createElementNS(NS, t); for (var k in a) x.setAttribute(k, a[k]); return x; }
+  var svg = el('svg', {viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true'});
+  var defs = el('defs', {});
+  ['n', 'h'].forEach(function (k) {
+    var m = el('marker', {id: 'ar' + k, viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse'});
+    m.appendChild(el('path', {d: 'M0,0 L10,5 L0,10 z', fill: k === 'h' ? '#a04a1a' : '#8a8478'}));
+    defs.appendChild(m);
+  });
+  svg.appendChild(defs);
+  var gE = el('g', {}), gN = el('g', {});
+  svg.appendChild(gE); svg.appendChild(gN);
+  var edgeEls = [], nodeEls = {};
+  DATA.edges.forEach(function (e) {
+    var s = byId[e.source], t = byId[e.target];
+    var x1 = s.x + BW / 2, y1 = s.y, x2 = t.x - BW / 2, y2 = t.y;
+    if (t.x <= s.x) { x1 = s.x; y1 = s.y + BH / 2; x2 = t.x; y2 = t.y - BH / 2; }
+    if (Math.abs(t.y - s.y) > 200 && t.x - s.x < 200) { x1 = s.x; y1 = s.y + BH / 2; x2 = t.x - BW / 2; }
+    var mx = (x1 + x2) / 2;
+    var d = 'M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + (x2 - 2) + ',' + y2;
+    var g = el('g', {'class': 'edge ' + e.kind});
+    var p = el('path', {d: d, 'marker-end': 'url(#arn)'});
+    var tt = el('title', {}); tt.textContent = s.label + ' -> ' + t.label + ': ' + e.label + ' (priority ' + e.priority + ')';
+    p.appendChild(tt); g.appendChild(p);
+    var lx = x2 - 16, ly = y2 - 4;
+    var tx = el('text', {x: lx, y: ly}); tx.textContent = e.priority; g.appendChild(tx);
+    gE.appendChild(g); edgeEls[e.i] = g;
+  });
+  DATA.nodes.forEach(function (n) {
+    var g = el('g', {'class': 'node ' + n.kind, tabindex: '0', 'data-id': n.id});
+    g.appendChild(el('rect', {x: n.x - BW / 2, y: n.y - BH / 2, width: BW, height: BH}));
+    var words = n.label.length > 22 ? splitLabel(n.label) : [n.label];
+    words.forEach(function (w, i) {
+      var t = el('text', {x: n.x, y: n.y + 4 + (i - (words.length - 1) / 2) * 13, 'text-anchor': 'middle'});
+      t.textContent = w; g.appendChild(t);
+    });
+    g.addEventListener('click', function () { select(n.id); });
+    g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(n.id); } });
+    gN.appendChild(g); nodeEls[n.id] = g;
+  });
+  document.getElementById('g').appendChild(svg);
+  function splitLabel(s) {
+    var w = s.split(' '), a = '', b = '';
+    for (var i = 0; i < w.length; i++) { if ((a + ' ' + w[i]).trim().length <= 21 && !b) a = (a + ' ' + w[i]).trim(); else b = (b + ' ' + w[i]).trim(); }
+    return b ? [a, b] : [a];
+  }
+  function walk(start, dir) {
+    var seen = {}, st = [start], es = {};
+    while (st.length) {
+      var v = st.pop();
+      (dir === 'up' ? inn[v] : out[v]).forEach(function (e) {
+        es[e.i] = 1; var w = dir === 'up' ? e.source : e.target;
+        if (!seen[w]) { seen[w] = 1; st.push(w); }
+      });
+    }
+    return {nodes: seen, edges: es};
+  }
+  function highlight(id, upOnly, downOnly) {
+    var up = downOnly ? {nodes: {}, edges: {}} : walk(id, 'up');
+    var dn = upOnly ? {nodes: {}, edges: {}} : walk(id, 'down');
+    var keepN = {}; keepN[id] = 1;
+    [up, dn].forEach(function (r) { for (var k in r.nodes) keepN[k] = 1; });
+    var keepE = {};
+    [up, dn].forEach(function (r) { for (var k in r.edges) keepE[k] = 1; });
+    for (var k in nodeEls) { nodeEls[k].classList.toggle('dim', !keepN[k]); nodeEls[k].classList.toggle('sel', k === id); }
+    edgeEls.forEach(function (g, i) {
+      var on = !!keepE[i]; g.classList.toggle('hl', on); g.classList.toggle('dim', !on);
+      g.querySelector('path').setAttribute('marker-end', on ? 'url(#arh)' : 'url(#arn)');
+    });
+    return {up: up, dn: dn};
+  }
+  function clearAll() {
+    for (var k in nodeEls) { nodeEls[k].classList.remove('dim', 'sel'); }
+    edgeEls.forEach(function (g) { g.classList.remove('hl', 'dim'); g.querySelector('path').setAttribute('marker-end', 'url(#arn)'); });
+    document.querySelectorAll('.gbtn').forEach(function (b) { b.classList.remove('on'); });
+  }
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]; }); }
+  function select(id, opts) {
+    opts = opts || {};
+    var n = byId[id];
+    var r = highlight(id, opts.upOnly, opts.downOnly);
+    var assets = Object.keys(r.up.nodes).filter(function (k) { return byId[k].kind === 'asset'; }).map(function (k) { return byId[k].label; });
+    var payers = inn[id].map(function (e) { return byId[e.source].label + ' (' + e.label + ', priority ' + e.priority + ')'; });
+    var paysTo = out[id].map(function (e) { return byId[e.target].label + ' (priority ' + e.priority + ')'; });
+    var h = '<h3>' + esc(n.kind === 'asset' ? 'Asset group' : n.kind === 'entity' ? 'Legal entity' : 'Claim / class') + '</h3>';
+    h += '<div class="big">' + esc(n.label) + '</div>';
+    h += '<p>' + esc(n.role) + '</p>';
+    h += '<p><strong>Numbers:</strong> ' + esc(n.numbers) + '</p>';
+    h += '<p class="muted" style="font-size:12.5px">Source: ' + esc(n.source) + '</p>';
+    if (assets.length) h += '<h3 style="margin-top:10px">Assets that can reach it</h3><ul><li>' + assets.map(esc).join('</li><li>') + '</li></ul>';
+    if (payers.length) h += '<h3>Paid by</h3><ul><li>' + payers.map(esc).join('</li><li>') + '</li></ul>';
+    if (paysTo.length) h += '<h3>Sends value to</h3><ul><li>' + paysTo.map(esc).join('</li><li>') + '</li></ul>';
+    document.getElementById('info').innerHTML = h;
+  }
+  document.querySelectorAll('.gbtn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = b.getAttribute('data-mode');
+      clearAll();
+      if (m === 'clear') { return; }
+      b.classList.add('on');
+      if (m === 'euops') select('euops', {downOnly: true});
+      else select(m, {upOnly: true});
+    });
+  });
+  window.__graphReady = true;
+})();
+</script>
+<script>
+(function () {
+  var b = document.querySelector('[data-theme-toggle]'), r = document.documentElement;
+  var t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  r.setAttribute('data-theme', t);
+  if (b) b.addEventListener('click', function () { t = t === 'dark' ? 'light' : 'dark'; r.setAttribute('data-theme', t); });
+})();
+</script>
+</body>
+</html>

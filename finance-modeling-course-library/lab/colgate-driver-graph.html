@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colgate Driver Graph — Finance Study Graph Models</title>
+<meta name="description" content="Colgate-Palmolive three-statement driver graph: which input moves which line, and how far each input moves DCF value per share. Teaching tool.">
+<style>
+:root{--text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+  --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+  --text-hero: clamp(3rem, 0.5rem + 7vw, 8rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem;  --space-8: 2rem;    --space-10: 2.5rem;
+  --space-12: 3rem;   --space-16: 4rem;   --space-20: 5rem;   --space-24: 6rem;
+
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+  --radius-xl: 1rem;     --radius-full: 9999px;
+
+  --content-narrow: 680px;
+  --content-default: 980px;
+  --content-wide: 1240px;
+
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;}
+:root, [data-theme='light']{--color-bg: #f6f3ed;
+  --color-surface: #faf7f1;
+  --color-surface-2: #fdfbf6;
+  --color-surface-offset: #ece7dd;
+  --color-surface-offset-2: #e3ddd1;
+  --color-divider: #d8d3c7;
+  --color-border: #c4bfb3;
+
+  --color-text: #1a1814;
+  --color-text-muted: #6a6660;
+  --color-text-faint: #a8a49b;
+  --color-text-inverse: #faf7f1;
+
+  --color-primary: #1f4a6b;
+  --color-primary-hover: #163750;
+  --color-primary-highlight: #cbd6df;
+
+  --color-accent-copper: #a04a1a;
+  --color-accent-copper-soft: #e8d3c0;
+
+  --color-accent-euv: #5b3a8a;
+  --color-accent-euv-soft: #ddd4ea;
+
+  --color-accent-quartz: #c9b15a;
+  --color-accent-plasma: #c43d5b;
+  --color-accent-good: #2f7a55;
+
+  --shadow-sm: 0 1px 2px rgba(40, 30, 15, 0.06);
+  --shadow-md: 0 4px 14px rgba(40, 30, 15, 0.08);
+  --shadow-lg: 0 18px 40px rgba(40, 30, 15, 0.12);}
+[data-theme='dark']{--color-bg: #0e1116;
+  --color-surface: #141821;
+  --color-surface-2: #1a1f29;
+  --color-surface-offset: #1d2330;
+  --color-surface-offset-2: #232938;
+  --color-divider: #232938;
+  --color-border: #353d50;
+
+  --color-text: #d8dde6;
+  --color-text-muted: #8a92a3;
+  --color-text-faint: #5a6273;
+  --color-text-inverse: #14181f;
+
+  --color-primary: #6ba3cc;
+  --color-primary-hover: #8fbedb;
+  --color-primary-highlight: #1f3144;
+
+  --color-accent-copper: #d97a3c;
+  --color-accent-copper-soft: #3a2b20;
+  --color-accent-euv: #a487d8;
+  --color-accent-euv-soft: #2c2440;
+  --color-accent-quartz: #e0c878;
+  --color-accent-plasma: #e85f7d;
+  --color-accent-good: #6cbf94;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);}
+*, *::before, *::after{box-sizing: border-box; margin: 0; padding: 0;}
+html{-webkit-text-size-adjust: 100%; text-size-adjust: 100%;}
+body{background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;}
+a{color: var(--color-primary); text-decoration: none;}
+a:hover{color: var(--color-primary-hover); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;}
+.wrap{max-width: var(--content-default); margin: 0 auto; padding: 0 var(--space-6);}
+.wrap--wide{max-width: var(--content-wide);}
+.wrap--narrow{max-width: var(--content-narrow);}
+.topbar{position: sticky; top: 0; z-index: 30;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  border-bottom: 1px solid var(--color-divider);}
+.topbar__inner{display: flex; align-items: center; gap: var(--space-6);
+  max-width: var(--content-wide); margin: 0 auto;
+  padding: var(--space-4) var(--space-6);}
+.brand{display: inline-flex; align-items: center; gap: var(--space-3);
+  color: var(--color-text); text-decoration: none;
+  font-family: var(--font-display); font-style: italic;
+  font-size: var(--text-lg); letter-spacing: 0.005em;}
+.brand__sub{font-style: normal; color: var(--color-text-muted); font-size: var(--text-sm); font-family: var(--font-body); margin-left: 0.25em;}
+.brand__mark{width: 22px; height: 22px;
+  border: 1.5px solid var(--color-accent-copper); border-radius: 50%;
+  position: relative; flex: none;}
+.brand__mark::after{content: ""; position: absolute; inset: 5px;
+  background: var(--color-accent-copper); border-radius: 50%;}
+.nav-spacer{flex: 1;}
+.nav-link{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-text-muted); text-decoration: none;
+  padding: var(--space-2) 0;}
+.nav-link:hover{color: var(--color-accent-copper); text-decoration: none;}
+.nav-link--active{color: var(--color-text);}
+.icon-btn{appearance: none; border: 1px solid var(--color-divider);
+  background: var(--color-surface); color: var(--color-text);
+  width: 34px; height: 34px; border-radius: var(--radius-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background 180ms ease, border-color 180ms ease;}
+.icon-btn:hover{background: var(--color-surface-offset); border-color: var(--color-border);}
+.site-footer{border-top: 1px solid var(--color-divider);
+  margin-top: var(--space-16);
+  padding: var(--space-8) var(--space-6);
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.08em; color: var(--color-text-faint);}
+.site-footer__inner{max-width: var(--content-wide); margin: 0 auto;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4);}
+.site-footer a{color: var(--color-accent-copper);}
+.chip{display: inline-block; padding: 2px 8px;
+  border-radius: var(--radius-full); font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--color-surface-offset); color: var(--color-text-muted);
+  border: 1px solid var(--color-divider);}
+.chip--good{color: var(--color-accent-good); border-color: color-mix(in srgb, var(--color-accent-good) 40%, transparent); background: color-mix(in srgb, var(--color-accent-good) 10%, var(--color-surface));}
+.chip--warn{color: var(--color-accent-copper); border-color: color-mix(in srgb, var(--color-accent-copper) 40%, transparent); background: color-mix(in srgb, var(--color-accent-copper) 10%, var(--color-surface));}
+.chip--bad{color: var(--color-accent-plasma); border-color: color-mix(in srgb, var(--color-accent-plasma) 40%, transparent); background: color-mix(in srgb, var(--color-accent-plasma) 10%, var(--color-surface));}
+input[type="text"], input[type="number"], input[type="email"], textarea, select{font: inherit; color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  width: 100%;}
+input[type="number"]{font-family: var(--font-mono);}
+input:focus, textarea:focus, select:focus{outline: 2px solid color-mix(in srgb, var(--color-primary) 50%, transparent); outline-offset: 1px;
+  border-color: var(--color-primary);}
+.field{margin-bottom: var(--space-4);}
+.field--inline{display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);}
+table.data{width: 100%; border-collapse: collapse;
+  font-family: var(--font-mono); font-size: var(--text-sm);}
+table.data th, table.data td{border-bottom: 1px solid var(--color-divider);
+  padding: var(--space-2) var(--space-3); text-align: left;}
+table.data th{font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--color-text-muted); font-weight: 500;
+  background: var(--color-surface-offset);}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+table.data tr.highlight{background: color-mix(in srgb, var(--color-accent-copper) 8%, transparent);}
+.kpi-row{display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3); margin: var(--space-5) 0;}
+.kpi{background: var(--color-surface-2); border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);}
+.kpi__label{font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted);}
+.kpi__value{font-family: var(--font-mono); font-size: var(--text-lg); font-weight: 500; margin-top: 2px;}
+.kpi__value--good{color: var(--color-accent-good);}
+.kpi__value--warn{color: var(--color-accent-copper);}
+.kpi__value--bad{color: var(--color-accent-plasma);}
+.tool-toolbar{display: flex; flex-wrap: wrap; gap: var(--space-2);
+  padding: var(--space-3) 0; margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-divider);}
+.tool-toolbar .btn{padding: var(--space-2) var(--space-3);}
+.muted{color: var(--color-text-muted);}
+.row{display: flex; gap: var(--space-4); flex-wrap: wrap;}
+.row > *{flex: 1 1 220px;}
+.tools-grid{display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: var(--space-8) auto; max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper);}
+.tool-page{padding: var(--space-12) 0 var(--space-6);}
+.tool__eyebrow{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--color-text-muted); margin-bottom: 14px;}
+.tool__eyebrow a{color: var(--color-accent-copper); text-decoration: none;}
+.tool__title{font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.01em;}
+.tool__title em{color: var(--color-accent-copper); font-style: italic;}
+.tool__lede{font-size: 17px; color: var(--color-text-muted); max-width: 60ch; margin: 0 0 32px;}
+.solver{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; margin-bottom: 48px;}
+@media (max-width: 860px){ .solver { grid-template-columns: 1fr; } }
+.panel{background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  padding: 24px;}
+.panel__title{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-text-muted); margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-divider);}
+.panel__title strong{color: var(--color-accent-copper); font-weight: 500;}
+.field__label{display: block;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.06em; color: var(--color-text-muted);
+  margin-bottom: 4px; text-transform: uppercase;}
+.field__hint{font-size: 12px; color: var(--color-text-faint); margin-top: 4px; line-height: 1.4;}
+.panel input[type="text"], .panel input[type="number"], .panel select, .panel textarea{font-family: var(--font-mono); font-size: 14px;}
+.panel textarea{min-height: 120px; line-height: 1.55; resize: vertical;}
+.row--3{display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;}
+@media (max-width: 540px){ .row--3 { grid-template-columns: 1fr; } }
+.output{font-family: var(--font-mono); font-size: 13px; line-height: 1.6;}
+.output__row{display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 8px 0; border-bottom: 1px dashed var(--color-divider);}
+.output__row:last-child{border-bottom: none;}
+.output__label{color: var(--color-text-muted);}
+.output__value{color: var(--color-text); font-weight: 500;}
+.output__value--good{color: var(--color-accent-good);}
+.output__value--warn{color: var(--color-accent-copper);}
+.output__value--bad{color: var(--color-accent-plasma);}
+.output__big{font-family: var(--font-display); font-size: 36px;
+  font-weight: 500; color: var(--color-primary);
+  margin: 4px 0 12px; letter-spacing: -0.01em;}
+[data-theme='dark'] .output__big{color: var(--color-accent-copper);}
+.flag-list{list-style: none; padding: 0; margin: 0;}
+.flag-list li{display: grid; grid-template-columns: 80px 1fr; gap: 12px;
+  padding: 10px 0; border-bottom: 1px dashed var(--color-divider);
+  font-size: 13px; line-height: 1.5;}
+.flag-list li:last-child{border-bottom: none;}
+.flag-list .pill{display: inline-block;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: var(--radius-full);
+  text-align: center;}
+.pill--good{background: color-mix(in srgb, var(--color-accent-good) 18%, transparent); color: var(--color-accent-good);}
+.pill--warn{background: color-mix(in srgb, var(--color-accent-copper) 18%, transparent); color: var(--color-accent-copper);}
+.pill--bad{background: color-mix(in srgb, var(--color-accent-plasma) 18%, transparent); color: var(--color-accent-plasma);}
+.pill--info{background: var(--color-primary-highlight); color: var(--color-primary);}
+.note{background: var(--color-surface-offset);
+  border-left: 2px solid var(--color-accent-copper);
+  padding: 16px 18px; margin: 24px 0;
+  font-size: 14px; line-height: 1.55; color: var(--color-text-muted);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;}
+.note strong{color: var(--color-text);}
+.note--vault{border-left-color: var(--color-primary);}
+.note--bad{border-left-color: var(--color-accent-plasma);}
+.note__head{display: block; font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-accent-copper); margin-bottom: 6px;}
+.note--vault .note__head{color: var(--color-primary);}
+.note--bad .note__head{color: var(--color-accent-plasma);}
+.drill{border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  padding: 20px 22px;
+  background: var(--color-surface);
+  margin: 12px 0;}
+.drill__q{font-family: var(--font-display); font-size: 20px; font-weight: 500; margin: 0 0 12px;}
+.drill__a{padding-top: 12px; border-top: 1px dashed var(--color-divider); margin-top: 12px; color: var(--color-text-muted); font-size: 14px; line-height: 1.6;}
+.drill summary{cursor: pointer;}
+.assumption{font-size: 12px; color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  margin-top: 12px; padding: 10px 12px;
+  background: var(--color-surface-offset);
+  border-radius: var(--radius-sm); line-height: 1.5;}
+.assumption strong{color: var(--color-accent-copper);}
+.chip-row{display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;}
+.tools-grid{display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: 0 auto var(--space-16); max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+.panel--full{grid-column: 1 / -1;}
+.chart{width: 100%; height: auto; display: block; margin: 8px 0 4px;}
+.chart-legend{display:flex; flex-wrap:wrap; gap:16px; font-family: var(--font-mono); font-size:11px; color: var(--color-text-muted); margin-top:8px;}
+.chart-legend span{display:inline-flex; align-items:center; gap:6px;}
+.chart-legend i{width:14px; height:2px; display:inline-block;}
+table.data td.num, table.data th.num{font-variant-numeric: tabular-nums; white-space: nowrap;}
+table.data.compact th, table.data.compact td{padding: 7px 10px; font-size: 12.5px;}
+table.data.compact td:first-child, table.data.compact th:first-child{white-space: nowrap;}
+.reading{background: var(--color-surface); border:1px solid var(--color-divider); border-radius: var(--radius-md); padding: 24px; margin-top: 32px;}
+.reading h3{font-family: var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color: var(--color-text-muted); margin:0 0 16px; padding-bottom:12px; border-bottom:1px solid var(--color-divider);}
+.reading dl{margin:0; display:grid; grid-template-columns: minmax(0,220px) minmax(0,1fr); gap:12px 24px;}
+.reading dt{font-family: var(--font-mono); font-size:12px; color: var(--color-text); font-weight:500;}
+.reading dd{margin:0; color: var(--color-text-muted); font-size:14.5px; line-height:1.6;}
+.flag-list li .pill{align-self: start; justify-self: start;}
+table.data.compact{width: 100%; table-layout: auto;}
+table.data.compact th:first-child, table.data.compact td:first-child{width: 1%;}
+table.data.compact th.num, table.data.compact td.num{padding-left: 8px; padding-right: 12px;}
+.panel, .panel--full, .table-scroll{min-width: 0; max-width: 100%;}
+/* ---- case-lab additions (offline: system font stacks only) ---- */
+.tool{padding: 40px 0 24px;}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center;}
+button.chip{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;padding:6px 12px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-muted);border-radius:var(--radius-full);cursor:pointer;transition:all 150ms ease;text-transform:none;}
+button.chip:hover,button.chip[aria-pressed="true"]{background:var(--color-accent-copper);color:var(--color-text-inverse);border-color:var(--color-accent-copper);}
+button.chip--reset{border-color:var(--color-primary);color:var(--color-primary);}
+button.chip--reset:hover{background:var(--color-primary);border-color:var(--color-primary);}
+.ctl{margin-bottom:16px;}
+.ctl__row{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:center;}
+.ctl input[type=range]{width:100%;accent-color:var(--color-accent-copper);}
+.ctl input[type=number]{width:100%;padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.ctl .unit{font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);}
+.tog{display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0 10px;cursor:pointer;}
+.tog input{accent-color:var(--color-accent-copper);width:16px;height:16px;}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0 16px;}
+.kpi__value--accent{color:var(--color-accent-copper);}
+.flag{display:inline-block;padding:3px 10px;border-radius:var(--radius-full);font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;background:var(--color-accent-copper-soft);color:var(--color-accent-copper);border:1px solid var(--color-accent-copper);}
+.flag--good{background:color-mix(in srgb,var(--color-accent-good) 12%,var(--color-surface));color:var(--color-accent-good);border-color:var(--color-accent-good);}
+.flag--bad{background:color-mix(in srgb,var(--color-accent-plasma) 12%,var(--color-surface));color:var(--color-accent-plasma);border-color:var(--color-accent-plasma);}
+.table-scroll{overflow-x:auto;}
+table.data{width:100%;border-collapse:collapse;font-size:13px;}
+table.data td.num,table.data th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
+table.data tr.hl td{background:var(--color-accent-copper-soft);}
+table.data td.base{outline:2px solid var(--color-accent-copper);outline-offset:-2px;font-weight:600;}
+.explain{background:var(--color-surface);border:1px solid var(--color-divider);border-left:3px solid var(--color-accent-copper);border-radius:var(--radius-md);padding:20px 24px;margin-top:32px;}
+.explain h3,.try h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 12px;}
+.explain ul{margin:0;padding-left:18px;}
+.explain li{margin:4px 0;font-size:15px;}
+.try{margin-top:32px;}
+.try .drill{margin-bottom:12px;}
+.try .drill__q{font-size:17px;}
+.try .drill__a{color:var(--color-text);}
+.src{font-size:12.5px;margin-top:28px;}
+.panel h2.panel__title{margin-top:0;}
+.panel .sub{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-faint);margin:18px 0 10px;}
+.scen-tabs{display:flex;gap:6px;margin-bottom:12px;}
+input[type=date]{padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.tools-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px;}
+.tcard{display:block;background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:20px 22px;color:var(--color-text);transition:border-color 150ms ease,transform 150ms ease;}
+.tcard:hover{border-color:var(--color-accent-copper);text-decoration:none;transform:translateY(-1px);}
+.tcard__num{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--color-accent-copper);text-transform:uppercase;}
+.tcard__title{font-family:var(--font-display);font-size:22px;font-weight:500;margin:6px 0 8px;line-height:1.2;}
+.tcard__desc{font-size:14px;color:var(--color-text-muted);margin:0 0 10px;}
+.tcard__ch{font-family:var(--font-mono);font-size:11px;color:var(--color-text-faint);}
+.site-footer{border-top:1px solid var(--color-divider);margin-top:48px;padding:20px 0 28px;}
+.site-footer p{font-size:13px;margin:2px 0;}
+
+
+
+.gwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(260px,1fr);gap:var(--space-6);margin-top:var(--space-6)}
+@media (max-width:900px){.gwrap{grid-template-columns:1fr}}
+.gcard{background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-lg);padding:var(--space-4)}
+#g svg{width:100%;height:auto;display:block}
+.edge{stroke:var(--color-border);stroke-width:1.2;fill:none;opacity:.75}
+.edge.hl{stroke:var(--color-accent-copper);stroke-width:2.6;opacity:1}
+.edge.dim{opacity:.08}
+.nd rect{stroke-width:1.4;cursor:pointer}
+.nd text{font-family:var(--font-body);font-size:10.5px;fill:var(--color-text);pointer-events:none}
+.nd.input rect{fill:var(--color-accent-quartz);fill-opacity:.25;stroke:var(--color-accent-quartz)}
+.nd.kpi rect{fill:var(--color-primary-highlight);stroke:var(--color-primary)}
+.nd.output rect{fill:var(--color-accent-copper-soft);stroke:var(--color-accent-copper)}
+.nd.sel rect{stroke-width:3.2}
+.nd.dim{opacity:.2}
+.legend{display:flex;gap:var(--space-4);flex-wrap:wrap;font-size:12.5px;color:var(--color-text-muted);margin-top:var(--space-2)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.btnrow{display:flex;gap:var(--space-2);flex-wrap:wrap;margin:var(--space-3) 0}
+.gbtn{font:inherit;font-size:13px;padding:6px 12px;border-radius:var(--radius-full);border:1px solid var(--color-border);background:var(--color-surface-2);color:var(--color-text);cursor:pointer}
+.gbtn[aria-pressed=true]{background:var(--color-primary);color:var(--color-text-inverse);border-color:var(--color-primary)}
+#info h3{font-family:var(--font-display);font-size:var(--text-lg);margin-bottom:var(--space-2)}
+#info .v{font-family:var(--font-mono);font-size:var(--text-lg);color:var(--color-accent-copper);margin-bottom:var(--space-2)}
+#info p,#info li{font-size:14px}
+#info ul{margin-left:1.1em}
+.whatbox{border-left:4px solid var(--color-accent-copper);background:var(--color-surface-offset);padding:var(--space-4);border-radius:var(--radius-md);margin-top:var(--space-6)}
+.whatbox h2{font-size:var(--text-lg);margin-bottom:var(--space-2)}
+.whatbox ol{margin-left:1.2em}
+table.sh{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:var(--space-2)}
+table.sh td,table.sh th{border-bottom:1px solid var(--color-divider);padding:4px 6px;text-align:left}
+table.sh .num{text-align:right;font-family:var(--font-mono)}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar__inner">
+  <a class="brand" href="../lab/index.html"><span class="brand__mark"></span><span>Finance Study<span class="brand__sub"> &middot; graph models</span></span></a>
+  <span class="nav-spacer"></span>
+  <a class="nav-link" href="../reports-lab/finance-modeling-course-library/index.html">Course library</a>
+  <a class="nav-link" href="../lab/index.html">Lab</a>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+</div></header>
+<main class="wrap wrap--wide">
+<section class="tool">
+  <div class="tool__eyebrow">Graph model &middot; Course 03 Premium Core (Colgate-Palmolive) &middot; Module 14 — Tabular and Graph Models</div>
+  <h1 class="tool__title">Colgate <em>Driver</em> Graph</h1>
+  <p class="tool__lede">Each box is one line in the course workbook (base case, values as of 2026-12-06). An arrow means "this line is used in the formula of that line". Yellow boxes are inputs. Blue boxes are computed lines. Copper boxes are outputs. Click a box to see its role, its value, what it moves and what moves it.</p>
+  <div class="btnrow">
+    <button class="gbtn" data-mode="g">Growth to value per share</button>
+    <button class="gbtn" data-mode="rf">Risk-free rate to value per share</button>
+    <button class="gbtn" data-mode="bb">Where do buybacks go?</button>
+    <button class="gbtn" data-mode="clear">Clear</button>
+  </div>
+  <div class="gwrap">
+    <div class="gcard"><div id="g" role="img" aria-label="Directed graph of the Colgate workbook: inputs on the left, statement lines in the middle, valuation outputs on the right"></div>
+      <div class="legend"><span><span class="sw" style="background:var(--color-accent-quartz)"></span>Input</span><span><span class="sw" style="background:var(--color-primary-highlight);border:1px solid var(--color-primary)"></span>Computed line</span><span><span class="sw" style="background:var(--color-accent-copper-soft);border:1px solid var(--color-accent-copper)"></span>Output</span><span>Map: 47 of 542 workbook lines; arrows pass through hidden lines.</span></div>
+    </div>
+    <div class="gcard" id="info" aria-live="polite"></div>
+  </div>
+  <div class="whatbox">
+    <h2>What this shows</h2>
+    <ol>
+      <li>The workbook has 542 lines and 1000 formula links. Interest on average debt and cash is the one true circular reference.</li>
+      <li>Net sales sits on the most driver-to-output paths. Most inputs reach value through net sales.</li>
+      <li>Reach is not impact. The equity risk premium touches 32 lines but moves the perpetuity value by -9.13 per share. Buybacks touch 97 lines and move it by 0.00.</li>
+      <li>For the shocks in the table, discount-rate and terminal inputs move value most. Working-capital days move it least.</li>
+      <li>Use the map to decide which inputs deserve the most research time.</li>
+    </ol>
+  </div>
+  <div class="gcard" style="margin-top:var(--space-6)">
+    <h2 style="font-size:var(--text-lg)">Measured impact: one shock at a time (LibreOffice recalculation of the full workbook)</h2>
+    <div class="table-scroll"><table class="sh"><thead><tr><th>Shock (all forecast years)</th><th class="num">Lines reached</th><th class="num">&Delta; value/share, perpetuity ($)</th><th class="num">&Delta; value/share, exit ($)</th><th class="num">&Delta; 2027E adj. EPS ($)</th></tr></thead><tbody><tr><td>Risk-free +1pp</td><td class='num'>129</td><td class='num'>-11.88</td><td class='num'>-3.91</td><td class='num'>-0.013</td></tr><tr><td>ERP +1pp</td><td class='num'>32</td><td class='num'>-9.13</td><td class='num'>-2.92</td><td class='num'>+0.000</td></tr><tr><td>Perpetuity growth +0.5pp</td><td class='num'>9</td><td class='num'>+6.23</td><td class='num'>+0.00</td><td class='num'>+0.000</td></tr><tr><td>Unlevered beta +0.1</td><td class='num'>30</td><td class='num'>-5.95</td><td class='num'>-1.83</td><td class='num'>+0.000</td></tr><tr><td>Net sales growth +1pp</td><td class='num'>173</td><td class='num'>+4.85</td><td class='num'>+5.54</td><td class='num'>+0.089</td></tr><tr><td>Gross margin +1pp</td><td class='num'>146</td><td class='num'>+3.78</td><td class='num'>+4.13</td><td class='num'>+0.217</td></tr><tr><td>SG&A % +1pp</td><td class='num'>133</td><td class='num'>-3.78</td><td class='num'>-4.13</td><td class='num'>-0.218</td></tr><tr><td>D&A % +0.5pp</td><td class='num'>68</td><td class='num'>+2.47</td><td class='num'>+2.21</td><td class='num'>+0.007</td></tr><tr><td>Capex % +0.5pp</td><td class='num'>121</td><td class='num'>-2.47</td><td class='num'>-0.61</td><td class='num'>-0.007</td></tr><tr><td>Tax rate +1pp</td><td class='num'>140</td><td class='num'>-0.95</td><td class='num'>-0.23</td><td class='num'>-0.057</td></tr><tr><td>Credit spread +1pp</td><td class='num'>127</td><td class='num'>-0.95</td><td class='num'>-0.28</td><td class='num'>-0.013</td></tr><tr><td>Share price +10%</td><td class='num'>145</td><td class='num'>-0.24</td><td class='num'>-0.15</td><td class='num'>+0.000</td></tr><tr><td>Receivable days +5</td><td class='num'>35</td><td class='num'>-0.21</td><td class='num'>-0.06</td><td class='num'>-0.013</td></tr><tr><td>Inventory days +5</td><td class='num'>35</td><td class='num'>-0.08</td><td class='num'>-0.02</td><td class='num'>-0.005</td></tr><tr><td>Payable days +5</td><td class='num'>35</td><td class='num'>+0.08</td><td class='num'>+0.02</td><td class='num'>+0.005</td></tr><tr><td>One-time charges +10%</td><td class='num'>134</td><td class='num'>-0.01</td><td class='num'>-0.01</td><td class='num'>-0.001</td></tr><tr><td>Buybacks +10%</td><td class='num'>97</td><td class='num'>+0.00</td><td class='num'>+0.00</td><td class='num'>+0.007</td></tr><tr><td>Dividend/share +10%</td><td class='num'>93</td><td class='num'>+0.00</td><td class='num'>+0.00</td><td class='num'>-0.011</td></tr><tr><td>NCI share +1pp</td><td class='num'>91</td><td class='num'>+0.00</td><td class='num'>+0.00</td><td class='num'>-0.044</td></tr><tr><td>Exit multiple +1.0x</td><td class='num'>17</td><td class='num'>+0.00</td><td class='num'>+5.26</td><td class='num'>+0.000</td></tr><tr><td>Existing note rate +1pp</td><td class='num'>92</td><td class='num'>+0.00</td><td class='num'>+0.00</td><td class='num'>-0.063</td></tr><tr><td>Minimum cash +500</td><td class='num'>91</td><td class='num'>+0.00</td><td class='num'>+0.00</td><td class='num'>-0.000</td></tr></tbody></table></div>
+    <p class="muted" style="font-size:12.5px">Base: $75.79 (perpetuity) and $91.43 (exit) per share; 2027E adjusted EPS $4.17. Each shock changes one input and recalculates every tab, including the debt and interest loop.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap wrap--wide"><p><strong>Teaching tool, not investment advice.</strong></p><p class="muted">Runs in your browser with no network calls. Values come from the Course 03 workbook (CL_Premium_Core.xlsx). The graph is parsed from the workbook formulas.</p></div></footer>
+<script id="graph-data" type="application/json">{"title": "Colgate three-statement driver graph: which input moves which line, and how far it moves value", "course": "03-premium-core", "case": "Colgate-Palmolive (NYSE: CL)", "as_of": "2026-12-06", "price_usd": 99.08, "nodes": [{"id": "Inputs.a_dso", "label": "Receivable days", "kind": "input", "value": 30, "unit": "days", "period": "2027E", "role": "Receivables at 30 days of sales.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 330.0, "reach": 35, "betweenness": 0.0, "shock": "Receivable days +5", "d_vps_perp": -0.21, "d_vps_exit": -0.06, "d_eps_2027": -0.013}, {"id": "Inputs.a_g", "label": "Net sales growth", "kind": "input", "value": 0.04, "unit": "%", "period": "2027E", "role": "Top-down growth rate for 2026E-2031E (5.3%, then 4.0% to 3.0%). Used when the revenue source switch is 0.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 130.0, "reach": 173, "betweenness": 0.0, "shock": "Net sales growth +1pp", "d_vps_perp": 4.85, "d_vps_exit": 5.54, "d_eps_2027": 0.089}, {"id": "Model.cogs", "label": "Cost of sales", "kind": "kpi", "value": 8749.7284, "unit": "$mm", "period": "2027E", "role": "Workbook line Model.cogs (2027E).", "src": "Model tab", "layer": 3, "x": 470.0, "y": 135.0, "reach": 145, "betweenness": 0.0028}, {"id": "Model.nwc", "label": "Operating working capital", "kind": "kpi", "value": -1427.5487, "unit": "$mm", "period": "2027E", "role": "Workbook line Model.nwc (2027E).", "src": "Model tab", "layer": 4, "x": 600.0, "y": 660.0, "reach": 27, "betweenness": 0.0023}, {"id": "LBO.irr", "label": "LBO IRR", "kind": "output", "value": -0.0058, "unit": "%", "period": "", "role": "Workbook line LBO.irr (value).", "src": "LBO tab", "layer": 8, "x": 1120.0, "y": 345.0, "reach": 0, "betweenness": 0.0}, {"id": "Inputs.tax", "label": "Tax rate", "kind": "input", "value": 0.235, "unit": "%", "period": "", "role": "Normalized tax rate 23.5%. Feeds the P&L, NOPAT and after-tax cost of debt.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 450.0, "reach": 140, "betweenness": 0.0, "shock": "Tax rate +1pp", "d_vps_perp": -0.95, "d_vps_exit": -0.23, "d_eps_2027": -0.057}, {"id": "Inputs.erp", "label": "Equity risk premium", "kind": "input", "value": 0.0462, "unit": "%", "period": "", "role": "Implied equity risk premium 4.62%.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 730.0, "reach": 32, "betweenness": 0.0, "shock": "ERP +1pp", "d_vps_perp": -9.13, "d_vps_exit": -2.92, "d_eps_2027": 0.0}, {"id": "Inputs.a_gm", "label": "Gross margin", "kind": "input", "value": 0.608, "unit": "%", "period": "2027E", "role": "Gross margin path, 60.7% in 2026E to 61.0%. Sets cost of sales.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 170.0, "reach": 146, "betweenness": 0.0, "shock": "Gross margin +1pp", "d_vps_perp": 3.78, "d_vps_exit": 4.13, "d_eps_2027": 0.217}, {"id": "Inputs.g", "label": "Perpetuity growth", "kind": "input", "value": 0.025, "unit": "%", "period": "", "role": "Perpetuity growth after 2031, 2.5%.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 810.0, "reach": 9, "betweenness": 0.0, "shock": "Perpetuity growth +0.5pp", "d_vps_perp": 6.23, "d_vps_exit": 0.0, "d_eps_2027": 0.0}, {"id": "Inputs.a_bb", "label": "Share buybacks", "kind": "input", "value": 1700, "unit": "$mm", "period": "2027E", "role": "Buybacks $1.7bn-$2.45bn a year. Cut shares, raise EPS, drain cash.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 490.0, "reach": 97, "betweenness": 0.0, "shock": "Buybacks +10%", "d_vps_perp": 0.0, "d_vps_exit": 0.0, "d_eps_2027": 0.007}, {"id": "DCF.vps", "label": "DCF value per share", "kind": "output", "value": 75.7918, "unit": "$/sh", "period": "", "role": "Workbook line DCF.vps (value).", "src": "DCF tab", "layer": 8, "x": 1120.0, "y": 765.0, "reach": 1, "betweenness": 0.0006}, {"id": "Inputs.exit_mult", "label": "Exit multiple", "kind": "input", "value": 15, "unit": "x", "period": "", "role": "Exit EV/EBITDA, 15.0x on 2031E adjusted EBITDA.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 850.0, "reach": 17, "betweenness": 0.0, "shock": "Exit multiple +1.0x", "d_vps_perp": 0.0, "d_vps_exit": 5.26, "d_eps_2027": 0.0}, {"id": "Model.adjeps", "label": "Adjusted EPS", "kind": "output", "value": 4.1744, "unit": "$/sh", "period": "2027E", "role": "Workbook line Model.adjeps (2027E).", "src": "Model tab", "layer": 8, "x": 1120.0, "y": 135.0, "reach": 16, "betweenness": 0.0047}, {"id": "Inputs.spread", "label": "Credit spread", "kind": "input", "value": 0.007, "unit": "%", "period": "", "role": "Spread on new CL debt, 0.70% (assumption).", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 690.0, "reach": 127, "betweenness": 0.0, "shock": "Credit spread +1pp", "d_vps_perp": -0.95, "d_vps_exit": -0.28, "d_eps_2027": -0.013}, {"id": "Model.cash", "label": "Cash balance", "kind": "kpi", "value": 1377.3483, "unit": "$mm", "period": "2027E", "role": "Workbook line Model.cash (2027E).", "src": "Model tab", "layer": 5, "x": 730.0, "y": 520.0, "reach": 90, "betweenness": 0.007}, {"id": "Segments.seg_tot", "label": "Segment build total", "kind": "kpi", "value": 22358.1908, "unit": "$mm", "period": "2027E", "role": "Workbook line Segments.seg_tot (2027E).", "src": "Segments tab", "layer": 1, "x": 210.0, "y": 114.0, "reach": 175, "betweenness": 0.0185}, {"id": "Model.rev_bal", "label": "Revolver balance", "kind": "kpi", "value": 0, "unit": "$mm", "period": "2027E", "role": "Workbook line Model.rev_bal (2027E).", "src": "Model tab", "layer": 5, "x": 730.0, "y": 380.0, "reach": 90, "betweenness": 0.0046}, {"id": "Inputs.rev_mode", "label": "Revenue source switch", "kind": "input", "value": 0, "unit": "switch", "period": "", "role": "0 = top-down growth line; 1 = sum of the five segment builds.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 90.0, "reach": 172, "betweenness": 0.0}, {"id": "Inputs.rf", "label": "Risk-free rate", "kind": "input", "value": 0.0508, "unit": "%", "period": "", "role": "10-year Treasury 5.08% (2026-12-03). Enters cost of equity and cost of new debt.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 650.0, "reach": 129, "betweenness": 0.0, "shock": "Risk-free +1pp", "d_vps_perp": -11.88, "d_vps_exit": -3.91, "d_eps_2027": -0.013}, {"id": "Model.cfo", "label": "Cash from operations", "kind": "kpi", "value": 4234.5269, "unit": "$mm", "period": "2027E", "role": "Workbook line Model.cfo (2027E).", "src": "Model tab", "layer": 5, "x": 730.0, "y": 800.0, "reach": 90, "betweenness": 0.0042}, {"id": "Inputs.price", "label": "CL share price", "kind": "input", "value": 99.08, "unit": "$/sh", "period": "", "role": "CL close $99.08 (2026-12-04). Sets market cap, TSM shares, deal prices.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 610.0, "reach": 145, "betweenness": 0.0, "shock": "Share price +10%", "d_vps_perp": -0.24, "d_vps_exit": -0.15, "d_eps_2027": 0.0}, {"id": "DCF.tv", "label": "Terminal value", "kind": "kpi", "value": 75727.3012, "unit": "$mm", "period": "", "role": "Workbook line DCF.tv (value).", "src": "DCF tab", "layer": 6, "x": 860.0, "y": 660.0, "reach": 8, "betweenness": 0.002}, {"id": "Model.ni", "label": "Net income to CL", "kind": "kpi", "value": 3170.9729, "unit": "$mm", "period": "2027E", "role": "Workbook line Model.ni (2027E).", "src": "Model tab", "layer": 6, "x": 860.0, "y": 240.0, "reach": 44, "betweenness": 0.0135}, {"id": "DCF.dsh", "label": "TSM diluted shares", "kind": "kpi", "value": 800.4659, "unit": "mm shares", "period": "", "role": "Workbook line DCF.dsh (value).", "src": "DCF tab", "layer": 1, "x": 210.0, "y": 618.0, "reach": 29, "betweenness": 0.0012}, {"id": "Inputs.a_da", "label": "D&A % of sales", "kind": "input", "value": 0.031, "unit": "%", "period": "2027E", "role": "D&A at 3.1% of sales. Splits into PP&E depreciation and intangible amortization.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 250.0, "reach": 68, "betweenness": 0.0, "shock": "D&A % +0.5pp", "d_vps_perp": 2.47, "d_vps_exit": 2.21, "d_eps_2027": 0.007}, {"id": "Model.aebitda", "label": "Adjusted EBITDA", "kind": "kpi", "value": 5468.5803, "unit": "$mm", "period": "2027E", "role": "Workbook line Model.aebitda (2027E).", "src": "Model tab", "layer": 5, "x": 730.0, "y": 100.0, "reach": 50, "betweenness": 0.01}, {"id": "WACC.wacc", "label": "WACC", "kind": "kpi", "value": 0.0837, "unit": "%", "period": "", "role": "Workbook line WACC.wacc (value).", "src": "WACC tab", "layer": 1, "x": 210.0, "y": 786.0, "reach": 25, "betweenness": 0.0029}, {"id": "Inputs.a_sga", "label": "SG&A % of sales", "kind": "input", "value": 0.39, "unit": "%", "period": "2027E", "role": "SG&A at 39.0% of sales from 2027E. The largest cost line.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 210.0, "reach": 133, "betweenness": 0.0, "shock": "SG&A % +1pp", "d_vps_perp": -3.78, "d_vps_exit": -4.13, "d_eps_2027": -0.218}, {"id": "Inputs.a_dps", "label": "Dividend per share", "kind": "input", "value": 2.17, "unit": "$/sh", "period": "2027E", "role": "Dividend per share, $2.17 in 2027E.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 530.0, "reach": 93, "betweenness": 0.0, "shock": "Dividend/share +10%", "d_vps_perp": 0.0, "d_vps_exit": 0.0, "d_eps_2027": -0.011}, {"id": "Inputs.r_old", "label": "Rate on existing notes", "kind": "input", "value": 0.029, "unit": "%", "period": "", "role": "Weighted rate on existing notes, 2.9%.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 570.0, "reach": 92, "betweenness": 0.0, "shock": "Existing note rate +1pp", "d_vps_perp": 0.0, "d_vps_exit": 0.0, "d_eps_2027": -0.063}, {"id": "MA.accr", "label": "M&A accretion/dilution", "kind": "output", "value": -0.1864, "unit": "%", "period": "", "role": "Workbook line MA.accr (value).", "src": "MA tab", "layer": 8, "x": 1120.0, "y": 555.0, "reach": 0, "betweenness": 0.0}, {"id": "Model.sga", "label": "SG&A", "kind": "kpi", "value": 8705.087, "unit": "$mm", "period": "2027E", "role": "Workbook line Model.sga (2027E).", "src": "Model tab", "layer": 3, "x": 470.0, "y": 345.0, "reach": 132, "betweenness": 0.0028}, {"id": "Model.ebit", "label": "EBIT (GAAP)", "kind": "kpi", "value": 4626.6375, "unit": "$mm", "period": "2027E", "role": "Workbook line Model.ebit (2027E).", "src": "Model tab", "layer": 4, "x": 600.0, "y": 240.0, "reach": 130, "betweenness": 0.0111}, {"id": "Inputs.a_dpo", "label": "Payable days", "kind": "input", "value": 93, "unit": "days", "period": "2027E", "role": "Payables at 93 days of cost of sales.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 410.0, "reach": 35, "betweenness": 0.0, "shock": "Payable days +5", "d_vps_perp": 0.08, "d_vps_exit": 0.02, "d_eps_2027": 0.005}, {"id": "Model.rev", "label": "Net sales", "kind": "kpi", "value": 22320.7358, "unit": "$mm", "period": "2027E", "role": "Workbook line Model.rev (2027E).", "src": "Model tab", "layer": 2, "x": 340.0, "y": 450.0, "reach": 171, "betweenness": 0.0233}, {"id": "Model.da", "label": "D&A", "kind": "kpi", "value": 691.9428, "unit": "$mm", "period": "2027E", "role": "Workbook line Model.da (2027E).", "src": "Model tab", "layer": 3, "x": 470.0, "y": 555.0, "reach": 67, "betweenness": 0.0084}, {"id": "Inputs.b_ind", "label": "Industry unlevered beta", "kind": "input", "value": 0.74, "unit": "beta", "period": "", "role": "Household products unlevered beta 0.74, relevered to 0.795.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 770.0, "reach": 30, "betweenness": 0.0, "shock": "Unlevered beta +0.1", "d_vps_perp": -5.95, "d_vps_exit": -1.83, "d_eps_2027": 0.0}, {"id": "Inputs.a_dio", "label": "Inventory days", "kind": "input", "value": 91, "unit": "days", "period": "2027E", "role": "Inventory at 91 days of cost of sales.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 370.0, "reach": 35, "betweenness": 0.0, "shock": "Inventory days +5", "d_vps_perp": -0.08, "d_vps_exit": -0.02, "d_eps_2027": -0.005}, {"id": "Comps.ltm_ebitda", "label": "LTM adjusted EBITDA", "kind": "kpi", "value": 5148, "unit": "$mm", "period": "LTM", "role": "Workbook line Comps.ltm_ebitda (LTM).", "src": "Comps tab", "layer": 1, "x": 210.0, "y": 282.0, "reach": 45, "betweenness": 0.0018}, {"id": "Model.tot_int", "label": "Interest expense", "kind": "kpi", "value": 267.0662, "unit": "$mm", "period": "2027E", "role": "Workbook line Model.tot_int (2027E).", "src": "Model tab", "layer": 5, "x": 730.0, "y": 660.0, "reach": 90, "betweenness": 0.0069}, {"id": "Inputs.a_capex", "label": "Capex % of sales", "kind": "input", "value": 0.028, "unit": "%", "period": "2027E", "role": "Capex at 2.8% of sales from 2027E.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 290.0, "reach": 121, "betweenness": 0.0, "shock": "Capex % +0.5pp", "d_vps_perp": -2.47, "d_vps_exit": -0.61, "d_eps_2027": -0.007}, {"id": "Model.eq", "label": "CL book equity", "kind": "kpi", "value": 24.9885, "unit": "$mm", "period": "2027E", "role": "Workbook line Model.eq (2027E).", "src": "Model tab", "layer": 7, "x": 990.0, "y": 240.0, "reach": 5, "betweenness": 0.0008}, {"id": "Inputs.scen", "label": "Scenario switch", "kind": "input", "value": 1, "unit": "switch", "period": "", "role": "Picks base, upside or downside shifts for volume, price, FX and gross margin from 2027E.", "src": "Inputs tab", "layer": 0, "x": 80.0, "y": 50.0, "reach": 193, "betweenness": 0.0}, {"id": "Model.capex", "label": "Capex", "kind": "kpi", "value": 624.9806, "unit": "$mm", "period": "2027E", "role": "Workbook line Model.capex (2027E).", "src": "Model tab", "layer": 3, "x": 470.0, "y": 765.0, "reach": 120, "betweenness": 0.0046}, {"id": "Model.dsh", "label": "Diluted shares", "kind": "kpi", "value": 787.1104, "unit": "mm shares", "period": "2027E", "role": "Workbook line Model.dsh (2027E).", "src": "Model tab", "layer": 1, "x": 210.0, "y": 450.0, "reach": 95, "betweenness": 0.0012}, {"id": "DCF.ufcf", "label": "Unlevered FCF", "kind": "kpi", "value": 3661.128, "unit": "$mm", "period": "2027E", "role": "Workbook line DCF.ufcf (2027E).", "src": "DCF tab", "layer": 5, "x": 730.0, "y": 240.0, "reach": 23, "betweenness": 0.0041}, {"id": "DCF.ev", "label": "Enterprise value (DCF)", "kind": "kpi", "value": 67209.7573, "unit": "$mm", "period": "", "role": "Workbook line DCF.ev (value).", "src": "DCF tab", "layer": 7, "x": 990.0, "y": 660.0, "reach": 5, "betweenness": 0.0019}], "edges": [{"source": "Inputs.a_dso", "target": "Model.nwc"}, {"source": "Inputs.a_g", "target": "Model.rev"}, {"source": "Model.cogs", "target": "Model.nwc"}, {"source": "Model.cogs", "target": "Model.ebit"}, {"source": "Model.nwc", "target": "DCF.ufcf"}, {"source": "Inputs.tax", "target": "WACC.wacc"}, {"source": "Inputs.tax", "target": "DCF.ufcf"}, {"source": "Inputs.tax", "target": "Model.rev_bal"}, {"source": "Inputs.erp", "target": "WACC.wacc"}, {"source": "Inputs.a_gm", "target": "Model.cogs"}, {"source": "Inputs.g", "target": "DCF.tv"}, {"source": "Inputs.a_bb", "target": "Model.dsh"}, {"source": "Inputs.exit_mult", "target": "LBO.irr"}, {"source": "Inputs.exit_mult", "target": "DCF.tv"}, {"source": "Inputs.spread", "target": "MA.accr"}, {"source": "Inputs.spread", "target": "WACC.wacc"}, {"source": "Inputs.spread", "target": "Model.tot_int"}, {"source": "Model.cash", "target": "Model.cfo"}, {"source": "Model.cash", "target": "Model.ni"}, {"source": "Model.cash", "target": "LBO.irr"}, {"source": "Segments.seg_tot", "target": "Model.rev"}, {"source": "Model.rev_bal", "target": "Model.tot_int"}, {"source": "Inputs.rev_mode", "target": "Model.rev"}, {"source": "Inputs.rf", "target": "WACC.wacc"}, {"source": "Inputs.rf", "target": "MA.accr"}, {"source": "Inputs.rf", "target": "Model.tot_int"}, {"source": "Model.cfo", "target": "Model.cash"}, {"source": "Model.cfo", "target": "Model.rev_bal"}, {"source": "Inputs.price", "target": "MA.accr"}, {"source": "Inputs.price", "target": "DCF.dsh"}, {"source": "Inputs.price", "target": "WACC.wacc"}, {"source": "DCF.tv", "target": "DCF.ev"}, {"source": "Model.ni", "target": "Model.eq"}, {"source": "Model.ni", "target": "MA.accr"}, {"source": "Model.ni", "target": "Model.adjeps"}, {"source": "DCF.dsh", "target": "LBO.irr"}, {"source": "DCF.dsh", "target": "DCF.vps"}, {"source": "Inputs.a_da", "target": "Model.da"}, {"source": "Model.aebitda", "target": "LBO.irr"}, {"source": "Model.aebitda", "target": "DCF.tv"}, {"source": "WACC.wacc", "target": "DCF.tv"}, {"source": "Inputs.a_sga", "target": "Model.sga"}, {"source": "Inputs.a_dps", "target": "Model.cash"}, {"source": "Inputs.a_dps", "target": "Model.rev_bal"}, {"source": "Inputs.a_dps", "target": "Model.eq"}, {"source": "Inputs.r_old", "target": "Model.tot_int"}, {"source": "Model.sga", "target": "Model.ebit"}, {"source": "Model.ebit", "target": "DCF.ufcf"}, {"source": "Model.ebit", "target": "Model.cash"}, {"source": "Model.ebit", "target": "Model.rev_bal"}, {"source": "Model.ebit", "target": "Model.aebitda"}, {"source": "Inputs.a_dpo", "target": "Model.nwc"}, {"source": "Model.rev", "target": "Model.capex"}, {"source": "Model.rev", "target": "Model.eq"}, {"source": "Model.rev", "target": "Model.cfo"}, {"source": "Model.rev", "target": "Model.da"}, {"source": "Model.rev", "target": "Model.sga"}, {"source": "Model.rev", "target": "Model.cogs"}, {"source": "Model.da", "target": "DCF.ufcf"}, {"source": "Model.da", "target": "Model.aebitda"}, {"source": "Inputs.b_ind", "target": "WACC.wacc"}, {"source": "Inputs.a_dio", "target": "Model.nwc"}, {"source": "Comps.ltm_ebitda", "target": "LBO.irr"}, {"source": "Model.tot_int", "target": "Model.cash"}, {"source": "Model.tot_int", "target": "Model.rev_bal"}, {"source": "Inputs.a_capex", "target": "Model.capex"}, {"source": "Inputs.scen", "target": "Segments.seg_tot"}, {"source": "Model.capex", "target": "DCF.ufcf"}, {"source": "Model.capex", "target": "Model.cash"}, {"source": "Model.capex", "target": "Model.rev_bal"}, {"source": "Model.dsh", "target": "MA.accr"}, {"source": "Model.dsh", "target": "Model.cash"}, {"source": "Model.dsh", "target": "Model.rev_bal"}, {"source": "Model.dsh", "target": "Model.eq"}, {"source": "Model.dsh", "target": "Model.adjeps"}, {"source": "DCF.ufcf", "target": "DCF.tv"}, {"source": "DCF.ev", "target": "DCF.vps"}], "insights": {"full_graph": {"nodes": 542, "edges": 1000, "inputs": 96, "has_cycle": true, "example_cycle": ["Model.notes", "Model.d_mat"]}, "reach_top10": [["Inputs.scen", 193], ["Inputs.h_rev", 181], ["Inputs.a_g", 173], ["Inputs.rev_mode", 172], ["Inputs.h_cogs", 146], ["Inputs.a_gm", 146], ["Inputs.price", 145], ["Inputs.tax", 140], ["Inputs.h_imp", 134], ["Inputs.a_one", 134]], "betweenness_top8": [["Model.rev", 0.0233], ["Model.pti", 0.0218], ["Model.nii", 0.0218], ["Segments.seg_tot", 0.0185], ["Model.ni", 0.0135], ["Model.adjni", 0.012], ["Model.ebit", 0.0111], ["Model.aebitda", 0.01]], "path_growth_to_value": "Inputs.a_g -> Model.rev -> Model.da -> Model.aebitda -> DCF.tv -> DCF.pvtv -> DCF.ev -> DCF.eqv -> DCF.vps", "path_rf_to_value": "Inputs.rf -> WACC.rf -> WACC.ke -> WACC.wacc -> DCF.wacc -> DCF.pvtv -> DCF.ev -> DCF.eqv -> DCF.vps", "inputs_not_reaching_dcf_value": ["Inputs.a_amort", "Inputs.a_bb", "Inputs.a_dps", "Inputs.a_mat", "Inputs.a_nci", "Inputs.a_nciout", "Inputs.a_newsh", "Inputs.a_pens", "Inputs.a_px", "Inputs.a_refi", "Inputs.a_sbc", "Inputs.circ", "Inputs.h_adjni", "Inputs.h_cash", "Inputs.h_cfo", "Inputs.h_cp", "Inputs.h_dps", "Inputs.h_dsh", "Inputs.h_dta", "Inputs.h_dtl", "Inputs.h_eq", "Inputs.h_gw", "Inputs.h_int", "Inputs.h_intg", "Inputs.h_intinc", "Inputs.h_loans", "Inputs.h_nci", "Inputs.h_ncieq", "Inputs.h_notes", "Inputs.h_oa", "Inputs.h_ol", "Inputs.h_pens", "Inputs.h_ppe", "Inputs.h_tax", "Inputs.hi52", "Inputs.l_adj", "Inputs.l_adjeps", "Inputs.l_adjni", "Inputs.l_da", "Inputs.l_ebit", "Inputs.l_rev", "Inputs.lo52", "Inputs.mincash", "Inputs.r_cash", "Inputs.r_old", "Inputs.r_rev", "Inputs.revcap"], "measured_impact": [{"input": "Inputs.rf", "shock": "Risk-free +1pp", "reach_lines": 129, "reach_share": 0.238, "d_vps_perp": -11.88, "d_vps_exit": -3.91, "d_eps_2027": -0.013, "d_lbo_irr_pp": 0.0}, {"input": "Inputs.erp", "shock": "ERP +1pp", "reach_lines": 32, "reach_share": 0.059, "d_vps_perp": -9.13, "d_vps_exit": -2.92, "d_eps_2027": 0.0, "d_lbo_irr_pp": 0.0}, {"input": "Inputs.g", "shock": "Perpetuity growth +0.5pp", "reach_lines": 9, "reach_share": 0.017, "d_vps_perp": 6.23, "d_vps_exit": 0.0, "d_eps_2027": 0.0, "d_lbo_irr_pp": 0.0}, {"input": "Inputs.b_ind", "shock": "Unlevered beta +0.1", "reach_lines": 30, "reach_share": 0.055, "d_vps_perp": -5.95, "d_vps_exit": -1.83, "d_eps_2027": 0.0, "d_lbo_irr_pp": 0.0}, {"input": "Inputs.a_g", "shock": "Net sales growth +1pp", "reach_lines": 173, "reach_share": 0.319, "d_vps_perp": 4.85, "d_vps_exit": 5.54, "d_eps_2027": 0.089, "d_lbo_irr_pp": 1.66}, {"input": "Inputs.a_gm", "shock": "Gross margin +1pp", "reach_lines": 146, "reach_share": 0.269, "d_vps_perp": 3.78, "d_vps_exit": 4.13, "d_eps_2027": 0.217, "d_lbo_irr_pp": 1.24}, {"input": "Inputs.a_sga", "shock": "SG&A % +1pp", "reach_lines": 133, "reach_share": 0.245, "d_vps_perp": -3.78, "d_vps_exit": -4.13, "d_eps_2027": -0.218, "d_lbo_irr_pp": -1.3}, {"input": "Inputs.a_da", "shock": "D&A % +0.5pp", "reach_lines": 68, "reach_share": 0.125, "d_vps_perp": 2.47, "d_vps_exit": 2.21, "d_eps_2027": 0.007, "d_lbo_irr_pp": 0.67}, {"input": "Inputs.a_capex", "shock": "Capex % +0.5pp", "reach_lines": 121, "reach_share": 0.223, "d_vps_perp": -2.47, "d_vps_exit": -0.61, "d_eps_2027": -0.007, "d_lbo_irr_pp": -0.18}, {"input": "Inputs.tax", "shock": "Tax rate +1pp", "reach_lines": 140, "reach_share": 0.258, "d_vps_perp": -0.95, "d_vps_exit": -0.23, "d_eps_2027": -0.057, "d_lbo_irr_pp": -0.04}, {"input": "Inputs.spread", "shock": "Credit spread +1pp", "reach_lines": 127, "reach_share": 0.234, "d_vps_perp": -0.95, "d_vps_exit": -0.28, "d_eps_2027": -0.013, "d_lbo_irr_pp": 0.0}, {"input": "Inputs.price", "shock": "Share price +10%", "reach_lines": 145, "reach_share": 0.268, "d_vps_perp": -0.24, "d_vps_exit": -0.15, "d_eps_2027": 0.0, "d_lbo_irr_pp": -2.44}, {"input": "Inputs.a_dso", "shock": "Receivable days +5", "reach_lines": 35, "reach_share": 0.065, "d_vps_perp": -0.21, "d_vps_exit": -0.06, "d_eps_2027": -0.013, "d_lbo_irr_pp": -0.02}, {"input": "Inputs.a_dio", "shock": "Inventory days +5", "reach_lines": 35, "reach_share": 0.065, "d_vps_perp": -0.08, "d_vps_exit": -0.02, "d_eps_2027": -0.005, "d_lbo_irr_pp": -0.01}, {"input": "Inputs.a_dpo", "shock": "Payable days +5", "reach_lines": 35, "reach_share": 0.065, "d_vps_perp": 0.08, "d_vps_exit": 0.02, "d_eps_2027": 0.005, "d_lbo_irr_pp": 0.01}, {"input": "Inputs.a_one", "shock": "One-time charges +10%", "reach_lines": 134, "reach_share": 0.247, "d_vps_perp": -0.01, "d_vps_exit": -0.01, "d_eps_2027": -0.001, "d_lbo_irr_pp": -0.0}, {"input": "Inputs.a_bb", "shock": "Buybacks +10%", "reach_lines": 97, "reach_share": 0.179, "d_vps_perp": 0.0, "d_vps_exit": 0.0, "d_eps_2027": 0.007, "d_lbo_irr_pp": 0.0}, {"input": "Inputs.a_dps", "shock": "Dividend/share +10%", "reach_lines": 93, "reach_share": 0.172, "d_vps_perp": 0.0, "d_vps_exit": 0.0, "d_eps_2027": -0.011, "d_lbo_irr_pp": 0.0}, {"input": "Inputs.a_nci", "shock": "NCI share +1pp", "reach_lines": 91, "reach_share": 0.168, "d_vps_perp": 0.0, "d_vps_exit": 0.0, "d_eps_2027": -0.044, "d_lbo_irr_pp": -0.05}, {"input": "Inputs.exit_mult", "shock": "Exit multiple +1.0x", "reach_lines": 17, "reach_share": 0.031, "d_vps_perp": 0.0, "d_vps_exit": 5.26, "d_eps_2027": 0.0, "d_lbo_irr_pp": 1.61}, {"input": "Inputs.r_old", "shock": "Existing note rate +1pp", "reach_lines": 92, "reach_share": 0.17, "d_vps_perp": 0.0, "d_vps_exit": 0.0, "d_eps_2027": -0.063, "d_lbo_irr_pp": 0.0}, {"input": "Inputs.mincash", "shock": "Minimum cash +500", "reach_lines": 91, "reach_share": 0.168, "d_vps_perp": 0.0, "d_vps_exit": 0.0, "d_eps_2027": -0.0, "d_lbo_irr_pp": 0.0}]}, "source": "Course 03 workbook CL_Premium_Core.xlsx: dependency graph parsed from the builder formulas (models/cells.json); impacts from LibreOffice what-if runs (models/whatif_results.json). Teaching tool, not investment advice."}</script>
+<script id="ui">
+// Shared UI: theme toggle, linked slider + number controls, toggles, segmented buttons, formatters, SVG charts.
+(function () {
+  var THEME_KEY = 'fslab.theme';
+  var stored = null;
+  try { stored = localStorage.getItem(THEME_KEY); } catch (e) {}
+  var dark = stored ? stored === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  function icon(btn) {
+    if (!btn) return;
+    var d = document.documentElement.getAttribute('data-theme') === 'dark';
+    btn.innerHTML = d
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.5A9 9 0 1 1 11.5 3a7 7 0 0 0 9.5 9.5z"/></svg>';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.querySelector('[data-theme-toggle]');
+    icon(btn);
+    if (btn) btn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      icon(btn);
+    });
+  });
+})();
+
+(function(){
+var D = JSON.parse(document.getElementById('graph-data').textContent);
+var NS = 'http://www.w3.org/2000/svg';
+var byId = {}; D.nodes.forEach(function(n){ byId[n.id] = n; });
+var out = {}, inn = {};
+D.nodes.forEach(function(n){ out[n.id] = []; inn[n.id] = []; });
+D.edges.forEach(function(e){ out[e.source].push(e.target); inn[e.target].push(e.source); });
+var W = 1240, H = 900, BW = 116, BH = 26;
+var svg = document.createElementNS(NS, 'svg');
+svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+var defs = document.createElementNS(NS, 'defs');
+defs.innerHTML = '<marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>';
+svg.appendChild(defs);
+var gE = document.createElementNS(NS, 'g'), gN = document.createElementNS(NS, 'g');
+svg.appendChild(gE); svg.appendChild(gN);
+var eEls = [];
+D.edges.forEach(function(e){
+  var a = byId[e.source], b = byId[e.target];
+  var x1 = a.x + BW / 2, y1 = a.y, x2 = b.x - BW / 2, y2 = b.y;
+  if (x2 <= x1) { x1 = a.x; x2 = b.x; y1 = a.y + BH / 2; y2 = b.y - BH / 2; }
+  var mx = (x1 + x2) / 2;
+  var p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', 'M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + x2 + ',' + y2);
+  p.setAttribute('class', 'edge'); p.setAttribute('marker-end', 'url(#ar)');
+  p.style.color = 'var(--color-border)';
+  p._e = e; gE.appendChild(p); eEls.push(p);
+});
+var nEls = {};
+D.nodes.forEach(function(n){
+  var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'nd ' + n.kind); g.setAttribute('tabindex', '0');
+  g.setAttribute('transform', 'translate(' + (n.x - BW / 2) + ',' + (n.y - BH / 2) + ')');
+  var r = document.createElementNS(NS, 'rect'); r.setAttribute('width', BW); r.setAttribute('height', BH); r.setAttribute('rx', 7); r.setAttribute('ry', 7);
+  var t = document.createElementNS(NS, 'text'); t.setAttribute('x', BW / 2); t.setAttribute('y', BH / 2 + 4); t.setAttribute('text-anchor', 'middle');
+  t.textContent = n.label.length > 20 ? n.label.slice(0, 19) + '\u2026' : n.label;
+  var ti = document.createElementNS(NS, 'title'); ti.textContent = n.label;
+  g.appendChild(ti); g.appendChild(r); g.appendChild(t); gN.appendChild(g); nEls[n.id] = g;
+  g.addEventListener('click', function(){ select(n.id); });
+  g.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(n.id); } });
+});
+document.getElementById('g').appendChild(svg);
+function walk(start, adj){ var seen = {}, st = [start]; seen[start] = 1; while (st.length){ var v = st.pop(); adj[v].forEach(function(w){ if (!seen[w]) { seen[w] = 1; st.push(w); } }); } return seen; }
+function fmtVal(n){
+  var v = n.value; if (v === null || v === undefined) return '\u2014';
+  if (n.unit === '%') return (v * 100).toFixed(2) + '%';
+  if (n.unit === '$/sh') return '$' + v.toFixed(2);
+  if (n.unit === '$mm') return '$' + Math.round(v).toLocaleString('en-US') + 'mm';
+  if (n.unit === 'x') return v.toFixed(1) + 'x';
+  if (n.unit === 'days') return v.toFixed(1) + ' days';
+  if (n.unit === 'mm shares') return v.toFixed(1) + 'mm shares';
+  if (n.unit === 'switch') return String(v);
+  return (Math.round(v * 1000) / 1000).toString();
+}
+function clearHL(){ eEls.forEach(function(p){ p.classList.remove('hl', 'dim'); p.style.color = 'var(--color-border)'; }); Object.keys(nEls).forEach(function(k){ nEls[k].classList.remove('sel', 'dim'); }); }
+function highlight(set, edgeOk){
+  eEls.forEach(function(p){ var on = edgeOk(p._e); p.classList.toggle('hl', on); p.classList.toggle('dim', !on); p.style.color = on ? 'var(--color-accent-copper)' : 'var(--color-border)'; });
+  Object.keys(nEls).forEach(function(k){ nEls[k].classList.toggle('dim', !set[k]); });
+}
+function select(id){
+  setMode(null);
+  var n = byId[id], down = walk(id, out), up = walk(id, inn), all = {};
+  Object.keys(down).forEach(function(k){ all[k] = 1; }); Object.keys(up).forEach(function(k){ all[k] = 1; });
+  clearHL(); highlight(all, function(e){ return (down[e.source] && down[e.target]) || (up[e.source] && up[e.target]); });
+  nEls[id].classList.add('sel');
+  var h = '<h3>' + n.label + '</h3><div class="v">' + fmtVal(n) + (n.period ? ' <span class="muted" style="font-size:13px">(' + n.period + ')</span>' : '') + '</div>';
+  h += '<p>' + n.role + '</p><ul>';
+  h += '<li>Moves <strong>' + (Object.keys(down).length - 1) + '</strong> boxes on this map and <strong>' + n.reach + '</strong> lines in the full workbook graph.</li>';
+  h += '<li>Fed by <strong>' + (Object.keys(up).length - 1) + '</strong> boxes on this map.</li>';
+  if (n.betweenness > 0) h += '<li>Betweenness centrality: ' + n.betweenness.toFixed(4) + '.</li>';
+  if (n.shock !== undefined) h += '<li>Shock "' + n.shock + '": DCF value per share ' + (n.d_vps_perp >= 0 ? '+' : '') + n.d_vps_perp.toFixed(2) + ' (perpetuity), ' + (n.d_vps_exit >= 0 ? '+' : '') + n.d_vps_exit.toFixed(2) + ' (exit); 2027E adjusted EPS ' + (n.d_eps_2027 >= 0 ? '+' : '') + n.d_eps_2027.toFixed(3) + '.</li>';
+  h += '</ul><p class="muted" style="font-size:12.5px">Source: ' + n.src + ', course workbook.</p>';
+  document.getElementById('info').innerHTML = h;
+}
+function shortestPath(a, b){ var prev = {}, q = [a], seen = {}; seen[a] = 1; while (q.length){ var v = q.shift(); if (v === b) break; out[v].forEach(function(w){ if (!seen[w]) { seen[w] = 1; prev[w] = v; q.push(w); } }); } if (!seen[b]) return null; var p = [b]; while (p[0] !== a) p.unshift(prev[p[0]]); return p; }
+function pathMode(src, dst, text){
+  var p = shortestPath(src, dst); clearHL(); if (!p) return;
+  var set = {}, pairs = {}; p.forEach(function(k, i){ set[k] = 1; if (i) pairs[p[i - 1] + '>' + k] = 1; });
+  highlight(set, function(e){ return pairs[e.source + '>' + e.target]; });
+  document.getElementById('info').innerHTML = '<h3>' + text + '</h3><p>' + p.map(function(k){ return byId[k].label; }).join(' \u2192 ') + '</p>';
+}
+var modes = {
+  g: function(){ pathMode('Inputs.a_g', 'DCF.vps', 'Growth to value per share'); },
+  rf: function(){ pathMode('Inputs.rf', 'DCF.vps', 'Risk-free rate to value per share'); },
+  bb: function(){ var d = walk('Inputs.a_bb', out); clearHL(); highlight(d, function(e){ return d[e.source] && d[e.target]; });
+        document.getElementById('info').innerHTML = '<h3>Where do buybacks go?</h3><p>Buybacks reach cash, the revolver, interest, diluted shares, EPS and, through interest, the deal tabs. No path reaches the DCF value per share or enterprise value. Buybacks change how value is shared per share in EPS terms, not what the business is worth in a DCF.</p>'; },
+  clear: function(){ clearHL(); document.getElementById('info').innerHTML = '<p class="muted">Click a box to see its role, its value, what it moves and what moves it.</p>'; }
+};
+var btns = document.querySelectorAll('.gbtn');
+function setMode(m){ btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m ? 'true' : 'false'); }); }
+btns.forEach(function(b){ b.addEventListener('click', function(){ var m = b.getAttribute('data-mode'); modes[m](); setMode(m === 'clear' ? null : m); }); });
+modes.clear();
+})();
+
+</script>
+</body>
+</html>

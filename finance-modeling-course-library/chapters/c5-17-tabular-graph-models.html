@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 5 · Module 17 · Tabular and Graph Models for Venture Capital — Finance Modeling Course Library</title>
+<meta name="description" content="Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231f4a6b' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23a04a1a'/%3E%3C/svg%3E">
+</head>
+<body data-chapter-slug="c5-17-tabular-graph-models" data-chapter-title="Tabular and Graph Models for Venture Capital">
+<script>window.__CHAPTERS_META__ = [{"num": "1.01", "slug": "c1-01-identifying-distress", "title": "Identifying Distress", "subtitle": "Hertz from February to May 2020"}, {"num": "1.02", "slug": "c1-02-capital-structure-and-credit-docs", "title": "Reading the Capital Structure and the Credit Documents", "subtitle": "Hertz's debt on 2020-05-22 and the plan classes of 2021"}, {"num": "1.03", "slug": "c1-03-trading-levels-and-yield-to-recovery", "title": "Trading Levels and Yield-to-Recovery", "subtitle": "Hertz unsecured notes, May 2020 to April 2021"}, {"num": "1.04", "slug": "c1-04-claims-trading-mechanics", "title": "Claims Trading Mechanics", "subtitle": "Hertz unsecured notes, first-lien loans and trade claims"}, {"num": "1.05", "slug": "c1-05-recovery-waterfall-and-fulcrum", "title": "Recovery Waterfall by Class and the Fulcrum", "subtitle": "Five enterprise values in Hertz's plan process, February to May 2021"}, {"num": "1.06", "slug": "c1-06-loan-to-own-and-plan-sponsorship", "title": "Loan-to-Own and Plan Sponsorship", "subtitle": "The Hertz bidding war, February to May 2021"}, {"num": "1.07", "slug": "c1-07-credit-bidding-363-sale", "title": "Credit Bidding in a 363 Sale", "subtitle": "Hertz's sale of Donlen (closed 2021-03-30) and an illustrative credit bid"}, {"num": "1.08", "slug": "c1-08-rights-offerings-and-backstops", "title": "Rights Offerings and Backstops", "subtitle": "Hertz's $1.635bn rights offering at $10.00 per share (closed 2021-06-30)"}, {"num": "1.09", "slug": "c1-09-post-reorg-equity-and-solvent-debtor", "title": "Post-Reorganization Equity Value and the Solvent-Debtor Fight", "subtitle": "Reorganized Hertz on 2021-06-30 and the noteholders' make-whole litigation, 2021-2026"}, {"num": "1.10", "slug": "c1-10-returns-on-distressed-purchase", "title": "Return on a Distressed Purchase (IRR and MOIC by Scenario)", "subtitle": "Buying the Hertz 6.000% Senior Notes due 2028 at five dates"}, {"num": "1.14", "slug": "c1-14-liability-management-exercises", "title": "Liability Management Exercises", "subtitle": "An ILLUSTRATIVE uptier and drop-down sized like Hertz's first-lien loan, set against the real Serta Simmons uptier (2020) and its reversal (2024-12-31)"}, {"num": "1.15", "slug": "c1-15-thirteen-week-cash-flow", "title": "The 13-Week Cash Flow and Liquidity Runway", "subtitle": "Hertz, 2020-03-02 to 2020-05-31 – from the COVID drop to the petition"}, {"num": "1.16", "slug": "c1-16-chapter-11-petition-to-confirmation", "title": "Chapter 11 from Petition to Confirmation", "subtitle": "Hertz, petition 2020-05-22 to confirmation 2021-06-10 and effective date 2021-06-30"}, {"num": "1.17", "slug": "c1-17-tabular-and-graph-models", "title": "Tabular and Graph Models for Distressed Investing", "subtitle": "(1) Predicting bankruptcy from financial ratios with gradient-boosted trees; (2) the Hertz legal-entity, guarantee and claim-flow graph"}, {"num": "2.01", "slug": "c2-01-fund-structure-and-economics", "title": "Fund Structure and Economics", "subtitle": "an illustrative $4.0bn buyout fund. Deal 1 is a $600mm slice of a Syneos-style take-private."}, {"num": "2.02", "slug": "c2-02-deal-sourcing-and-process", "title": "Deal Sourcing and the Sale Process", "subtitle": "Syneos Health strategic review, 2022-06 to 2023-05-10"}, {"num": "2.03", "slug": "c2-03-take-private-contract", "title": "The Take-Private Contract", "subtitle": "Agreement and Plan of Merger among Syneos Health, Star Parent and Star Merger Sub, dated 2023-05-10"}, {"num": "2.04", "slug": "c2-04-lbo-sources-uses-opening-bs", "title": "LBO Model 1: Purchase Price, Sources and Uses, Opening Balance Sheet", "subtitle": "Syneos purchase price and financing at close"}, {"num": "2.05", "slug": "c2-05-lbo-operating-model-3-statements", "title": "LBO Model 2: Operating Forecasts and Three-Statement Integration", "subtitle": "Syneos management forecasts 2023P–2032P (the \"LRP\")"}, {"num": "2.06", "slug": "c2-06-lbo-debt-schedule", "title": "LBO Model 3: Debt Schedule, Revolver and Cash Sweep", "subtitle": "Syneos post-LBO capital structure"}, {"num": "2.07", "slug": "c2-07-returns-and-sensitivities", "title": "Returns: IRR, MOIC and Sensitivity Tables", "subtitle": "Syneos exit at the end of 2028 (five-year hold)"}, {"num": "2.08", "slug": "c2-08-value-creation-addons-management", "title": "Value Creation, Add-ons, and Management Equity", "subtitle": "Syneos exit equity bridge; an illustrative add-on; a hypothetical management rollover and option pool"}, {"num": "2.09", "slug": "c2-09-exits-and-ic-memo", "title": "Exit Routes and the Investment Committee Memo", "subtitle": "exit options for Syneos in 2028; a filled IC memo written as if dated 2023-05-08"}, {"num": "2.14", "slug": "c2-14-first-round-mini-model", "title": "The First-Round Mini Model (Paper LBO)", "subtitle": "Syneos first-round bids, 2023-03-16 to 2023-03-28 [S1]"}, {"num": "2.15", "slug": "c2-15-lower-middle-market-buyout", "title": "The Lower-Middle-Market Buyout", "subtitle": "\"Bluebonnet Lab Services\", a FICTIONAL founder-owned lab-services company. Every number is ILLUSTRATIVE."}, {"num": "2.16", "slug": "c2-16-tabular-and-graph-models", "title": "Tabular and Graph Models for Private Equity", "subtitle": "the Syneos exit multiple (tabular model) and the Syneos deal and workbook (graph models)"}, {"num": "3.01", "slug": "c3-01-financial-statement-analysis", "title": "Financial Statement Analysis", "subtitle": "Colgate-Palmolive, fiscal years 2023–2025 and nine months to 2026-09-30"}, {"num": "3.02", "slug": "c3-02-three-statement-model", "title": "Building the Three-Statement Model", "subtitle": "Colgate-Palmolive projections, 2026E–2031E"}, {"num": "3.03", "slug": "c3-03-debt-revolver-circularity", "title": "Debt Schedule, Revolver and Circularity", "subtitle": "Colgate-Palmolive notes, commercial paper and the $3.0bn credit facility"}, {"num": "3.04", "slug": "c3-04-wacc", "title": "Cost of Capital (WACC)", "subtitle": "Colgate-Palmolive at 2026-12-04"}, {"num": "3.05", "slug": "c3-05-dcf", "title": "Discounted Cash Flow (DCF)", "subtitle": "Colgate-Palmolive, valuation date 2026-12-31, forecast 2027E–2031E"}, {"num": "3.06", "slug": "c3-06-trading-comps", "title": "Trading Comparables", "subtitle": "Colgate-Palmolive vs Procter & Gamble, Church & Dwight and Clorox, prices at 2026-12-04"}, {"num": "3.07", "slug": "c3-07-precedent-transactions", "title": "Precedent Transactions (Brief)", "subtitle": "Three household and hygiene deals, 2025–2026"}, {"num": "3.08", "slug": "c3-08-ma-accretion-dilution", "title": "M&A Accretion / Dilution", "subtitle": "Colgate-Palmolive acquires Church & Dwight, closing 2026-12-31; pro forma year 2027E"}, {"num": "3.09", "slug": "c3-09-lbo-feasibility", "title": "LBO Feasibility Check", "subtitle": "A financial sponsor takes Colgate-Palmolive private, entry 2026-12-31, exit 2031-12-31"}, {"num": "3.10", "slug": "c3-10-football-field", "title": "Football Field and Synthesis", "subtitle": "Colgate-Palmolive, all methods, value per share at 2026-12-04"}, {"num": "3.14", "slug": "c3-14-tabular-and-graph-models", "title": "Tabular and Graph Models for Three-Statement Modeling", "subtitle": "Colgate-Palmolive drivers, tested against 4,373 US public companies; the Colgate workbook as a graph"}, {"num": "4.01", "slug": "c4-01-kpi-first-operating-model", "title": "The KPI-First Operating Model", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.02", "slug": "c4-02-historical-data-layer", "title": "The Historical Data Layer", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.03", "slug": "c4-03-segment-build", "title": "The Segment Build", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.04", "slug": "c4-04-quarterly-model-annual-rollup", "title": "The Quarterly Model and the Annual Roll-Up", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.05", "slug": "c4-05-guidance-and-consensus", "title": "Guidance Tracking and Consensus Comparison", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.06", "slug": "c4-06-scenarios-and-price-target", "title": "Scenarios and the Probability-Weighted Price Target", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.07", "slug": "c4-07-variant-perception-thesis-catalysts", "title": "Variant Perception, Thesis Writing and Catalysts", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.08", "slug": "c4-08-position-sizing-and-risk", "title": "Position Sizing and Risk", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.09", "slug": "c4-09-earnings-preview-postmortem", "title": "The Earnings Preview and Post-Mortem Workflow", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.10", "slug": "c4-10-short-thesis-example", "title": "A Short-Thesis Example", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.14", "slug": "c4-14-valuation-for-the-buy-side", "title": "Valuation for the Buy Side: DCF and Reverse DCF", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "4.15", "slug": "c4-15-tabular-and-graph-models", "title": "Tabular and Graph Models for Buy-Side Modeling", "subtitle": "Airbnb, Inc. (NASDAQ: ABNB)"}, {"num": "5.01", "slug": "c5-01-vc-fund-model", "title": "The VC Fund Model: Fees, Reserves, Portfolio Construction, Power Law, TVPI, DPI, IRR", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.02", "slug": "c5-02-term-sheet-economics", "title": "Term Sheet Economics: Valuation, Fully Diluted Shares, the Option Pool Shuffle, Liquidation Preferences", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.03", "slug": "c5-03-term-sheet-control", "title": "Term Sheet Control Terms: Protective Provisions, Board, Pro Rata, Information, Transfer, Drag-Along", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.04", "slug": "c5-04-safes-and-notes", "title": "SAFEs and Convertible Notes: Conversion Math, Caps, Discounts", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.05", "slug": "c5-05-cap-table-dilution", "title": "The Cap Table from Seed to Series C: Pool Top-Ups, Pro Rata, Dilution", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.06", "slug": "c5-06-exit-waterfall", "title": "The Exit Waterfall: Preferences, Conversion Decisions, Seniority, Participation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.07", "slug": "c5-07-anti-dilution", "title": "Anti-Dilution: Broad-Based Weighted Average vs Full Ratchet", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.08", "slug": "c5-08-vc-method", "title": "The VC Method of Valuation", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.09", "slug": "c5-09-metrics-diligence", "title": "Startup Metrics Diligence: ARR, Burn Multiple, Retention, CAC, LTV", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.10", "slug": "c5-10-secondaries", "title": "Secondaries Basics: LP Stakes and Direct Purchases of Common", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.14", "slug": "c5-14-market-sizing-moats", "title": "Market Sizing and Moats: TAM, SAM, SOM, and Why a Market Is Winnable", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.15", "slug": "c5-15-sourcing-diligence-ic-memo", "title": "Sourcing, Diligence and the IC Memo", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.16", "slug": "c5-16-boards-alignment-exits", "title": "After the Check: Boards, Alignment and Exits", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "5.17", "slug": "c5-17-tabular-graph-models", "title": "Tabular and Graph Models for Venture Capital", "subtitle": "Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)"}, {"num": "6.01", "slug": "c6-01-structure", "title": "Project Finance Structure", "subtitle": "ERCOT Benchmark Solar LLC, 200 MWac"}, {"num": "6.02", "slug": "c6-02-case-inputs-and-timeline", "title": "Case Inputs and the Model Timeline", "subtitle": "ERCOT Benchmark Solar, inputs from NREL ATB 2024 and LBNL 2026"}, {"num": "6.03", "slug": "c6-03-construction-period", "title": "The Construction Period", "subtitle": "12 months of construction, 2027-01-01 to 2028-01-01"}, {"num": "6.04", "slug": "c6-04-fees-idc-circularity", "title": "Fees, Interest During Construction and Circularity", "subtitle": "$9.7mm of fees and IDC on $234.2mm of construction-period debt"}, {"num": "6.05", "slug": "c6-05-operations-cfads", "title": "Operations and CFADS", "subtitle": "60 semiannual periods from 2028-01-01 to 2057-12-31"}, {"num": "6.06", "slug": "c6-06-tax-credits-depreciation", "title": "Tax: Credits, Transferability and Depreciation", "subtitle": "48E investment tax credit of $76.0mm, sold for $68.4mm; five-year MACRS on $215.4mm"}, {"num": "6.07", "slug": "c6-07-debt-sizing-sculpting", "title": "Debt Sizing and Sculpted Repayment", "subtitle": "$167.1mm term loan, 18 years, 5.85% fixed, sized at 1.30x P50 and 1.00x P99"}, {"num": "6.08", "slug": "c6-08-reserves-waterfall-covenants", "title": "Reserves, the Cash Flow Waterfall and Covenants", "subtitle": "$8.45mm DSRA, MRA for a year-15 overhaul, lock-up at 1.15x, default at 1.05x"}, {"num": "6.09", "slug": "c6-09-returns", "title": "Returns: Project IRR, Equity IRR and NPV", "subtitle": "after-tax equity IRR 8.50%; after-tax project IRR 6.74%"}, {"num": "6.10", "slug": "c6-10-sensitivities", "title": "Sensitivities", "subtitle": "14 scenarios on capacity factor, capex, interest rates, delay, opex, degradation and merchant price"}, {"num": "6.14", "slug": "c6-14-refinancing-and-shareholder-loans", "title": "Refinancing and Shareholder Loans", "subtitle": "refinance the $144.9mm term loan balance on 2030-12-31 into a $158.5mm loan; fund half of the sponsor's $74.0mm as a shareholder loan"}, {"num": "6.15", "slug": "c6-15-tabular-and-graph-models", "title": "Tabular and Graph Models for Project Finance", "subtitle": "check the 28.3% P50 capacity factor against 1,793 operating US solar plants; map the SPV's contracts and cash as a graph"}];</script>
+<div class="progress-bar"><div class="progress-bar__fill" data-progress-fill></div></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" fill="currentColor" /><path d="M12 3 L12 6 M12 18 L12 21 M3 12 L6 12 M18 12 L21 12" stroke-width="1" /></svg><span>Finance Modeling Course Library<span class="brand__sub"> — six self-study courses</span></span></a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="../../index.html">Reports Lab</a>
+    <a class="nav-link nav-link--active" href="../index.html#chapters">Chapters</a>
+    <a class="nav-link" href="../lab/index.html">Lab</a>
+    <a class="nav-link" href="../chapters/glossary.html">Reference</a>
+    <a class="nav-link" href="../chapters/me.html">My study</a>
+    <button class="icon-btn" data-search-open aria-label="Search the library (⌘K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main class="page" data-learn-root="c5-17-tabular-graph-models">
+<aside class="learn memory-map reveal" data-memory-map>
+  <div class="memory-map__eyebrow">Memory map</div>
+  <div class="memory-map__spine"><span class="memory-map__node">SEC Form D, 26,178 rounds</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">train 2023-25, test 2026</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">MAE 0.489 log10 (~3x)</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">80% interval covers 71.9%</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">investor count drives the prediction</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">TabPFN: in-context learning</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">cap-table graph</span><span class="memory-map__arrow" aria-hidden="true">→</span><span class="memory-map__node">Seed lead betweenness 0.571</span></div>
+</aside>
+<section class="learn predict reveal" data-predict data-slug="c5-17-tabular-graph-models" data-answer-key="c">
+  <div class="learn__eyebrow">Predict before you read</div>
+  <h2 class="learn__title">On the 2026 test quarters, what is the gradient-boosted model&#x27;s typical error in round size?</h2>
+  <p class="learn__hint">Its MAE is 0.489 in log10 units.</p>
+  <form class="predict__choices" data-predict-form><label class="predict__choice"><input type="radio" name="predict-c5-17-tabular-graph-models" value="a"><span>Within 10%</span></label><label class="predict__choice"><input type="radio" name="predict-c5-17-tabular-graph-models" value="b"><span>About 1.5x</span></label><label class="predict__choice"><input type="radio" name="predict-c5-17-tabular-graph-models" value="c"><span>About 3x</span></label><label class="predict__choice"><input type="radio" name="predict-c5-17-tabular-graph-models" value="d"><span>About 10x</span></label></form>
+  <div class="learn__actions"><button type="button" class="learn__btn learn__btn--primary" data-predict-reveal disabled>Reveal answer</button><span class="learn__status" data-predict-status></span></div>
+  <div class="learn__answer" data-predict-answer hidden>
+    <div class="learn__answer-body">10^0.489 ≈ 3.1, so a typical miss is about 3x. Only 41% of predictions fall within 2x of the actual round, and the 80% interval covers just 71.9%.</div>
+    <div class="learn__rate"><span class="learn__rate-label">How close were you?</span><button type="button" class="learn__rate-btn" data-rate="within">Got it</button><button type="button" class="learn__rate-btn" data-rate="off">Off</button><button type="button" class="learn__rate-btn" data-rate="way">Way off</button></div>
+  </div>
+</section>
+  <header class="ch-header reveal">
+    <div class="ch-header__crumb"><a href="../index.html">Finance Modeling Course Library</a> &nbsp;·&nbsp; <a href="c5-guide.html">Course 5: Venture Capital Masterclass</a> &nbsp;·&nbsp; Chapter 63 of 75</div>
+    <div class="ch-header__num">Course 5 · Module 17</div>
+    <h1 class="ch-header__title">Tabular and Graph Models for Venture Capital</h1>
+    <p class="ch-header__dek">Kestrel Analytics, Inc. (fictional company; public NVCA and YC documents)</p>
+    <aside class="learn objectives reveal" data-objectives>
+  <div class="objectives__eyebrow">After this chapter, you can:</div>
+  <ul class="objectives__list"><li>Explain why a time-ordered, issuer-aware split is the honest test for a model trained on filings.</li><li>Contrast a gradient-boosted tree with a tabular foundation model such as TabPFN.</li><li>Trace money paths through the cap-table graph and state which investor is most central.</li></ul>
+</aside>
+    <section class="learn ladder reveal" data-ladder data-slug="c5-17-tabular-graph-models">
+  <div class="ladder__bar">
+    <div class="ladder__bar-head"><span class="ladder__bar-label">Maturity ladder · L0 until you rate yourself</span><button type="button" class="ladder__bar-toggle" data-ladder-toggle aria-expanded="false"><span>Show checks</span><span class="ladder__bar-caret">▾</span></button></div>
+    <div class="ladder__dots"><button type="button" class="ladder__dot" data-ladder-set="1" aria-label="Set self-rating to level 1: Curious"><span class="ladder__dot-num">1</span><span class="ladder__dot-name">Curious</span></button><button type="button" class="ladder__dot" data-ladder-set="2" aria-label="Set self-rating to level 2: Practitioner"><span class="ladder__dot-num">2</span><span class="ladder__dot-name">Practitioner</span></button><button type="button" class="ladder__dot" data-ladder-set="3" aria-label="Set self-rating to level 3: Expert"><span class="ladder__dot-num">3</span><span class="ladder__dot-name">Expert</span></button><button type="button" class="ladder__dot" data-ladder-set="4" aria-label="Set self-rating to level 4: Research-grade"><span class="ladder__dot-num">4</span><span class="ladder__dot-name">Research-grade</span></button></div>
+  </div>
+  <div class="ladder__panel" data-ladder-panel hidden>
+    <p class="ladder__panel-hint">Tick a check only when you can do it on demand. Self-rating is anchored in behavior, not feeling.</p>
+    <div class="ladder__rows"><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="1"><span class="ladder__row-num">L1 · Curious</span><span class="ladder__row-text">Without notes, write the 8 memory-map steps in order and say one sentence about each.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="2"><span class="ladder__row-num">L2 · Practitioner</span><span class="ladder__row-text">Answer 7 of the 10 retrieval questions correctly without notes.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="3"><span class="ladder__row-num">L3 · Expert</span><span class="ladder__row-text">With the chapter closed, do this on demand and match the course&#x27;s numbers in the course workbook: contrast a gradient-boosted tree with a tabular foundation model such as TabPFN.</span></label><label class="ladder__row" data-passed="false"><input type="checkbox" data-ladder-check="4"><span class="ladder__row-num">L4 · Research-grade</span><span class="ladder__row-text">Apply the method to a different public company or deal. Source each input from a primary filing and state where the course case does not carry over.</span></label></div>
+  </div>
+</section>
+    <div class="toolbar reveal">
+      <div class="toolbar__audio" data-audio-wrap>
+        <button class="toolbar__btn" data-audio-toggle type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg> <span>Listen</span></button>
+        <div class="audio-popover" data-audio-popover hidden role="dialog" aria-label="Choose narration voice">
+          <div class="audio-popover__head"><div class="audio-popover__title">Pick a voice</div><button class="audio-popover__close" data-audio-close type="button" aria-label="Close">×</button></div>
+          <div class="audio-popover__group" data-audio-voices role="radiogroup" aria-label="Voice"></div>
+          <div class="audio-popover__row"><label class="audio-popover__label" for="audio-rate">Speed</label><input class="audio-popover__rate" id="audio-rate" data-audio-rate type="range" min="0.7" max="1.3" step="0.05" value="1"><span class="audio-popover__rate-val" data-audio-rate-val>1.00×</span></div>
+          <div class="audio-popover__actions"><button class="audio-popover__sample" data-audio-sample type="button">Hear a sample</button><button class="audio-popover__start" data-audio-start type="button">Start listening</button></div>
+          <div class="audio-popover__hint" data-audio-hint></div>
+        </div>
+      </div>
+      <button class="toolbar__btn" data-bookmark type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg> <span>Bookmark</span></button>
+      <button class="toolbar__btn" data-tutor-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg> <span>Ask tutor</span></button>
+      <button class="toolbar__btn toolbar__btn--accent" data-quiz-open type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/></svg> <span>Quiz me</span></button>
+      <button class="toolbar__btn" onclick="window.print()" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v6H6zM6 14h12v7H6zM4 9h16v6H4z"/></svg> <span>Save PDF</span></button>
+    </div>
+  </header>
+  <div class="ch-layout">
+    <aside class="ch-toc"><div class="ch-toc__title">In this chapter</div><ul><li><a href="#what-you-will-learn">17.1 What you will learn</a></li><li><a href="#two-shapes-of-the-same-data">17.2 Two shapes of the same data</a></li><li><a href="#tabular-model-what-sets-the-size-of-a-private-round">17.3 Tabular model: what sets the size of a private round?</a></li><li><a href="#validation-split-by-time-and-by-issuer">17.4 Validation: split by time and by issuer</a></li><li><a href="#results-on-the-2026-test-quarters">17.5 Results on the 2026 test quarters</a></li><li><a href="#limits-of-this-model">17.6 Limits of this model</a></li><li><a href="#gradient-boosted-trees-versus-a-tabular-foundation-model">17.7 Gradient-boosted trees versus a tabular foundation model</a></li><li><a href="#graph-model-kestrels-cap-table-and-a-250m-sale">17.8 Graph model: Kestrel’s cap table and a $250m sale</a></li><li><a href="#the-model-as-a-table-post-series-c-250m-sale">17.9 The model as a table (post-Series C, $250m sale)</a></li><li><a href="#how-to-rerun">17.10 How to rerun</a></li></ul></aside>
+    <article class="prose">
+<ul>
+<li><strong>Case:</strong> (1) a round-size model trained on SEC Form D notices; (2) Kestrel’s cap table as a graph</li>
+<li><strong>Primary sources:</strong> SEC DERA Form D Data Sets [S17]; Prior Labs TabPFN documentation [S18]; course workbook</li>
+<li><strong>Files:</strong> <code>ml/formd_round_size.py</code>, <code>ml/outputs/results.json</code>, <code>ml/captable_graph.py</code>, <code>ml/build_graph_page.py</code>; graph JSON and interactive page <code>studylab/graphs/05-venture-capital.json</code> and <code>.html</code></li>
+<li><strong>Added:</strong> 2026-12-06</li>
+</ul>
+<hr />
+<h2 id="what-you-will-learn">17.1 What you will learn</h2>
+<p id="p-c8d8adb8">After this module, you can:</p>
+<ol type="1">
+<li>Explain why a time-ordered, issuer-aware split is the honest test for a model trained on filings.</li>
+<li>Compute and read MAE, R², interval coverage and permutation importance for a gradient-boosted tree.</li>
+<li>Contrast a gradient-boosted tree with a tabular foundation model in plain words.</li>
+<li>Trace money paths through a cap-table graph and state which investor the graph puts at the centre.</li>
+</ol>
+<h2 id="two-shapes-of-the-same-data">17.2 Two shapes of the same data</h2>
+<p id="p-98c428a2">A cap table is a <strong>table</strong>: one row per holder, one column per class. It is also a <strong>graph</strong>: holders buy classes in rounds, and an exit pays classes, which pay holders. Tables suit prediction across many companies. Graphs suit questions about one company’s structure: who is connected to whom, and through which path money flows.</p>
+<h2 id="tabular-model-what-sets-the-size-of-a-private-round">17.3 Tabular model: what sets the size of a private round?</h2>
+<p id="p-46edc70e"><strong>Question.</strong> From what a company states on its Form D notice, how large is the round it sold?</p>
+<p id="p-e34bd541"><strong>Data.</strong> Companies that sell securities under Regulation D file a Form D notice with the SEC. The SEC publishes the structured fields every quarter as the <strong>Form D Data Sets</strong> [S17]. This is US government data in the public domain.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Quarters</td>
+<td>2023Q1 to 2026Q3 (15 files), downloaded 2026-12-06</td>
+</tr>
+<tr class="even">
+<td>Rows after joining submission, offering, issuer and related-person tables</td>
+<td>212,554</td>
+</tr>
+<tr class="odd">
+<td>Rows after filters</td>
+<td><strong>26,178</strong></td>
+</tr>
+<tr class="even">
+<td>Target</td>
+<td>log10 of total amount sold ($)</td>
+</tr>
+</tbody>
+</table>
+<p id="p-ca5c1dea"><strong>Filters (in order).</strong> New notices only (no amendments); no pooled investment funds and no real-estate or finance issuers; equity offered; not a business combination; amount sold between $10,000 and $5bn.</p>
+<p id="p-d6cfe8eb"><strong>Features (known on the filing).</strong> Industry group; revenue range; entity type; years since incorporation (bucket); state (top 15, else “other”); Rule 506(b), 506(c) or 504; debt, option or other securities also offered; offering expected to last more than one year; non-accredited investors present; minimum investment (log); number of investors so far (log); number of related persons (directors, officers, promoters); sales commission or finder’s fee paid; first sale yet to occur.</p>
+<p id="p-e37a5917"><strong>Not used.</strong> The total <em>offering</em> amount. It is almost the answer, so it would leak the target.</p>
+<h2 id="validation-split-by-time-and-by-issuer">17.4 Validation: split by time and by issuer</h2>
+<ol type="1">
+<li><strong>Train:</strong> 2023Q1–2025Q2 (17,463 rows).</li>
+<li><strong>Validate:</strong> 2025Q3–2025Q4 (3,550 rows). These quarters pick the tree count and leaf size.</li>
+<li><strong>Refit</strong> on train + validation.</li>
+<li><strong>Test:</strong> 2026Q1–2026Q3 (5,165 rows). The model never sees these quarters.</li>
+<li><strong>Group-aware test:</strong> drop test rows whose issuer (CIK) filed in the training or validation period. <strong>3,709</strong> rows remain. This stops the model from scoring well by remembering a company.</li>
+</ol>
+<p id="p-589f9f04">A random split would mix 2026 rounds into training. It would overstate accuracy, because round sizes move with the market.</p>
+<h2 id="results-on-the-2026-test-quarters">17.5 Results on the 2026 test quarters</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>MAE (log10)</th>
+<th>R²</th>
+<th>Median absolute % error</th>
+<th>Within 2x of actual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Median by industry (baseline)</td>
+<td>0.754</td>
+<td>0.04</td>
+<td>90.8%</td>
+<td>25.7%</td>
+</tr>
+<tr class="even">
+<td>Ridge regression, one-hot features</td>
+<td>0.550</td>
+<td>0.47</td>
+<td>79.5%</td>
+<td>34.5%</td>
+</tr>
+<tr class="odd">
+<td><strong>HistGradientBoosting</strong></td>
+<td><strong>0.489</strong></td>
+<td><strong>0.56</strong></td>
+<td><strong>72.5%</strong></td>
+<td><strong>41.2%</strong></td>
+</tr>
+<tr class="even">
+<td>HistGradientBoosting, new issuers only</td>
+<td>0.476</td>
+<td>0.57</td>
+<td>70.6%</td>
+<td>42.5%</td>
+</tr>
+</tbody>
+</table>
+<p id="p-75138591">By quarter, the gradient-boosted MAE is 0.464 (2026Q1), 0.512 (2026Q2) and 0.489 (2026Q3). The model is stable but far from precise. An MAE of 0.49 in log10 means a typical error of about <strong>3x</strong>.</p>
+<p><img src="../img/c5/ml_calibration_residuals.png" /></p>
+<p id="p-b31ba30e"><strong>Calibration.</strong> In the left chart, each dot is one decile of predictions. Points near the dashed line mean the average prediction is right for that group. The top deciles sit <strong>above</strong> the line: in 2026, large rounds were larger than the model expected. This fits the 2026 market, where AI deals took most of the dollars (Module 00).</p>
+<p id="p-b49cfc98"><strong>Intervals.</strong> Two quantile models give an 80% interval. On the test quarters it covers <strong>71.9%</strong> of actual rounds, not 80%. The interval is too narrow, and it is already wide: the median interval spans a factor of about <strong>23x</strong>.</p>
+<p><img src="../img/c5/ml_feature_importance.png" /></p>
+<p id="p-1eb3ee78"><strong>What drives the prediction (permutation importance).</strong> Shuffling the <strong>number of investors</strong> raises test MAE by 0.256. That is three times the next feature, minimum investment (0.087). State (0.061) and number of related persons (0.052) follow. Industry adds little once these are known.</p>
+<p id="p-b72ed7d4"><strong>A Kestrel-like filing (illustrative).</strong> “Other Technology”, corporation, issuer state CA, incorporated within five years, revenue undisclosed, Rule 506(b), 12 investors, 5 related persons. The model predicts <strong>$15.6m</strong>, with an 80% interval of <strong>$2.7m to $54.5m</strong>. Kestrel’s Seed was $4.5m and its Series A $15m. The model cannot tell a Seed from a Series A. Use it to benchmark, never to price.</p>
+<h2 id="limits-of-this-model">17.6 Limits of this model</h2>
+<ol type="1">
+<li><strong>Self-reported data.</strong> The amount sold is what the issuer states on the notice. It may be a first close only.</li>
+<li><strong>Mixed population.</strong> Form D covers many private companies, not only venture-backed ones.</li>
+<li><strong>No valuation.</strong> Form D shows dollars raised, not the price or the terms.</li>
+<li><strong>Instrument blur.</strong> A SAFE round and a priced round can look alike in the fields used.</li>
+<li><strong>Regime change.</strong> The 2026 top-decile miss shows that a market shift can move the target faster than the model learns.</li>
+</ol>
+<h2 id="gradient-boosted-trees-versus-a-tabular-foundation-model">17.7 Gradient-boosted trees versus a tabular foundation model</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Gradient-boosted trees (this module)</th>
+<th>Tabular foundation model (TabPFN)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>How it learns</td>
+<td>Fits hundreds of small decision trees to <em>this</em> dataset, each fixing the errors of the last</td>
+<td>A transformer pre-trained on very many synthetic datasets; it reads your rows as context and predicts in one forward pass [S18]</td>
+</tr>
+<tr class="even">
+<td>Training on your data</td>
+<td>Yes, every time</td>
+<td>No weight training; it applies what it learned in pre-training [S18]</td>
+</tr>
+<tr class="odd">
+<td>Best fit</td>
+<td>Tens of thousands of rows or more; fast on CPU</td>
+<td>Small to medium tables, where its pre-training acts like prior knowledge</td>
+</tr>
+<tr class="even">
+<td>Tuning</td>
+<td>Learning rate, leaf size, tree count</td>
+<td>Little or none</td>
+</tr>
+<tr class="odd">
+<td>Explanations</td>
+<td>Permutation importance, SHAP</td>
+<td>Prior Labs states it integrates SHAP [S18]</td>
+</tr>
+</tbody>
+</table>
+<p id="p-c5fde5d2"><strong>Status in this course.</strong> TabPFN 10.3.0 installed on CPU. The model weights did not download: the package requires a one-time licence acceptance through a Prior Labs account before local use. Two attempts were made. The first failed on a clash with an environment variable named <code>TABPFN</code>; the second reached the weight download and stopped at the licence step (recorded in <code>ml/outputs/results.json</code>). Per the course rule, it was not tried a third time. The comparison is therefore explained here, not run. To run it, accept the licence at Prior Labs, set the token, and run <code>RUN_TABPFN=1 python3 formd_round_size.py</code>. The script fits TabPFN on 3,000 training rows and scores 1,500 test rows next to a gradient-boosted tree on the same rows.</p>
+<h2 id="graph-model-kestrels-cap-table-and-a-250m-sale">17.8 Graph model: Kestrel’s cap table and a $250m sale</h2>
+<p id="p-691420b8">The script <code>ml/captable_graph.py</code> reads the recalculated workbook and builds a directed graph with <strong>networkx</strong>.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Node type</th>
+<th>Count</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Round</td>
+<td>6</td>
+<td>Formation; Pre-seed SAFEs and note; Seed; Series A; Series B; Series C</td>
+</tr>
+<tr class="even">
+<td>Share class</td>
+<td>8</td>
+<td>Common; Seed-1 (SAFE A); Seed-2 (SAFE B); Seed-3 (Note); Seed; Series A; Series B; Series C</td>
+</tr>
+<tr class="odd">
+<td>Holder</td>
+<td>10</td>
+<td>Founders; option holders; angel syndicate; SAFE B investor; noteholders; Seed lead fund; other Seed investors; Series A, B and C leads</td>
+</tr>
+<tr class="even">
+<td>Exit</td>
+<td>1</td>
+<td>Sale at $250m (Waterfall scenario 3)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Edge type</th>
+<th>Meaning</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>holder → round</td>
+<td>Cash invested in that round</td>
+<td>$</td>
+</tr>
+<tr class="even">
+<td>round → class</td>
+<td>The round created the class</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>exit → class</td>
+<td>Sale proceeds to the class</td>
+<td>$</td>
+</tr>
+<tr class="even">
+<td>class → holder</td>
+<td>Class proceeds paid in proportion to shares</td>
+<td>$</td>
+</tr>
+</tbody>
+</table>
+<p id="p-e253c104"><strong>Checks (all pass).</strong> Class proceeds sum to $250m. Each holder’s inflows equal its Waterfall payout. Cash by class equals CapTable cash invested.</p>
+<p><img src="../img/c5/graph_captable.png" /></p>
+<p id="p-813d6d15"><strong>Graph insights.</strong></p>
+<ol type="1">
+<li><strong>The centre of the syndicate.</strong> Link two investors when they bought in the same round. The <strong>Seed lead fund</strong> has the highest betweenness centrality, <strong>0.571</strong>. It bought in <strong>4</strong> rounds and shares a round with <strong>5</strong> of the other 7 investors. The angel syndicate is second (0.476), because its pro rata side letter put it in the Seed. Pro rata rights are what connect the syndicate.</li>
+<li><strong>Four paths to one fund.</strong> At $250m the Seed lead receives <strong>$31.4m</strong> through four classes: Seed $12.9m, Series A $3.8m, Series B $5.3m, Series C $9.4m. The B and C paths ($14.7m) only return the $14.7m it paid for those shares, because B and C take their 1x preference at this value.</li>
+<li><strong>Which classes bind.</strong> At $250m, <strong>Series B and Series C</strong> take their preference; every other class converts.</li>
+<li><strong>One path for founders.</strong> Founders have one route: exit → Common → founders, <strong>$49.5m</strong>. Every preference above them is paid first.</li>
+</ol>
+<p id="p-4715644a"><strong>Interactive page.</strong> <code>studylab/graphs/05-venture-capital.html</code> runs offline. Click any box to see its role and numbers; the page highlights every path through it. Three views: money at the $250m sale, who bought in which round, and all links.</p>
+<h2 id="the-model-as-a-table-post-series-c-250m-sale">17.9 The model as a table (post-Series C, $250m sale)</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Holder</th>
+<th>Classes held</th>
+<th>Shares post-C</th>
+<th>% FD post-C</th>
+<th>Cash invested</th>
+<th>Proceeds at $250m sale</th>
+<th>MOIC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Founders (common)</td>
+<td>Common</td>
+<td>8,000,000</td>
+<td>23.1%</td>
+<td>–</td>
+<td>$49.54m</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>Options outstanding</td>
+<td>Common</td>
+<td>3,800,000</td>
+<td>11.0%</td>
+<td>–</td>
+<td>$23.53m</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>Angel syndicate (SAFE A + pro rata)</td>
+<td>Seed-1, Seed</td>
+<td>1,465,867</td>
+<td>4.2%</td>
+<td>$1.45m</td>
+<td>$9.08m</td>
+<td>6.26x</td>
+</tr>
+<tr class="even">
+<td>SAFE B investor</td>
+<td>Seed-2</td>
+<td>461,381</td>
+<td>1.3%</td>
+<td>$0.50m</td>
+<td>$2.86m</td>
+<td>5.71x</td>
+</tr>
+<tr class="odd">
+<td>Noteholders</td>
+<td>Seed-3</td>
+<td>919,688</td>
+<td>2.7%</td>
+<td>$0.75m</td>
+<td>$5.70m</td>
+<td>7.59x</td>
+</tr>
+<tr class="even">
+<td>Seed lead fund</td>
+<td>Seed, A, B, C</td>
+<td>3,998,612</td>
+<td>11.5%</td>
+<td>$19.83m</td>
+<td>$31.41m</td>
+<td>1.58x</td>
+</tr>
+<tr class="odd">
+<td>Other Seed investors</td>
+<td>Seed</td>
+<td>728,968</td>
+<td>2.1%</td>
+<td>$1.05m</td>
+<td>$4.51m</td>
+<td>4.30x</td>
+</tr>
+<tr class="even">
+<td>Series A lead</td>
+<td>A, B, C</td>
+<td>5,530,891</td>
+<td>16.0%</td>
+<td>$33.24m</td>
+<td>$43.44m</td>
+<td>1.31x</td>
+</tr>
+<tr class="odd">
+<td>Series B lead</td>
+<td>B, C</td>
+<td>4,158,638</td>
+<td>12.0%</td>
+<td>$37.12m</td>
+<td>$37.12m</td>
+<td>1.00x</td>
+</tr>
+<tr class="even">
+<td>Series C lead</td>
+<td>C</td>
+<td>2,826,453</td>
+<td>8.2%</td>
+<td>$42.81m</td>
+<td>$42.81m</td>
+<td>1.00x</td>
+</tr>
+</tbody>
+</table>
+<p id="p-6d05ce92">The unissued pool (2,773,087 shares, <strong>8.0%</strong> of FD) completes 100%. Noteholders’ cash is principal; their preference includes interest (Module 04).</p>
+<h2 id="how-to-rerun">17.10 How to rerun</h2>
+<ol type="1">
+<li>Download the Form D quarters (instructions in <code>ml/data/README.md</code>).</li>
+<li>Run <code>python3 formd_round_size.py</code>. It writes <code>outputs/results.json</code> and two charts.</li>
+<li>Rebuild and recalculate the workbook (Module 11).</li>
+<li>Run <code>python3 captable_graph.py</code> to rebuild the graph JSON from the workbook.</li>
+<li>Run <code>python3 build_graph_page.py</code> to rebuild the interactive page.</li>
+</ol>
+
+<section id="visuals" class="visuals" data-chapter="c5-17-tabular-graph-models"></section>
+<aside class="learn heuristic reveal" data-heuristic>
+  <div class="heuristic__eyebrow">Rule of thumb</div>
+  <p class="heuristic__body">Split by time and by issuer before you trust a score; read a graph by its paths, not its picture.</p>
+</aside>
+<aside class="learn limits reveal" data-limits>
+  <div class="limits__eyebrow">What this chapter does NOT tell you</div>
+  <ul class="limits__list"><li>Form D amounts are self-reported and include many non-venture companies; the model cannot price a round.</li><li>TabPFN was not run (licence acceptance needed); the graph uses the fictional Kestrel cap table.</li></ul>
+</aside>
+<aside class="learn one-sentence reveal" data-one-sentence>
+  <div class="one-sentence__eyebrow">In one sentence</div>
+  <p class="one-sentence__body">A tabular model benchmarks round size across thousands of filings, and a graph model shows who is connected to whom and which path money takes at exit.</p>
+</aside>
+<section class="learn retrieval reveal" data-retrieval data-slug="c5-17-tabular-graph-models">
+  <div class="learn__eyebrow">Retrieve before you continue</div>
+  <h2 class="learn__title">10 questions from the module quiz</h2>
+  <div class="retrieval__list"><details class="retrieval__item" data-retrieval-item data-id="q1">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q1</span><span class="retrieval__kind">Explain</span><span class="retrieval__q">Why does this module leave the total offering amount out of the features?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The offering amount is almost the same as the amount sold, so it would leak the target.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q2">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q2</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Describe the train, validation and test periods.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Train 2023Q1–2025Q2; validate 2025Q3–2025Q4; test 2026Q1–2026Q3.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q3">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q3</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">What does the group-aware test remove, and why?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Test rows from issuers that filed earlier, so the model cannot score well by remembering a company.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q4">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q4</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Compare the test MAE of the industry-median baseline and the gradient-boosted model.</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">0.754 versus <strong>0.489</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q5">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q5</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">An MAE of 0.49 in log10 means a typical error of about what multiple?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">10^0.49 ≈ <strong>3x</strong>.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q6">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q6</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">The 80% interval covers 71.9% of test rounds. What does that tell you?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The intervals are too narrow: the model is overconfident by about 8 percentage points.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q7">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q7</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Which feature matters most, and by how much more than the next one?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Number of investors (MAE +0.256), about <strong>3x</strong> the next feature, minimum investment (+0.087).</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q8">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q8</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">In plain words, how does a tabular foundation model differ from gradient-boosted trees?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">Trees are fitted to each new dataset. A tabular foundation model is pre-trained on many synthetic datasets and predicts from your rows as context, with no weight training [S18].</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q9">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q9</span><span class="retrieval__kind">Recall</span><span class="retrieval__q">Which investor has the highest betweenness centrality in the Kestrel graph, and why?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body">The <strong>Seed lead fund</strong> (0.571). Its pro rata rights put it in four rounds with five of the other seven investors.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details><details class="retrieval__item" data-retrieval-item data-id="q10">
+      <summary class="retrieval__summary"><span class="retrieval__num">Q10</span><span class="retrieval__kind">Apply</span><span class="retrieval__q">At a $250m sale, how much does the Seed lead receive through the Series B and C classes, and why is that only its money back?</span></summary>
+      <div class="retrieval__body">
+        <button type="button" class="learn__btn learn__btn--ghost" data-retrieval-reveal>Reveal answer</button>
+        <div class="learn__answer" data-retrieval-answer hidden>
+          <div class="learn__answer-body"><strong>$14.7m</strong>. At $250m the Series B and C classes take their 1x preference, so each share returns its purchase price.</div>
+          <div class="learn__rate"><span class="learn__rate-label">Self-rate</span><button type="button" class="learn__rate-btn" data-rate="got-it">I had it</button><button type="button" class="learn__rate-btn" data-rate="partial">Partial</button><button type="button" class="learn__rate-btn" data-rate="missed">Missed</button></div>
+        </div>
+      </div>
+    </details></div>
+  <div class="learn__footer-strip"><a class="learn__link" href="c5-17-tabular-graph-models-drills.html">Drill cards →</a></div>
+</section>
+<section id="free-resources" data-chapter="c5-17-tabular-graph-models" data-key="05-venture-capital/17-tabular-graph-models" data-base="../"></section>
+<p class="lab-link"><a href="../lab/index.html">Open the interactive lab →</a> &nbsp;·&nbsp; <a href="../downloads/VC_Masterclass_Course.pdf">Course PDF</a> &nbsp;·&nbsp; <a href="../downloads/VC_Masterclass.xlsx">Workbook (.xlsx)</a></p>
+    </article>
+  </div>
+  <footer class="ch-footer"><div class="ch-nav-links"><a class="ch-nav-link" data-dir="prev" href="c5-16-boards-alignment-exits.html"><span class="ch-nav-link__label">← Course 5 · Module 16</span><span class="ch-nav-link__title">After the Check: Boards, Alignment and Exits</span></a><a class="ch-nav-link" data-dir="next" href="c6-01-structure.html"><span class="ch-nav-link__label">Course 6 · Module 01 →</span><span class="ch-nav-link__title">Project Finance Structure</span></a></div></footer>
+</main>
+<div class="search-modal" data-search aria-hidden="true" data-base="../">
+  <div class="search__panel" role="dialog" aria-label="Search">
+    <div class="search__head"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input class="search__input" data-search-input type="search" placeholder="Search the library…" aria-label="Search">
+      <button class="search__close" data-search-close type="button">Esc</button>
+    </div>
+    <div class="search__results" data-search-results>
+      <div class="search__hint">Type to search all six courses, the glossaries and the sources. Try <em>fulcrum</em>, <em>cash sweep</em>, <em>WACC</em>, <em>take rate</em>, <em>SAFE</em> or <em>DSCR</em>.</div>
+    </div>
+  </div>
+</div>
+<div class="tutor-modal" data-tutor aria-hidden="true" data-api="https://text.pollinations.ai/openai">
+  <div class="tutor__panel" role="dialog" aria-label="AI Tutor">
+    <div class="tutor__head">
+      <div><div class="tutor__head-title">Tutor</div><div class="tutor__head-sub">Ask about any course in the library</div></div>
+      <button class="tutor__close" data-tutor-close type="button">Close</button>
+    </div>
+    <div class="tutor__log" data-tutor-log></div>
+    <form class="tutor__form" data-tutor-form>
+      <button class="tutor__mic" data-tutor-mic type="button" aria-label="Talk: ask by voice" title="Talk (ask by voice)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <input class="tutor__input" data-tutor-input type="text" placeholder="Type, or tap the mic to talk" autocomplete="off">
+      <button class="tutor__send" type="submit">Ask</button>
+    </form>
+    <label class="tutor__speak"><input type="checkbox" data-tutor-speak> Read answers aloud</label>
+  </div>
+</div>
+<button class="tutor-launcher" data-tutor-open type="button" aria-label="Open AI Tutor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg><span>Ask the tutor</span></button>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <strong style="color:var(--color-text);font-family:var(--font-display);font-style:italic;font-weight:500;">Finance Modeling Course Library</strong><br>
+      Six case-based modeling courses built from public sources.
+      <div class="disclaimer">Teaching material, not investment advice.</div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;">
+      <a href="../index.html" style="color:var(--color-text-muted);text-decoration:none;">Return to cover →</a>
+    </div>
+  </div>
+</footer>
+<script src="../js/app.js" defer></script>
+<script src="../js/srs.js" defer></script>
+<script src="../js/notes.js" defer></script>
+<script src="../js/extras.js" defer></script>
+</body></html>
