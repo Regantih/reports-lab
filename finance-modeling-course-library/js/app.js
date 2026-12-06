@@ -390,7 +390,8 @@
   // =====================================================================
   // 11. AI TUTOR (chat widget)
   // =====================================================================
-  const tutorBtn = document.querySelector('[data-tutor-open]');
+  const tutorBtns = document.querySelectorAll('[data-tutor-open]');
+  const tutorBtn = tutorBtns[0];
   const tutorEl = document.querySelector('[data-tutor]');
   if (tutorBtn && tutorEl) {
     const log = tutorEl.querySelector('[data-tutor-log]');
@@ -407,7 +408,7 @@
       "Say when a number is an assumption. This is teaching material, not investment, legal or tax advice. Do not use markdown headers.";
     const open = () => { tutorEl.setAttribute('aria-hidden', 'false'); document.body.setAttribute('data-modal-open', 'true'); setTimeout(() => input && input.focus(), 50); };
     const close = () => { tutorEl.setAttribute('aria-hidden', 'true'); document.body.removeAttribute('data-modal-open'); };
-    tutorBtn.addEventListener('click', open);
+    tutorBtns.forEach(b => b.addEventListener('click', open));
     closeBtn && closeBtn.addEventListener('click', close);
     tutorEl.addEventListener('click', (e) => { if (e.target === tutorEl) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tutorEl.getAttribute('aria-hidden') === 'false') close(); });
@@ -459,7 +460,7 @@
     };
 
     if (!log.children.length) {
-      append('assistant', 'Hi — I\'m your tutor for this book. Ask me anything: how a MOSFET works, why chips need clocks, what attention does in a transformer. I\'ll keep it short and clear.');
+      append('assistant', 'Hi. I\'m your tutor for the six courses. Type or tap the mic and talk. Try: why does the fulcrum move, how does a cash sweep work, or why is a SAFE cap cheaper than a discount. Tick "Read answers aloud" to hear replies.');
     }
 
     const history = [];
@@ -663,9 +664,50 @@
         }
         setBody(placeholder, answer);
         history.push({ role: 'assistant', content: answer });
+        speakText(answer);
       } catch (err) {
         renderError(placeholder, question, attemptIdx, 'network');
       }
+    }
+
+
+    // ----- Voice: talk to the tutor (speech-to-text) and hear replies (text-to-speech).
+    // Uses the browser's built-in Web Speech API. Free, no key. Chrome/Edge/Safari.
+    const speakBox = tutorEl.querySelector('[data-tutor-speak]');
+    const micBtn = tutorEl.querySelector('[data-tutor-mic]');
+    try { if (speakBox) speakBox.checked = localStorage.getItem('fml.tutor.speak') === '1'; } catch (e) {}
+    if (speakBox) speakBox.addEventListener('change', () => {
+      try { localStorage.setItem('fml.tutor.speak', speakBox.checked ? '1' : '0'); } catch (e) {}
+      if (!speakBox.checked && window.speechSynthesis) speechSynthesis.cancel();
+    });
+    function speakText(t) {
+      if (!speakBox || !speakBox.checked || !window.speechSynthesis) return;
+      const clean = String(t).replace(/[*_`#>|]/g, '').replace(/\$/g, ' dollars ').slice(0, 1500);
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(clean); u.rate = 1.02; u.lang = 'en-US';
+      speechSynthesis.speak(u);
+    }
+    let voiceMode = false;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (micBtn && !SR) { micBtn.disabled = true; micBtn.title = 'Voice input needs Chrome, Edge or Safari'; }
+    if (micBtn && SR) {
+      let rec = null, listening = false;
+      micBtn.addEventListener('click', () => {
+        if (listening && rec) { rec.stop(); return; }
+        rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true; rec.maxAlternatives = 1;
+        let finalText = '';
+        rec.onstart = () => { listening = true; micBtn.classList.add('is-listening'); input.placeholder = 'Listening… speak your question'; if (window.speechSynthesis) speechSynthesis.cancel(); };
+        rec.onresult = (ev) => { let s = ''; for (const r of ev.results) { s += r[0].transcript; if (r.isFinal) finalText = s; } input.value = s; };
+        rec.onerror = () => {};
+        rec.onend = () => {
+          listening = false; micBtn.classList.remove('is-listening'); input.placeholder = 'Type, or tap the mic to talk';
+          if ((finalText || input.value).trim()) {
+            if (speakBox && !speakBox.checked) { speakBox.checked = true; voiceMode = true; }
+            form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true }));
+          }
+        };
+        rec.start();
+      });
     }
 
     form.addEventListener('submit', (e) => {
@@ -872,6 +914,7 @@
         }
         setBody(placeholder, answer);
         history.push({ role: 'assistant', content: answer });
+        speakText(answer);
         // If we are in quiz mode, scan for a verdict line.
         if (quizSystemOverride) detectAndShowVerdict(answer);
       } catch (err) {
