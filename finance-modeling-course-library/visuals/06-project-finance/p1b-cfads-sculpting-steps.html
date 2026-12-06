@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFADS vs sculpted debt service</title>
+<style>body{margin:0;padding:16px;background:#f6f3ed}</style>
+</head><body>
+<!-- snippet:start -->
+<style>.sl-anim{font-family:Inter,'Helvetica Neue',Arial,sans-serif;color:#1a1814;background:#faf7f1;border:1px solid #c4bfb3;border-radius:12px;padding:18px 20px 14px;margin:0 auto 24px;max-width:880px;box-sizing:border-box}
+.sl-anim *{box-sizing:border-box}
+.sl-anim .sl-kicker{font-family:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a04a1a}
+.sl-anim .sl-title{font-family:Fraunces,'Iowan Old Style',Georgia,serif;font-weight:500;font-size:22px;line-height:1.25;margin:4px 0 8px}
+.sl-anim svg{display:block;width:100%;height:auto;background:#faf7f1;font-family:Inter,'Helvetica Neue',Arial,sans-serif}
+.sl-anim .sl-step{min-height:96px;border-top:1px solid #d8d3c7;padding-top:10px;margin-top:6px}
+.sl-anim .sl-step-n{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;color:#6a6660;letter-spacing:.06em;text-transform:uppercase}
+.sl-anim .sl-step-t{font-family:Fraunces,Georgia,serif;font-size:18px;margin:2px 0 4px}
+.sl-anim .sl-step-d{margin:0;font-size:15px;line-height:1.5;color:#1a1814;max-width:72ch}
+.sl-anim .sl-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.sl-anim .sl-ctrl button[data-a]{font:500 14px Inter,'Helvetica Neue',Arial,sans-serif;padding:7px 14px;border:1px solid #c4bfb3;border-radius:8px;background:#fdfbf6;color:#1a1814;cursor:pointer}
+.sl-anim .sl-ctrl button[data-a]:hover{background:#ece7dd}
+.sl-anim .sl-ctrl button[data-a="play"]{background:#1f4a6b;border-color:#1f4a6b;color:#fff}
+.sl-anim .sl-ctrl button:disabled{opacity:.45;cursor:default}
+.sl-anim .sl-ctrl button:focus-visible{outline:2px solid #a04a1a;outline-offset:2px}
+.sl-anim .sl-dots{display:flex;gap:6px;margin-left:auto}
+.sl-anim .sl-dot{width:12px;height:12px;border-radius:50%;border:1px solid #c4bfb3;background:#ece7dd;padding:0;cursor:pointer}
+.sl-anim .sl-dot.done{background:#cbd6df;border-color:#cbd6df}
+.sl-anim .sl-dot.on{background:#a04a1a;border-color:#a04a1a}
+.sl-anim .sl-cap{margin-top:12px;font-size:13px;line-height:1.5;color:#6a6660}
+.sl-anim .sl-label{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a04a1a;margin-right:6px}
+@media (prefers-color-scheme: dark){.sl-anim{color-scheme:light}}
+</style>
+<figure class="sl-anim" id="sl-p1b" role="group" aria-label="CFADS vs sculpted debt service">
+  <div class="sl-head"><span class="sl-kicker">Project Finance · ERCOT benchmark solar</span><h3 class="sl-title">CFADS vs sculpted debt service</h3></div>
+  <svg viewBox="0 0 800 385" role="img" aria-label="Animated semiannual bars over 18 years: light CFADS bars with dark sculpted debt service bars at 1/1.30 of CFADS, interest portions, a falling loan balance line, and a stress case where CFADS drops 10%." preserveAspectRatio="xMidYMid meet"></svg>
+  <div class="sl-step" aria-live="polite"><div class="sl-step-n"></div><div class="sl-step-t"></div><p class="sl-step-d"></p></div>
+  <div class="sl-ctrl"><button type="button" data-a="play" aria-pressed="false">Play</button><button type="button" data-a="step">Step</button><button type="button" data-a="replay">Replay</button><div class="sl-dots"></div></div>
+  <figcaption class="sl-cap"><span class="sl-label">Teaching model</span> This step-through sizes the term loan. Debt service is set to CFADS divided by 1.30 in every half-year. The present value of those payments at 5.85% is $167.1mm. The loan is repaid over 18 years. A 10% output drop pushes DSCR below the 1.15x lock-up.</figcaption>
+</figure>
+<script>
+/* Step-through animation engine. No dependencies. Scoped to one root element. */
+function SLAnim(root, cfg) {
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = root.querySelector('svg');
+  var nEl = root.querySelector('.sl-step-n'), tEl = root.querySelector('.sl-step-t'), dEl = root.querySelector('.sl-step-d');
+  var dots = root.querySelector('.sl-dots');
+  var bPlay = root.querySelector('[data-a=play]'), bStep = root.querySelector('[data-a=step]'), bReplay = root.querySelector('[data-a=replay]');
+  var cur = -1, timer = null, reduce = false;
+  try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var raf = window.requestAnimationFrame || function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+  var now = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+  var api = {
+    svg: svg,
+    el: function (tag, attrs, parent) {
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+      (parent || svg).appendChild(e); return e;
+    },
+    tween: function (e, to, ms) {
+      ms = (ms === undefined) ? 700 : ms; if (reduce) ms = 0;
+      var from = {}, k; for (k in to) from[k] = parseFloat(e.getAttribute(k)); 
+      var id = (e._tw = (e._tw || 0) + 1), t0 = now();
+      function frame() {
+        if (e._tw !== id) return;
+        var p = ms ? Math.min(1, (now() - t0) / ms) : 1, q = 1 - Math.pow(1 - p, 3);
+        for (var k2 in to) { var a = isNaN(from[k2]) ? to[k2] : from[k2]; e.setAttribute(k2, a + (to[k2] - a) * q); }
+        if (p < 1) raf(frame);
+      }
+      frame();
+    },
+    num: function (fn, from, to, ms) { /* animate a number through fn(v) */
+      ms = (ms === undefined) ? 700 : ms; if (reduce) ms = 0; var t0 = now();
+      function frame() { var p = ms ? Math.min(1, (now() - t0) / ms) : 1, q = 1 - Math.pow(1 - p, 3); fn(from + (to - from) * q); if (p < 1) raf(frame); }
+      frame();
+    },
+    show: function (e, on, ms) { api.tween(e, { opacity: on ? 1 : 0 }, ms === undefined ? 450 : ms); },
+    fmt: function (v, d) { d = d || 0; return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  };
+  cfg.init(api);
+  cfg.steps.forEach(function (s, i) {
+    var b = document.createElement('button'); b.className = 'sl-dot'; b.type = 'button';
+    b.setAttribute('aria-label', 'Go to step ' + (i + 1)); b.onclick = function () { stop(); go(i); }; dots.appendChild(b);
+  });
+  function go(i) {
+    cur = i; var s = cfg.steps[i];
+    nEl.textContent = 'Step ' + (i + 1) + ' of ' + cfg.steps.length;
+    tEl.textContent = s.t; dEl.textContent = s.d;
+    var ds = dots.children; for (var j = 0; j < ds.length; j++) ds[j].className = 'sl-dot' + (j === i ? ' on' : (j < i ? ' done' : ''));
+    cfg.render(i, api);
+    bStep.disabled = (i >= cfg.steps.length - 1);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } bPlay.textContent = 'Play'; bPlay.setAttribute('aria-pressed', 'false'); }
+  function play() {
+    if (cur >= cfg.steps.length - 1) go(0);
+    bPlay.textContent = 'Pause'; bPlay.setAttribute('aria-pressed', 'true');
+    timer = setInterval(function () { if (cur >= cfg.steps.length - 1) { stop(); return; } go(cur + 1); }, cfg.ms || 3200);
+  }
+  bPlay.onclick = function () { if (timer) stop(); else play(); };
+  bStep.onclick = function () { stop(); if (cur < cfg.steps.length - 1) go(cur + 1); };
+  bReplay.onclick = function () { stop(); go(0); play(); };
+  go(0);
+  return { go: go, play: play, stop: stop, count: cfg.steps.length };
+}
+
+(function () {
+var PAL = {"bg": "#f6f3ed", "surf": "#faf7f1", "off": "#ece7dd", "border": "#c4bfb3", "ink": "#1a1814", "muted": "#6a6660", "faint": "#a8a49b", "pri": "#1f4a6b", "priS": "#cbd6df", "cop": "#a04a1a", "copS": "#e8d3c0", "euv": "#5b3a8a", "qtz": "#c9b15a", "pla": "#c43d5b", "good": "#3f6f55", "grid": "rgba(26,24,20,0.08)", "mono": "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace", "sans": "Inter, 'Helvetica Neue', Arial, sans-serif"};
+var D = {"cf": [10984.94, 10984.94, 10823.24542, 10823.24542, 10660.56270206, 10660.56270206, 10496.8457631456, 10496.8457631456, 10332.0475178036, 10332.0475178036, 10166.1198520539, 10166.1198520539, 9999.01359663643, 9999.01359663643, 9830.67849959552, 9830.67849959552, 9661.06319818729, 9661.06319818729, 9490.11519009114, 9490.11519009114, 9317.78080390894, 9317.78080390894, 9144.00516893373, 9144.00516893373, 8968.73218416964, 8968.73218416964, 8791.90448658437, 8791.90448658437, 8613.46341857479, 8613.46341857479, 8650.59371960091, 8650.59371960091, 8474.17571024386, 8474.17571024386, 8296.0960306193, 8296.0960306193], "cf99": [9621.446, 9621.446, 9469.295878, 9469.295878, 9316.090806854, 9316.090806854, 9161.78517120602, 9161.78517120602, 9006.33235000758, 9006.33235000758, 8849.68469043253, 8849.68469043253, 8691.79348114637, 8691.79348114637, 8532.6089249139, 8532.6089249139, 8372.08011052844, 8372.08011052844, 8210.1549840459, 8210.1549840459, 8046.78031930601, 8046.78031930601, 7881.90168772302, 7881.90168772302, 7715.46342732741, 7715.46342732741, 7547.40861104003, 7547.40861104003, 7377.67901415927, 7377.67901415927, 7423.45980601629, 7423.45980601629, 7255.63173405433, 7255.63173405433, 7086.0818622631, 7086.0818622631], "ds": [8449.95384615385, 8449.95384615385, 8325.5734, 8325.5734, 8200.43284773846, 8200.43284773846, 8074.49674088122, 8074.49674088122, 7947.72885984889, 7947.72885984889, 7820.09219388764, 7820.09219388764, 7691.54892048956, 7691.54892048956, 7562.06038430425, 7562.06038430425, 7431.58707552869, 7431.58707552869, 7300.08860776242, 7300.08860776242, 7167.52369531457, 7167.52369531457, 7033.85012994902, 7033.85012994902, 6899.02475705357, 6899.02475705357, 6763.00345121875, 6763.00345121875, 6625.74109121138, 6625.74109121138, 6654.30286123147, 6654.30286123147, 6518.59670018758, 6518.59670018758, 6381.61233124562, 6381.61233124562], "bal": [163576.281398507, 159910.93378326, 156262.75519642, 152507.867385915, 148768.289659215, 144919.329284009, 141083.722924685, 137135.92507935, 133199.422028073, 129147.776262545, 125105.256524337, 120944.493083786, 116790.570585997, 112515.145855148, 108244.153487107, 103848.2345923, 99454.2083785963, 94931.6568981416, 90408.3192546498, 85752.6739850859, 81093.4160038351, 76297.8747266327, 71495.7374324377, 66553.1376223875, 61600.7921407888, 56503.5905538533, 51393.3171263347, 46133.5682010613, 40857.2339797309, 35426.5669824267, 29808.4912054312, 24026.0867119586, 18210.2530480958, 12224.306249565, 6200.25487611918, 4.91127138957381e-11], "rev": [13634.94, 13634.94, 13539.49542, 13539.49542, 13444.71895206, 13444.71895206, 13350.6059193956, 13350.6059193956, 13257.1516779598, 13257.1516779598, 13164.3516162141, 13164.3516162141, 13072.2011549006, 13072.2011549006, 12980.6957468163, 12980.6957468163, 12889.8308765886, 12889.8308765886, 12799.6020604525, 12799.6020604525, 12710.0048460293, 12710.0048460293, 12621.0348121071, 12621.0348121071, 12532.6875684223, 12532.6875684223, 12444.9587554434, 12444.9587554434, 12357.8440441553, 12357.8440441553, 12271.3391358462, 12271.3391358462, 12185.4397618953, 12185.4397618953, 12100.141683562, 12100.141683562], "debt": 167137.46441065};
+/* D.cf, D.cf99, D.ds, D.bal: 36 semiannual values, $000; D.debt opening balance */
+var X0 = 70, BW = 13, GAP = 5, Y0 = 300, HS = 220 / 12000, N = 36;
+var bC = [], b99 = [], bD = [], bI = [], balL, balT, head1, sub, dscrT, eqT, dsraR, dsraT;
+var steps = [
+  { t: 'Start with CFADS', d: 'CFADS is cash flow available for debt service. In year 1 it is $21.97mm, or about $11.0mm per half-year. It drifts down as panels degrade 0.7% a year and opex rises.' },
+  { t: 'Sculpting rule: DS = CFADS ÷ 1.30', d: 'Lenders size debt so each period has a 1.30x DSCR on the P50 case. So debt service follows the CFADS shape exactly.' },
+  { t: 'Check the P99 case', d: 'P99 output is lower. The P99 test allows DS up to P99 CFADS ÷ 1.00. That is more than the P50 test allows. So P50 binds. The minimum P99 DSCR is 1.11x.' },
+  { t: 'Debt size = PV of debt service', d: 'Discount the 36 sculpted payments at the 5.85% fixed rate. The present value is $167.1mm. That is the term loan.' },
+  { t: 'Each payment: interest then principal', d: 'Early payments are mostly interest. As the balance falls, more of each payment repays principal.' },
+  { t: 'The loan amortises over 18 years', d: 'The balance falls from $167.1mm at COD on 2028-01-01 to zero at the end of 2045. The tenor sits inside the 20-year PPA.' },
+  { t: 'What is left goes to equity', d: 'About 23% of CFADS is left after debt service (0.30 ÷ 1.30). The DSRA holds the next six months of debt service, $8.45mm at COD.' },
+  { t: 'Stress: 10% less output', d: 'Debt service stays fixed after close. If output is 10% lower, DSCR falls to between 1.14x and 1.11x. That is below the 1.15x lock-up, so cash is trapped. It stays above the 1.05x default.' }
+];
+function init(A) {
+  head1 = A.el('text', { x: 20, y: 26, 'font-size': 14, fill: PAL.ink, 'font-weight': 600, text: '' });
+  sub = A.el('text', { x: 20, y: 46, 'font-size': 12, fill: PAL.muted, text: '' });
+  [0, 4000, 8000, 12000].forEach(function (v) {
+    A.el('line', { x1: X0 - 6, x2: X0 + N * (BW + GAP), y1: Y0 - v * HS, y2: Y0 - v * HS, stroke: PAL.grid });
+    A.el('text', { x: X0 - 10, y: Y0 - v * HS + 4, 'font-size': 10, 'text-anchor': 'end', fill: PAL.muted, 'font-family': PAL.mono, text: (v / 1000) + '' });
+  });
+  A.el('text', { x: 14, y: 70, 'font-size': 10, fill: PAL.muted, text: '$mm / half-year' });
+  for (var k = 0; k < N; k++) {
+    var x = X0 + k * (BW + GAP);
+    bC.push(A.el('rect', { x: x, y: Y0, width: BW, height: 0, fill: PAL.priS }));
+    b99.push(A.el('rect', { x: x + 3, y: Y0, width: BW - 6, height: 0, fill: 'none', stroke: PAL.euv, 'stroke-width': 1.2, opacity: 0 }));
+    bD.push(A.el('rect', { x: x, y: Y0, width: BW, height: 0, fill: PAL.pri }));
+    bI.push(A.el('rect', { x: x, y: Y0, width: BW, height: 0, fill: PAL.cop, opacity: 0 }));
+    if (k % 4 === 0) A.el('text', { x: x + BW / 2, y: Y0 + 16, 'font-size': 10, 'text-anchor': 'middle', fill: PAL.muted, text: 'Y' + (k / 2 + 1) });
+  }
+  A.el('text', { x: X0, y: Y0 + 34, 'font-size': 10.5, fill: PAL.muted, text: 'Operating half-years from COD (2028-01-01), 18-year tenor' });
+  balL = A.el('polyline', { points: '', fill: 'none', stroke: PAL.ink, 'stroke-width': 2, opacity: 0 });
+  balT = A.el('text', { x: X0 + 200, y: 112, 'font-size': 11, fill: PAL.ink, opacity: 0, text: 'Black line: loan balance, $167.1mm → $0' });
+  dscrT = A.el('text', { x: 520, y: 70, 'font-size': 12, fill: PAL.pla, 'font-weight': 600, opacity: 0, text: '' });
+  eqT = A.el('text', { x: 520, y: 90, 'font-size': 11.5, fill: PAL.good, opacity: 0, text: '' });
+  var pts = [], bs = 230 / 170000;
+  pts.push(X0 + ',' + (Y0 - D.debt * bs).toFixed(1));
+  for (var m = 0; m < N; m++) pts.push((X0 + (m + 1) * (BW + GAP)) + ',' + (Y0 - D.bal[m] * bs).toFixed(1));
+  balL.setAttribute('points', pts.join(' '));
+  [['CFADS (P50)', PAL.priS], ['Debt service', PAL.pri], ['Interest part', PAL.cop]].forEach(function (l, k) {
+    A.el('rect', { x: 400 + k * 125, y: 36, width: 12, height: 12, rx: 2, fill: l[1] });
+    A.el('text', { x: 417 + k * 125, y: 46, 'font-size': 11.5, fill: PAL.ink, text: l[0] });
+  });
+  A.el('text', { x: 20, y: 372, 'font-size': 10.5, fill: PAL.muted, text: 'Benchmark project, not a real asset. PF_Solar_ERCOT.xlsx, Ops, Debt and Waterfall sheets (base case; stress recomputed).' });
+}
+function render(i, A) {
+  head1.textContent = ['CFADS', 'Sculpted debt service', 'P99 check', 'Debt sizing', 'Interest vs principal', 'Amortisation', 'Equity cash', 'Downside stress'][i];
+  sub.textContent = ['Year-1 CFADS $21.97mm on 495,816 MWh at $55/MWh', 'P50 DSCR 1.30x in every period', 'P99 CFADS outline (purple); P50 binds', 'PV at 5.85% = $167.1mm term loan', 'Interest $98.6mm, principal $167.1mm over the tenor', 'Fully repaid by 2045', 'Lock-up 1.15x, default 1.05x', 'Capacity factor −10%: min DSCR 1.11x'][i];
+  for (var k = 0; k < N; k++) {
+    var cf = (i === 7) ? D.cf[k] - 0.1 * D.rev[k] : D.cf[k];
+    var ds = i >= 1 ? D.ds[k] : 0;
+    var prev = k === 0 ? D.debt : D.bal[k - 1], intr = ds ? ds - (prev - D.bal[k]) : 0;
+    A.tween(bC[k], { y: Y0 - cf * HS, height: cf * HS });
+    A.show(b99[k], i === 2 ? 1 : 0); A.tween(b99[k], { y: Y0 - D.cf99[k] * HS, height: D.cf99[k] * HS });
+    A.tween(bD[k], { y: Y0 - ds * HS, height: ds * HS });
+    A.show(bI[k], i === 4 || i === 5 ? 1 : 0); A.tween(bI[k], { y: Y0 - intr * HS, height: intr * HS });
+  }
+  A.show(balL, i >= 5 && i <= 6 ? 1 : 0); A.show(balT, i >= 5 && i <= 6 ? 1 : 0);
+  A.show(dscrT, i === 1 || i === 7 ? 1 : 0); dscrT.textContent = i === 7 ? 'DSCR 1.14x → 1.11x: lock-up' : 'DSCR = 1.30x every period';
+  A.show(eqT, i === 6 ? 1 : 0); eqT.textContent = 'Gap above dark bars = cash to equity';
+}
+
+var root = document.getElementById('sl-p1b');
+if (root && !root.__sl) { root.__sl = SLAnim(root, { steps: steps, init: init, render: render, ms: 3400 }); }
+})();
+</script>
+<!-- snippet:end -->
+</body></html>

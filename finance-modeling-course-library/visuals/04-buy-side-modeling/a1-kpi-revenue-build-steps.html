@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nights × ADR × take rate builds revenue</title>
+<style>body{margin:0;padding:16px;background:#f6f3ed}</style>
+</head><body>
+<!-- snippet:start -->
+<style>.sl-anim{font-family:Inter,'Helvetica Neue',Arial,sans-serif;color:#1a1814;background:#faf7f1;border:1px solid #c4bfb3;border-radius:12px;padding:18px 20px 14px;margin:0 auto 24px;max-width:880px;box-sizing:border-box}
+.sl-anim *{box-sizing:border-box}
+.sl-anim .sl-kicker{font-family:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a04a1a}
+.sl-anim .sl-title{font-family:Fraunces,'Iowan Old Style',Georgia,serif;font-weight:500;font-size:22px;line-height:1.25;margin:4px 0 8px}
+.sl-anim svg{display:block;width:100%;height:auto;background:#faf7f1;font-family:Inter,'Helvetica Neue',Arial,sans-serif}
+.sl-anim .sl-step{min-height:96px;border-top:1px solid #d8d3c7;padding-top:10px;margin-top:6px}
+.sl-anim .sl-step-n{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;color:#6a6660;letter-spacing:.06em;text-transform:uppercase}
+.sl-anim .sl-step-t{font-family:Fraunces,Georgia,serif;font-size:18px;margin:2px 0 4px}
+.sl-anim .sl-step-d{margin:0;font-size:15px;line-height:1.5;color:#1a1814;max-width:72ch}
+.sl-anim .sl-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.sl-anim .sl-ctrl button[data-a]{font:500 14px Inter,'Helvetica Neue',Arial,sans-serif;padding:7px 14px;border:1px solid #c4bfb3;border-radius:8px;background:#fdfbf6;color:#1a1814;cursor:pointer}
+.sl-anim .sl-ctrl button[data-a]:hover{background:#ece7dd}
+.sl-anim .sl-ctrl button[data-a="play"]{background:#1f4a6b;border-color:#1f4a6b;color:#fff}
+.sl-anim .sl-ctrl button:disabled{opacity:.45;cursor:default}
+.sl-anim .sl-ctrl button:focus-visible{outline:2px solid #a04a1a;outline-offset:2px}
+.sl-anim .sl-dots{display:flex;gap:6px;margin-left:auto}
+.sl-anim .sl-dot{width:12px;height:12px;border-radius:50%;border:1px solid #c4bfb3;background:#ece7dd;padding:0;cursor:pointer}
+.sl-anim .sl-dot.done{background:#cbd6df;border-color:#cbd6df}
+.sl-anim .sl-dot.on{background:#a04a1a;border-color:#a04a1a}
+.sl-anim .sl-cap{margin-top:12px;font-size:13px;line-height:1.5;color:#6a6660}
+.sl-anim .sl-label{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a04a1a;margin-right:6px}
+@media (prefers-color-scheme: dark){.sl-anim{color-scheme:light}}
+</style>
+<figure class="sl-anim" id="sl-a1" role="group" aria-label="Nights × ADR × take rate builds revenue">
+  <div class="sl-head"><span class="sl-kicker">Buy-Side Modeling · Airbnb</span><h3 class="sl-title">Nights × ADR × take rate builds revenue</h3></div>
+  <svg viewBox="0 0 800 385" role="img" aria-label="Animated rectangle whose width is nights and height is ADR, giving GBV of $118.6bn; a thin strip for take rate shows $15.92bn revenue and a smaller block shows $5.82bn Adj. EBITDA, with Bear and Bull revenue alongside." preserveAspectRatio="xMidYMid meet"></svg>
+  <div class="sl-step" aria-live="polite"><div class="sl-step-n"></div><div class="sl-step-t"></div><p class="sl-step-d"></p></div>
+  <div class="sl-ctrl"><button type="button" data-a="play" aria-pressed="false">Play</button><button type="button" data-a="step">Step</button><button type="button" data-a="replay">Replay</button><div class="sl-dots"></div></div>
+  <figcaption class="sl-cap"><span class="sl-label">Teaching model</span> This step-through builds Airbnb FY2027E Base revenue as an area. Width is nights (643.7mm). Height is ADR ($184.32). The area is GBV ($118.6bn). A 13.42% take-rate strip is revenue ($15.92bn). A 36.5% margin gives Adj. EBITDA of $5.82bn. Drivers are assumptions.</figcaption>
+</figure>
+<script>
+/* Step-through animation engine. No dependencies. Scoped to one root element. */
+function SLAnim(root, cfg) {
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = root.querySelector('svg');
+  var nEl = root.querySelector('.sl-step-n'), tEl = root.querySelector('.sl-step-t'), dEl = root.querySelector('.sl-step-d');
+  var dots = root.querySelector('.sl-dots');
+  var bPlay = root.querySelector('[data-a=play]'), bStep = root.querySelector('[data-a=step]'), bReplay = root.querySelector('[data-a=replay]');
+  var cur = -1, timer = null, reduce = false;
+  try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var raf = window.requestAnimationFrame || function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+  var now = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+  var api = {
+    svg: svg,
+    el: function (tag, attrs, parent) {
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+      (parent || svg).appendChild(e); return e;
+    },
+    tween: function (e, to, ms) {
+      ms = (ms === undefined) ? 700 : ms; if (reduce) ms = 0;
+      var from = {}, k; for (k in to) from[k] = parseFloat(e.getAttribute(k)); 
+      var id = (e._tw = (e._tw || 0) + 1), t0 = now();
+      function frame() {
+        if (e._tw !== id) return;
+        var p = ms ? Math.min(1, (now() - t0) / ms) : 1, q = 1 - Math.pow(1 - p, 3);
+        for (var k2 in to) { var a = isNaN(from[k2]) ? to[k2] : from[k2]; e.setAttribute(k2, a + (to[k2] - a) * q); }
+        if (p < 1) raf(frame);
+      }
+      frame();
+    },
+    num: function (fn, from, to, ms) { /* animate a number through fn(v) */
+      ms = (ms === undefined) ? 700 : ms; if (reduce) ms = 0; var t0 = now();
+      function frame() { var p = ms ? Math.min(1, (now() - t0) / ms) : 1, q = 1 - Math.pow(1 - p, 3); fn(from + (to - from) * q); if (p < 1) raf(frame); }
+      frame();
+    },
+    show: function (e, on, ms) { api.tween(e, { opacity: on ? 1 : 0 }, ms === undefined ? 450 : ms); },
+    fmt: function (v, d) { d = d || 0; return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  };
+  cfg.init(api);
+  cfg.steps.forEach(function (s, i) {
+    var b = document.createElement('button'); b.className = 'sl-dot'; b.type = 'button';
+    b.setAttribute('aria-label', 'Go to step ' + (i + 1)); b.onclick = function () { stop(); go(i); }; dots.appendChild(b);
+  });
+  function go(i) {
+    cur = i; var s = cfg.steps[i];
+    nEl.textContent = 'Step ' + (i + 1) + ' of ' + cfg.steps.length;
+    tEl.textContent = s.t; dEl.textContent = s.d;
+    var ds = dots.children; for (var j = 0; j < ds.length; j++) ds[j].className = 'sl-dot' + (j === i ? ' on' : (j < i ? ' done' : ''));
+    cfg.render(i, api);
+    bStep.disabled = (i >= cfg.steps.length - 1);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } bPlay.textContent = 'Play'; bPlay.setAttribute('aria-pressed', 'false'); }
+  function play() {
+    if (cur >= cfg.steps.length - 1) go(0);
+    bPlay.textContent = 'Pause'; bPlay.setAttribute('aria-pressed', 'true');
+    timer = setInterval(function () { if (cur >= cfg.steps.length - 1) { stop(); return; } go(cur + 1); }, cfg.ms || 3200);
+  }
+  bPlay.onclick = function () { if (timer) stop(); else play(); };
+  bStep.onclick = function () { stop(); if (cur < cfg.steps.length - 1) go(cur + 1); };
+  bReplay.onclick = function () { stop(); go(0); play(); };
+  go(0);
+  return { go: go, play: play, stop: stop, count: cfg.steps.length };
+}
+
+(function () {
+var PAL = {"bg": "#f6f3ed", "surf": "#faf7f1", "off": "#ece7dd", "border": "#c4bfb3", "ink": "#1a1814", "muted": "#6a6660", "faint": "#a8a49b", "pri": "#1f4a6b", "priS": "#cbd6df", "cop": "#a04a1a", "copS": "#e8d3c0", "euv": "#5b3a8a", "qtz": "#c9b15a", "pla": "#c43d5b", "good": "#3f6f55", "grid": "rgba(26,24,20,0.08)", "mono": "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace", "sans": "Inter, 'Helvetica Neue', Arial, sans-serif"};
+var D = {};
+var N = 643.71, ADR = 184.32, GBV = 118645.6, TR = 0.13415, REV = 15916.9, M = 0.3654, EB = 5816.2;
+var N25 = 533.0, ADR25 = 171.24;
+var X0 = 90, Y0 = 320, WS = 460 / 700, HS = 230 / 200;
+var rect, rect25, wT, hT, gT, strip, ebit, rT, eT, head1, sideBox, side = [], zoom;
+var steps = [
+  { t: 'Start with volume: nights booked', d: 'Airbnb reports Nights and Seats Booked. FY2025A was 533.0mm. The Base case grows 11.8% in FY2026E and 8% in FY2027E, to 643.7mm. The width shows nights.' },
+  { t: 'Add price: average daily rate', d: 'ADR is gross booking value per night. The Base case has $184.32 for FY2027E. The height shows ADR.' },
+  { t: 'Nights × ADR = gross booking value', d: 'The area of the box is GBV: 643.7mm × $184.32 = $118.6bn. This is what guests pay, not Airbnb revenue.' },
+  { t: 'Take rate: Airbnb keeps a slice', d: 'Revenue ÷ GBV is the take rate. The Base case uses 13.42%. It is the thin strip on the right.' },
+  { t: 'Revenue = GBV × take rate', d: '$118.6bn × 13.42% = $15.92bn of FY2027E revenue. That is 10.6% growth on FY2026E.' },
+  { t: 'Margin turns revenue into Adj. EBITDA', d: 'Adj. EBITDA margin is 36.5% in the Base case. So Adj. EBITDA is $5.82bn. This feeds the valuation.' },
+  { t: 'Same engine, three scenarios', d: 'FY2027E revenue is $14.45bn in Bear, $15.92bn in Base and $16.77bn in Bull. Each case changes nights, ADR and take rate.' },
+  { t: 'Why take rate is the debate', d: 'One point of take rate on $118.6bn of GBV is $1.19bn of revenue. That is more than a year of ADR growth. So test take rate first.' }
+];
+function init(A) {
+  head1 = A.el('text', { x: 20, y: 26, 'font-size': 14, fill: PAL.ink, 'font-weight': 600, text: '' });
+  rect = A.el('rect', { x: X0, y: Y0 - 6, width: 0, height: 6, fill: PAL.priS, stroke: PAL.pri, 'stroke-width': 1.2 });
+  rect25 = A.el('rect', { x: X0, y: Y0 - ADR25 * HS, width: N25 * WS, height: ADR25 * HS, fill: 'none', stroke: PAL.ink, 'stroke-dasharray': '4 3', opacity: 0 });
+  strip = A.el('rect', { x: X0 + N * WS, y: Y0 - ADR * HS, width: 0, height: ADR * HS, fill: PAL.cop });
+  ebit = A.el('rect', { x: X0 + N * WS * (1 - TR), y: Y0, width: N * WS * TR, height: 0, fill: PAL.qtz });
+  wT = A.el('text', { x: X0, y: Y0 + 20, 'font-size': 12, fill: PAL.ink, 'font-family': PAL.mono, text: '' });
+  hT = A.el('text', { x: X0 - 8, y: Y0 - 100, 'font-size': 12, fill: PAL.ink, 'text-anchor': 'end', 'font-family': PAL.mono, text: '', opacity: 0 });
+  gT = A.el('text', { x: X0 + 150, y: Y0 - 110, 'font-size': 18, fill: PAL.pri, 'font-weight': 600, text: '', opacity: 0 });
+  rT = A.el('text', { x: 0, y: 0, 'font-size': 12, fill: PAL.cop, 'font-weight': 700, text: '', opacity: 0 });
+  eT = A.el('text', { x: 0, y: 0, 'font-size': 12, fill: '#7a6420', 'font-weight': 700, text: '', opacity: 0 });
+  sideBox = A.el('rect', { x: 668, y: 40, width: 122, height: 130, rx: 8, fill: PAL.off, opacity: 0 });
+  ['FY2027E revenue', 'Bear   $14.45bn', 'Base   $15.92bn', 'Bull   $16.77bn'].forEach(function (s, k) {
+    side.push(A.el('text', { x: 676, y: 64 + k * 30, 'font-size': k ? 12 : 11, 'font-family': k ? PAL.mono : PAL.sans, fill: [PAL.muted, PAL.cop, PAL.pri, PAL.good][k], opacity: 0, text: s }));
+  });
+  zoom = A.el('text', { x: 521, y: 200, 'font-size': 12, fill: PAL.ink, opacity: 0, text: '' });
+  A.el('text', { x: 20, y: 372, 'font-size': 10.5, fill: PAL.muted, text: 'Teaching model, Base case FY2027E; drivers are assumptions. Dashed box = FY2025A. ABNB_BuySide_Model.xlsx, Annual sheet.' });
+}
+function render(i, A) {
+  head1.textContent = ['Volume', 'Price', 'Gross booking value', 'Take rate', 'Revenue', 'Adj. EBITDA', 'Scenarios', 'Sensitivity'][i];
+  var w = N * WS, h = ADR * HS;
+  A.tween(rect, { width: w, y: i >= 1 ? Y0 - h : Y0 - 6, height: i >= 1 ? h : 6 });
+  A.show(rect25, i >= 1 && i <= 2 ? 1 : 0);
+  wT.textContent = 'Nights: 643.7mm (FY2025A 533.0mm)';
+  A.show(hT, i >= 1 ? 1 : 0); hT.textContent = 'ADR $184.32'; hT.setAttribute('y', Y0 - h / 2);
+  A.show(gT, i >= 2 ? 1 : 0); gT.textContent = 'GBV $118.6bn';
+  var sw = w * TR;
+  A.tween(strip, { x: i >= 3 ? X0 + w - sw : X0 + w, width: i >= 3 ? sw : 0 });
+  A.show(rT, i >= 3 ? 1 : 0); rT.setAttribute('x', X0 + w + 8); rT.setAttribute('y', Y0 - h + 16);
+  rT.textContent = i >= 4 ? 'Revenue $15.92bn' : 'Take rate 13.42%';
+  A.tween(ebit, { x: X0 + w - sw, y: i >= 5 ? Y0 - h * M : Y0, height: i >= 5 ? h * M : 0, width: sw });
+  A.show(eT, i >= 5 ? 1 : 0); eT.setAttribute('x', X0 + w + 8); eT.setAttribute('y', Y0 - h * M / 2 + 4);
+  eT.textContent = 'Adj. EBITDA $5.82bn (36.5%)';
+  var sc = i >= 6; A.show(sideBox, sc ? 1 : 0); side.forEach(function (t) { A.show(t, sc ? 1 : 0); });
+  A.show(zoom, i === 7 ? 1 : 0); zoom.textContent = '+1 pt take rate = +$1.19bn';
+  if (i === 7) { A.tween(strip, { x: X0 + w - w * (TR + 0.01), width: w * (TR + 0.01) }); }
+}
+
+var root = document.getElementById('sl-a1');
+if (root && !root.__sl) { root.__sl = SLAnim(root, { steps: steps, init: init, render: render, ms: 3400 }); }
+})();
+</script>
+<!-- snippet:end -->
+</body></html>

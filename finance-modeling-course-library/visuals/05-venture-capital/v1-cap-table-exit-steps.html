@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cap table re-slices each round, then the exit splits</title>
+<style>body{margin:0;padding:16px;background:#f6f3ed}</style>
+</head><body>
+<!-- snippet:start -->
+<style>.sl-anim{font-family:Inter,'Helvetica Neue',Arial,sans-serif;color:#1a1814;background:#faf7f1;border:1px solid #c4bfb3;border-radius:12px;padding:18px 20px 14px;margin:0 auto 24px;max-width:880px;box-sizing:border-box}
+.sl-anim *{box-sizing:border-box}
+.sl-anim .sl-kicker{font-family:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a04a1a}
+.sl-anim .sl-title{font-family:Fraunces,'Iowan Old Style',Georgia,serif;font-weight:500;font-size:22px;line-height:1.25;margin:4px 0 8px}
+.sl-anim svg{display:block;width:100%;height:auto;background:#faf7f1;font-family:Inter,'Helvetica Neue',Arial,sans-serif}
+.sl-anim .sl-step{min-height:96px;border-top:1px solid #d8d3c7;padding-top:10px;margin-top:6px}
+.sl-anim .sl-step-n{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;color:#6a6660;letter-spacing:.06em;text-transform:uppercase}
+.sl-anim .sl-step-t{font-family:Fraunces,Georgia,serif;font-size:18px;margin:2px 0 4px}
+.sl-anim .sl-step-d{margin:0;font-size:15px;line-height:1.5;color:#1a1814;max-width:72ch}
+.sl-anim .sl-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.sl-anim .sl-ctrl button[data-a]{font:500 14px Inter,'Helvetica Neue',Arial,sans-serif;padding:7px 14px;border:1px solid #c4bfb3;border-radius:8px;background:#fdfbf6;color:#1a1814;cursor:pointer}
+.sl-anim .sl-ctrl button[data-a]:hover{background:#ece7dd}
+.sl-anim .sl-ctrl button[data-a="play"]{background:#1f4a6b;border-color:#1f4a6b;color:#fff}
+.sl-anim .sl-ctrl button:disabled{opacity:.45;cursor:default}
+.sl-anim .sl-ctrl button:focus-visible{outline:2px solid #a04a1a;outline-offset:2px}
+.sl-anim .sl-dots{display:flex;gap:6px;margin-left:auto}
+.sl-anim .sl-dot{width:12px;height:12px;border-radius:50%;border:1px solid #c4bfb3;background:#ece7dd;padding:0;cursor:pointer}
+.sl-anim .sl-dot.done{background:#cbd6df;border-color:#cbd6df}
+.sl-anim .sl-dot.on{background:#a04a1a;border-color:#a04a1a}
+.sl-anim .sl-cap{margin-top:12px;font-size:13px;line-height:1.5;color:#6a6660}
+.sl-anim .sl-label{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a04a1a;margin-right:6px}
+@media (prefers-color-scheme: dark){.sl-anim{color-scheme:light}}
+</style>
+<figure class="sl-anim" id="sl-v1" role="group" aria-label="The cap table re-slices each round, then the exit splits">
+  <div class="sl-head"><span class="sl-kicker">Venture Capital · Kestrel (fictional)</span><h3 class="sl-title">The cap table re-slices each round, then the exit splits</h3></div>
+  <svg viewBox="0 0 800 385" role="img" aria-label="Animated pie chart of Kestrel ownership across six stages, founders shrinking from 88.9% to 23.1%, followed by horizontal bars of $250m exit proceeds by holder with founders at $49.5m." preserveAspectRatio="xMidYMid meet"></svg>
+  <div class="sl-step" aria-live="polite"><div class="sl-step-n"></div><div class="sl-step-t"></div><p class="sl-step-d"></p></div>
+  <div class="sl-ctrl"><button type="button" data-a="play" aria-pressed="false">Play</button><button type="button" data-a="step">Step</button><button type="button" data-a="replay">Replay</button><div class="sl-dots"></div></div>
+  <figcaption class="sl-cap"><span class="sl-label">Teaching model</span> This step-through follows the fictional Kestrel from formation to Series C. Each round re-slices the pie, and founders fall from 88.9% to 23.1%. Then a $250m exit is split by the waterfall. Founders get $49.5m, less than their ownership share. All figures are illustrative.</figcaption>
+</figure>
+<script>
+/* Step-through animation engine. No dependencies. Scoped to one root element. */
+function SLAnim(root, cfg) {
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = root.querySelector('svg');
+  var nEl = root.querySelector('.sl-step-n'), tEl = root.querySelector('.sl-step-t'), dEl = root.querySelector('.sl-step-d');
+  var dots = root.querySelector('.sl-dots');
+  var bPlay = root.querySelector('[data-a=play]'), bStep = root.querySelector('[data-a=step]'), bReplay = root.querySelector('[data-a=replay]');
+  var cur = -1, timer = null, reduce = false;
+  try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var raf = window.requestAnimationFrame || function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+  var now = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+  var api = {
+    svg: svg,
+    el: function (tag, attrs, parent) {
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+      (parent || svg).appendChild(e); return e;
+    },
+    tween: function (e, to, ms) {
+      ms = (ms === undefined) ? 700 : ms; if (reduce) ms = 0;
+      var from = {}, k; for (k in to) from[k] = parseFloat(e.getAttribute(k)); 
+      var id = (e._tw = (e._tw || 0) + 1), t0 = now();
+      function frame() {
+        if (e._tw !== id) return;
+        var p = ms ? Math.min(1, (now() - t0) / ms) : 1, q = 1 - Math.pow(1 - p, 3);
+        for (var k2 in to) { var a = isNaN(from[k2]) ? to[k2] : from[k2]; e.setAttribute(k2, a + (to[k2] - a) * q); }
+        if (p < 1) raf(frame);
+      }
+      frame();
+    },
+    num: function (fn, from, to, ms) { /* animate a number through fn(v) */
+      ms = (ms === undefined) ? 700 : ms; if (reduce) ms = 0; var t0 = now();
+      function frame() { var p = ms ? Math.min(1, (now() - t0) / ms) : 1, q = 1 - Math.pow(1 - p, 3); fn(from + (to - from) * q); if (p < 1) raf(frame); }
+      frame();
+    },
+    show: function (e, on, ms) { api.tween(e, { opacity: on ? 1 : 0 }, ms === undefined ? 450 : ms); },
+    fmt: function (v, d) { d = d || 0; return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  };
+  cfg.init(api);
+  cfg.steps.forEach(function (s, i) {
+    var b = document.createElement('button'); b.className = 'sl-dot'; b.type = 'button';
+    b.setAttribute('aria-label', 'Go to step ' + (i + 1)); b.onclick = function () { stop(); go(i); }; dots.appendChild(b);
+  });
+  function go(i) {
+    cur = i; var s = cfg.steps[i];
+    nEl.textContent = 'Step ' + (i + 1) + ' of ' + cfg.steps.length;
+    tEl.textContent = s.t; dEl.textContent = s.d;
+    var ds = dots.children; for (var j = 0; j < ds.length; j++) ds[j].className = 'sl-dot' + (j === i ? ' on' : (j < i ? ' done' : ''));
+    cfg.render(i, api);
+    bStep.disabled = (i >= cfg.steps.length - 1);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } bPlay.textContent = 'Play'; bPlay.setAttribute('aria-pressed', 'false'); }
+  function play() {
+    if (cur >= cfg.steps.length - 1) go(0);
+    bPlay.textContent = 'Pause'; bPlay.setAttribute('aria-pressed', 'true');
+    timer = setInterval(function () { if (cur >= cfg.steps.length - 1) { stop(); return; } go(cur + 1); }, cfg.ms || 3200);
+  }
+  bPlay.onclick = function () { if (timer) stop(); else play(); };
+  bStep.onclick = function () { stop(); if (cur < cfg.steps.length - 1) go(cur + 1); };
+  bReplay.onclick = function () { stop(); go(0); play(); };
+  go(0);
+  return { go: go, play: play, stop: stop, count: cfg.steps.length };
+}
+
+(function () {
+var PAL = {"bg": "#f6f3ed", "surf": "#faf7f1", "off": "#ece7dd", "border": "#c4bfb3", "ink": "#1a1814", "muted": "#6a6660", "faint": "#a8a49b", "pri": "#1f4a6b", "priS": "#cbd6df", "cop": "#a04a1a", "copS": "#e8d3c0", "euv": "#5b3a8a", "qtz": "#c9b15a", "pla": "#c43d5b", "good": "#3f6f55", "grid": "rgba(26,24,20,0.08)", "mono": "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace", "sans": "Inter, 'Helvetica Neue', Arial, sans-serif"};
+var D = {};
+var G = ['Founders', 'Option pool', 'SAFEs + note', 'Seed', 'Series A', 'Series B', 'Series C'];
+var COL = [PAL.cop, PAL.qtz, PAL.faint, PAL.euv, PAL.pri, PAL.good, PAL.pla];
+var ST = [
+  [0.8889, 0.1111, 0, 0, 0, 0, 0],
+  [0.6936, 0.0867, 0.2197, 0, 0, 0, 0],
+  [0.5121, 0.1256, 0.1823, 0.1800, 0, 0, 0],
+  [0.3686, 0.1707, 0.1312, 0.1578, 0.1718, 0, 0],
+  [0.2830, 0.1814, 0.1007, 0.1453, 0.1653, 0.1243, 0],
+  [0.2308, 0.1896, 0.0821, 0.1364, 0.1596, 0.1200, 0.0815]
+];
+var EXIT = [49.54, 23.53, 17.63, 35.92, 43.44, 37.12, 42.81]; /* $m at a $250m exit */
+var CX = 200, CY = 195, R = 140, cur = ST[0].slice(), paths = [], legT = [], head1, sub, exitG, exitBars = [], exitT = [], pieG;
+var steps = [
+  { t: 'Formation', d: 'The founders hold 8.0mm shares. A 1.0mm-share option pool is set aside. Founders own 88.9% fully diluted.' },
+  { t: 'SAFEs and a note convert at their caps', d: 'Two SAFEs and a convertible note raised $2.25m before the Seed. At the Seed they convert at their valuation caps. Together they take 22.0%.' },
+  { t: 'Seed: $4.5m at $18m pre-money', d: 'The price is $1.4404 per share. The pool is topped up to 10% before the money comes in. That is the option pool shuffle. Founders fall to 51.2%.' },
+  { t: 'Series A: $15m at $60m pre-money', d: 'The headline pre-money is $60m. After the pool top-up, the effective pre-money is only $54.0m. The Seed lead uses its pro rata right. Founders fall to 36.9%.' },
+  { t: 'Series B: $40m at $180m pre-money', d: 'The price is $7.7835 per share. New investors take 18.2%. The pool is reset to 10%. Founders fall to 28.3%.' },
+  { t: 'Series C: $75m at $450m pre-money', d: 'The price is $15.1456. Founders end at 23.1%. Total preference stack is $136.8m. That matters at exit.' },
+  { t: 'Exit at $250m: who gets paid', d: 'Each preferred class takes the better of its 1x preference or conversion. Series B and C keep their preference. The other classes convert and share the rest.' },
+  { t: 'Ownership is not payout', d: 'Founders own 23.1% but get $49.5m, or 19.8% of $250m. With full participation they would get $28.4m. With a 2x Series C preference, $20.6m.' }
+];
+function arc(a0, a1) {
+  if (a1 - a0 < 1e-6) return 'M' + CX + ',' + CY;
+  if (a1 - a0 > 2 * Math.PI - 1e-4) a1 = a0 + 2 * Math.PI - 1e-4;
+  var x0 = CX + R * Math.sin(a0), y0 = CY - R * Math.cos(a0), x1 = CX + R * Math.sin(a1), y1 = CY - R * Math.cos(a1);
+  return 'M' + CX + ',' + CY + 'L' + x0.toFixed(2) + ',' + y0.toFixed(2) + 'A' + R + ',' + R + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + x1.toFixed(2) + ',' + y1.toFixed(2) + 'Z';
+}
+function draw(fr) {
+  var a = 0, tot = fr.reduce(function (p, q) { return p + q; }, 0) || 1;
+  fr.forEach(function (f, k) { var b = a + f / tot * 2 * Math.PI; paths[k].setAttribute('d', arc(a, b)); a = b; });
+}
+function init(A) {
+  head1 = A.el('text', { x: 20, y: 26, 'font-size': 14, fill: PAL.ink, 'font-weight': 600, text: '' });
+  sub = A.el('text', { x: 20, y: 46, 'font-size': 12, fill: PAL.muted, text: '' });
+  pieG = A.el('g', {});
+  G.forEach(function (g, k) { paths.push(A.el('path', { d: '', fill: COL[k], stroke: PAL.surf, 'stroke-width': 1.5 }, pieG)); });
+  G.forEach(function (g, k) {
+    A.el('rect', { x: 400, y: 80 + k * 30, width: 14, height: 14, rx: 3, fill: COL[k] });
+    legT.push(A.el('text', { x: 422, y: 92 + k * 30, 'font-size': 13, fill: PAL.ink, text: g }));
+  });
+  exitG = A.el('g', { opacity: 0 });
+  var x = 400, sc = 380 / 250;
+  EXIT.forEach(function (v, k) {
+    exitBars.push(A.el('rect', { x: 600, y: 80 + k * 30, width: 0, height: 14, rx: 2, fill: COL[k] }, exitG));
+    exitT.push(A.el('text', { x: 600, y: 92 + k * 30, 'font-size': 11.5, 'font-family': PAL.mono, fill: PAL.ink, text: '' }, exitG));
+  });
+  A.el('text', { x: 20, y: 372, 'font-size': 10.5, fill: PAL.muted, text: 'ILLUSTRATIVE: Kestrel Analytics is a fictional company; all figures are assumptions. VC_Masterclass.xlsx, CapTable and Waterfall sheets.' });
+  draw(cur);
+}
+function render(i, A) {
+  var st = Math.min(i, 5), to = ST[st], from = cur.slice();
+  head1.textContent = ['Formation', 'SAFEs + note convert', 'Post-Seed', 'Post-Series A', 'Post-Series B', 'Post-Series C', 'Exit: $250m', 'Exit: $250m'][i];
+  sub.textContent = i < 6 ? 'Fully diluted ownership' : 'Proceeds by holder, 1x non-participating, pari passu';
+  A.num(function (t) { var fr = from.map(function (f, k) { return f + (to[k] - f) * t; }); draw(fr); }, 0, 1, 800);
+  cur = to.slice();
+  legT.forEach(function (t, k) { t.textContent = G[k] + (to[k] > 0 ? '  ' + (to[k] * 100).toFixed(1) + '%' : ''); });
+  var ex = i >= 6; A.show(exitG, ex ? 1 : 0);
+  EXIT.forEach(function (v, k) {
+    var w = ex ? v * 2.6 : 0; A.tween(exitBars[k], { width: w });
+    A.tween(exitT[k], { x: 600 + w + 6 }); exitT[k].textContent = ex ? '$' + v.toFixed(1) + 'm' : '';
+  });
+}
+
+var root = document.getElementById('sl-v1');
+if (root && !root.__sl) { root.__sl = SLAnim(root, { steps: steps, init: init, render: render, ms: 3400 }); }
+})();
+</script>
+<!-- snippet:end -->
+</body></html>

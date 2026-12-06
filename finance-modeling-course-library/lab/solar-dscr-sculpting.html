@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Debt Sizing and DSCR Sculpting — Finance Study Case Lab</title>
+<meta name="description" content="ERCOT Benchmark Solar (200 MWac, teaching case): capacity factor, capex, PPA price, rates, tenor, DSCR target and the ITC vs PTC choice drive the sculpted debt size, DSCRs and equity IRR.">
+<style>
+:root{--text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+  --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+  --text-hero: clamp(3rem, 0.5rem + 7vw, 8rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem;  --space-8: 2rem;    --space-10: 2.5rem;
+  --space-12: 3rem;   --space-16: 4rem;   --space-20: 5rem;   --space-24: 6rem;
+
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+  --radius-xl: 1rem;     --radius-full: 9999px;
+
+  --content-narrow: 680px;
+  --content-default: 980px;
+  --content-wide: 1240px;
+
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;}
+:root, [data-theme='light']{--color-bg: #f6f3ed;
+  --color-surface: #faf7f1;
+  --color-surface-2: #fdfbf6;
+  --color-surface-offset: #ece7dd;
+  --color-surface-offset-2: #e3ddd1;
+  --color-divider: #d8d3c7;
+  --color-border: #c4bfb3;
+
+  --color-text: #1a1814;
+  --color-text-muted: #6a6660;
+  --color-text-faint: #a8a49b;
+  --color-text-inverse: #faf7f1;
+
+  --color-primary: #1f4a6b;
+  --color-primary-hover: #163750;
+  --color-primary-highlight: #cbd6df;
+
+  --color-accent-copper: #a04a1a;
+  --color-accent-copper-soft: #e8d3c0;
+
+  --color-accent-euv: #5b3a8a;
+  --color-accent-euv-soft: #ddd4ea;
+
+  --color-accent-quartz: #c9b15a;
+  --color-accent-plasma: #c43d5b;
+  --color-accent-good: #2f7a55;
+
+  --shadow-sm: 0 1px 2px rgba(40, 30, 15, 0.06);
+  --shadow-md: 0 4px 14px rgba(40, 30, 15, 0.08);
+  --shadow-lg: 0 18px 40px rgba(40, 30, 15, 0.12);}
+[data-theme='dark']{--color-bg: #0e1116;
+  --color-surface: #141821;
+  --color-surface-2: #1a1f29;
+  --color-surface-offset: #1d2330;
+  --color-surface-offset-2: #232938;
+  --color-divider: #232938;
+  --color-border: #353d50;
+
+  --color-text: #d8dde6;
+  --color-text-muted: #8a92a3;
+  --color-text-faint: #5a6273;
+  --color-text-inverse: #14181f;
+
+  --color-primary: #6ba3cc;
+  --color-primary-hover: #8fbedb;
+  --color-primary-highlight: #1f3144;
+
+  --color-accent-copper: #d97a3c;
+  --color-accent-copper-soft: #3a2b20;
+  --color-accent-euv: #a487d8;
+  --color-accent-euv-soft: #2c2440;
+  --color-accent-quartz: #e0c878;
+  --color-accent-plasma: #e85f7d;
+  --color-accent-good: #6cbf94;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);}
+*, *::before, *::after{box-sizing: border-box; margin: 0; padding: 0;}
+html{-webkit-text-size-adjust: 100%; text-size-adjust: 100%;}
+body{background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;}
+a{color: var(--color-primary); text-decoration: none;}
+a:hover{color: var(--color-primary-hover); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;}
+.wrap{max-width: var(--content-default); margin: 0 auto; padding: 0 var(--space-6);}
+.wrap--wide{max-width: var(--content-wide);}
+.wrap--narrow{max-width: var(--content-narrow);}
+.topbar{position: sticky; top: 0; z-index: 30;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  border-bottom: 1px solid var(--color-divider);}
+.topbar__inner{display: flex; align-items: center; gap: var(--space-6);
+  max-width: var(--content-wide); margin: 0 auto;
+  padding: var(--space-4) var(--space-6);}
+.brand{display: inline-flex; align-items: center; gap: var(--space-3);
+  color: var(--color-text); text-decoration: none;
+  font-family: var(--font-display); font-style: italic;
+  font-size: var(--text-lg); letter-spacing: 0.005em;}
+.brand__sub{font-style: normal; color: var(--color-text-muted); font-size: var(--text-sm); font-family: var(--font-body); margin-left: 0.25em;}
+.brand__mark{width: 22px; height: 22px;
+  border: 1.5px solid var(--color-accent-copper); border-radius: 50%;
+  position: relative; flex: none;}
+.brand__mark::after{content: ""; position: absolute; inset: 5px;
+  background: var(--color-accent-copper); border-radius: 50%;}
+.nav-spacer{flex: 1;}
+.nav-link{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-text-muted); text-decoration: none;
+  padding: var(--space-2) 0;}
+.nav-link:hover{color: var(--color-accent-copper); text-decoration: none;}
+.nav-link--active{color: var(--color-text);}
+.icon-btn{appearance: none; border: 1px solid var(--color-divider);
+  background: var(--color-surface); color: var(--color-text);
+  width: 34px; height: 34px; border-radius: var(--radius-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background 180ms ease, border-color 180ms ease;}
+.icon-btn:hover{background: var(--color-surface-offset); border-color: var(--color-border);}
+.site-footer{border-top: 1px solid var(--color-divider);
+  margin-top: var(--space-16);
+  padding: var(--space-8) var(--space-6);
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.08em; color: var(--color-text-faint);}
+.site-footer__inner{max-width: var(--content-wide); margin: 0 auto;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4);}
+.site-footer a{color: var(--color-accent-copper);}
+.chip{display: inline-block; padding: 2px 8px;
+  border-radius: var(--radius-full); font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--color-surface-offset); color: var(--color-text-muted);
+  border: 1px solid var(--color-divider);}
+.chip--good{color: var(--color-accent-good); border-color: color-mix(in srgb, var(--color-accent-good) 40%, transparent); background: color-mix(in srgb, var(--color-accent-good) 10%, var(--color-surface));}
+.chip--warn{color: var(--color-accent-copper); border-color: color-mix(in srgb, var(--color-accent-copper) 40%, transparent); background: color-mix(in srgb, var(--color-accent-copper) 10%, var(--color-surface));}
+.chip--bad{color: var(--color-accent-plasma); border-color: color-mix(in srgb, var(--color-accent-plasma) 40%, transparent); background: color-mix(in srgb, var(--color-accent-plasma) 10%, var(--color-surface));}
+input[type="text"], input[type="number"], input[type="email"], textarea, select{font: inherit; color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  width: 100%;}
+input[type="number"]{font-family: var(--font-mono);}
+input:focus, textarea:focus, select:focus{outline: 2px solid color-mix(in srgb, var(--color-primary) 50%, transparent); outline-offset: 1px;
+  border-color: var(--color-primary);}
+.field{margin-bottom: var(--space-4);}
+.field--inline{display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);}
+table.data{width: 100%; border-collapse: collapse;
+  font-family: var(--font-mono); font-size: var(--text-sm);}
+table.data th, table.data td{border-bottom: 1px solid var(--color-divider);
+  padding: var(--space-2) var(--space-3); text-align: left;}
+table.data th{font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--color-text-muted); font-weight: 500;
+  background: var(--color-surface-offset);}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+table.data tr.highlight{background: color-mix(in srgb, var(--color-accent-copper) 8%, transparent);}
+.kpi-row{display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3); margin: var(--space-5) 0;}
+.kpi{background: var(--color-surface-2); border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);}
+.kpi__label{font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted);}
+.kpi__value{font-family: var(--font-mono); font-size: var(--text-lg); font-weight: 500; margin-top: 2px;}
+.kpi__value--good{color: var(--color-accent-good);}
+.kpi__value--warn{color: var(--color-accent-copper);}
+.kpi__value--bad{color: var(--color-accent-plasma);}
+.tool-toolbar{display: flex; flex-wrap: wrap; gap: var(--space-2);
+  padding: var(--space-3) 0; margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-divider);}
+.tool-toolbar .btn{padding: var(--space-2) var(--space-3);}
+.muted{color: var(--color-text-muted);}
+.row{display: flex; gap: var(--space-4); flex-wrap: wrap;}
+.row > *{flex: 1 1 220px;}
+.tools-grid{display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: var(--space-8) auto; max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper);}
+.tool-page{padding: var(--space-12) 0 var(--space-6);}
+.tool__eyebrow{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--color-text-muted); margin-bottom: 14px;}
+.tool__eyebrow a{color: var(--color-accent-copper); text-decoration: none;}
+.tool__title{font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.01em;}
+.tool__title em{color: var(--color-accent-copper); font-style: italic;}
+.tool__lede{font-size: 17px; color: var(--color-text-muted); max-width: 60ch; margin: 0 0 32px;}
+.solver{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; margin-bottom: 48px;}
+@media (max-width: 860px){ .solver { grid-template-columns: 1fr; } }
+.panel{background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  padding: 24px;}
+.panel__title{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-text-muted); margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-divider);}
+.panel__title strong{color: var(--color-accent-copper); font-weight: 500;}
+.field__label{display: block;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.06em; color: var(--color-text-muted);
+  margin-bottom: 4px; text-transform: uppercase;}
+.field__hint{font-size: 12px; color: var(--color-text-faint); margin-top: 4px; line-height: 1.4;}
+.panel input[type="text"], .panel input[type="number"], .panel select, .panel textarea{font-family: var(--font-mono); font-size: 14px;}
+.panel textarea{min-height: 120px; line-height: 1.55; resize: vertical;}
+.row--3{display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;}
+@media (max-width: 540px){ .row--3 { grid-template-columns: 1fr; } }
+.output{font-family: var(--font-mono); font-size: 13px; line-height: 1.6;}
+.output__row{display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 8px 0; border-bottom: 1px dashed var(--color-divider);}
+.output__row:last-child{border-bottom: none;}
+.output__label{color: var(--color-text-muted);}
+.output__value{color: var(--color-text); font-weight: 500;}
+.output__value--good{color: var(--color-accent-good);}
+.output__value--warn{color: var(--color-accent-copper);}
+.output__value--bad{color: var(--color-accent-plasma);}
+.output__big{font-family: var(--font-display); font-size: 36px;
+  font-weight: 500; color: var(--color-primary);
+  margin: 4px 0 12px; letter-spacing: -0.01em;}
+[data-theme='dark'] .output__big{color: var(--color-accent-copper);}
+.flag-list{list-style: none; padding: 0; margin: 0;}
+.flag-list li{display: grid; grid-template-columns: 80px 1fr; gap: 12px;
+  padding: 10px 0; border-bottom: 1px dashed var(--color-divider);
+  font-size: 13px; line-height: 1.5;}
+.flag-list li:last-child{border-bottom: none;}
+.flag-list .pill{display: inline-block;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: var(--radius-full);
+  text-align: center;}
+.pill--good{background: color-mix(in srgb, var(--color-accent-good) 18%, transparent); color: var(--color-accent-good);}
+.pill--warn{background: color-mix(in srgb, var(--color-accent-copper) 18%, transparent); color: var(--color-accent-copper);}
+.pill--bad{background: color-mix(in srgb, var(--color-accent-plasma) 18%, transparent); color: var(--color-accent-plasma);}
+.pill--info{background: var(--color-primary-highlight); color: var(--color-primary);}
+.note{background: var(--color-surface-offset);
+  border-left: 2px solid var(--color-accent-copper);
+  padding: 16px 18px; margin: 24px 0;
+  font-size: 14px; line-height: 1.55; color: var(--color-text-muted);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;}
+.note strong{color: var(--color-text);}
+.note--vault{border-left-color: var(--color-primary);}
+.note--bad{border-left-color: var(--color-accent-plasma);}
+.note__head{display: block; font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-accent-copper); margin-bottom: 6px;}
+.note--vault .note__head{color: var(--color-primary);}
+.note--bad .note__head{color: var(--color-accent-plasma);}
+.drill{border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  padding: 20px 22px;
+  background: var(--color-surface);
+  margin: 12px 0;}
+.drill__q{font-family: var(--font-display); font-size: 20px; font-weight: 500; margin: 0 0 12px;}
+.drill__a{padding-top: 12px; border-top: 1px dashed var(--color-divider); margin-top: 12px; color: var(--color-text-muted); font-size: 14px; line-height: 1.6;}
+.drill summary{cursor: pointer;}
+.assumption{font-size: 12px; color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  margin-top: 12px; padding: 10px 12px;
+  background: var(--color-surface-offset);
+  border-radius: var(--radius-sm); line-height: 1.5;}
+.assumption strong{color: var(--color-accent-copper);}
+.chip-row{display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;}
+.tools-grid{display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: 0 auto var(--space-16); max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+.panel--full{grid-column: 1 / -1;}
+.chart{width: 100%; height: auto; display: block; margin: 8px 0 4px;}
+.chart-legend{display:flex; flex-wrap:wrap; gap:16px; font-family: var(--font-mono); font-size:11px; color: var(--color-text-muted); margin-top:8px;}
+.chart-legend span{display:inline-flex; align-items:center; gap:6px;}
+.chart-legend i{width:14px; height:2px; display:inline-block;}
+table.data td.num, table.data th.num{font-variant-numeric: tabular-nums; white-space: nowrap;}
+table.data.compact th, table.data.compact td{padding: 7px 10px; font-size: 12.5px;}
+table.data.compact td:first-child, table.data.compact th:first-child{white-space: nowrap;}
+.reading{background: var(--color-surface); border:1px solid var(--color-divider); border-radius: var(--radius-md); padding: 24px; margin-top: 32px;}
+.reading h3{font-family: var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color: var(--color-text-muted); margin:0 0 16px; padding-bottom:12px; border-bottom:1px solid var(--color-divider);}
+.reading dl{margin:0; display:grid; grid-template-columns: minmax(0,220px) minmax(0,1fr); gap:12px 24px;}
+.reading dt{font-family: var(--font-mono); font-size:12px; color: var(--color-text); font-weight:500;}
+.reading dd{margin:0; color: var(--color-text-muted); font-size:14.5px; line-height:1.6;}
+.flag-list li .pill{align-self: start; justify-self: start;}
+table.data.compact{width: 100%; table-layout: auto;}
+table.data.compact th:first-child, table.data.compact td:first-child{width: 1%;}
+table.data.compact th.num, table.data.compact td.num{padding-left: 8px; padding-right: 12px;}
+.panel, .panel--full, .table-scroll{min-width: 0; max-width: 100%;}
+/* ---- case-lab additions (offline: system font stacks only) ---- */
+.tool{padding: 40px 0 24px;}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center;}
+button.chip{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;padding:6px 12px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-muted);border-radius:var(--radius-full);cursor:pointer;transition:all 150ms ease;text-transform:none;}
+button.chip:hover,button.chip[aria-pressed="true"]{background:var(--color-accent-copper);color:var(--color-text-inverse);border-color:var(--color-accent-copper);}
+button.chip--reset{border-color:var(--color-primary);color:var(--color-primary);}
+button.chip--reset:hover{background:var(--color-primary);border-color:var(--color-primary);}
+.ctl{margin-bottom:16px;}
+.ctl__row{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:center;}
+.ctl input[type=range]{width:100%;accent-color:var(--color-accent-copper);}
+.ctl input[type=number]{width:100%;padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.ctl .unit{font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);}
+.tog{display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0 10px;cursor:pointer;}
+.tog input{accent-color:var(--color-accent-copper);width:16px;height:16px;}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0 16px;}
+.kpi__value--accent{color:var(--color-accent-copper);}
+.flag{display:inline-block;padding:3px 10px;border-radius:var(--radius-full);font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;background:var(--color-accent-copper-soft);color:var(--color-accent-copper);border:1px solid var(--color-accent-copper);}
+.flag--good{background:color-mix(in srgb,var(--color-accent-good) 12%,var(--color-surface));color:var(--color-accent-good);border-color:var(--color-accent-good);}
+.flag--bad{background:color-mix(in srgb,var(--color-accent-plasma) 12%,var(--color-surface));color:var(--color-accent-plasma);border-color:var(--color-accent-plasma);}
+.table-scroll{overflow-x:auto;}
+table.data{width:100%;border-collapse:collapse;font-size:13px;}
+table.data td.num,table.data th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
+table.data tr.hl td{background:var(--color-accent-copper-soft);}
+table.data td.base{outline:2px solid var(--color-accent-copper);outline-offset:-2px;font-weight:600;}
+.explain{background:var(--color-surface);border:1px solid var(--color-divider);border-left:3px solid var(--color-accent-copper);border-radius:var(--radius-md);padding:20px 24px;margin-top:32px;}
+.explain h3,.try h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 12px;}
+.explain ul{margin:0;padding-left:18px;}
+.explain li{margin:4px 0;font-size:15px;}
+.try{margin-top:32px;}
+.try .drill{margin-bottom:12px;}
+.try .drill__q{font-size:17px;}
+.try .drill__a{color:var(--color-text);}
+.src{font-size:12.5px;margin-top:28px;}
+.panel h2.panel__title{margin-top:0;}
+.panel .sub{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-faint);margin:18px 0 10px;}
+.scen-tabs{display:flex;gap:6px;margin-bottom:12px;}
+input[type=date]{padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.tools-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px;}
+.tcard{display:block;background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:20px 22px;color:var(--color-text);transition:border-color 150ms ease,transform 150ms ease;}
+.tcard:hover{border-color:var(--color-accent-copper);text-decoration:none;transform:translateY(-1px);}
+.tcard__num{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--color-accent-copper);text-transform:uppercase;}
+.tcard__title{font-family:var(--font-display);font-size:22px;font-weight:500;margin:6px 0 8px;line-height:1.2;}
+.tcard__desc{font-size:14px;color:var(--color-text-muted);margin:0 0 10px;}
+.tcard__ch{font-family:var(--font-mono);font-size:11px;color:var(--color-text-faint);}
+.site-footer{border-top:1px solid var(--color-divider);margin-top:48px;padding:20px 0 28px;}
+.site-footer p{font-size:13px;margin:2px 0;}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar__inner">
+  <a class="brand" href="index.html"><span class="brand__mark"></span><span>Finance Study<span class="brand__sub"> &middot; the case lab</span></span></a>
+  <span class="nav-spacer"></span>
+  <a class="nav-link" href="../index.html">Course library</a>
+  <a class="nav-link nav-link--active" href="index.html">Lab</a>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+</div></header>
+<main class="wrap wrap--wide">
+<section class="tool">
+  <div class="tool__eyebrow">Tool 06 &middot; <a href="index.html">the lab</a> &middot; Supports: <a href="../chapters/c6-07-debt-sizing-sculpting.html">Course 06 · Module 07 — Debt Sizing and Sculpted Repayment</a> &middot; <a href="../chapters/c6-06-tax-credits-depreciation.html">Module 06 — Tax Credits</a> &middot; <a href="../chapters/c6-09-returns.html">Module 09 — Returns</a></div>
+  <h1 class="tool__title">Solar Debt Sizing &amp; <em>DSCR</em> Sculpting</h1>
+  <p class="tool__lede">ERCOT Benchmark Solar is a 200 MWac teaching project, not a real asset. Financial close is 2027-01-01 and COD is 2028-01-01. Debt service in each half-year is the lesser of P50 CFADS ÷ 1.30x and P99 CFADS ÷ 1.00x. The debt is the present value of that sculpted service. The tool runs the monthly construction loop with fees and IDC, the cash waterfall, sponsor tax and dated XIRR returns, the same way as the course workbook.</p>
+  <div class="chip-row"><button type="button" class="chip chip--reset" data-reset>Reset to course case</button><span class="muted" style="font-size:12.5px">Sliders and boxes are linked. Results update as you move them.</span></div>
+  
+<form class="solver" onsubmit="return false;" autocomplete="off">
+<div class="panel"><h2 class="panel__title"><strong>01</strong> Project and financing inputs</h2><div class="ctl" data-key="cf50" data-scale="100"><label class="field__label" for="n_cf50">Net AC capacity factor, P50 year 1 (sizing and actual) <span class="unit">%</span></label><div class="ctl__row"><input type="range" min="18" max="35" step="0.1" aria-label="Net AC capacity factor, P50 year 1 (sizing and actual) slider"><input type="number" id="n_cf50" min="18" max="35" step="0.1"></div><div class="field__hint">Course case 28.3% (NREL ATB Class 5). Changes the lender case, so debt resizes.</div></div><div class="ctl" data-key="capexKw" data-scale="1"><label class="field__label" for="n_capexKw">Installed cost <span class="unit">$/kWac</span></label><div class="ctl__row"><input type="range" min="1000" max="2000" step="10" aria-label="Installed cost slider"><input type="number" id="n_capexKw" min="1000" max="2000" step="10"></div><div class="field__hint">Course case $1,450/kWac (LBNL ERCOT 2025 average).</div></div><div class="ctl" data-key="ppa" data-scale="1"><label class="field__label" for="n_ppa">PPA price, flat for 20 years <span class="unit">$/MWh</span></label><div class="ctl__row"><input type="range" min="30" max="90" step="0.5" aria-label="PPA price, flat for 20 years slider"><input type="number" id="n_ppa" min="30" max="90" step="0.5"></div><div class="field__hint">Course case $55/MWh.</div></div><div class="ctl" data-key="rateBp" data-scale="1"><label class="field__label" for="n_rateBp">Interest rate shift at close (all tranches) <span class="unit">bp</span></label><div class="ctl__row"><input type="range" min="-200" max="300" step="5" aria-label="Interest rate shift at close (all tranches) slider"><input type="number" id="n_rateBp" min="-200" max="300" step="5"></div><div class="field__hint">Course case 0 bp: term loan 5.85% fixed (4.10% swap + 175 bp).</div></div><div class="ctl" data-key="tenor" data-scale="1"><label class="field__label" for="n_tenor">Term loan tenor from COD <span class="unit">yrs</span></label><div class="ctl__row"><input type="range" min="10" max="20" step="1" aria-label="Term loan tenor from COD slider"><input type="number" id="n_tenor" min="10" max="20" step="1"></div><div class="field__hint">Course case 18 years (PPA is 20 years).</div></div><div class="ctl" data-key="dscr50" data-scale="1"><label class="field__label" for="n_dscr50">Target DSCR, P50 sizing case <span class="unit">x</span></label><div class="ctl__row"><input type="range" min="1.1" max="1.6" step="0.01" aria-label="Target DSCR, P50 sizing case slider"><input type="number" id="n_dscr50" min="1.1" max="1.6" step="0.01"></div><div class="field__hint">Course case 1.30x.</div></div><div class="ctl" data-key="dscr99" data-scale="1"><label class="field__label" for="n_dscr99">Target DSCR, P99 sizing case <span class="unit">x</span></label><div class="ctl__row"><input type="range" min="0.9" max="1.3" step="0.01" aria-label="Target DSCR, P99 sizing case slider"><input type="number" id="n_dscr99" min="0.9" max="1.3" step="0.01"></div><div class="field__hint">Course case 1.00x. P99 energy = 90% of P50.</div></div><div class="field__label">Tax credit elected</div><div class="seg" data-key="credit"><button type="button" class="chip" data-val="1">48E ITC (30%, sold at 90c)</button><button type="button" class="chip" data-val="2">45Y PTC (10 years, sold at 90c)</button></div><div class="ctl" data-key="cfFlex" data-scale="100"><label class="field__label" for="n_cfFlex">Actual-case energy vs P50 (debt stays sized on P50) <span class="unit">%</span></label><div class="ctl__row"><input type="range" min="-20" max="10" step="0.5" aria-label="Actual-case energy vs P50 (debt stays sized on P50) slider"><input type="number" id="n_cfFlex" min="-20" max="10" step="0.5"></div><div class="field__hint">Course case 0%. Use this to stress DSCR after close.</div></div></div>
+<div class="panel"><h2 class="panel__title"><strong>02</strong> Debt size, DSCR and returns</h2><div class="kpi-row"><div class="kpi"><div class="kpi__label">Term debt</div><div class="kpi__value" id="k_debt">—</div></div><div class="kpi"><div class="kpi__label">Sponsor equity</div><div class="kpi__value" id="k_eq">—</div></div><div class="kpi"><div class="kpi__label">Gearing</div><div class="kpi__value" id="k_gear">—</div></div><div class="kpi"><div class="kpi__label">Equity IRR after tax</div><div class="kpi__value" id="k_irr">—</div></div></div><div class="output"><div class="output__row"><span class="output__label">Total uses (capex / fees + IDC / DSRA)</span><span class="output__value" id="o_uses">—</span></div><div class="output__row"><span class="output__label">Term loan all-in fixed rate</span><span class="output__value" id="o_rate">—</span></div><div class="output__row"><span class="output__label">ITC amount / credit sale proceeds</span><span class="output__value" id="o_credit">—</span></div><div class="output__row"><span class="output__label">ITC bridge loan (repaid at COD)</span><span class="output__value" id="o_bridge">—</span></div><div class="output__row"><span class="output__label">Min DSCR: P50 sizing / P99 sizing</span><span class="output__value" id="o_min">—</span></div><div class="output__row"><span class="output__label">Min / average DSCR, actual case</span><span class="output__value" id="o_act">—</span></div><div class="output__row"><span class="output__label">Lock-up periods (TTM DSCR < 1.15x) / defaults (< 1.05x)</span><span class="output__value" id="o_lock">—</span></div><div class="output__row"><span class="output__label">Sponsor cure needed</span><span class="output__value" id="o_cure">—</span></div><div class="output__row"><span class="output__label">Project IRR: pre-tax unlevered / after-tax with credit</span><span class="output__value" id="o_pirr">—</span></div><div class="output__row"><span class="output__label">Equity IRR, pre-tax</span><span class="output__value" id="o_epre">—</span></div><div class="output__row"><span class="output__label">Equity NPV after tax at 9%</span><span class="output__value" id="o_npv">—</span></div><div class="output__row"><span class="output__label">Year-1 CFADS / energy</span><span class="output__value" id="o_y1">—</span></div></div></div>
+<div class="panel panel--full"><h2 class="panel__title"><strong>03</strong> DSCR by half-year over the loan life (actual case)</h2><svg class="chart" id="ch_dscr" role="img" aria-label="DSCR by period"></svg><div class="chart-legend"><span><i style="background:var(--color-primary)"></i> period DSCR</span><span><i style="background:var(--color-accent-copper)"></i> lock-up 1.15x</span><span><i style="background:var(--color-accent-plasma)"></i> default 1.05x</span></div></div>
+<div class="panel panel--full"><h2 class="panel__title"><strong>04</strong> CFADS and sculpted debt service by operating year</h2><svg class="chart" id="ch_ds" role="img" aria-label="CFADS and debt service"></svg><div class="chart-legend"><span><i style="background:var(--color-accent-euv);height:8px"></i> interest</span><span><i style="background:var(--color-primary);height:8px"></i> principal</span><span><i style="background:var(--color-accent-good)"></i> CFADS, actual case</span></div></div>
+</form>
+  <div class="explain"><h3>What this shows</h3><ul><li>Lenders size debt from cash flow, not from cost. The loan is the PV of sculpted debt service at the term rate.</li><li>In the course case the P50 test binds in every period. DSCR is 1.30x throughout, and the minimum P99 DSCR is 1.11x.</li><li>Total uses are $308.2mm. Term debt is $167.1mm (54.2% gearing). The ITC sells for $68.4mm and repays the bridge at COD. Sponsor equity is $74.0mm.</li><li>After-tax equity IRR is 8.50%. Electing the PTC instead lifts it to 12.32%.</li><li>A downside after close does not shrink the loan. It lowers DSCR, can trigger lock-ups and cuts equity IRR.</li></ul></div>
+  <div class="try"><h3>Try this</h3><details class="drill"><summary class="drill__q">1. Switch the tax credit to the 45Y PTC. What happens to the bridge, equity and equity IRR?</summary><div class="drill__a"><strong>Expected:</strong> The ITC bridge goes to $0, so sponsor equity rises to $137.5mm. Term debt is unchanged at $167.1mm. After-tax equity IRR rises from 8.50% to 12.32%, as in Module 06.</div></details><details class="drill"><summary class="drill__q">2. Reset. Shift rates up 100 bp at close.</summary><div class="drill__a"><strong>Expected:</strong> Term rate 6.85%. Term debt falls to $155.9mm and equity rises to $85.3mm. After-tax equity IRR falls to 7.07% (course sensitivity scenario 7).</div></details><details class="drill"><summary class="drill__q">3. Reset. Set actual-case energy to −10% while the debt stays sized on P50.</summary><div class="drill__a"><strong>Expected:</strong> Minimum DSCR falls to 1.11x. All 36 periods fail the 1.15x lock-up test, so distributions stop until the loan is repaid. No default (DSCR stays above 1.05x). Equity IRR falls to 4.09% (course scenario 3).</div></details></div>
+  <p class="src muted">Base case: courses/06-project-finance/models/PF_Solar_ERCOT.xlsx (Inputs, Construction, Ops, Debt, Waterfall, Tax, Returns, Sensitivity). Inputs from NREL ATB 2024, LBNL 2026 Edition, NRF 2026 Outlook and NY Fed SOFR; the rest are labelled course assumptions (90-cent credit price, merchant tail, opex, reserves). Returns use XIRR on dated flows from financial close. Delay scenarios are not exposed here.</p>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap wrap--wide"><p><strong>Teaching tool, not investment advice.</strong></p><p class="muted">The math runs in your browser. Nothing is sent anywhere. Base-case numbers come from the course workbooks; change any input to test your own view.</p></div></footer>
+<script id="calc">
+// Shared maths helpers (inlined into every tool).
+var FIN = (function () {
+  function xnpv(r, cfs, days) { // days = day offsets from first date
+    var s = 0;
+    for (var i = 0; i < cfs.length; i++) s += cfs[i] / Math.pow(1 + r, days[i] / 365);
+    return s;
+  }
+  function xirr(cfs, days) {
+    var hasPos = false, hasNeg = false;
+    for (var i = 0; i < cfs.length; i++) { if (cfs[i] > 0) hasPos = true; if (cfs[i] < 0) hasNeg = true; }
+    if (!hasPos || !hasNeg) return NaN;
+    var lo = -0.9999, hi = 10, flo = xnpv(lo, cfs, days), fhi = xnpv(hi, cfs, days);
+    if (flo * fhi > 0) { hi = 100; fhi = xnpv(hi, cfs, days); if (flo * fhi > 0) return NaN; }
+    for (var k = 0; k < 200; k++) {
+      var mid = (lo + hi) / 2, fm = xnpv(mid, cfs, days);
+      if (Math.abs(fm) < 1e-10) return mid;
+      if (flo * fm < 0) { hi = mid; fhi = fm; } else { lo = mid; flo = fm; }
+    }
+    return (lo + hi) / 2;
+  }
+  function dayNum(y, m, d) { return Date.UTC(y, m - 1, d) / 86400000; }
+  function edate(y, m, d, add) { // returns [y,m,d] adding months (day kept; inputs use day 1)
+    var t = (m - 1) + add; var yy = y + Math.floor(t / 12); var mm = ((t % 12) + 12) % 12 + 1;
+    return [yy, mm, d];
+  }
+  function median(a) { var b = a.slice().sort(function (x, y) { return x - y; }); var n = b.length; return n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2; }
+  return { xnpv: xnpv, xirr: xirr, dayNum: dayNum, edate: edate, median: median };
+})();
+
+var CALC = (function () {
+  // Course 06 base case: models/PF_Solar_ERCOT.xlsx (Inputs, Construction, Ops, Debt, Waterfall, Tax, Returns)
+  var K = {
+    mw: 200, epcShare: 0.92, eligShare: 0.95, p99: 0.90, degr: 0.007, h1: 0.5, ppaEsc: 0, merch: 30, merchEsc: 0.02,
+    opexKw: 25, opexEsc: 0.025, mraKw: 1.5, mmYear: 15, mmKw: 18, sofr: 0.0393, consM: 0.0175, bridgeM: 0.015,
+    swap: 0.041, termM: 0.0175, upfront: 0.0175, cfee: 0.005, dsraM: 6, lockup: 1.15, deflt: 1.05, adv: 0.98,
+    tax: 0.21, itcRate: 0.30, ptcRate: 30, ptcInfl: 0.02, ptcYears: 10, credPrice: 0.90, bonus: 0, drEq: 0.09, drProj: 0.07,
+    ppaTerm: 20, N: 12, NM: 18, NP: 60, fc: [2027, 1, 1], boc: [2026, 6, 15],
+    m5: [0.20, 0.32, 0.192, 0.1152, 0.1152, 0.0576],
+    m15: [0.05, 0.095, 0.0855, 0.077, 0.0693, 0.0623, 0.059, 0.059, 0.0591, 0.059, 0.0591, 0.059, 0.0591, 0.059, 0.0591, 0.0295]
+  };
+  var BASE = { cf50: 0.283, capexKw: 1450, ppa: 55, rateBp: 0, tenor: 18, dscr50: 1.30, dscr99: 1.00, credit: 1, cfFlex: 0 };
+
+  function run(x) {
+    var N = K.N, NM = K.NM, NP = K.NP, rf = x.rateBp / 10000;
+    var rA = K.sofr + K.consM + rf, rB = K.sofr + K.bridgeM + rf, rT = K.swap + K.termM + rf;
+    var capexTot = K.mw * x.capexKw, epc = capexTot * K.epcShare, dev = capexTot - epc;
+    var codY = FIN.edate(K.fc[0], K.fc[1], K.fc[2], N);
+    var codDay = FIN.dayNum(codY[0], codY[1], codY[2]);
+    // ---------- operations (semiannual)
+    var ops = [];
+    for (var k = 1; k <= NP; k++) {
+      var yr = Math.ceil(k / 2), sh = (k % 2 === 1) ? K.h1 : 1 - K.h1;
+      var e50 = K.mw * 8760 * sh * x.cf50 * Math.pow(1 - K.degr, yr - 1);
+      var eAct = K.mw * 8760 * sh * x.cf50 * (1 + x.cfFlex) * Math.pow(1 - K.degr, yr - 1);
+      var ppaOn = yr <= K.ppaTerm;
+      var px = ppaOn ? x.ppa * Math.pow(1 + K.ppaEsc, yr - 1) : K.merch * Math.pow(1 + K.merchEsc, yr - 1);
+      var rev50 = e50 * px / 1000, revAct = eAct * px / 1000;
+      var opex = K.mw * K.opexKw * Math.pow(1 + K.opexEsc, yr - 1) / 2;
+      var mra = yr <= K.mmYear ? K.mw * K.mraKw * Math.pow(1 + K.opexEsc, yr - 1) / 2 : 0;
+      var mm = (k === 2 * K.mmYear) ? K.mw * K.mmKw * Math.pow(1 + K.opexEsc, yr - 1) : 0;
+      var st = FIN.edate(codY[0], codY[1], codY[2], 6 * (k - 1)), en = FIN.edate(codY[0], codY[1], codY[2], 6 * k);
+      ops.push({ k: k, yr: yr, e50: e50, eAct: eAct, rev50: rev50, revAct: revAct, opex: opex, mra: mra, mm: mm,
+        cf50: rev50 - opex - mra, cf99: rev50 * K.p99 - opex - mra, cfAct: revAct - opex - mra,
+        startYear: st[0], endDay: FIN.dayNum(en[0], en[1], en[2]) - 1 });
+    }
+    // MRA
+    var mraBal = 0;
+    ops.forEach(function (o) {
+      var wd = Math.min(o.mm, mraBal + o.mra);
+      o.mraRel = (o.k === 2 * K.mmYear) ? mraBal + o.mra - wd : 0;
+      o.notCov = o.mm - wd;
+      mraBal = mraBal + o.mra - wd - o.mraRel;
+    });
+    // ---------- debt sizing by sculpting
+    var debt = 0;
+    ops.forEach(function (o) {
+      var on = o.k <= 2 * x.tenor ? 1 : 0;
+      var a = on * o.cf50 / x.dscr50, b = on * o.cf99 / x.dscr99;
+      o.ds = Math.max(0, Math.min(a, b)); o.bind = on ? (a <= b ? 'P50' : 'P99') : '-';
+      debt += o.ds / Math.pow(1 + rT / 2, o.k);
+    });
+    var bal = debt, minP50 = Infinity, minP99 = Infinity;
+    ops.forEach(function (o) {
+      o.open = bal; o.int = bal * rT / 2; o.prin = o.ds - o.int; bal -= o.prin; o.close = bal;
+      if (o.ds > 0) { minP50 = Math.min(minP50, o.cf50 / o.ds); minP99 = Math.min(minP99, o.cf99 / o.ds); }
+    });
+    var dsra0 = ops[0].ds * K.dsraM / 6;
+    // ---------- tax credit and bridge
+    var bocOk = (FIN.dayNum(K.boc[0], K.boc[1], K.boc[2]) <= FIN.dayNum(2026, 7, 4)) ? 1 : 0;
+    var c1 = codDay <= FIN.dayNum(2027, 12, 31) ? 1 : 0, c3 = codDay <= FIN.dayNum(K.boc[0] + 4, 12, 31) ? 1 : 0;
+    var elig = (c1 || (bocOk && c3)) ? 1 : 0;
+    var basis = epc * K.eligShare;
+    var itc = elig * (x.credit === 1 ? 1 : 0) * K.itcRate * basis;
+    var itcCash = itc * K.credPrice;
+    var bridge = K.adv * itcCash;
+    // ---------- construction (monthly) with IDC / fee loop
+    var A = debt, B = bridge, total = capexTot + dsra0, cons;
+    for (var it = 0; it < 200; it++) {
+      var eqC = total - A - B, aBal = 0, bBal = 0, cumEq = 0, sumU = 0, prevCum = 0;
+      cons = { upfront: 0, cfee: 0, idcA: 0, idcB: 0, eq: [], cap: [], aCOD: 0, bCOD: 0 };
+      for (var m = 1; m <= NM; m++) {
+        var flag = m <= N ? 1 : 0;
+        var cum = m >= N ? 1 : 3 * Math.pow(m / N, 2) - 2 * Math.pow(m / N, 3);
+        var spend = cum - prevCum; prevCum = cum;
+        var uEpc = epc * spend, uDev = m === 1 ? dev : 0, uUp = m === 1 ? K.upfront * (A + B) : 0;
+        var uCf = flag * K.cfee / 12 * ((A - aBal) + (B - bBal));
+        var uIa = flag * aBal * rA / 12, uIb = flag * bBal * rB / 12, uDs = m === N ? dsra0 : 0;
+        var u = uEpc + uDev + uUp + uCf + uIa + uIb + uDs;
+        var e = Math.min(u, Math.max(eqC - cumEq, 0));
+        var d = u - e, da = (A + B) === 0 ? 0 : d * A / (A + B), db = d - da;
+        aBal += da; bBal += db; cumEq += e; sumU += u;
+        cons.upfront += uUp; cons.cfee += uCf; cons.idcA += uIa; cons.idcB += uIb;
+        cons.eq.push(e); cons.cap.push(uEpc + uDev);
+        if (m === N) { cons.aCOD = aBal; cons.bCOD = bBal; }
+      }
+      var diff = Math.abs(sumU - total); total = sumU;
+      if (diff < 1e-9) break;
+    }
+    var finCost = cons.upfront + cons.cfee + cons.idcA + cons.idcB;
+    var equity = total - A - B;
+    // ---------- waterfall (actual case)
+    var dsraBal = dsra0, lock = 0, prev = null, lockCount = 0, eodCount = 0, cureTot = 0, minAct = Infinity, minTtm = Infinity, sumD = 0, nD = 0;
+    ops.forEach(function (o, i) {
+      o.cads = o.cfAct - o.notCov;
+      o.dscr = o.ds > 0 ? o.cads / o.ds : null;
+      o.ttm = o.ds > 0 ? (i === 0 ? o.cads / o.ds : (prev.cads + o.cads) / (prev.ds + o.ds)) : null;
+      var cash = o.cads - o.ds;
+      var target = i < NP - 1 ? ops[i + 1].ds * K.dsraM / 6 : 0;
+      var draw = Math.min(Math.max(-cash, 0), dsraBal), cure = Math.max(-cash, 0) - draw;
+      var top = Math.min(Math.max(cash, 0), Math.max(target - (dsraBal - draw), 0));
+      var rel = Math.max((dsraBal - draw) - target, 0);
+      dsraBal = dsraBal - draw + top - rel;
+      var cafd = Math.max(cash, 0) - top + rel + o.mraRel;
+      var pass = o.ds === 0 ? 1 : (o.ttm >= K.lockup ? 1 : 0);
+      var dist = (pass ? cafd + lock : 0) + ((o.k === NP && !pass) ? cafd + lock : 0);
+      lock = o.k === NP ? 0 : (pass ? 0 : lock + cafd);
+      o.dist = dist; o.cure = cure; o.lock = (o.ds > 0 && !pass) ? 1 : 0; o.eod = (o.ds > 0 && o.ttm < K.deflt) ? 1 : 0;
+      lockCount += o.lock; eodCount += o.eod; cureTot += cure;
+      if (o.ds > 0) { minAct = Math.min(minAct, o.dscr); minTtm = Math.min(minTtm, o.ttm); sumD += o.dscr; nD++; }
+      prev = o;
+    });
+    // ---------- tax
+    var basis5 = basis - 0.5 * itc, bonusAmt = basis5 * K.bonus;
+    var basis15 = (capexTot - basis) + finCost;
+    ops.forEach(function (o) {
+      var r5 = o.yr <= 6 ? K.m5[o.yr - 1] : 0, r15 = o.yr <= 16 ? K.m15[o.yr - 1] : 0;
+      o.dep = ((o.yr === 1 ? bonusAmt : 0) + (basis5 - bonusAmt) * r5) / 2 + basis15 * r15 / 2;
+      o.ti = o.revAct - o.opex - o.mm - o.int - o.dep;
+      o.taxL = o.ti * K.tax; o.taxU = (o.ti + o.int) * K.tax;
+      var ptcR = K.ptcRate * Math.pow(1 + K.ptcInfl, o.startYear - 2026);
+      o.ptc = elig * (x.credit === 2 ? 1 : 0) * (o.yr <= K.ptcYears ? 1 : 0) * o.eAct * ptcR / 1000;
+      o.ptcCash = o.ptc * K.credPrice;
+    });
+    // ---------- dated cash flows
+    var d0 = FIN.dayNum(K.fc[0], K.fc[1], K.fc[2]);
+    var days = [], uPre = [], uAt = [], ePre = [], eAt = [];
+    for (m = 1; m <= NM; m++) {
+      var dm = FIN.edate(K.fc[0], K.fc[1], K.fc[2], m - 1);
+      days.push(FIN.dayNum(dm[0], dm[1], dm[2]) - d0);
+      uPre.push(-cons.cap[m - 1]); uAt.push(-cons.cap[m - 1]); ePre.push(-cons.eq[m - 1]); eAt.push(-cons.eq[m - 1]);
+    }
+    days.push(codDay - d0); uPre.push(0); uAt.push(itcCash); ePre.push(itcCash - cons.bCOD); eAt.push(itcCash - cons.bCOD);
+    ops.forEach(function (o) {
+      days.push(o.endDay - d0);
+      var opcf = o.revAct - o.opex - o.mm;
+      uPre.push(opcf); uAt.push(opcf + o.ptcCash - o.taxU);
+      var ep = o.ptcCash + o.dist - o.cure; ePre.push(ep); eAt.push(ep - o.taxL);
+    });
+    var res = {
+      rT: rT, capexTot: capexTot, finCost: finCost, dsra0: dsra0, total: total, debt: debt, bridge: B, equity: equity, gearing: debt / total,
+      itc: itc, itcCash: itcCash, ptcCash: ops.reduce(function (s, o) { return s + o.ptcCash; }, 0),
+      minP50: minP50, minP99: minP99, minAct: minAct, avgAct: nD ? sumD / nD : null, minTtm: minTtm, lockCount: lockCount, eodCount: eodCount, cureTot: cureTot,
+      irrUpre: FIN.xirr(uPre, days), irrUat: FIN.xirr(uAt, days), irrEpre: FIN.xirr(ePre, days), irrEat: FIN.xirr(eAt, days),
+      npvProj: FIN.xnpv(K.drProj, uAt, days), npvEq: FIN.xnpv(K.drEq, eAt, days),
+      y1cfads: ops[0].cfAct + ops[1].cfAct, y1mwh: ops[0].eAct + ops[1].eAct, ops: ops
+    };
+    return res;
+  }
+  return { BASE: BASE, K: K, run: run };
+})();
+
+</script>
+<script id="ui">
+// Shared UI: theme toggle, linked slider + number controls, toggles, segmented buttons, formatters, SVG charts.
+(function () {
+  var THEME_KEY = 'fslab.theme';
+  var stored = null;
+  try { stored = localStorage.getItem(THEME_KEY); } catch (e) {}
+  var dark = stored ? stored === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  function icon(btn) {
+    if (!btn) return;
+    var d = document.documentElement.getAttribute('data-theme') === 'dark';
+    btn.innerHTML = d
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.5A9 9 0 1 1 11.5 3a7 7 0 0 0 9.5 9.5z"/></svg>';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.querySelector('[data-theme-toggle]');
+    icon(btn);
+    if (btn) btn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      icon(btn);
+    });
+  });
+})();
+
+var F = {
+  num: function (v, d) { if (v === null || v === undefined || !isFinite(v)) return '\u2014'; return v.toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); },
+  mm: function (v, d) { if (!isFinite(v)) return '\u2014'; return (v < 0 ? '-$' : '$') + F.num(Math.abs(v), d === undefined ? 0 : d) + 'mm'; },
+  bn: function (v, d) { if (!isFinite(v)) return '\u2014'; return (v < 0 ? '-$' : '$') + (Math.abs(v) / 1000).toFixed(d === undefined ? 2 : d) + 'bn'; },
+  usd: function (v, d) { if (!isFinite(v)) return '\u2014'; return (v < 0 ? '-$' : '$') + F.num(Math.abs(v), d === undefined ? 2 : d); },
+  m: function (v, d) { if (!isFinite(v)) return '\u2014'; return (v < 0 ? '-$' : '$') + (Math.abs(v) / 1e6).toFixed(d === undefined ? 1 : d) + 'm'; },
+  pct: function (v, d) { if (v === null || !isFinite(v)) return '\u2014'; return (v * 100).toFixed(d === undefined ? 1 : d) + '%'; },
+  x: function (v, d) { if (v === null || !isFinite(v)) return '\u2014'; return v.toFixed(d === undefined ? 2 : d) + 'x'; },
+  sh: function (v) { return F.num(v, 0); }
+};
+
+var UI = (function () {
+  var state = null, base = null, onChange = null;
+  function getP(o, path) { var p = path.split('.'); for (var i = 0; i < p.length; i++) o = o[p[i]]; return o; }
+  function setP(o, path, v) { var p = path.split('.'); for (var i = 0; i < p.length - 1; i++) o = o[p[i]]; o[p[p.length - 1]] = v; }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function round(v, step) { var dec = (String(step).split('.')[1] || '').length; return +(+v).toFixed(Math.min(dec, 10)); }
+  function syncAll() {
+    document.querySelectorAll('.ctl').forEach(function (c) {
+      var key = c.getAttribute('data-key'), sc = +(c.getAttribute('data-scale') || 1);
+      var v = getP(state, key) * sc, r = c.querySelector('input[type=range]'), n = c.querySelector('input[type=number]');
+      var step = n.getAttribute('step') || '1';
+      n.value = round(v, step);
+      if (r) r.value = v;
+    });
+    document.querySelectorAll('[data-toggle]').forEach(function (t) { t.checked = !!getP(state, t.getAttribute('data-toggle')); });
+    document.querySelectorAll('.seg').forEach(function (g) {
+      var key = g.getAttribute('data-key'), cur = String(getP(state, key));
+      g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-val') === cur ? 'true' : 'false'); });
+    });
+    document.querySelectorAll('[data-text]').forEach(function (t) { t.value = getP(state, t.getAttribute('data-text')); });
+  }
+  function fire() { if (onChange) onChange(state); }
+  function init(b, cb) {
+    base = clone(b); state = clone(b); onChange = cb;
+    document.querySelectorAll('.ctl').forEach(function (c) {
+      var key = c.getAttribute('data-key'), sc = +(c.getAttribute('data-scale') || 1);
+      var r = c.querySelector('input[type=range]'), n = c.querySelector('input[type=number]');
+      if (r) r.addEventListener('input', function () { setP(state, key, +r.value / sc); n.value = round(+r.value, n.getAttribute('step') || '1'); fire(); });
+      n.addEventListener('input', function () { if (n.value === '' || !isFinite(+n.value)) return; setP(state, key, +n.value / sc); if (r) r.value = n.value; fire(); });
+    });
+    document.querySelectorAll('[data-toggle]').forEach(function (t) {
+      t.addEventListener('change', function () { setP(state, t.getAttribute('data-toggle'), t.checked ? 1 : 0); fire(); });
+    });
+    document.querySelectorAll('.seg').forEach(function (g) {
+      g.querySelectorAll('button').forEach(function (b) {
+        b.addEventListener('click', function () { var v = b.getAttribute('data-val'); setP(state, g.getAttribute('data-key'), isFinite(+v) ? +v : v); syncAll(); fire(); });
+      });
+    });
+    document.querySelectorAll('[data-text]').forEach(function (t) {
+      t.addEventListener('change', function () { if (t.value) { setP(state, t.getAttribute('data-text'), t.value); fire(); } });
+    });
+    document.querySelectorAll('[data-reset]').forEach(function (b) { b.addEventListener('click', reset); });
+    var tmr = null; window.addEventListener('resize', function () { clearTimeout(tmr); tmr = setTimeout(fire, 150); });
+    syncAll(); fire();
+  }
+  function reset() { state = clone(base); syncAll(); fire(); }
+  function set(path, v) { setP(state, path, v); syncAll(); fire(); }
+  return { init: init, reset: reset, set: set, get state() { return state; }, syncAll: syncAll };
+})();
+
+function $(id) { return document.getElementById(id); }
+function setText(id, v) { var e = $(id); if (e) e.textContent = v; }
+function setHTML(id, v) { var e = $(id); if (e) e.innerHTML = v; }
+
+var CH = (function () {
+  var W = 640;
+  function fit(el) { var w = 0; try { w = el.getBoundingClientRect().width; } catch (e) {} W = w > 0 ? Math.max(520, Math.round(w)) : 640; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function nice(max) { if (max <= 0) return 1; var e = Math.pow(10, Math.floor(Math.log10(max))); var m = max / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; }
+  function txt(x, y, s, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.a || 'start') + '" style="font-family:var(--font-mono);font-size:' + (o.s || 11) + 'px;fill:' + (o.c || 'var(--color-text-muted)') + '">' + esc(s) + '</text>'; }
+  // Horizontal bars: rows [{label, value, max(optional ghost), color, text}]
+  function hbars(el, rows, o) { fit(el);
+    o = o || {}; var rh = o.rowH || 30, lw = o.labelW || 190, top = 8, H = top + rows.length * rh + 8;
+    var vmax = o.max || Math.max.apply(null, rows.map(function (r) { return Math.max(r.ghost || 0, r.value); })) || 1;
+    var bw = W - lw - (o.textW || 140), s = '';
+    rows.forEach(function (r, i) {
+      var y = top + i * rh;
+      s += txt(lw - 8, y + rh / 2 + 4, r.label, { a: 'end', c: 'var(--color-text)' });
+      if (r.ghost) s += '<rect x="' + lw + '" y="' + (y + 6) + '" width="' + Math.max(0, bw * r.ghost / vmax) + '" height="' + (rh - 12) + '" rx="2" style="fill:var(--color-divider)"/>';
+      s += '<rect x="' + lw + '" y="' + (y + 6) + '" width="' + Math.max(0, bw * Math.max(0, r.value) / vmax) + '" height="' + (rh - 12) + '" rx="2" style="fill:' + (r.color || 'var(--color-primary)') + '"/>';
+      s += txt(lw + bw + 8, y + rh / 2 + 4, r.text || '', { c: 'var(--color-text)' });
+    });
+    el.setAttribute('viewBox', '0 0 ' + W + ' ' + H); el.innerHTML = s;
+  }
+  // Vertical stacked bars with optional line series. cats: labels; stacks: [{name,color,values}]; lines: [{name,color,values,dash}]
+  function vstack(el, cats, stacks, lines, o) { fit(el);
+    o = o || {}; var H = o.h || 260, L = 56, R = 16, T = 14, B = 30, pw = W - L - R, ph = H - T - B;
+    var tot = cats.map(function (_, i) { var t = 0; stacks.forEach(function (s) { t += Math.max(0, s.values[i]); }); return t; });
+    var lmax = 0; (lines || []).forEach(function (l) { l.values.forEach(function (v) { if (isFinite(v)) lmax = Math.max(lmax, v); }); });
+    var vmax = nice(Math.max.apply(null, tot.concat([lmax, 1e-9]))), s = '', fmt = o.fmt || function (v) { return F.num(v); };
+    for (var g = 0; g <= 4; g++) { var gy = T + ph - ph * g / 4; s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + gy + '" y2="' + gy + '" style="stroke:var(--color-divider);stroke-width:1"/>' + txt(L - 6, gy + 4, fmt(vmax * g / 4), { a: 'end', s: 10 }); }
+    var bw = pw / cats.length;
+    cats.forEach(function (c, i) {
+      var x = L + i * bw + bw * 0.2, w = bw * 0.6, acc = 0;
+      stacks.forEach(function (st) { var v = Math.max(0, st.values[i]); var h = ph * v / vmax; s += '<rect x="' + x + '" y="' + (T + ph - ph * (acc + v) / vmax) + '" width="' + w + '" height="' + h + '" style="fill:' + st.color + '"/>'; acc += v; });
+      s += txt(L + i * bw + bw / 2, H - 10, c, { a: 'middle', s: 10 });
+    });
+    (lines || []).forEach(function (l) {
+      var pts = l.values.map(function (v, i) { return isFinite(v) ? (L + i * bw + bw / 2) + ',' + (T + ph - ph * v / vmax) : null; }).filter(Boolean);
+      s += '<polyline points="' + pts.join(' ') + '" style="fill:none;stroke:' + l.color + ';stroke-width:2;' + (l.dash ? 'stroke-dasharray:5 4' : '') + '"/>';
+      pts.forEach(function (p) { var q = p.split(','); s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3" style="fill:' + l.color + '"/>'; });
+    });
+    el.setAttribute('viewBox', '0 0 ' + W + ' ' + H); el.innerHTML = s;
+  }
+  // Line chart. xs: labels; series [{values,color,dash}]; hlines [{y,color,label}]
+  function lines(el, xs, series, o) { fit(el);
+    o = o || {}; var H = o.h || 240, L = 52, R = 16, T = 14, B = 28, pw = W - L - R, ph = H - T - B;
+    var all = []; series.forEach(function (s) { s.values.forEach(function (v) { if (v !== null && isFinite(v)) all.push(v); }); });
+    (o.hlines || []).forEach(function (h) { all.push(h.y); });
+    var lo = o.min !== undefined ? o.min : Math.min.apply(null, all), hi = o.max !== undefined ? o.max : Math.max.apply(null, all);
+    if (hi - lo < 1e-9) { hi = lo + 1; }
+    var pad = (hi - lo) * 0.08; if (o.min === undefined) lo -= pad; if (o.max === undefined) hi += pad;
+    var fmt = o.fmt || function (v) { return v.toFixed(2); }, s = '';
+    function Y(v) { return T + ph - ph * (v - lo) / (hi - lo); }
+    function X(i) { return L + (xs.length <= 1 ? 0 : pw * i / (xs.length - 1)); }
+    for (var g = 0; g <= 4; g++) { var v = lo + (hi - lo) * g / 4, gy = Y(v); s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + gy + '" y2="' + gy + '" style="stroke:var(--color-divider);stroke-width:1"/>' + txt(L - 6, gy + 4, fmt(v), { a: 'end', s: 10 }); }
+    var every = Math.ceil(xs.length / 10);
+    xs.forEach(function (x, i) { if (i % every === 0) s += txt(X(i), H - 8, x, { a: 'middle', s: 10 }); });
+    (o.hlines || []).forEach(function (h) { s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(h.y) + '" y2="' + Y(h.y) + '" style="stroke:' + h.color + ';stroke-width:1.2;stroke-dasharray:4 4"/>' + txt(W - R - 4, Y(h.y) - 4, h.label, { a: 'end', s: 10, c: h.color }); });
+    series.forEach(function (sr) {
+      var pts = []; sr.values.forEach(function (v, i) { if (v !== null && isFinite(v)) pts.push(X(i) + ',' + Y(v)); });
+      s += '<polyline points="' + pts.join(' ') + '" style="fill:none;stroke:' + sr.color + ';stroke-width:2;' + (sr.dash ? 'stroke-dasharray:5 4' : '') + '"/>';
+    });
+    (o.markers || []).forEach(function (m) { s += '<circle cx="' + X(m.i) + '" cy="' + Y(m.y) + '" r="4" style="fill:' + m.color + '"/>'; });
+    el.setAttribute('viewBox', '0 0 ' + W + ' ' + H); el.innerHTML = s;
+  }
+  // Bridge (waterfall) chart: steps [{label, value, total(bool)}]
+  function bridge(el, steps, o) { fit(el);
+    o = o || {}; var H = o.h || 260, L = 56, R = 16, T = 18, B = 40, pw = W - L - R, ph = H - T - B;
+    var run = 0, tops = [], lowv = 0, highv = 0;
+    steps.forEach(function (st) { var a, b; if (st.total) { a = 0; b = st.value; run = st.value; } else { a = run; b = run + st.value; run = b; } tops.push([a, b]); lowv = Math.min(lowv, a, b); highv = Math.max(highv, a, b); });
+    highv = nice(highv); var fmt = o.fmt || function (v) { return F.num(v); }, s = '';
+    function Y(v) { return T + ph - ph * (v - lowv) / (highv - lowv); }
+    for (var g = 0; g <= 4; g++) { var v = lowv + (highv - lowv) * g / 4; s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" style="stroke:var(--color-divider)"/>' + txt(L - 6, Y(v) + 4, fmt(v), { a: 'end', s: 10 }); }
+    var bw = pw / steps.length;
+    steps.forEach(function (st, i) {
+      var a = tops[i][0], b = tops[i][1], x = L + i * bw + bw * 0.15, w = bw * 0.7;
+      var col = st.total ? 'var(--color-primary)' : (st.value >= 0 ? 'var(--color-accent-good)' : 'var(--color-accent-plasma)');
+      s += '<rect x="' + x + '" y="' + Math.min(Y(a), Y(b)) + '" width="' + w + '" height="' + Math.max(1, Math.abs(Y(a) - Y(b))) + '" style="fill:' + col + '"/>';
+      s += txt(x + w / 2, Math.min(Y(a), Y(b)) - 4, (st.value >= 0 || st.total ? '' : '') + fmt(st.value), { a: 'middle', s: 10, c: 'var(--color-text)' });
+      var lab = st.label.split('|');
+      lab.forEach(function (ln, j) { s += txt(x + w / 2, H - 24 + j * 12, ln, { a: 'middle', s: 10 }); });
+    });
+    el.setAttribute('viewBox', '0 0 ' + W + ' ' + H); el.innerHTML = s;
+  }
+  return { hbars: hbars, vstack: vstack, lines: lines, bridge: bridge };
+})();
+
+</script>
+<script id="app">
+
+UI.init(CALC.BASE, function (s) {
+  var r = CALC.run(s), o = r.ops;
+  setText('k_debt', F.mm(r.debt / 1000, 1)); setText('k_eq', F.mm(r.equity / 1000, 1)); setText('k_gear', F.pct(r.gearing, 1)); setText('k_irr', F.pct(r.irrEat, 2));
+  setText('o_uses', F.mm(r.total / 1000, 1) + ' (' + F.num(r.capexTot / 1000, 1) + ' / ' + F.num(r.finCost / 1000, 1) + ' / ' + F.num(r.dsra0 / 1000, 1) + ')');
+  setText('o_rate', F.pct(r.rT, 2));
+  setText('o_credit', s.credit === 1 ? F.mm(r.itc / 1000, 1) + ' / ' + F.mm(r.itcCash / 1000, 1) : 'PTC: ' + F.mm(r.ptcCash / 1000, 1) + ' sold over 10 years');
+  setText('o_bridge', F.mm(r.bridge / 1000, 1));
+  setText('o_min', F.x(r.minP50) + ' / ' + F.x(r.minP99)); setText('o_act', F.x(r.minAct, 3) + ' / ' + F.x(r.avgAct, 3));
+  setText('o_lock', r.lockCount + ' / ' + r.eodCount); setText('o_cure', F.mm(r.cureTot / 1000, 1));
+  setText('o_pirr', F.pct(r.irrUpre, 2) + ' / ' + F.pct(r.irrUat, 2)); setText('o_epre', F.pct(r.irrEpre, 2)); setText('o_npv', F.mm(r.npvEq / 1000, 1));
+  setText('o_y1', F.mm(r.y1cfads / 1000, 2) + ' / ' + F.num(r.y1mwh) + ' MWh');
+  var xs = [], d = [];
+  o.forEach(function (p) { if (p.ds > 0) { xs.push('Y' + p.yr + (p.k % 2 ? 'a' : 'b')); d.push(p.dscr); } });
+  CH.lines($('ch_dscr'), xs, [{ values: d, color: 'var(--color-primary)' }], { fmt: function (v) { return v.toFixed(2) + 'x'; },
+    hlines: [{ y: 1.15, label: 'lock-up 1.15x', color: 'var(--color-accent-copper)' }, { y: 1.05, label: 'default 1.05x', color: 'var(--color-accent-plasma)' }] });
+  var yrs = [], it = [], pr = [], cf = [];
+  for (var y = 1; y <= 22; y++) {
+    var a = o[2 * y - 2], b = o[2 * y - 1];
+    yrs.push(String(y)); it.push((a.int + b.int) / 1000 * (a.ds + b.ds > 0 ? 1 : 0)); pr.push((a.prin + b.prin) / 1000 * (a.ds + b.ds > 0 ? 1 : 0)); cf.push((a.cads + b.cads) / 1000);
+  }
+  CH.vstack($('ch_ds'), yrs, [{ color: 'var(--color-accent-euv)', values: it }, { color: 'var(--color-primary)', values: pr }], [{ color: 'var(--color-accent-good)', values: cf }], { fmt: function (v) { return '$' + v.toFixed(1) + 'mm'; } });
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Cap Table and Exit Waterfall — Finance Study Case Lab</title>
+<meta name="description" content="Kestrel Analytics (fictional) from SAFEs and a note through Series C: ownership by stage, then an exit slider with 1x non-participating vs participating preferences and payouts per holder.">
+<style>
+:root{--text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+  --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+  --text-hero: clamp(3rem, 0.5rem + 7vw, 8rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem;  --space-8: 2rem;    --space-10: 2.5rem;
+  --space-12: 3rem;   --space-16: 4rem;   --space-20: 5rem;   --space-24: 6rem;
+
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+  --radius-xl: 1rem;     --radius-full: 9999px;
+
+  --content-narrow: 680px;
+  --content-default: 980px;
+  --content-wide: 1240px;
+
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;}
+:root, [data-theme='light']{--color-bg: #f6f3ed;
+  --color-surface: #faf7f1;
+  --color-surface-2: #fdfbf6;
+  --color-surface-offset: #ece7dd;
+  --color-surface-offset-2: #e3ddd1;
+  --color-divider: #d8d3c7;
+  --color-border: #c4bfb3;
+
+  --color-text: #1a1814;
+  --color-text-muted: #6a6660;
+  --color-text-faint: #a8a49b;
+  --color-text-inverse: #faf7f1;
+
+  --color-primary: #1f4a6b;
+  --color-primary-hover: #163750;
+  --color-primary-highlight: #cbd6df;
+
+  --color-accent-copper: #a04a1a;
+  --color-accent-copper-soft: #e8d3c0;
+
+  --color-accent-euv: #5b3a8a;
+  --color-accent-euv-soft: #ddd4ea;
+
+  --color-accent-quartz: #c9b15a;
+  --color-accent-plasma: #c43d5b;
+  --color-accent-good: #2f7a55;
+
+  --shadow-sm: 0 1px 2px rgba(40, 30, 15, 0.06);
+  --shadow-md: 0 4px 14px rgba(40, 30, 15, 0.08);
+  --shadow-lg: 0 18px 40px rgba(40, 30, 15, 0.12);}
+[data-theme='dark']{--color-bg: #0e1116;
+  --color-surface: #141821;
+  --color-surface-2: #1a1f29;
+  --color-surface-offset: #1d2330;
+  --color-surface-offset-2: #232938;
+  --color-divider: #232938;
+  --color-border: #353d50;
+
+  --color-text: #d8dde6;
+  --color-text-muted: #8a92a3;
+  --color-text-faint: #5a6273;
+  --color-text-inverse: #14181f;
+
+  --color-primary: #6ba3cc;
+  --color-primary-hover: #8fbedb;
+  --color-primary-highlight: #1f3144;
+
+  --color-accent-copper: #d97a3c;
+  --color-accent-copper-soft: #3a2b20;
+  --color-accent-euv: #a487d8;
+  --color-accent-euv-soft: #2c2440;
+  --color-accent-quartz: #e0c878;
+  --color-accent-plasma: #e85f7d;
+  --color-accent-good: #6cbf94;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);}
+*, *::before, *::after{box-sizing: border-box; margin: 0; padding: 0;}
+html{-webkit-text-size-adjust: 100%; text-size-adjust: 100%;}
+body{background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;}
+a{color: var(--color-primary); text-decoration: none;}
+a:hover{color: var(--color-primary-hover); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;}
+.wrap{max-width: var(--content-default); margin: 0 auto; padding: 0 var(--space-6);}
+.wrap--wide{max-width: var(--content-wide);}
+.wrap--narrow{max-width: var(--content-narrow);}
+.topbar{position: sticky; top: 0; z-index: 30;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  border-bottom: 1px solid var(--color-divider);}
+.topbar__inner{display: flex; align-items: center; gap: var(--space-6);
+  max-width: var(--content-wide); margin: 0 auto;
+  padding: var(--space-4) var(--space-6);}
+.brand{display: inline-flex; align-items: center; gap: var(--space-3);
+  color: var(--color-text); text-decoration: none;
+  font-family: var(--font-display); font-style: italic;
+  font-size: var(--text-lg); letter-spacing: 0.005em;}
+.brand__sub{font-style: normal; color: var(--color-text-muted); font-size: var(--text-sm); font-family: var(--font-body); margin-left: 0.25em;}
+.brand__mark{width: 22px; height: 22px;
+  border: 1.5px solid var(--color-accent-copper); border-radius: 50%;
+  position: relative; flex: none;}
+.brand__mark::after{content: ""; position: absolute; inset: 5px;
+  background: var(--color-accent-copper); border-radius: 50%;}
+.nav-spacer{flex: 1;}
+.nav-link{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-text-muted); text-decoration: none;
+  padding: var(--space-2) 0;}
+.nav-link:hover{color: var(--color-accent-copper); text-decoration: none;}
+.nav-link--active{color: var(--color-text);}
+.icon-btn{appearance: none; border: 1px solid var(--color-divider);
+  background: var(--color-surface); color: var(--color-text);
+  width: 34px; height: 34px; border-radius: var(--radius-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background 180ms ease, border-color 180ms ease;}
+.icon-btn:hover{background: var(--color-surface-offset); border-color: var(--color-border);}
+.site-footer{border-top: 1px solid var(--color-divider);
+  margin-top: var(--space-16);
+  padding: var(--space-8) var(--space-6);
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.08em; color: var(--color-text-faint);}
+.site-footer__inner{max-width: var(--content-wide); margin: 0 auto;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4);}
+.site-footer a{color: var(--color-accent-copper);}
+.chip{display: inline-block; padding: 2px 8px;
+  border-radius: var(--radius-full); font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--color-surface-offset); color: var(--color-text-muted);
+  border: 1px solid var(--color-divider);}
+.chip--good{color: var(--color-accent-good); border-color: color-mix(in srgb, var(--color-accent-good) 40%, transparent); background: color-mix(in srgb, var(--color-accent-good) 10%, var(--color-surface));}
+.chip--warn{color: var(--color-accent-copper); border-color: color-mix(in srgb, var(--color-accent-copper) 40%, transparent); background: color-mix(in srgb, var(--color-accent-copper) 10%, var(--color-surface));}
+.chip--bad{color: var(--color-accent-plasma); border-color: color-mix(in srgb, var(--color-accent-plasma) 40%, transparent); background: color-mix(in srgb, var(--color-accent-plasma) 10%, var(--color-surface));}
+input[type="text"], input[type="number"], input[type="email"], textarea, select{font: inherit; color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  width: 100%;}
+input[type="number"]{font-family: var(--font-mono);}
+input:focus, textarea:focus, select:focus{outline: 2px solid color-mix(in srgb, var(--color-primary) 50%, transparent); outline-offset: 1px;
+  border-color: var(--color-primary);}
+.field{margin-bottom: var(--space-4);}
+.field--inline{display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);}
+table.data{width: 100%; border-collapse: collapse;
+  font-family: var(--font-mono); font-size: var(--text-sm);}
+table.data th, table.data td{border-bottom: 1px solid var(--color-divider);
+  padding: var(--space-2) var(--space-3); text-align: left;}
+table.data th{font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--color-text-muted); font-weight: 500;
+  background: var(--color-surface-offset);}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+table.data tr.highlight{background: color-mix(in srgb, var(--color-accent-copper) 8%, transparent);}
+.kpi-row{display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3); margin: var(--space-5) 0;}
+.kpi{background: var(--color-surface-2); border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);}
+.kpi__label{font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted);}
+.kpi__value{font-family: var(--font-mono); font-size: var(--text-lg); font-weight: 500; margin-top: 2px;}
+.kpi__value--good{color: var(--color-accent-good);}
+.kpi__value--warn{color: var(--color-accent-copper);}
+.kpi__value--bad{color: var(--color-accent-plasma);}
+.tool-toolbar{display: flex; flex-wrap: wrap; gap: var(--space-2);
+  padding: var(--space-3) 0; margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-divider);}
+.tool-toolbar .btn{padding: var(--space-2) var(--space-3);}
+.muted{color: var(--color-text-muted);}
+.row{display: flex; gap: var(--space-4); flex-wrap: wrap;}
+.row > *{flex: 1 1 220px;}
+.tools-grid{display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: var(--space-8) auto; max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper);}
+.tool-page{padding: var(--space-12) 0 var(--space-6);}
+.tool__eyebrow{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--color-text-muted); margin-bottom: 14px;}
+.tool__eyebrow a{color: var(--color-accent-copper); text-decoration: none;}
+.tool__title{font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.01em;}
+.tool__title em{color: var(--color-accent-copper); font-style: italic;}
+.tool__lede{font-size: 17px; color: var(--color-text-muted); max-width: 60ch; margin: 0 0 32px;}
+.solver{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; margin-bottom: 48px;}
+@media (max-width: 860px){ .solver { grid-template-columns: 1fr; } }
+.panel{background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  padding: 24px;}
+.panel__title{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-text-muted); margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-divider);}
+.panel__title strong{color: var(--color-accent-copper); font-weight: 500;}
+.field__label{display: block;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.06em; color: var(--color-text-muted);
+  margin-bottom: 4px; text-transform: uppercase;}
+.field__hint{font-size: 12px; color: var(--color-text-faint); margin-top: 4px; line-height: 1.4;}
+.panel input[type="text"], .panel input[type="number"], .panel select, .panel textarea{font-family: var(--font-mono); font-size: 14px;}
+.panel textarea{min-height: 120px; line-height: 1.55; resize: vertical;}
+.row--3{display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;}
+@media (max-width: 540px){ .row--3 { grid-template-columns: 1fr; } }
+.output{font-family: var(--font-mono); font-size: 13px; line-height: 1.6;}
+.output__row{display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 8px 0; border-bottom: 1px dashed var(--color-divider);}
+.output__row:last-child{border-bottom: none;}
+.output__label{color: var(--color-text-muted);}
+.output__value{color: var(--color-text); font-weight: 500;}
+.output__value--good{color: var(--color-accent-good);}
+.output__value--warn{color: var(--color-accent-copper);}
+.output__value--bad{color: var(--color-accent-plasma);}
+.output__big{font-family: var(--font-display); font-size: 36px;
+  font-weight: 500; color: var(--color-primary);
+  margin: 4px 0 12px; letter-spacing: -0.01em;}
+[data-theme='dark'] .output__big{color: var(--color-accent-copper);}
+.flag-list{list-style: none; padding: 0; margin: 0;}
+.flag-list li{display: grid; grid-template-columns: 80px 1fr; gap: 12px;
+  padding: 10px 0; border-bottom: 1px dashed var(--color-divider);
+  font-size: 13px; line-height: 1.5;}
+.flag-list li:last-child{border-bottom: none;}
+.flag-list .pill{display: inline-block;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: var(--radius-full);
+  text-align: center;}
+.pill--good{background: color-mix(in srgb, var(--color-accent-good) 18%, transparent); color: var(--color-accent-good);}
+.pill--warn{background: color-mix(in srgb, var(--color-accent-copper) 18%, transparent); color: var(--color-accent-copper);}
+.pill--bad{background: color-mix(in srgb, var(--color-accent-plasma) 18%, transparent); color: var(--color-accent-plasma);}
+.pill--info{background: var(--color-primary-highlight); color: var(--color-primary);}
+.note{background: var(--color-surface-offset);
+  border-left: 2px solid var(--color-accent-copper);
+  padding: 16px 18px; margin: 24px 0;
+  font-size: 14px; line-height: 1.55; color: var(--color-text-muted);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;}
+.note strong{color: var(--color-text);}
+.note--vault{border-left-color: var(--color-primary);}
+.note--bad{border-left-color: var(--color-accent-plasma);}
+.note__head{display: block; font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-accent-copper); margin-bottom: 6px;}
+.note--vault .note__head{color: var(--color-primary);}
+.note--bad .note__head{color: var(--color-accent-plasma);}
+.drill{border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  padding: 20px 22px;
+  background: var(--color-surface);
+  margin: 12px 0;}
+.drill__q{font-family: var(--font-display); font-size: 20px; font-weight: 500; margin: 0 0 12px;}
+.drill__a{padding-top: 12px; border-top: 1px dashed var(--color-divider); margin-top: 12px; color: var(--color-text-muted); font-size: 14px; line-height: 1.6;}
+.drill summary{cursor: pointer;}
+.assumption{font-size: 12px; color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  margin-top: 12px; padding: 10px 12px;
+  background: var(--color-surface-offset);
+  border-radius: var(--radius-sm); line-height: 1.5;}
+.assumption strong{color: var(--color-accent-copper);}
+.chip-row{display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;}
+.tools-grid{display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: 0 auto var(--space-16); max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+.panel--full{grid-column: 1 / -1;}
+.chart{width: 100%; height: auto; display: block; margin: 8px 0 4px;}
+.chart-legend{display:flex; flex-wrap:wrap; gap:16px; font-family: var(--font-mono); font-size:11px; color: var(--color-text-muted); margin-top:8px;}
+.chart-legend span{display:inline-flex; align-items:center; gap:6px;}
+.chart-legend i{width:14px; height:2px; display:inline-block;}
+table.data td.num, table.data th.num{font-variant-numeric: tabular-nums; white-space: nowrap;}
+table.data.compact th, table.data.compact td{padding: 7px 10px; font-size: 12.5px;}
+table.data.compact td:first-child, table.data.compact th:first-child{white-space: nowrap;}
+.reading{background: var(--color-surface); border:1px solid var(--color-divider); border-radius: var(--radius-md); padding: 24px; margin-top: 32px;}
+.reading h3{font-family: var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color: var(--color-text-muted); margin:0 0 16px; padding-bottom:12px; border-bottom:1px solid var(--color-divider);}
+.reading dl{margin:0; display:grid; grid-template-columns: minmax(0,220px) minmax(0,1fr); gap:12px 24px;}
+.reading dt{font-family: var(--font-mono); font-size:12px; color: var(--color-text); font-weight:500;}
+.reading dd{margin:0; color: var(--color-text-muted); font-size:14.5px; line-height:1.6;}
+.flag-list li .pill{align-self: start; justify-self: start;}
+table.data.compact{width: 100%; table-layout: auto;}
+table.data.compact th:first-child, table.data.compact td:first-child{width: 1%;}
+table.data.compact th.num, table.data.compact td.num{padding-left: 8px; padding-right: 12px;}
+.panel, .panel--full, .table-scroll{min-width: 0; max-width: 100%;}
+/* ---- case-lab additions (offline: system font stacks only) ---- */
+.tool{padding: 40px 0 24px;}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center;}
+button.chip{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;padding:6px 12px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-muted);border-radius:var(--radius-full);cursor:pointer;transition:all 150ms ease;text-transform:none;}
+button.chip:hover,button.chip[aria-pressed="true"]{background:var(--color-accent-copper);color:var(--color-text-inverse);border-color:var(--color-accent-copper);}
+button.chip--reset{border-color:var(--color-primary);color:var(--color-primary);}
+button.chip--reset:hover{background:var(--color-primary);border-color:var(--color-primary);}
+.ctl{margin-bottom:16px;}
+.ctl__row{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:center;}
+.ctl input[type=range]{width:100%;accent-color:var(--color-accent-copper);}
+.ctl input[type=number]{width:100%;padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.ctl .unit{font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);}
+.tog{display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0 10px;cursor:pointer;}
+.tog input{accent-color:var(--color-accent-copper);width:16px;height:16px;}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0 16px;}
+.kpi__value--accent{color:var(--color-accent-copper);}
+.flag{display:inline-block;padding:3px 10px;border-radius:var(--radius-full);font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;background:var(--color-accent-copper-soft);color:var(--color-accent-copper);border:1px solid var(--color-accent-copper);}
+.flag--good{background:color-mix(in srgb,var(--color-accent-good) 12%,var(--color-surface));color:var(--color-accent-good);border-color:var(--color-accent-good);}
+.flag--bad{background:color-mix(in srgb,var(--color-accent-plasma) 12%,var(--color-surface));color:var(--color-accent-plasma);border-color:var(--color-accent-plasma);}
+.table-scroll{overflow-x:auto;}
+table.data{width:100%;border-collapse:collapse;font-size:13px;}
+table.data td.num,table.data th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
+table.data tr.hl td{background:var(--color-accent-copper-soft);}
+table.data td.base{outline:2px solid var(--color-accent-copper);outline-offset:-2px;font-weight:600;}
+.explain{background:var(--color-surface);border:1px solid var(--color-divider);border-left:3px solid var(--color-accent-copper);border-radius:var(--radius-md);padding:20px 24px;margin-top:32px;}
+.explain h3,.try h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 12px;}
+.explain ul{margin:0;padding-left:18px;}
+.explain li{margin:4px 0;font-size:15px;}
+.try{margin-top:32px;}
+.try .drill{margin-bottom:12px;}
+.try .drill__q{font-size:17px;}
+.try .drill__a{color:var(--color-text);}
+.src{font-size:12.5px;margin-top:28px;}
+.panel h2.panel__title{margin-top:0;}
+.panel .sub{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-faint);margin:18px 0 10px;}
+.scen-tabs{display:flex;gap:6px;margin-bottom:12px;}
+input[type=date]{padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.tools-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px;}
+.tcard{display:block;background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:20px 22px;color:var(--color-text);transition:border-color 150ms ease,transform 150ms ease;}
+.tcard:hover{border-color:var(--color-accent-copper);text-decoration:none;transform:translateY(-1px);}
+.tcard__num{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--color-accent-copper);text-transform:uppercase;}
+.tcard__title{font-family:var(--font-display);font-size:22px;font-weight:500;margin:6px 0 8px;line-height:1.2;}
+.tcard__desc{font-size:14px;color:var(--color-text-muted);margin:0 0 10px;}
+.tcard__ch{font-family:var(--font-mono);font-size:11px;color:var(--color-text-faint);}
+.site-footer{border-top:1px solid var(--color-divider);margin-top:48px;padding:20px 0 28px;}
+.site-footer p{font-size:13px;margin:2px 0;}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar__inner">
+  <a class="brand" href="index.html"><span class="brand__mark"></span><span>Finance Study<span class="brand__sub"> &middot; the case lab</span></span></a>
+  <span class="nav-spacer"></span>
+  <a class="nav-link" href="../index.html">Course library</a>
+  <a class="nav-link nav-link--active" href="index.html">Lab</a>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+</div></header>
+<main class="wrap wrap--wide">
+<section class="tool">
+  <div class="tool__eyebrow">Tool 05 &middot; <a href="index.html">the lab</a> &middot; Supports: <a href="../chapters/c5-04-safes-and-notes.html">Course 05 · Module 04 — SAFEs and Notes</a> &middot; <a href="../chapters/c5-05-cap-table-dilution.html">Module 05 — Cap Table, Seed to Series C</a> &middot; <a href="../chapters/c5-06-exit-waterfall.html">Module 06 — Exit Waterfall</a></div>
+  <h1 class="tool__title">Kestrel Cap Table &amp; <em>Exit</em> Waterfall</h1>
+  <p class="tool__lede">Kestrel Analytics is the fictional course company. Two post-money SAFEs and a capped note convert at the Seed. Each priced round tops up the option pool inside the pre-money. Existing leads take their pro rata. The waterfall then decides, class by class, whether preferred stock takes its preference or converts to common.</p>
+  <div class="chip-row"><button type="button" class="chip chip--reset" data-reset>Reset to course case</button><span class="muted" style="font-size:12.5px">Sliders and boxes are linked. Results update as you move them.</span></div>
+  
+<form class="solver" onsubmit="return false;" autocomplete="off">
+<div class="panel"><h2 class="panel__title"><strong>01</strong> Pre-seed instruments and rounds</h2><div class="sub">Pre-seed (convert at the Seed)</div><div class="ctl" data-key="safeAcap" data-scale="1e-06"><label class="field__label" for="n_safeAcap">SAFE A post-money cap ($1.0m SAFE) <span class="unit">$m</span></label><div class="ctl__row"><input type="range" min="2" max="40" step="0.25" aria-label="SAFE A post-money cap ($1.0m SAFE) slider"><input type="number" id="n_safeAcap" min="2" max="40" step="0.25"></div><div class="field__hint">Course case $10m. Converts at the lower of cap price and discount price.</div></div><div class="ctl" data-key="safeAdisc" data-scale="100"><label class="field__label" for="n_safeAdisc">SAFE A discount to Seed price <span class="unit">%</span></label><div class="ctl__row"><input type="range" min="0" max="40" step="1" aria-label="SAFE A discount to Seed price slider"><input type="number" id="n_safeAdisc" min="0" max="40" step="1"></div><div class="field__hint">Course case 0% (cap only).</div></div><div class="ctl" data-key="safeBcap" data-scale="1e-06"><label class="field__label" for="n_safeBcap">SAFE B post-money cap ($0.5m SAFE) <span class="unit">$m</span></label><div class="ctl__row"><input type="range" min="2" max="40" step="0.25" aria-label="SAFE B post-money cap ($0.5m SAFE) slider"><input type="number" id="n_safeBcap" min="2" max="40" step="0.25"></div><div class="field__hint">Course case $12.5m.</div></div><div class="ctl" data-key="noteCap" data-scale="1e-06"><label class="field__label" for="n_noteCap">Note pre-money cap ($750k at 6% for 1.5 yrs) <span class="unit">$m</span></label><div class="ctl__row"><input type="range" min="2" max="40" step="0.25" aria-label="Note pre-money cap ($750k at 6% for 1.5 yrs) slider"><input type="number" id="n_noteCap" min="2" max="40" step="0.25"></div><div class="field__hint">Course case $8m.</div></div><div class="ctl" data-key="noteDisc" data-scale="100"><label class="field__label" for="n_noteDisc">Note discount to Seed price <span class="unit">%</span></label><div class="ctl__row"><input type="range" min="0" max="40" step="1" aria-label="Note discount to Seed price slider"><input type="number" id="n_noteDisc" min="0" max="40" step="1"></div><div class="field__hint">Course case 20%.</div></div><div class="sub">Priced rounds (pre-money, new money, target unissued pool % of post)</div><div class="ctl" data-key="seedPre" data-scale="1e-06"><label class="field__label" for="n_seedPre">Seed pre-money <span class="unit">$m</span></label><div class="ctl__row"><input type="range" min="4" max="60" step="0.5" aria-label="Seed pre-money slider"><input type="number" id="n_seedPre" min="4" max="60" step="0.5"></div></div><div class="ctl" data-key="seedRaise" data-scale="1e-06"><label class="field__label" for="n_seedRaise">Seed new money <span class="unit">$m</span></label><div class="ctl__row"><input type="range" min="0.5" max="20" step="0.25" aria-label="Seed new money slider"><input type="number" id="n_seedRaise" min="0.5" max="20" step="0.25"></div></div><div class="ctl" data-key="seedPool" data-scale="100"><label class="field__label" for="n_seedPool">Seed pool target <span class="unit">%</span></label><div class="ctl__row"><input type="range" min="0" max="25" step="0.5" aria-label="Seed pool target slider"><input type="number" id="n_seedPool" min="0" max="25" step="0.5"></div></div><div class="ctl" data-key="aPre" data-scale="1e-06"><label class="field__label" for="n_aPre">Series A pre-money <span class="unit">$m</span></label><div class="ctl__row"><input type="range" min="10" max="200" step="1" aria-label="Series A pre-money slider"><input type="number" id="n_aPre" min="10" max="200" step="1"></div></div><div class="ctl" data-key="aRaise" data-scale="1e-06"><label class="field__label" for="n_aRaise">Series A new money <span class="unit">$m</span></label><div class="ctl__row"><input type="range" min="1" max="60" step="0.5" aria-label="Series A new money slider"><input type="number" id="n_aRaise" min="1" max="60" step="0.5"></div></div><div class="ctl" data-key="aPool" data-scale="100"><label class="field__label" for="n_aPool">Series A pool target <span class="unit">%</span></label><div class="ctl__row"><input type="range" min="0" max="25" step="0.5" aria-label="Series A pool target slider"><input type="number" id="n_aPool" min="0" max="25" step="0.5"></div></div><div class="ctl" data-key="bPre" data-scale="1e-06"><label class="field__label" for="n_bPre">Series B pre-money <span class="unit">$m</span></label><div class="ctl__row"><input type="range" min="40" max="600" step="5" aria-label="Series B pre-money slider"><input type="number" id="n_bPre" min="40" max="600" step="5"></div></div><div class="ctl" data-key="bRaise" data-scale="1e-06"><label class="field__label" for="n_bRaise">Series B new money <span class="unit">$m</span></label><div class="ctl__row"><input type="range" min="5" max="150" step="1" aria-label="Series B new money slider"><input type="number" id="n_bRaise" min="5" max="150" step="1"></div></div><div class="ctl" data-key="bPool" data-scale="100"><label class="field__label" for="n_bPool">Series B pool target <span class="unit">%</span></label><div class="ctl__row"><input type="range" min="0" max="25" step="0.5" aria-label="Series B pool target slider"><input type="number" id="n_bPool" min="0" max="25" step="0.5"></div></div><div class="ctl" data-key="cPre" data-scale="1e-06"><label class="field__label" for="n_cPre">Series C pre-money <span class="unit">$m</span></label><div class="ctl__row"><input type="range" min="100" max="1500" step="10" aria-label="Series C pre-money slider"><input type="number" id="n_cPre" min="100" max="1500" step="10"></div></div><div class="ctl" data-key="cRaise" data-scale="1e-06"><label class="field__label" for="n_cRaise">Series C new money <span class="unit">$m</span></label><div class="ctl__row"><input type="range" min="10" max="300" step="5" aria-label="Series C new money slider"><input type="number" id="n_cRaise" min="10" max="300" step="5"></div></div><div class="ctl" data-key="cPool" data-scale="100"><label class="field__label" for="n_cPool">Series C pool target <span class="unit">%</span></label><div class="ctl__row"><input type="range" min="0" max="25" step="0.5" aria-label="Series C pool target slider"><input type="number" id="n_cPool" min="0" max="25" step="0.5"></div></div></div>
+<div class="panel"><h2 class="panel__title"><strong>02</strong> Exit waterfall</h2><div class="ctl" data-key="exit" data-scale="1e-06"><label class="field__label" for="n_exit">Exit equity proceeds to shareholders <span class="unit">$m</span></label><div class="ctl__row"><input type="range" min="0" max="3000" step="5" aria-label="Exit equity proceeds to shareholders slider"><input type="number" id="n_exit" min="0" max="3000" step="5"></div><div class="field__hint">Course scenarios: $25m, $80m, $250m (selected), $700m, $2.0bn.</div></div><div class="chip-row" style="margin-top:-4px"><button type="button" class="chip" data-exit="25">$25m</button><button type="button" class="chip" data-exit="80">$80m</button><button type="button" class="chip" data-exit="250">$250m</button><button type="button" class="chip" data-exit="700">$700m</button><button type="button" class="chip" data-exit="2000">$2.0bn</button></div><div class="field__label">Liquidation preference (all preferred, 1x)</div><div class="seg" data-key="part"><button type="button" class="chip" data-val="0">1x non-participating</button><button type="button" class="chip" data-val="1">1x full participating</button></div><div class="field__label">Seniority</div><div class="seg" data-key="stacked"><button type="button" class="chip" data-val="0">Pari passu</button><button type="button" class="chip" data-val="1">Stacked: C &gt; B &gt; A &gt; Seed</button></div><div class="kpi-row"><div class="kpi"><div class="kpi__label">Founders, post-C FD</div><div class="kpi__value" id="k_fd">—</div></div><div class="kpi"><div class="kpi__label">Founders get</div><div class="kpi__value" id="k_fpay">—</div></div><div class="kpi"><div class="kpi__label">Value per common share</div><div class="kpi__value" id="k_pps">—</div></div><div class="kpi"><div class="kpi__label">Preference stack</div><div class="kpi__value" id="k_stack">—</div></div></div><div class="output"><div class="output__row"><span class="output__label">Round prices: Seed / A / B / C</span><span class="output__value" id="o_px">—</span></div><div class="output__row"><span class="output__label">Conversion prices: SAFE A / SAFE B / note</span><span class="output__value" id="o_conv">—</span></div><div class="output__row"><span class="output__label">Which price each instrument used</span><span class="output__value" id="o_mode">—</span></div><div class="output__row"><span class="output__label">Series A effective pre-money (pool shuffle)</span><span class="output__value" id="o_effA">—</span></div><div class="output__row"><span class="output__label">Preferred classes converting (of 7)</span><span class="output__value" id="o_nconv">—</span></div></div><svg class="chart" id="ch_pay" role="img" aria-label="Payout by holder"></svg></div>
+<div class="panel panel--full"><h2 class="panel__title"><strong>03</strong> Ownership by stage (% of fully diluted)</h2><div class="table-scroll"><table class="data compact"><thead><tr><th>Holder</th><th class="num">Formation</th><th class="num">As-converted</th><th class="num">Post-Seed</th><th class="num">Post-A</th><th class="num">Post-B</th><th class="num">Post-C</th></tr></thead><tbody id="t_own"></tbody></table></div></div>
+<div class="panel panel--full"><h2 class="panel__title"><strong>04</strong> Payout by holder at the selected exit</h2><div class="table-scroll"><table class="data compact"><thead><tr><th>Holder</th><th class="num">Invested</th><th class="num">Payout</th><th class="num">MOIC</th><th class="num">Share of exit</th></tr></thead><tbody id="t_pay"></tbody></table></div></div>
+</form>
+  <div class="explain"><h3>What this shows</h3><ul><li>Each priced round sets a price = pre-money ÷ (shares before the round + pool top-up). The top-up sits inside the pre-money.</li><li>The pool top-up lowers the Series A effective pre-money from $60m to $53.98m.</li><li>Founders own 88.9% at formation and 23.1% after Series C.</li><li>Non-participating preferred takes the larger of its preference or its as-converted share. Below the $136.8m preference stack, common gets nothing.</li><li>At a $250m exit founders get $49.5m. Full participation cuts that to $28.4m.</li></ul></div>
+  <div class="try"><h3>Try this</h3><details class="drill"><summary class="drill__q">1. Click the $80m exit and choose "Stacked" seniority. Who gets paid?</summary><div class="drill__a"><strong>Expected:</strong> Series C takes its full $75m and Series B gets the last $5m. Series A, the Seed group, the SAFEs, the note and all common get $0. Pari passu at $80m pays every preferred class 58.5 cents per dollar of preference instead.</div></details><details class="drill"><summary class="drill__q">2. Reset. At the $250m exit switch to "1x full participating". What do founders and the Series C lead get?</summary><div class="drill__a"><strong>Expected:</strong> Founders fall from $49.5m to $28.4m. The Series C lead rises from $42.8m to $52.8m. Participation pays the preference first and then a full as-converted share, so common shrinks.</div></details><details class="drill"><summary class="drill__q">3. Reset. Set the Seed pre-money to $12m. What price does each pre-seed instrument use?</summary><div class="drill__a"><strong>Expected:</strong> Seed price $0.9212. SAFE A still converts at its cap ($0.8449). SAFE B converts at the round price ($0.9212), because its cap price ($1.08) is now higher. The note converts at its 20% discount ($0.7369), which is lower than its cap price ($0.89). Founders end at 20.5% after Series C. The course workbook only flags these cases (Exercise 1); this tool resolves them.</div></details></div>
+  <p class="src muted">Base case: courses/05-venture-capital/models/VC_Masterclass.xlsx (Inputs, Rounds, CapTable, WF_Engine, Waterfall). Kestrel data is fictional by design. Grants between rounds (0.7m, 1.2m, 1.5m), the $3m Seed lead cheque and all pro rata rights are held at course values. The waterfall uses the course fixed-point method: each class converts if value per common share exceeds its preference per share. The unissued pool gets no proceeds.</p>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap wrap--wide"><p><strong>Teaching tool, not investment advice.</strong></p><p class="muted">The math runs in your browser. Nothing is sent anywhere. Base-case numbers come from the course workbooks; change any input to test your own view.</p></div></footer>
+<script id="calc">
+// Shared maths helpers (inlined into every tool).
+var FIN = (function () {
+  function xnpv(r, cfs, days) { // days = day offsets from first date
+    var s = 0;
+    for (var i = 0; i < cfs.length; i++) s += cfs[i] / Math.pow(1 + r, days[i] / 365);
+    return s;
+  }
+  function xirr(cfs, days) {
+    var hasPos = false, hasNeg = false;
+    for (var i = 0; i < cfs.length; i++) { if (cfs[i] > 0) hasPos = true; if (cfs[i] < 0) hasNeg = true; }
+    if (!hasPos || !hasNeg) return NaN;
+    var lo = -0.9999, hi = 10, flo = xnpv(lo, cfs, days), fhi = xnpv(hi, cfs, days);
+    if (flo * fhi > 0) { hi = 100; fhi = xnpv(hi, cfs, days); if (flo * fhi > 0) return NaN; }
+    for (var k = 0; k < 200; k++) {
+      var mid = (lo + hi) / 2, fm = xnpv(mid, cfs, days);
+      if (Math.abs(fm) < 1e-10) return mid;
+      if (flo * fm < 0) { hi = mid; fhi = fm; } else { lo = mid; flo = fm; }
+    }
+    return (lo + hi) / 2;
+  }
+  function dayNum(y, m, d) { return Date.UTC(y, m - 1, d) / 86400000; }
+  function edate(y, m, d, add) { // returns [y,m,d] adding months (day kept; inputs use day 1)
+    var t = (m - 1) + add; var yy = y + Math.floor(t / 12); var mm = ((t % 12) + 12) % 12 + 1;
+    return [yy, mm, d];
+  }
+  function median(a) { var b = a.slice().sort(function (x, y) { return x - y; }); var n = b.length; return n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2; }
+  return { xnpv: xnpv, xirr: xirr, dayNum: dayNum, edate: edate, median: median };
+})();
+
+var CALC = (function () {
+  // Course 05 base case: models/VC_Masterclass.xlsx (Inputs, Rounds, CapTable, WF_Engine, Waterfall). Kestrel Analytics is fictional.
+  var K = {
+    founders: 8000000, opt0: 400000, pool0: 1000000,
+    safeAamt: 1000000, safeBamt: 500000, notePrin: 750000, noteRate: 0.06, noteYears: 1.5,
+    seedLead: 3000000, grants: [700000, 1200000, 1500000], prA: 1
+  };
+  var BASE = {
+    safeAcap: 10000000, safeAdisc: 0, safeBcap: 12500000, noteCap: 8000000, noteDisc: 0.20,
+    seedPre: 18000000, seedRaise: 4500000, seedPool: 0.10,
+    aPre: 60000000, aRaise: 15000000, aPool: 0.12,
+    bPre: 180000000, bRaise: 40000000, bPool: 0.10,
+    cPre: 450000000, cRaise: 75000000, cPool: 0.08,
+    exit: 250000000, part: 0, stacked: 0
+  };
+  var HOLDERS = ['Founders (common)', 'Options outstanding', 'Unissued option pool', 'Angel syndicate (SAFE A + pro rata)', 'SAFE B investor',
+    'Noteholders', 'Seed lead fund', 'Other Seed investors', 'Series A lead', 'Series B lead', 'Series C lead'];
+  var CLASSES = ['Common', 'Seed-1 (SAFE A)', 'Seed-2 (SAFE B)', 'Seed-3 (Note)', 'Seed', 'Series A', 'Series B', 'Series C'];
+
+  function priced(pre, raise, pool, S, U) {
+    var V = pre + raise, k = pool * V / pre;
+    var X = Math.max(0, (k * S - U) / (1 - k));
+    var P = pre / (S + X), m = raise / P, FD = S + X + m;
+    return { V: V, X: X, P: P, m: m, FD: FD, Upost: U + X, effPre: pre - X * P, newPct: m / FD, poolPct: (U + X) / FD };
+  }
+
+  function rounds(x) {
+    var F = K.founders + K.pool0; // founders + options out + unissued
+    var Funis = K.pool0 - K.opt0;
+    var noteAmt = K.notePrin * (1 + K.noteRate * K.noteYears);
+    var noteCapPx = x.noteCap / F;
+    // fixed point: each SAFE converts at the lower of its cap price and its discount price (discount 0 = Seed price);
+    // the note converts at the lower of its cap price (pre-money cap / F) and (1 - discount) x Seed price.
+    var atCapA = true, atCapB = true, noteCapOn = true, seedP = 1, it, nSh, aSh, bSh, CC, safeApx, safeBpx, notePx, sd;
+    for (it = 0; it < 80; it++) {
+      notePx = noteCapOn ? noteCapPx : (1 - x.noteDisc) * seedP;
+      nSh = noteAmt / notePx;
+      var sigCap = (atCapA ? K.safeAamt / x.safeAcap : 0) + (atCapB ? K.safeBamt / x.safeBcap : 0);
+      var other = (atCapA ? 0 : K.safeAamt / ((1 - x.safeAdisc) * seedP)) + (atCapB ? 0 : K.safeBamt / seedP);
+      CC = (F + nSh + other) / (1 - sigCap);
+      safeApx = atCapA ? x.safeAcap / CC : (1 - x.safeAdisc) * seedP;
+      safeBpx = atCapB ? x.safeBcap / CC : seedP;
+      aSh = K.safeAamt / safeApx; bSh = K.safeBamt / safeBpx;
+      var S = F + nSh + aSh + bSh;
+      sd = priced(x.seedPre, x.seedRaise, x.seedPool, S, Funis);
+      var nA = (x.safeAcap / CC) <= (1 - x.safeAdisc) * sd.P + 1e-12;
+      var nB = (x.safeBcap / CC) <= sd.P + 1e-12;
+      var nN = noteCapPx <= (1 - x.noteDisc) * sd.P + 1e-12;
+      var stable = it > 0 && Math.abs(sd.P - seedP) < 1e-12 && nA === atCapA && nB === atCapB && nN === noteCapOn;
+      seedP = sd.P; atCapA = nA; atCapB = nB; noteCapOn = nN;
+      if (stable) break;
+    }
+    var useDiscA = !atCapA, useDiscN = !noteCapOn;
+    var angelPr = K.prA * (K.safeAamt / x.safeAcap) * sd.m; // YC pro rata side letter: purchase amount / post-money cap
+    var slSeed = K.seedLead / sd.P;
+    var othSeed = sd.m - angelPr - slSeed;
+    // Series A
+    var Ua = sd.Upost - K.grants[0];
+    var A = priced(x.aPre, x.aRaise, x.aPool, sd.FD, Ua);
+    var aPrSl = (slSeed / (sd.FD - Ua)) * A.m, aLead = A.m - aPrSl;
+    var sl1 = slSeed + aPrSl;
+    var Ub = A.Upost - K.grants[1];
+    var B = priced(x.bPre, x.bRaise, x.bPool, A.FD, Ub);
+    var bPrSl = (sl1 / (A.FD - Ub)) * B.m, bPrAl = (aLead / (A.FD - Ub)) * B.m, bLead = B.m - bPrSl - bPrAl;
+    var sl2 = sl1 + bPrSl, al2 = aLead + bPrAl;
+    var Uc = B.Upost - K.grants[2];
+    var C = priced(x.cPre, x.cRaise, x.cPool, B.FD, Uc);
+    var cPrSl = (sl2 / (B.FD - Uc)) * C.m, cPrAl = (al2 / (B.FD - Uc)) * C.m, cPrBl = (bLead / (B.FD - Uc)) * C.m, cLead = C.m - cPrSl - cPrAl - cPrBl;
+    var optA = K.opt0 + K.grants[0], optB = optA + K.grants[1], optC = optB + K.grants[2];
+    var stages = [
+      [K.founders, K.opt0, Funis, 0, 0, 0, 0, 0, 0, 0, 0],
+      [K.founders, K.opt0, Funis, aSh, bSh, nSh, 0, 0, 0, 0, 0],
+      [K.founders, K.opt0, sd.Upost, aSh + angelPr, bSh, nSh, slSeed, othSeed, 0, 0, 0],
+      [K.founders, optA, A.Upost, aSh + angelPr, bSh, nSh, sl1, othSeed, aLead, 0, 0],
+      [K.founders, optB, B.Upost, aSh + angelPr, bSh, nSh, sl2, othSeed, al2, bLead, 0],
+      [K.founders, optC, C.Upost, aSh + angelPr, bSh, nSh, sl2 + cPrSl, othSeed, al2 + cPrAl, bLead + cPrBl, cLead]
+    ];
+    // holder x class matrix at post-C (unissued pool excluded)
+    var mat = {};
+    HOLDERS.forEach(function (h) { mat[h] = [0, 0, 0, 0, 0, 0, 0, 0]; });
+    mat[HOLDERS[0]][0] = K.founders; mat[HOLDERS[1]][0] = optC;
+    mat[HOLDERS[3]][1] = aSh; mat[HOLDERS[3]][4] = angelPr;
+    mat[HOLDERS[4]][2] = bSh; mat[HOLDERS[5]][3] = nSh;
+    mat[HOLDERS[6]][4] = slSeed; mat[HOLDERS[6]][5] = aPrSl; mat[HOLDERS[6]][6] = bPrSl; mat[HOLDERS[6]][7] = cPrSl;
+    mat[HOLDERS[7]][4] = othSeed;
+    mat[HOLDERS[8]][5] = aLead; mat[HOLDERS[8]][6] = bPrAl; mat[HOLDERS[8]][7] = cPrAl;
+    mat[HOLDERS[9]][6] = bLead; mat[HOLDERS[9]][7] = cPrBl;
+    mat[HOLDERS[10]][7] = cLead;
+    var inv = {};
+    inv[HOLDERS[0]] = 0; inv[HOLDERS[1]] = 0; inv[HOLDERS[2]] = 0;
+    inv[HOLDERS[3]] = K.safeAamt + angelPr * sd.P; inv[HOLDERS[4]] = K.safeBamt; inv[HOLDERS[5]] = K.notePrin;
+    inv[HOLDERS[6]] = K.seedLead + aPrSl * A.P + bPrSl * B.P + cPrSl * C.P;
+    inv[HOLDERS[7]] = othSeed * sd.P;
+    inv[HOLDERS[8]] = aLead * A.P + bPrAl * B.P + cPrAl * C.P;
+    inv[HOLDERS[9]] = bLead * B.P + cPrBl * C.P;
+    inv[HOLDERS[10]] = cLead * C.P;
+    var classSh = [0, 1, 2, 3, 4, 5, 6, 7].map(function (k) { var s = 0; HOLDERS.forEach(function (h) { s += mat[h][k]; }); return s; });
+    var classPx = [0, safeApx, safeBpx, notePx, sd.P, A.P, B.P, C.P];
+    return { F: F, CC: CC, nSh: nSh, aSh: aSh, bSh: bSh, safeApx: safeApx, safeBpx: safeBpx, notePx: notePx, atCapA: atCapA, atCapB: atCapB, noteCapOn: noteCapOn,
+      seed: sd, A: A, B: B, C: C, stages: stages, mat: mat, inv: inv, classSh: classSh, classPx: classPx };
+  }
+
+  function waterfall(r, E, part, stacked) {
+    var n = 7, sh = [], lpps = [], pref = [], rank = [4, 4, 4, 4, 3, 2, 1];
+    for (var k = 0; k < n; k++) { sh[k] = r.classSh[k + 1]; lpps[k] = r.classPx[k + 1] * 1; pref[k] = sh[k] * lpps[k]; if (!stacked) rank[k] = 1; }
+    var common = r.classSh[0], conv = [0, 0, 0, 0, 0, 0, 0], paid, pps = 0, prevConv = null, passes = 0;
+    for (var j = 0; j < 40; j++) {
+      if (j > 0) { prevConv = conv.slice(); for (k = 0; k < n; k++) conv[k] = part ? 0 : (pps > lpps[k] ? 1 : 0); }
+      var claim = []; for (k = 0; k < n; k++) claim[k] = part ? pref[k] : pref[k] * (1 - conv[k]);
+      paid = [];
+      for (k = 0; k < n; k++) {
+        var senior = 0, same = 0;
+        for (var q = 0; q < n; q++) { if (rank[q] < rank[k]) senior += claim[q]; if (rank[q] === rank[k]) same += claim[q]; }
+        paid[k] = same === 0 ? 0 : claim[k] / same * Math.min(same, Math.max(0, E - senior));
+      }
+      var res = E - paid.reduce(function (a, b) { return a + b; }, 0);
+      var base = common; for (k = 0; k < n; k++) base += sh[k] * conv[k] + sh[k] * (part ? 1 : 0);
+      pps = base <= 0 ? 0 : res / base;
+      passes = j + 1;
+      if (j >= 7 && prevConv && prevConv.join() === conv.join()) break;
+    }
+    var cls = [common * pps];
+    for (k = 0; k < n; k++) cls.push(paid[k] + sh[k] * (conv[k] + (part ? 1 : 0)) * pps);
+    var holders = {};
+    HOLDERS.forEach(function (h) {
+      if (h === 'Unissued option pool') return;
+      var v = 0; for (var c = 0; c < 8; c++) if (r.classSh[c] > 0) v += r.mat[h][c] / r.classSh[c] * cls[c];
+      holders[h] = v;
+    });
+    return { cls: cls, pps: pps, conv: conv, nConv: conv.reduce(function (a, b) { return a + b; }, 0), holders: holders, prefStack: pref.reduce(function (a, b) { return a + b; }, 0), passes: passes };
+  }
+
+  function run(x) {
+    var r = rounds(x);
+    var w = waterfall(r, x.exit, x.part, x.stacked);
+    return { r: r, w: w };
+  }
+  return { BASE: BASE, K: K, HOLDERS: HOLDERS, CLASSES: CLASSES, run: run, rounds: rounds, waterfall: waterfall };
+})();
+
+</script>
+<script id="ui">
+// Shared UI: theme toggle, linked slider + number controls, toggles, segmented buttons, formatters, SVG charts.
+(function () {
+  var THEME_KEY = 'fslab.theme';
+  var stored = null;
+  try { stored = localStorage.getItem(THEME_KEY); } catch (e) {}
+  var dark = stored ? stored === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  function icon(btn) {
+    if (!btn) return;
+    var d = document.documentElement.getAttribute('data-theme') === 'dark';
+    btn.innerHTML = d
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.5A9 9 0 1 1 11.5 3a7 7 0 0 0 9.5 9.5z"/></svg>';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.querySelector('[data-theme-toggle]');
+    icon(btn);
+    if (btn) btn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      icon(btn);
+    });
+  });
+})();
+
+var F = {
+  num: function (v, d) { if (v === null || v === undefined || !isFinite(v)) return '\u2014'; return v.toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); },
+  mm: function (v, d) { if (!isFinite(v)) return '\u2014'; return (v < 0 ? '-$' : '$') + F.num(Math.abs(v), d === undefined ? 0 : d) + 'mm'; },
+  bn: function (v, d) { if (!isFinite(v)) return '\u2014'; return (v < 0 ? '-$' : '$') + (Math.abs(v) / 1000).toFixed(d === undefined ? 2 : d) + 'bn'; },
+  usd: function (v, d) { if (!isFinite(v)) return '\u2014'; return (v < 0 ? '-$' : '$') + F.num(Math.abs(v), d === undefined ? 2 : d); },
+  m: function (v, d) { if (!isFinite(v)) return '\u2014'; return (v < 0 ? '-$' : '$') + (Math.abs(v) / 1e6).toFixed(d === undefined ? 1 : d) + 'm'; },
+  pct: function (v, d) { if (v === null || !isFinite(v)) return '\u2014'; return (v * 100).toFixed(d === undefined ? 1 : d) + '%'; },
+  x: function (v, d) { if (v === null || !isFinite(v)) return '\u2014'; return v.toFixed(d === undefined ? 2 : d) + 'x'; },
+  sh: function (v) { return F.num(v, 0); }
+};
+
+var UI = (function () {
+  var state = null, base = null, onChange = null;
+  function getP(o, path) { var p = path.split('.'); for (var i = 0; i < p.length; i++) o = o[p[i]]; return o; }
+  function setP(o, path, v) { var p = path.split('.'); for (var i = 0; i < p.length - 1; i++) o = o[p[i]]; o[p[p.length - 1]] = v; }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function round(v, step) { var dec = (String(step).split('.')[1] || '').length; return +(+v).toFixed(Math.min(dec, 10)); }
+  function syncAll() {
+    document.querySelectorAll('.ctl').forEach(function (c) {
+      var key = c.getAttribute('data-key'), sc = +(c.getAttribute('data-scale') || 1);
+      var v = getP(state, key) * sc, r = c.querySelector('input[type=range]'), n = c.querySelector('input[type=number]');
+      var step = n.getAttribute('step') || '1';
+      n.value = round(v, step);
+      if (r) r.value = v;
+    });
+    document.querySelectorAll('[data-toggle]').forEach(function (t) { t.checked = !!getP(state, t.getAttribute('data-toggle')); });
+    document.querySelectorAll('.seg').forEach(function (g) {
+      var key = g.getAttribute('data-key'), cur = String(getP(state, key));
+      g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-val') === cur ? 'true' : 'false'); });
+    });
+    document.querySelectorAll('[data-text]').forEach(function (t) { t.value = getP(state, t.getAttribute('data-text')); });
+  }
+  function fire() { if (onChange) onChange(state); }
+  function init(b, cb) {
+    base = clone(b); state = clone(b); onChange = cb;
+    document.querySelectorAll('.ctl').forEach(function (c) {
+      var key = c.getAttribute('data-key'), sc = +(c.getAttribute('data-scale') || 1);
+      var r = c.querySelector('input[type=range]'), n = c.querySelector('input[type=number]');
+      if (r) r.addEventListener('input', function () { setP(state, key, +r.value / sc); n.value = round(+r.value, n.getAttribute('step') || '1'); fire(); });
+      n.addEventListener('input', function () { if (n.value === '' || !isFinite(+n.value)) return; setP(state, key, +n.value / sc); if (r) r.value = n.value; fire(); });
+    });
+    document.querySelectorAll('[data-toggle]').forEach(function (t) {
+      t.addEventListener('change', function () { setP(state, t.getAttribute('data-toggle'), t.checked ? 1 : 0); fire(); });
+    });
+    document.querySelectorAll('.seg').forEach(function (g) {
+      g.querySelectorAll('button').forEach(function (b) {
+        b.addEventListener('click', function () { var v = b.getAttribute('data-val'); setP(state, g.getAttribute('data-key'), isFinite(+v) ? +v : v); syncAll(); fire(); });
+      });
+    });
+    document.querySelectorAll('[data-text]').forEach(function (t) {
+      t.addEventListener('change', function () { if (t.value) { setP(state, t.getAttribute('data-text'), t.value); fire(); } });
+    });
+    document.querySelectorAll('[data-reset]').forEach(function (b) { b.addEventListener('click', reset); });
+    var tmr = null; window.addEventListener('resize', function () { clearTimeout(tmr); tmr = setTimeout(fire, 150); });
+    syncAll(); fire();
+  }
+  function reset() { state = clone(base); syncAll(); fire(); }
+  function set(path, v) { setP(state, path, v); syncAll(); fire(); }
+  return { init: init, reset: reset, set: set, get state() { return state; }, syncAll: syncAll };
+})();
+
+function $(id) { return document.getElementById(id); }
+function setText(id, v) { var e = $(id); if (e) e.textContent = v; }
+function setHTML(id, v) { var e = $(id); if (e) e.innerHTML = v; }
+
+var CH = (function () {
+  var W = 640;
+  function fit(el) { var w = 0; try { w = el.getBoundingClientRect().width; } catch (e) {} W = w > 0 ? Math.max(520, Math.round(w)) : 640; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function nice(max) { if (max <= 0) return 1; var e = Math.pow(10, Math.floor(Math.log10(max))); var m = max / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; }
+  function txt(x, y, s, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.a || 'start') + '" style="font-family:var(--font-mono);font-size:' + (o.s || 11) + 'px;fill:' + (o.c || 'var(--color-text-muted)') + '">' + esc(s) + '</text>'; }
+  // Horizontal bars: rows [{label, value, max(optional ghost), color, text}]
+  function hbars(el, rows, o) { fit(el);
+    o = o || {}; var rh = o.rowH || 30, lw = o.labelW || 190, top = 8, H = top + rows.length * rh + 8;
+    var vmax = o.max || Math.max.apply(null, rows.map(function (r) { return Math.max(r.ghost || 0, r.value); })) || 1;
+    var bw = W - lw - (o.textW || 140), s = '';
+    rows.forEach(function (r, i) {
+      var y = top + i * rh;
+      s += txt(lw - 8, y + rh / 2 + 4, r.label, { a: 'end', c: 'var(--color-text)' });
+      if (r.ghost) s += '<rect x="' + lw + '" y="' + (y + 6) + '" width="' + Math.max(0, bw * r.ghost / vmax) + '" height="' + (rh - 12) + '" rx="2" style="fill:var(--color-divider)"/>';
+      s += '<rect x="' + lw + '" y="' + (y + 6) + '" width="' + Math.max(0, bw * Math.max(0, r.value) / vmax) + '" height="' + (rh - 12) + '" rx="2" style="fill:' + (r.color || 'var(--color-primary)') + '"/>';
+      s += txt(lw + bw + 8, y + rh / 2 + 4, r.text || '', { c: 'var(--color-text)' });
+    });
+    el.setAttribute('viewBox', '0 0 ' + W + ' ' + H); el.innerHTML = s;
+  }
+  // Vertical stacked bars with optional line series. cats: labels; stacks: [{name,color,values}]; lines: [{name,color,values,dash}]
+  function vstack(el, cats, stacks, lines, o) { fit(el);
+    o = o || {}; var H = o.h || 260, L = 56, R = 16, T = 14, B = 30, pw = W - L - R, ph = H - T - B;
+    var tot = cats.map(function (_, i) { var t = 0; stacks.forEach(function (s) { t += Math.max(0, s.values[i]); }); return t; });
+    var lmax = 0; (lines || []).forEach(function (l) { l.values.forEach(function (v) { if (isFinite(v)) lmax = Math.max(lmax, v); }); });
+    var vmax = nice(Math.max.apply(null, tot.concat([lmax, 1e-9]))), s = '', fmt = o.fmt || function (v) { return F.num(v); };
+    for (var g = 0; g <= 4; g++) { var gy = T + ph - ph * g / 4; s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + gy + '" y2="' + gy + '" style="stroke:var(--color-divider);stroke-width:1"/>' + txt(L - 6, gy + 4, fmt(vmax * g / 4), { a: 'end', s: 10 }); }
+    var bw = pw / cats.length;
+    cats.forEach(function (c, i) {
+      var x = L + i * bw + bw * 0.2, w = bw * 0.6, acc = 0;
+      stacks.forEach(function (st) { var v = Math.max(0, st.values[i]); var h = ph * v / vmax; s += '<rect x="' + x + '" y="' + (T + ph - ph * (acc + v) / vmax) + '" width="' + w + '" height="' + h + '" style="fill:' + st.color + '"/>'; acc += v; });
+      s += txt(L + i * bw + bw / 2, H - 10, c, { a: 'middle', s: 10 });
+    });
+    (lines || []).forEach(function (l) {
+      var pts = l.values.map(function (v, i) { return isFinite(v) ? (L + i * bw + bw / 2) + ',' + (T + ph - ph * v / vmax) : null; }).filter(Boolean);
+      s += '<polyline points="' + pts.join(' ') + '" style="fill:none;stroke:' + l.color + ';stroke-width:2;' + (l.dash ? 'stroke-dasharray:5 4' : '') + '"/>';
+      pts.forEach(function (p) { var q = p.split(','); s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3" style="fill:' + l.color + '"/>'; });
+    });
+    el.setAttribute('viewBox', '0 0 ' + W + ' ' + H); el.innerHTML = s;
+  }
+  // Line chart. xs: labels; series [{values,color,dash}]; hlines [{y,color,label}]
+  function lines(el, xs, series, o) { fit(el);
+    o = o || {}; var H = o.h || 240, L = 52, R = 16, T = 14, B = 28, pw = W - L - R, ph = H - T - B;
+    var all = []; series.forEach(function (s) { s.values.forEach(function (v) { if (v !== null && isFinite(v)) all.push(v); }); });
+    (o.hlines || []).forEach(function (h) { all.push(h.y); });
+    var lo = o.min !== undefined ? o.min : Math.min.apply(null, all), hi = o.max !== undefined ? o.max : Math.max.apply(null, all);
+    if (hi - lo < 1e-9) { hi = lo + 1; }
+    var pad = (hi - lo) * 0.08; if (o.min === undefined) lo -= pad; if (o.max === undefined) hi += pad;
+    var fmt = o.fmt || function (v) { return v.toFixed(2); }, s = '';
+    function Y(v) { return T + ph - ph * (v - lo) / (hi - lo); }
+    function X(i) { return L + (xs.length <= 1 ? 0 : pw * i / (xs.length - 1)); }
+    for (var g = 0; g <= 4; g++) { var v = lo + (hi - lo) * g / 4, gy = Y(v); s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + gy + '" y2="' + gy + '" style="stroke:var(--color-divider);stroke-width:1"/>' + txt(L - 6, gy + 4, fmt(v), { a: 'end', s: 10 }); }
+    var every = Math.ceil(xs.length / 10);
+    xs.forEach(function (x, i) { if (i % every === 0) s += txt(X(i), H - 8, x, { a: 'middle', s: 10 }); });
+    (o.hlines || []).forEach(function (h) { s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(h.y) + '" y2="' + Y(h.y) + '" style="stroke:' + h.color + ';stroke-width:1.2;stroke-dasharray:4 4"/>' + txt(W - R - 4, Y(h.y) - 4, h.label, { a: 'end', s: 10, c: h.color }); });
+    series.forEach(function (sr) {
+      var pts = []; sr.values.forEach(function (v, i) { if (v !== null && isFinite(v)) pts.push(X(i) + ',' + Y(v)); });
+      s += '<polyline points="' + pts.join(' ') + '" style="fill:none;stroke:' + sr.color + ';stroke-width:2;' + (sr.dash ? 'stroke-dasharray:5 4' : '') + '"/>';
+    });
+    (o.markers || []).forEach(function (m) { s += '<circle cx="' + X(m.i) + '" cy="' + Y(m.y) + '" r="4" style="fill:' + m.color + '"/>'; });
+    el.setAttribute('viewBox', '0 0 ' + W + ' ' + H); el.innerHTML = s;
+  }
+  // Bridge (waterfall) chart: steps [{label, value, total(bool)}]
+  function bridge(el, steps, o) { fit(el);
+    o = o || {}; var H = o.h || 260, L = 56, R = 16, T = 18, B = 40, pw = W - L - R, ph = H - T - B;
+    var run = 0, tops = [], lowv = 0, highv = 0;
+    steps.forEach(function (st) { var a, b; if (st.total) { a = 0; b = st.value; run = st.value; } else { a = run; b = run + st.value; run = b; } tops.push([a, b]); lowv = Math.min(lowv, a, b); highv = Math.max(highv, a, b); });
+    highv = nice(highv); var fmt = o.fmt || function (v) { return F.num(v); }, s = '';
+    function Y(v) { return T + ph - ph * (v - lowv) / (highv - lowv); }
+    for (var g = 0; g <= 4; g++) { var v = lowv + (highv - lowv) * g / 4; s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" style="stroke:var(--color-divider)"/>' + txt(L - 6, Y(v) + 4, fmt(v), { a: 'end', s: 10 }); }
+    var bw = pw / steps.length;
+    steps.forEach(function (st, i) {
+      var a = tops[i][0], b = tops[i][1], x = L + i * bw + bw * 0.15, w = bw * 0.7;
+      var col = st.total ? 'var(--color-primary)' : (st.value >= 0 ? 'var(--color-accent-good)' : 'var(--color-accent-plasma)');
+      s += '<rect x="' + x + '" y="' + Math.min(Y(a), Y(b)) + '" width="' + w + '" height="' + Math.max(1, Math.abs(Y(a) - Y(b))) + '" style="fill:' + col + '"/>';
+      s += txt(x + w / 2, Math.min(Y(a), Y(b)) - 4, (st.value >= 0 || st.total ? '' : '') + fmt(st.value), { a: 'middle', s: 10, c: 'var(--color-text)' });
+      var lab = st.label.split('|');
+      lab.forEach(function (ln, j) { s += txt(x + w / 2, H - 24 + j * 12, ln, { a: 'middle', s: 10 }); });
+    });
+    el.setAttribute('viewBox', '0 0 ' + W + ' ' + H); el.innerHTML = s;
+  }
+  return { hbars: hbars, vstack: vstack, lines: lines, bridge: bridge };
+})();
+
+</script>
+<script id="app">
+
+document.querySelectorAll('[data-exit]').forEach(function (b) { b.addEventListener('click', function () { UI.set('exit', +b.getAttribute('data-exit') * 1e6); }); });
+UI.init(CALC.BASE, function (s) {
+  var out = CALC.run(s), r = out.r, w = out.w, H = CALC.HOLDERS;
+  document.querySelectorAll('[data-exit]').forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-exit') * 1e6 === s.exit ? 'true' : 'false'); });
+  var tot = r.stages[5].reduce(function (a, b) { return a + b; }, 0);
+  setText('k_fd', F.pct(r.stages[5][0] / tot, 1)); setText('k_fpay', F.m(w.holders[H[0]], 1)); setText('k_pps', F.usd(w.pps)); setText('k_stack', F.m(w.prefStack, 1));
+  setText('o_px', [r.seed.P, r.A.P, r.B.P, r.C.P].map(function (v) { return F.usd(v, 4); }).join(' / '));
+  setText('o_conv', [r.safeApx, r.safeBpx, r.notePx].map(function (v) { return F.usd(v, 4); }).join(' / '));
+  setText('o_mode', (r.atCapA ? 'cap' : 'discount') + ' / ' + (r.atCapB ? 'cap' : 'round price') + ' / ' + (r.noteCapOn ? 'cap' : 'discount'));
+  setText('o_effA', F.m(r.A.effPre, 2) + ' vs ' + F.m(s.aPre, 0) + ' headline'); setText('o_nconv', String(w.nConv) + (s.part ? ' (participating: all share as-converted)' : ''));
+  var h = '';
+  H.forEach(function (name, i) {
+    h += '<tr><td>' + name + '</td>' + r.stages.map(function (st) { var t = st.reduce(function (a, b) { return a + b; }, 0); return '<td class="num">' + (st[i] ? F.pct(st[i] / t, 1) : '—') + '</td>'; }).join('') + '</tr>';
+  });
+  h += '<tr class="hl"><td>Fully diluted shares</td>' + r.stages.map(function (st) { return '<td class="num">' + F.num(st.reduce(function (a, b) { return a + b; }, 0)) + '</td>'; }).join('') + '</tr>';
+  setHTML('t_own', h);
+  var rows = [], p = '';
+  H.forEach(function (name) {
+    if (name === 'Unissued option pool') return;
+    var v = w.holders[name], inv = r.inv[name];
+    rows.push({ label: name.replace(' (SAFE A + pro rata)', ''), value: v, color: inv ? 'var(--color-primary)' : 'var(--color-accent-copper)', text: F.m(v, 1) });
+    p += '<tr><td>' + name + '</td><td class="num">' + (inv ? F.m(inv, 2) : '—') + '</td><td class="num">' + F.m(v, 2) + '</td><td class="num">' + (inv ? F.x(v / inv) : '—') + '</td><td class="num">' + (s.exit > 0 ? F.pct(v / s.exit, 1) : '—') + '</td></tr>';
+  });
+  CH.hbars($('ch_pay'), rows, { labelW: 170, rowH: 24 }); setHTML('t_pay', p);
+});
+
+</script>
+</body>
+</html>

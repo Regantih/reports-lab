@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From free cash flow to value per share</title>
+<style>body{margin:0;padding:16px;background:#f6f3ed}</style>
+</head><body>
+<!-- snippet:start -->
+<style>.sl-anim{font-family:Inter,'Helvetica Neue',Arial,sans-serif;color:#1a1814;background:#faf7f1;border:1px solid #c4bfb3;border-radius:12px;padding:18px 20px 14px;margin:0 auto 24px;max-width:880px;box-sizing:border-box}
+.sl-anim *{box-sizing:border-box}
+.sl-anim .sl-kicker{font-family:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a04a1a}
+.sl-anim .sl-title{font-family:Fraunces,'Iowan Old Style',Georgia,serif;font-weight:500;font-size:22px;line-height:1.25;margin:4px 0 8px}
+.sl-anim svg{display:block;width:100%;height:auto;background:#faf7f1;font-family:Inter,'Helvetica Neue',Arial,sans-serif}
+.sl-anim .sl-step{min-height:96px;border-top:1px solid #d8d3c7;padding-top:10px;margin-top:6px}
+.sl-anim .sl-step-n{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;color:#6a6660;letter-spacing:.06em;text-transform:uppercase}
+.sl-anim .sl-step-t{font-family:Fraunces,Georgia,serif;font-size:18px;margin:2px 0 4px}
+.sl-anim .sl-step-d{margin:0;font-size:15px;line-height:1.5;color:#1a1814;max-width:72ch}
+.sl-anim .sl-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.sl-anim .sl-ctrl button[data-a]{font:500 14px Inter,'Helvetica Neue',Arial,sans-serif;padding:7px 14px;border:1px solid #c4bfb3;border-radius:8px;background:#fdfbf6;color:#1a1814;cursor:pointer}
+.sl-anim .sl-ctrl button[data-a]:hover{background:#ece7dd}
+.sl-anim .sl-ctrl button[data-a="play"]{background:#1f4a6b;border-color:#1f4a6b;color:#fff}
+.sl-anim .sl-ctrl button:disabled{opacity:.45;cursor:default}
+.sl-anim .sl-ctrl button:focus-visible{outline:2px solid #a04a1a;outline-offset:2px}
+.sl-anim .sl-dots{display:flex;gap:6px;margin-left:auto}
+.sl-anim .sl-dot{width:12px;height:12px;border-radius:50%;border:1px solid #c4bfb3;background:#ece7dd;padding:0;cursor:pointer}
+.sl-anim .sl-dot.done{background:#cbd6df;border-color:#cbd6df}
+.sl-anim .sl-dot.on{background:#a04a1a;border-color:#a04a1a}
+.sl-anim .sl-cap{margin-top:12px;font-size:13px;line-height:1.5;color:#6a6660}
+.sl-anim .sl-label{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a04a1a;margin-right:6px}
+@media (prefers-color-scheme: dark){.sl-anim{color-scheme:light}}
+</style>
+<figure class="sl-anim" id="sl-c1" role="group" aria-label="From free cash flow to value per share">
+  <div class="sl-head"><span class="sl-kicker">Premium Core · Colgate-Palmolive</span><h3 class="sl-title">From free cash flow to value per share</h3></div>
+  <svg viewBox="0 0 800 385" role="img" aria-label="Animated bar chart: five UFCF bars shrink to present values, then sum PV, PV of terminal value, enterprise value $67,210mm, bridge items and equity value $60,669mm, ending at $75.79 per share." preserveAspectRatio="xMidYMid meet"></svg>
+  <div class="sl-step" aria-live="polite"><div class="sl-step-n"></div><div class="sl-step-t"></div><p class="sl-step-d"></p></div>
+  <div class="sl-ctrl"><button type="button" data-a="play" aria-pressed="false">Play</button><button type="button" data-a="step">Step</button><button type="button" data-a="replay">Replay</button><div class="sl-dots"></div></div>
+  <figcaption class="sl-cap"><span class="sl-label">Teaching model</span> This step-through discounts Colgate UFCF for 2027E to 2031E at an 8.37% WACC. It adds a terminal value at 2.5% growth to reach EV of $67,210mm. Then it bridges to equity and divides by 800.5mm diluted shares. The result is $75.79 per share against a $99.08 price.</figcaption>
+</figure>
+<script>
+/* Step-through animation engine. No dependencies. Scoped to one root element. */
+function SLAnim(root, cfg) {
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = root.querySelector('svg');
+  var nEl = root.querySelector('.sl-step-n'), tEl = root.querySelector('.sl-step-t'), dEl = root.querySelector('.sl-step-d');
+  var dots = root.querySelector('.sl-dots');
+  var bPlay = root.querySelector('[data-a=play]'), bStep = root.querySelector('[data-a=step]'), bReplay = root.querySelector('[data-a=replay]');
+  var cur = -1, timer = null, reduce = false;
+  try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var raf = window.requestAnimationFrame || function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+  var now = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+  var api = {
+    svg: svg,
+    el: function (tag, attrs, parent) {
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+      (parent || svg).appendChild(e); return e;
+    },
+    tween: function (e, to, ms) {
+      ms = (ms === undefined) ? 700 : ms; if (reduce) ms = 0;
+      var from = {}, k; for (k in to) from[k] = parseFloat(e.getAttribute(k)); 
+      var id = (e._tw = (e._tw || 0) + 1), t0 = now();
+      function frame() {
+        if (e._tw !== id) return;
+        var p = ms ? Math.min(1, (now() - t0) / ms) : 1, q = 1 - Math.pow(1 - p, 3);
+        for (var k2 in to) { var a = isNaN(from[k2]) ? to[k2] : from[k2]; e.setAttribute(k2, a + (to[k2] - a) * q); }
+        if (p < 1) raf(frame);
+      }
+      frame();
+    },
+    num: function (fn, from, to, ms) { /* animate a number through fn(v) */
+      ms = (ms === undefined) ? 700 : ms; if (reduce) ms = 0; var t0 = now();
+      function frame() { var p = ms ? Math.min(1, (now() - t0) / ms) : 1, q = 1 - Math.pow(1 - p, 3); fn(from + (to - from) * q); if (p < 1) raf(frame); }
+      frame();
+    },
+    show: function (e, on, ms) { api.tween(e, { opacity: on ? 1 : 0 }, ms === undefined ? 450 : ms); },
+    fmt: function (v, d) { d = d || 0; return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  };
+  cfg.init(api);
+  cfg.steps.forEach(function (s, i) {
+    var b = document.createElement('button'); b.className = 'sl-dot'; b.type = 'button';
+    b.setAttribute('aria-label', 'Go to step ' + (i + 1)); b.onclick = function () { stop(); go(i); }; dots.appendChild(b);
+  });
+  function go(i) {
+    cur = i; var s = cfg.steps[i];
+    nEl.textContent = 'Step ' + (i + 1) + ' of ' + cfg.steps.length;
+    tEl.textContent = s.t; dEl.textContent = s.d;
+    var ds = dots.children; for (var j = 0; j < ds.length; j++) ds[j].className = 'sl-dot' + (j === i ? ' on' : (j < i ? ' done' : ''));
+    cfg.render(i, api);
+    bStep.disabled = (i >= cfg.steps.length - 1);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } bPlay.textContent = 'Play'; bPlay.setAttribute('aria-pressed', 'false'); }
+  function play() {
+    if (cur >= cfg.steps.length - 1) go(0);
+    bPlay.textContent = 'Pause'; bPlay.setAttribute('aria-pressed', 'true');
+    timer = setInterval(function () { if (cur >= cfg.steps.length - 1) { stop(); return; } go(cur + 1); }, cfg.ms || 3200);
+  }
+  bPlay.onclick = function () { if (timer) stop(); else play(); };
+  bStep.onclick = function () { stop(); if (cur < cfg.steps.length - 1) go(cur + 1); };
+  bReplay.onclick = function () { stop(); go(0); play(); };
+  go(0);
+  return { go: go, play: play, stop: stop, count: cfg.steps.length };
+}
+
+(function () {
+var PAL = {"bg": "#f6f3ed", "surf": "#faf7f1", "off": "#ece7dd", "border": "#c4bfb3", "ink": "#1a1814", "muted": "#6a6660", "faint": "#a8a49b", "pri": "#1f4a6b", "priS": "#cbd6df", "cop": "#a04a1a", "copS": "#e8d3c0", "euv": "#5b3a8a", "qtz": "#c9b15a", "pla": "#c43d5b", "good": "#3f6f55", "grid": "rgba(26,24,20,0.08)", "mono": "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace", "sans": "Inter, 'Helvetica Neue', Arial, sans-serif"};
+var D = {};
+var U = [3661.1, 3936.4, 4074.4, 4217.0, 4335.9], DF = [0.9606, 0.8864, 0.8180, 0.7548, 0.6965], PV = [3516.9, 3489.3, 3332.8, 3183.0, 3020.0];
+var SUMPV = 16542.0, TV = 75727.3, PVTV = 50667.7, EV = 67209.8, DEBT = 7716, CASH = 1527, NCI = 352, EQ = 60668.8, SH = 800.46, VPS = 75.79, PX = 99.08;
+var Y0 = 320, H = 240, X = [70, 122, 174, 226, 278, 350, 420, 490, 560, 620, 680, 740], BW = 40;
+var bars = [], labs = [], xl = [], axisT = [], scaleMax = 5000, perShare, perT, priceT, head1;
+var names = ['2027E', '2028E', '2029E', '2030E', '2031E', 'Sum PV', 'PV of TV', 'EV', '− Debt', '+ Cash', '− NCI', 'Equity'];
+var steps = [
+  { t: 'Forecast unlevered free cash flow', d: 'The model projects UFCF for 2027E to 2031E. It starts at $3,661mm and grows to $4,336mm. This is cash for all capital providers, before interest.' },
+  { t: 'Discount each year at the WACC', d: 'WACC is 8.37%. We use mid-year discounting, so year 1 uses 0.5 years. The 2027E factor is 0.961. The 2031E factor is 0.697. Each bar shrinks to its present value.' },
+  { t: 'Add up the present values', d: 'The five discounted cash flows sum to $16,542mm. That is only about a quarter of the value. Most of the value comes after 2031.' },
+  { t: 'Terminal value at 2031', d: 'TV = 2031E UFCF × (1 + 2.5%) ÷ (8.37% − 2.5%) = $75,727mm. Discount it 5 years to get $50,668mm today. Watch the axis zoom out.' },
+  { t: 'Enterprise value', d: 'EV = $16,542mm + $50,668mm = $67,210mm. Terminal value is 75% of EV. So the growth and WACC inputs matter most.' },
+  { t: 'Bridge from EV to equity', d: 'Take away debt of $7,716mm. Add cash of $1,527mm. Take away non-controlling interests of $352mm. Equity value is $60,669mm.' },
+  { t: 'Value per share', d: 'Divide by 800.5mm diluted shares. The treasury stock method adds options and RSUs. Value per share is $75.79.' },
+  { t: 'Compare with the market', d: 'The share price on 2026-12-04 was $99.08. The perpetuity DCF is 23.5% lower. The exit-multiple DCF gives $91.43. The market implies a lower WACC, about 7%.' }
+];
+function yv(v) { return Y0 - v / scaleMax * H; }
+function init(A) {
+  head1 = A.el('text', { x: 20, y: 26, 'font-size': 14, fill: PAL.ink, 'font-weight': 600, text: '' });
+  for (var g = 0; g <= 4; g++) {
+    var ln = A.el('line', { x1: 50, x2: 785, y1: Y0 - g * H / 4, y2: Y0 - g * H / 4, stroke: PAL.grid });
+    axisT.push(A.el('text', { x: 46, y: Y0 - g * H / 4 + 4, 'font-size': 10, fill: PAL.muted, 'text-anchor': 'end', 'font-family': PAL.mono, text: '' }));
+  }
+  names.forEach(function (n, k) {
+    var col = k < 5 ? PAL.pri : (k === 5 ? PAL.priS : (k === 6 ? PAL.euv : (k === 7 ? PAL.ink : (k === 11 ? PAL.cop : (k === 9 ? PAL.good : PAL.pla)))));
+    bars.push(A.el('rect', { x: X[k], y: Y0, width: BW, height: 0, fill: col, rx: 2 }));
+    labs.push(A.el('text', { x: X[k] + BW / 2, y: Y0 - 4, 'font-size': 10.5, 'text-anchor': 'middle', 'font-family': PAL.mono, fill: PAL.ink, text: '', opacity: 0 }));
+    xl.push(A.el('text', { x: X[k] + BW / 2, y: Y0 + 16, 'font-size': 10.5, 'text-anchor': 'middle', fill: PAL.muted, text: n, opacity: 0 }));
+  });
+  perShare = A.el('rect', { x: 470, y: 36, width: 312, height: 64, rx: 8, fill: PAL.off, opacity: 0 });
+  perT = A.el('text', { x: 485, y: 66, 'font-size': 13, fill: PAL.ink, opacity: 0, text: '' });
+  priceT = A.el('text', { x: 485, y: 90, 'font-size': 12, fill: PAL.pla, opacity: 0, text: '' });
+  A.el('text', { x: 20, y: 372, 'font-size': 10.5, fill: PAL.muted, text: 'Teaching model, base case. $mm. Valuation date 2026-12-31; balance sheet 2026-09-30. CL_Premium_Core.xlsx, DCF sheet.' });
+}
+function setBar(A, k, lo, hi, on, txt) {
+  A.tween(bars[k], { y: on ? yv(hi) : Y0, height: on ? Math.max(yv(lo) - yv(hi), 0) : 0 });
+  A.show(labs[k], on ? 1 : 0); A.show(xl[k], on ? 1 : 0);
+  A.tween(labs[k], { y: on ? yv(hi) - 5 : Y0 - 4 }); labs[k].textContent = txt;
+}
+function render(i, A) {
+  head1.textContent = ['UFCF forecast, $mm', 'Present value at 8.37% WACC', 'Sum of PV of UFCF', 'Add terminal value', 'Enterprise value', 'Equity bridge', 'Per share', 'DCF vs price'][i];
+  scaleMax = i >= 3 ? 80000 : (i === 2 ? 20000 : 5000);
+  axisT.forEach(function (t, g) { var v = g * scaleMax / 4; t.textContent = scaleMax > 10000 ? (v / 1000).toFixed(0) + 'k' : A.fmt(v); });
+  for (var k = 0; k < 5; k++) { var v = i === 0 ? U[k] : PV[k]; setBar(A, k, 0, v, true, i >= 2 ? '' : A.fmt(v)); }
+  setBar(A, 5, 0, SUMPV, i >= 2, A.fmt(SUMPV));
+  setBar(A, 6, SUMPV, SUMPV + PVTV, i >= 3, A.fmt(PVTV));
+  setBar(A, 7, 0, EV, i >= 4, A.fmt(EV));
+  setBar(A, 8, EV - DEBT, EV, i >= 5, '−' + A.fmt(DEBT));
+  setBar(A, 9, EV - DEBT, EV - DEBT + CASH, i >= 5, '+' + A.fmt(CASH));
+  setBar(A, 10, EQ, EQ + NCI, i >= 5, '−' + A.fmt(NCI));
+  setBar(A, 11, 0, EQ, i >= 5, A.fmt(EQ));
+  var on = i >= 6; A.show(perShare, on ? 1 : 0); A.show(perT, on ? 1 : 0); A.show(priceT, i >= 7 ? 1 : 0);
+  perT.textContent = '$60,669mm ÷ 800.5mm = $75.79 / share';
+  priceT.textContent = 'Price $99.08 → DCF is 23.5% below';
+}
+
+var root = document.getElementById('sl-c1');
+if (root && !root.__sl) { root.__sl = SLAnim(root, { steps: steps, init: init, render: render, ms: 3400 }); }
+})();
+</script>
+<!-- snippet:end -->
+</body></html>

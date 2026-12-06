@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airbnb Price Target and Sizing — Finance Study Case Lab</title>
+<meta name="description" content="Airbnb (ABNB): FY2028E nights growth, ADR, take rate, margin and target multiple by scenario give bull, base and bear price targets, the probability-weighted target and a position size.">
+<style>
+:root{--text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+  --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+  --text-hero: clamp(3rem, 0.5rem + 7vw, 8rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem;  --space-8: 2rem;    --space-10: 2.5rem;
+  --space-12: 3rem;   --space-16: 4rem;   --space-20: 5rem;   --space-24: 6rem;
+
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+  --radius-xl: 1rem;     --radius-full: 9999px;
+
+  --content-narrow: 680px;
+  --content-default: 980px;
+  --content-wide: 1240px;
+
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;}
+:root, [data-theme='light']{--color-bg: #f6f3ed;
+  --color-surface: #faf7f1;
+  --color-surface-2: #fdfbf6;
+  --color-surface-offset: #ece7dd;
+  --color-surface-offset-2: #e3ddd1;
+  --color-divider: #d8d3c7;
+  --color-border: #c4bfb3;
+
+  --color-text: #1a1814;
+  --color-text-muted: #6a6660;
+  --color-text-faint: #a8a49b;
+  --color-text-inverse: #faf7f1;
+
+  --color-primary: #1f4a6b;
+  --color-primary-hover: #163750;
+  --color-primary-highlight: #cbd6df;
+
+  --color-accent-copper: #a04a1a;
+  --color-accent-copper-soft: #e8d3c0;
+
+  --color-accent-euv: #5b3a8a;
+  --color-accent-euv-soft: #ddd4ea;
+
+  --color-accent-quartz: #c9b15a;
+  --color-accent-plasma: #c43d5b;
+  --color-accent-good: #2f7a55;
+
+  --shadow-sm: 0 1px 2px rgba(40, 30, 15, 0.06);
+  --shadow-md: 0 4px 14px rgba(40, 30, 15, 0.08);
+  --shadow-lg: 0 18px 40px rgba(40, 30, 15, 0.12);}
+[data-theme='dark']{--color-bg: #0e1116;
+  --color-surface: #141821;
+  --color-surface-2: #1a1f29;
+  --color-surface-offset: #1d2330;
+  --color-surface-offset-2: #232938;
+  --color-divider: #232938;
+  --color-border: #353d50;
+
+  --color-text: #d8dde6;
+  --color-text-muted: #8a92a3;
+  --color-text-faint: #5a6273;
+  --color-text-inverse: #14181f;
+
+  --color-primary: #6ba3cc;
+  --color-primary-hover: #8fbedb;
+  --color-primary-highlight: #1f3144;
+
+  --color-accent-copper: #d97a3c;
+  --color-accent-copper-soft: #3a2b20;
+  --color-accent-euv: #a487d8;
+  --color-accent-euv-soft: #2c2440;
+  --color-accent-quartz: #e0c878;
+  --color-accent-plasma: #e85f7d;
+  --color-accent-good: #6cbf94;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);}
+*, *::before, *::after{box-sizing: border-box; margin: 0; padding: 0;}
+html{-webkit-text-size-adjust: 100%; text-size-adjust: 100%;}
+body{background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;}
+a{color: var(--color-primary); text-decoration: none;}
+a:hover{color: var(--color-primary-hover); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;}
+.wrap{max-width: var(--content-default); margin: 0 auto; padding: 0 var(--space-6);}
+.wrap--wide{max-width: var(--content-wide);}
+.wrap--narrow{max-width: var(--content-narrow);}
+.topbar{position: sticky; top: 0; z-index: 30;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  border-bottom: 1px solid var(--color-divider);}
+.topbar__inner{display: flex; align-items: center; gap: var(--space-6);
+  max-width: var(--content-wide); margin: 0 auto;
+  padding: var(--space-4) var(--space-6);}
+.brand{display: inline-flex; align-items: center; gap: var(--space-3);
+  color: var(--color-text); text-decoration: none;
+  font-family: var(--font-display); font-style: italic;
+  font-size: var(--text-lg); letter-spacing: 0.005em;}
+.brand__sub{font-style: normal; color: var(--color-text-muted); font-size: var(--text-sm); font-family: var(--font-body); margin-left: 0.25em;}
+.brand__mark{width: 22px; height: 22px;
+  border: 1.5px solid var(--color-accent-copper); border-radius: 50%;
+  position: relative; flex: none;}
+.brand__mark::after{content: ""; position: absolute; inset: 5px;
+  background: var(--color-accent-copper); border-radius: 50%;}
+.nav-spacer{flex: 1;}
+.nav-link{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-text-muted); text-decoration: none;
+  padding: var(--space-2) 0;}
+.nav-link:hover{color: var(--color-accent-copper); text-decoration: none;}
+.nav-link--active{color: var(--color-text);}
+.icon-btn{appearance: none; border: 1px solid var(--color-divider);
+  background: var(--color-surface); color: var(--color-text);
+  width: 34px; height: 34px; border-radius: var(--radius-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background 180ms ease, border-color 180ms ease;}
+.icon-btn:hover{background: var(--color-surface-offset); border-color: var(--color-border);}
+.site-footer{border-top: 1px solid var(--color-divider);
+  margin-top: var(--space-16);
+  padding: var(--space-8) var(--space-6);
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.08em; color: var(--color-text-faint);}
+.site-footer__inner{max-width: var(--content-wide); margin: 0 auto;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4);}
+.site-footer a{color: var(--color-accent-copper);}
+.chip{display: inline-block; padding: 2px 8px;
+  border-radius: var(--radius-full); font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--color-surface-offset); color: var(--color-text-muted);
+  border: 1px solid var(--color-divider);}
+.chip--good{color: var(--color-accent-good); border-color: color-mix(in srgb, var(--color-accent-good) 40%, transparent); background: color-mix(in srgb, var(--color-accent-good) 10%, var(--color-surface));}
+.chip--warn{color: var(--color-accent-copper); border-color: color-mix(in srgb, var(--color-accent-copper) 40%, transparent); background: color-mix(in srgb, var(--color-accent-copper) 10%, var(--color-surface));}
+.chip--bad{color: var(--color-accent-plasma); border-color: color-mix(in srgb, var(--color-accent-plasma) 40%, transparent); background: color-mix(in srgb, var(--color-accent-plasma) 10%, var(--color-surface));}
+input[type="text"], input[type="number"], input[type="email"], textarea, select{font: inherit; color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  width: 100%;}
+input[type="number"]{font-family: var(--font-mono);}
+input:focus, textarea:focus, select:focus{outline: 2px solid color-mix(in srgb, var(--color-primary) 50%, transparent); outline-offset: 1px;
+  border-color: var(--color-primary);}
+.field{margin-bottom: var(--space-4);}
+.field--inline{display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);}
+table.data{width: 100%; border-collapse: collapse;
+  font-family: var(--font-mono); font-size: var(--text-sm);}
+table.data th, table.data td{border-bottom: 1px solid var(--color-divider);
+  padding: var(--space-2) var(--space-3); text-align: left;}
+table.data th{font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--color-text-muted); font-weight: 500;
+  background: var(--color-surface-offset);}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+table.data tr.highlight{background: color-mix(in srgb, var(--color-accent-copper) 8%, transparent);}
+.kpi-row{display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3); margin: var(--space-5) 0;}
+.kpi{background: var(--color-surface-2); border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);}
+.kpi__label{font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted);}
+.kpi__value{font-family: var(--font-mono); font-size: var(--text-lg); font-weight: 500; margin-top: 2px;}
+.kpi__value--good{color: var(--color-accent-good);}
+.kpi__value--warn{color: var(--color-accent-copper);}
+.kpi__value--bad{color: var(--color-accent-plasma);}
+.tool-toolbar{display: flex; flex-wrap: wrap; gap: var(--space-2);
+  padding: var(--space-3) 0; margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-divider);}
+.tool-toolbar .btn{padding: var(--space-2) var(--space-3);}
+.muted{color: var(--color-text-muted);}
+.row{display: flex; gap: var(--space-4); flex-wrap: wrap;}
+.row > *{flex: 1 1 220px;}
+.tools-grid{display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: var(--space-8) auto; max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper);}
+.tool-page{padding: var(--space-12) 0 var(--space-6);}
+.tool__eyebrow{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--color-text-muted); margin-bottom: 14px;}
+.tool__eyebrow a{color: var(--color-accent-copper); text-decoration: none;}
+.tool__title{font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.01em;}
+.tool__title em{color: var(--color-accent-copper); font-style: italic;}
+.tool__lede{font-size: 17px; color: var(--color-text-muted); max-width: 60ch; margin: 0 0 32px;}
+.solver{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; margin-bottom: 48px;}
+@media (max-width: 860px){ .solver { grid-template-columns: 1fr; } }
+.panel{background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  padding: 24px;}
+.panel__title{font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-text-muted); margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-divider);}
+.panel__title strong{color: var(--color-accent-copper); font-weight: 500;}
+.field__label{display: block;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.06em; color: var(--color-text-muted);
+  margin-bottom: 4px; text-transform: uppercase;}
+.field__hint{font-size: 12px; color: var(--color-text-faint); margin-top: 4px; line-height: 1.4;}
+.panel input[type="text"], .panel input[type="number"], .panel select, .panel textarea{font-family: var(--font-mono); font-size: 14px;}
+.panel textarea{min-height: 120px; line-height: 1.55; resize: vertical;}
+.row--3{display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;}
+@media (max-width: 540px){ .row--3 { grid-template-columns: 1fr; } }
+.output{font-family: var(--font-mono); font-size: 13px; line-height: 1.6;}
+.output__row{display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 8px 0; border-bottom: 1px dashed var(--color-divider);}
+.output__row:last-child{border-bottom: none;}
+.output__label{color: var(--color-text-muted);}
+.output__value{color: var(--color-text); font-weight: 500;}
+.output__value--good{color: var(--color-accent-good);}
+.output__value--warn{color: var(--color-accent-copper);}
+.output__value--bad{color: var(--color-accent-plasma);}
+.output__big{font-family: var(--font-display); font-size: 36px;
+  font-weight: 500; color: var(--color-primary);
+  margin: 4px 0 12px; letter-spacing: -0.01em;}
+[data-theme='dark'] .output__big{color: var(--color-accent-copper);}
+.flag-list{list-style: none; padding: 0; margin: 0;}
+.flag-list li{display: grid; grid-template-columns: 80px 1fr; gap: 12px;
+  padding: 10px 0; border-bottom: 1px dashed var(--color-divider);
+  font-size: 13px; line-height: 1.5;}
+.flag-list li:last-child{border-bottom: none;}
+.flag-list .pill{display: inline-block;
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: var(--radius-full);
+  text-align: center;}
+.pill--good{background: color-mix(in srgb, var(--color-accent-good) 18%, transparent); color: var(--color-accent-good);}
+.pill--warn{background: color-mix(in srgb, var(--color-accent-copper) 18%, transparent); color: var(--color-accent-copper);}
+.pill--bad{background: color-mix(in srgb, var(--color-accent-plasma) 18%, transparent); color: var(--color-accent-plasma);}
+.pill--info{background: var(--color-primary-highlight); color: var(--color-primary);}
+.note{background: var(--color-surface-offset);
+  border-left: 2px solid var(--color-accent-copper);
+  padding: 16px 18px; margin: 24px 0;
+  font-size: 14px; line-height: 1.55; color: var(--color-text-muted);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;}
+.note strong{color: var(--color-text);}
+.note--vault{border-left-color: var(--color-primary);}
+.note--bad{border-left-color: var(--color-accent-plasma);}
+.note__head{display: block; font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--color-accent-copper); margin-bottom: 6px;}
+.note--vault .note__head{color: var(--color-primary);}
+.note--bad .note__head{color: var(--color-accent-plasma);}
+.drill{border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  padding: 20px 22px;
+  background: var(--color-surface);
+  margin: 12px 0;}
+.drill__q{font-family: var(--font-display); font-size: 20px; font-weight: 500; margin: 0 0 12px;}
+.drill__a{padding-top: 12px; border-top: 1px dashed var(--color-divider); margin-top: 12px; color: var(--color-text-muted); font-size: 14px; line-height: 1.6;}
+.drill summary{cursor: pointer;}
+.assumption{font-size: 12px; color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  margin-top: 12px; padding: 10px 12px;
+  background: var(--color-surface-offset);
+  border-radius: var(--radius-sm); line-height: 1.5;}
+.assumption strong{color: var(--color-accent-copper);}
+.chip-row{display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;}
+.tools-grid{display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: 0 auto var(--space-16); max-width: var(--content-wide); padding: 0 var(--space-6);}
+.tools-grid .tile__num{color: var(--color-accent-copper); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;}
+table.data td.num, table.data th.num{text-align: right; font-variant-numeric: tabular-nums;}
+.panel--full{grid-column: 1 / -1;}
+.chart{width: 100%; height: auto; display: block; margin: 8px 0 4px;}
+.chart-legend{display:flex; flex-wrap:wrap; gap:16px; font-family: var(--font-mono); font-size:11px; color: var(--color-text-muted); margin-top:8px;}
+.chart-legend span{display:inline-flex; align-items:center; gap:6px;}
+.chart-legend i{width:14px; height:2px; display:inline-block;}
+table.data td.num, table.data th.num{font-variant-numeric: tabular-nums; white-space: nowrap;}
+table.data.compact th, table.data.compact td{padding: 7px 10px; font-size: 12.5px;}
+table.data.compact td:first-child, table.data.compact th:first-child{white-space: nowrap;}
+.reading{background: var(--color-surface); border:1px solid var(--color-divider); border-radius: var(--radius-md); padding: 24px; margin-top: 32px;}
+.reading h3{font-family: var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color: var(--color-text-muted); margin:0 0 16px; padding-bottom:12px; border-bottom:1px solid var(--color-divider);}
+.reading dl{margin:0; display:grid; grid-template-columns: minmax(0,220px) minmax(0,1fr); gap:12px 24px;}
+.reading dt{font-family: var(--font-mono); font-size:12px; color: var(--color-text); font-weight:500;}
+.reading dd{margin:0; color: var(--color-text-muted); font-size:14.5px; line-height:1.6;}
+.flag-list li .pill{align-self: start; justify-self: start;}
+table.data.compact{width: 100%; table-layout: auto;}
+table.data.compact th:first-child, table.data.compact td:first-child{width: 1%;}
+table.data.compact th.num, table.data.compact td.num{padding-left: 8px; padding-right: 12px;}
+.panel, .panel--full, .table-scroll{min-width: 0; max-width: 100%;}
+/* ---- case-lab additions (offline: system font stacks only) ---- */
+.tool{padding: 40px 0 24px;}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center;}
+button.chip{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;padding:6px 12px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-muted);border-radius:var(--radius-full);cursor:pointer;transition:all 150ms ease;text-transform:none;}
+button.chip:hover,button.chip[aria-pressed="true"]{background:var(--color-accent-copper);color:var(--color-text-inverse);border-color:var(--color-accent-copper);}
+button.chip--reset{border-color:var(--color-primary);color:var(--color-primary);}
+button.chip--reset:hover{background:var(--color-primary);border-color:var(--color-primary);}
+.ctl{margin-bottom:16px;}
+.ctl__row{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:center;}
+.ctl input[type=range]{width:100%;accent-color:var(--color-accent-copper);}
+.ctl input[type=number]{width:100%;padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.ctl .unit{font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);}
+.tog{display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0 10px;cursor:pointer;}
+.tog input{accent-color:var(--color-accent-copper);width:16px;height:16px;}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0 16px;}
+.kpi__value--accent{color:var(--color-accent-copper);}
+.flag{display:inline-block;padding:3px 10px;border-radius:var(--radius-full);font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;background:var(--color-accent-copper-soft);color:var(--color-accent-copper);border:1px solid var(--color-accent-copper);}
+.flag--good{background:color-mix(in srgb,var(--color-accent-good) 12%,var(--color-surface));color:var(--color-accent-good);border-color:var(--color-accent-good);}
+.flag--bad{background:color-mix(in srgb,var(--color-accent-plasma) 12%,var(--color-surface));color:var(--color-accent-plasma);border-color:var(--color-accent-plasma);}
+.table-scroll{overflow-x:auto;}
+table.data{width:100%;border-collapse:collapse;font-size:13px;}
+table.data td.num,table.data th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
+table.data tr.hl td{background:var(--color-accent-copper-soft);}
+table.data td.base{outline:2px solid var(--color-accent-copper);outline-offset:-2px;font-weight:600;}
+.explain{background:var(--color-surface);border:1px solid var(--color-divider);border-left:3px solid var(--color-accent-copper);border-radius:var(--radius-md);padding:20px 24px;margin-top:32px;}
+.explain h3,.try h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted);margin:0 0 12px;}
+.explain ul{margin:0;padding-left:18px;}
+.explain li{margin:4px 0;font-size:15px;}
+.try{margin-top:32px;}
+.try .drill{margin-bottom:12px;}
+.try .drill__q{font-size:17px;}
+.try .drill__a{color:var(--color-text);}
+.src{font-size:12.5px;margin-top:28px;}
+.panel h2.panel__title{margin-top:0;}
+.panel .sub{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-faint);margin:18px 0 10px;}
+.scen-tabs{display:flex;gap:6px;margin-bottom:12px;}
+input[type=date]{padding:6px 8px;font-family:var(--font-mono);font-size:13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-2);color:var(--color-text);}
+.tools-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px;}
+.tcard{display:block;background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:20px 22px;color:var(--color-text);transition:border-color 150ms ease,transform 150ms ease;}
+.tcard:hover{border-color:var(--color-accent-copper);text-decoration:none;transform:translateY(-1px);}
+.tcard__num{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--color-accent-copper);text-transform:uppercase;}
+.tcard__title{font-family:var(--font-display);font-size:22px;font-weight:500;margin:6px 0 8px;line-height:1.2;}
+.tcard__desc{font-size:14px;color:var(--color-text-muted);margin:0 0 10px;}
+.tcard__ch{font-family:var(--font-mono);font-size:11px;color:var(--color-text-faint);}
+.site-footer{border-top:1px solid var(--color-divider);margin-top:48px;padding:20px 0 28px;}
+.site-footer p{font-size:13px;margin:2px 0;}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar__inner">
+  <a class="brand" href="index.html"><span class="brand__mark"></span><span>Finance Study<span class="brand__sub"> &middot; the case lab</span></span></a>
+  <span class="nav-spacer"></span>
+  <a class="nav-link" href="../index.html">Course library</a>
+  <a class="nav-link nav-link--active" href="index.html">Lab</a>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+</div></header>
+<main class="wrap wrap--wide">
+<section class="tool">
+  <div class="tool__eyebrow">Tool 04 &middot; <a href="index.html">the lab</a> &middot; Supports: <a href="../chapters/c4-06-scenarios-and-price-target.html">Course 04 · Module 06 — Scenarios and the Price Target</a> &middot; <a href="../chapters/c4-08-position-sizing-and-risk.html">Module 08 — Position Sizing and Risk</a></div>
+  <h1 class="tool__title">Airbnb Price <em>Target</em> &amp; Sizing</h1>
+  <p class="tool__lede">Each scenario starts from its own FY2027E result in the course quarterly model. You set the FY2028E drivers: nights, ADR, take rate and margin. Then you set a target multiple. The price target is value at 2027-12-31: FY2028E Adj. EBITDA × multiple, plus projected net cash, divided by projected diluted shares. Sizing uses the course rules for an illustrative $1bn fund.</p>
+  <div class="chip-row"><button type="button" class="chip chip--reset" data-reset>Reset to course case</button><span class="muted" style="font-size:12.5px">Sliders and boxes are linked. Results update as you move them.</span></div>
+  
+<form class="solver" onsubmit="return false;" autocomplete="off">
+<div class="panel"><h2 class="panel__title"><strong>01</strong> Scenario drivers (FY2028E vs FY2027E)</h2><div class="scen-tabs"><button type="button" class="chip" data-tab="0">Bear</button><button type="button" class="chip" data-tab="1" aria-pressed="true">Base</button><button type="button" class="chip" data-tab="2">Bull</button></div><div class="scen" data-scen="0" hidden><div class="ctl" data-key="ng.0" data-scale="100"><label class="field__label" for="n_ng_0">Bear: nights and seats growth, FY2028E <span class="unit">%</span></label><div class="ctl__row"><input type="range" min="-10" max="25" step="0.5" aria-label="Bear: nights and seats growth, FY2028E slider"><input type="number" id="n_ng_0" min="-10" max="25" step="0.5"></div></div><div class="ctl" data-key="ag.0" data-scale="100"><label class="field__label" for="n_ag_0">Bear: ADR growth, FY2028E <span class="unit">%</span></label><div class="ctl__row"><input type="range" min="-10" max="10" step="0.25" aria-label="Bear: ADR growth, FY2028E slider"><input type="number" id="n_ag_0" min="-10" max="10" step="0.25"></div></div><div class="ctl" data-key="tr.0" data-scale="100"><label class="field__label" for="n_tr_0">Bear: take-rate change (pts of GBV) <span class="unit">pts</span></label><div class="ctl__row"><input type="range" min="-1" max="1" step="0.05" aria-label="Bear: take-rate change (pts of GBV) slider"><input type="number" id="n_tr_0" min="-1" max="1" step="0.05"></div></div><div class="ctl" data-key="mg.0" data-scale="100"><label class="field__label" for="n_mg_0">Bear: Adj. EBITDA margin change (pts of revenue) <span class="unit">pts</span></label><div class="ctl__row"><input type="range" min="-6" max="6" step="0.1" aria-label="Bear: Adj. EBITDA margin change (pts of revenue) slider"><input type="number" id="n_mg_0" min="-6" max="6" step="0.1"></div></div><div class="ctl" data-key="mult.0" data-scale="1"><label class="field__label" for="n_mult_0">Bear: target EV / FY2028E Adj. EBITDA <span class="unit">x</span></label><div class="ctl__row"><input type="range" min="6" max="30" step="0.5" aria-label="Bear: target EV / FY2028E Adj. EBITDA slider"><input type="number" id="n_mult_0" min="6" max="30" step="0.5"></div></div></div><div class="scen" data-scen="1"><div class="ctl" data-key="ng.1" data-scale="100"><label class="field__label" for="n_ng_1">Base: nights and seats growth, FY2028E <span class="unit">%</span></label><div class="ctl__row"><input type="range" min="-10" max="25" step="0.5" aria-label="Base: nights and seats growth, FY2028E slider"><input type="number" id="n_ng_1" min="-10" max="25" step="0.5"></div></div><div class="ctl" data-key="ag.1" data-scale="100"><label class="field__label" for="n_ag_1">Base: ADR growth, FY2028E <span class="unit">%</span></label><div class="ctl__row"><input type="range" min="-10" max="10" step="0.25" aria-label="Base: ADR growth, FY2028E slider"><input type="number" id="n_ag_1" min="-10" max="10" step="0.25"></div></div><div class="ctl" data-key="tr.1" data-scale="100"><label class="field__label" for="n_tr_1">Base: take-rate change (pts of GBV) <span class="unit">pts</span></label><div class="ctl__row"><input type="range" min="-1" max="1" step="0.05" aria-label="Base: take-rate change (pts of GBV) slider"><input type="number" id="n_tr_1" min="-1" max="1" step="0.05"></div></div><div class="ctl" data-key="mg.1" data-scale="100"><label class="field__label" for="n_mg_1">Base: Adj. EBITDA margin change (pts of revenue) <span class="unit">pts</span></label><div class="ctl__row"><input type="range" min="-6" max="6" step="0.1" aria-label="Base: Adj. EBITDA margin change (pts of revenue) slider"><input type="number" id="n_mg_1" min="-6" max="6" step="0.1"></div></div><div class="ctl" data-key="mult.1" data-scale="1"><label class="field__label" for="n_mult_1">Base: target EV / FY2028E Adj. EBITDA <span class="unit">x</span></label><div class="ctl__row"><input type="range" min="6" max="30" step="0.5" aria-label="Base: target EV / FY2028E Adj. EBITDA slider"><input type="number" id="n_mult_1" min="6" max="30" step="0.5"></div></div></div><div class="scen" data-scen="2" hidden><div class="ctl" data-key="ng.2" data-scale="100"><label class="field__label" for="n_ng_2">Bull: nights and seats growth, FY2028E <span class="unit">%</span></label><div class="ctl__row"><input type="range" min="-10" max="25" step="0.5" aria-label="Bull: nights and seats growth, FY2028E slider"><input type="number" id="n_ng_2" min="-10" max="25" step="0.5"></div></div><div class="ctl" data-key="ag.2" data-scale="100"><label class="field__label" for="n_ag_2">Bull: ADR growth, FY2028E <span class="unit">%</span></label><div class="ctl__row"><input type="range" min="-10" max="10" step="0.25" aria-label="Bull: ADR growth, FY2028E slider"><input type="number" id="n_ag_2" min="-10" max="10" step="0.25"></div></div><div class="ctl" data-key="tr.2" data-scale="100"><label class="field__label" for="n_tr_2">Bull: take-rate change (pts of GBV) <span class="unit">pts</span></label><div class="ctl__row"><input type="range" min="-1" max="1" step="0.05" aria-label="Bull: take-rate change (pts of GBV) slider"><input type="number" id="n_tr_2" min="-1" max="1" step="0.05"></div></div><div class="ctl" data-key="mg.2" data-scale="100"><label class="field__label" for="n_mg_2">Bull: Adj. EBITDA margin change (pts of revenue) <span class="unit">pts</span></label><div class="ctl__row"><input type="range" min="-6" max="6" step="0.1" aria-label="Bull: Adj. EBITDA margin change (pts of revenue) slider"><input type="number" id="n_mg_2" min="-6" max="6" step="0.1"></div></div><div class="ctl" data-key="mult.2" data-scale="1"><label class="field__label" for="n_mult_2">Bull: target EV / FY2028E Adj. EBITDA <span class="unit">x</span></label><div class="ctl__row"><input type="range" min="6" max="30" step="0.5" aria-label="Bull: target EV / FY2028E Adj. EBITDA slider"><input type="number" id="n_mult_2" min="6" max="30" step="0.5"></div></div></div><div class="sub">Scenario probabilities</div><div class="ctl" data-key="prob.0" data-scale="100"><label class="field__label" for="n_prob_0">Bear probability <span class="unit">%</span></label><div class="ctl__row"><input type="range" min="0" max="100" step="1" aria-label="Bear probability slider"><input type="number" id="n_prob_0" min="0" max="100" step="1"></div></div><div class="ctl" data-key="prob.1" data-scale="100"><label class="field__label" for="n_prob_1">Base probability <span class="unit">%</span></label><div class="ctl__row"><input type="range" min="0" max="100" step="1" aria-label="Base probability slider"><input type="number" id="n_prob_1" min="0" max="100" step="1"></div></div><div class="ctl" data-key="prob.2" data-scale="100"><label class="field__label" for="n_prob_2">Bull probability <span class="unit">%</span></label><div class="ctl__row"><input type="range" min="0" max="100" step="1" aria-label="Bull probability slider"><input type="number" id="n_prob_2" min="0" max="100" step="1"></div><div class="field__hint">If they do not sum to 100%, the tool rescales them and says so.</div></div></div>
+<div class="panel"><h2 class="panel__title"><strong>02</strong> Price targets at 2027-12-31 and position size</h2><div class="kpi-row"><div class="kpi"><div class="kpi__label">Bear PT</div><div class="kpi__value" id="k_bear">—</div></div><div class="kpi"><div class="kpi__label">Base PT</div><div class="kpi__value" id="k_base">—</div></div><div class="kpi"><div class="kpi__label">Bull PT</div><div class="kpi__value" id="k_bull">—</div></div><div class="kpi"><div class="kpi__label">Weighted PT</div><div class="kpi__value" id="k_w">—</div></div><div class="kpi"><div class="kpi__label">Expected return</div><div class="kpi__value" id="k_er">—</div></div><div class="kpi"><div class="kpi__label">Long size (% NAV)</div><div class="kpi__value" id="k_size">—</div></div></div><p class="muted" id="k_psum" style="font-size:12.5px;margin:-6px 0 10px"></p><svg class="chart" id="ch_pt" role="img" aria-label="Price targets"></svg><div class="output"><div class="output__row"><span class="output__label">Std. deviation of scenario returns</span><span class="output__value" id="o_sd">—</span></div><div class="output__row"><span class="output__label">Upside / downside (Bull vs Bear)</span><span class="output__value" id="o_ud">—</span></div><div class="output__row"><span class="output__label">Break-even Bear probability (Base:Bull mix held)</span><span class="output__value" id="o_be">—</span></div><div class="output__row"><span class="output__label">1. Stop-based: 0.75% ÷ 15% stop</span><span class="output__value" id="o_m1">—</span></div><div class="output__row"><span class="output__label">2. Bear-case: 1.5% ÷ |bear return|</span><span class="output__value" id="o_m2">—</span></div><div class="output__row"><span class="output__label">3. Half Kelly (full Kelly)</span><span class="output__value" id="o_m3">—</span></div><div class="output__row"><span class="output__label">4. Concentration cap</span><span class="output__value" id="o_m4">—</span></div><div class="output__row"><span class="output__label">Conviction scale = expected return ÷ 15% hurdle</span><span class="output__value" id="o_sc">—</span></div><div class="output__row"><span class="output__label">Position on $1bn NAV / shares</span><span class="output__value" id="o_usd">—</span></div><div class="output__row"><span class="output__label">Loss at stop / in bear case (% NAV)</span><span class="output__value" id="o_loss">—</span></div><div class="output__row"><span class="output__label">Days to exit at 20% of ADV</span><span class="output__value" id="o_days">—</span></div></div></div>
+<div class="panel panel--full"><h2 class="panel__title"><strong>03</strong> FY2028E build by scenario</h2><div class="table-scroll"><table class="data compact"><thead><tr><th>Line</th><th class="num">Bear</th><th class="num">Base</th><th class="num">Bull</th></tr></thead><tbody id="t_sc"></tbody></table></div></div>
+</form>
+  <div class="explain"><h3>What this shows</h3><ul><li>Revenue = nights × ADR × take rate. Adj. EBITDA = revenue × margin.</li><li>Each price target uses that scenario's FY2028E Adj. EBITDA, its multiple, its net cash at 2027-12-31 and 573.5mm diluted shares.</li><li>The course case gives Bear $117, Base $209 and Bull $277. The 25/50/25 weighting gives $203.31, a 12.7% expected return.</li><li>The position size is the smallest of four limits, scaled by expected return against a 15% hurdle.</li><li>The bear-case limit binds at 4.28% of NAV. After scaling by 84%, the recommended long is 3.6% of NAV.</li></ul></div>
+  <div class="try"><h3>Try this</h3><details class="drill"><summary class="drill__q">1. Set the probabilities to Bear 45%, Base 37%, Bull 18% (Base:Bull about 2:1). What happens to the weighted target and the position size?</summary><div class="drill__a"><strong>Expected:</strong> Weighted PT about $180, the same as the $180.46 price (the course break-even Bear probability is 44.9%). Expected return about 0%. Recommended size falls to 0% of NAV: the conviction scale goes to zero.</div></details><details class="drill"><summary class="drill__q">2. Reset. Open the Base tab and cut its target multiple from 17x to 15x.</summary><div class="drill__a"><strong>Expected:</strong> Base PT $187.03 (from $209.47). Weighted PT $192.09, expected return 6.4%. Conviction scale 43%, so the size falls to 1.84% of NAV.</div></details><details class="drill"><summary class="drill__q">3. Reset. On the Base tab set the take-rate change to −0.20 pts (the Bear path).</summary><div class="drill__a"><strong>Expected:</strong> Base PT $206.62 (from $209.47). Weighted PT $201.89 and size 3.39% of NAV. One take-rate move of 20 bp changes the target by about $3 per share.</div></details></div>
+  <p class="src muted">Base case: courses/04-buy-side-modeling/models/ABNB_BuySide_Model.xlsx (Inputs, Annual, Valuation, Sizing). FY2027E nights, ADR, take rate and margin, net cash at 2027-12-31 and Q4 2027E diluted shares come from the quarterly model for each scenario and stay fixed. Drivers, multiples, probabilities and sizing limits are course assumptions. Price $180.46 (close 2026-12-04).</p>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap wrap--wide"><p><strong>Teaching tool, not investment advice.</strong></p><p class="muted">The math runs in your browser. Nothing is sent anywhere. Base-case numbers come from the course workbooks; change any input to test your own view.</p></div></footer>
+<script id="calc">
+// Shared maths helpers (inlined into every tool).
+var FIN = (function () {
+  function xnpv(r, cfs, days) { // days = day offsets from first date
+    var s = 0;
+    for (var i = 0; i < cfs.length; i++) s += cfs[i] / Math.pow(1 + r, days[i] / 365);
+    return s;
+  }
+  function xirr(cfs, days) {
+    var hasPos = false, hasNeg = false;
+    for (var i = 0; i < cfs.length; i++) { if (cfs[i] > 0) hasPos = true; if (cfs[i] < 0) hasNeg = true; }
+    if (!hasPos || !hasNeg) return NaN;
+    var lo = -0.9999, hi = 10, flo = xnpv(lo, cfs, days), fhi = xnpv(hi, cfs, days);
+    if (flo * fhi > 0) { hi = 100; fhi = xnpv(hi, cfs, days); if (flo * fhi > 0) return NaN; }
+    for (var k = 0; k < 200; k++) {
+      var mid = (lo + hi) / 2, fm = xnpv(mid, cfs, days);
+      if (Math.abs(fm) < 1e-10) return mid;
+      if (flo * fm < 0) { hi = mid; fhi = fm; } else { lo = mid; flo = fm; }
+    }
+    return (lo + hi) / 2;
+  }
+  function dayNum(y, m, d) { return Date.UTC(y, m - 1, d) / 86400000; }
+  function edate(y, m, d, add) { // returns [y,m,d] adding months (day kept; inputs use day 1)
+    var t = (m - 1) + add; var yy = y + Math.floor(t / 12); var mm = ((t % 12) + 12) % 12 + 1;
+    return [yy, mm, d];
+  }
+  function median(a) { var b = a.slice().sort(function (x, y) { return x - y; }); var n = b.length; return n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2; }
+  return { xnpv: xnpv, xirr: xirr, dayNum: dayNum, edate: edate, median: median };
+})();
+
+var CALC = (function () {
+  // Course 04 base case: models/ABNB_BuySide_Model.xlsx (Inputs, Annual, Valuation, Sizing)
+  var K = {
+    price: 180.46, adv: 5.252,
+    names: ['Bear', 'Base', 'Bull'],
+    // FY2027E annual values by scenario (sum of model quarters) and quarterly-model items used at the PT date
+    n27: [610.14213, 643.71024, 664.29726],
+    adr27: [180.375910762343, 184.315254127605, 186.48863579517],
+    tr27: [0.131305124631123, 0.13415491824557, 0.135401809563765],
+    aem27: [0.33962221190648, 0.365410556040805, 0.376883192439916],
+    ncEnd: [10647.6911402353, 10739.0307501604, 10808.6843737276], // net cash at 2027-12-31
+    shEnd: 573.499035566998,                                        // diluted shares Q4 2027E
+    nav: 1000, riskBudget: 0.0075, stop: 0.15, bearBudget: 0.015, cap: 0.05, hurdle: 0.15, kellyMult: 0.5, advPart: 0.20
+  };
+  // FY2028E drivers (y/y vs FY2027E): Bear / Base / Bull
+  var BASE = {
+    ng: [0.02, 0.07, 0.10], ag: [0.00, 0.02, 0.03], tr: [-0.0020, 0.0, 0.0010], mg: [-0.015, 0.005, 0.010],
+    mult: [12, 17, 20], prob: [0.25, 0.50, 0.25]
+  };
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function run(x) {
+    var sc = [];
+    for (var s = 0; s < 3; s++) {
+      var nights = K.n27[s] * (1 + x.ng[s]), adr = K.adr27[s] * (1 + x.ag[s]);
+      var gbv = nights * adr, tr = K.tr27[s] + x.tr[s], rev = gbv * tr, aem = K.aem27[s] + x.mg[s], ae = rev * aem;
+      var tev = ae * x.mult[s], teq = tev + K.ncEnd[s], pt = teq / K.shEnd;
+      sc.push({ nights: nights, adr: adr, gbv: gbv, tr: tr, rev: rev, aem: aem, ae: ae, tev: tev, teq: teq, pt: pt, ret: pt / K.price - 1 });
+    }
+    var psum = x.prob[0] + x.prob[1] + x.prob[2];
+    var p = x.prob.map(function (v) { return psum > 0 ? v / psum : 0; });
+    var wpt = sc[0].pt * p[0] + sc[1].pt * p[1] + sc[2].pt * p[2];
+    var er = wpt / K.price - 1;
+    var sd = Math.sqrt(p[0] * Math.pow(sc[0].ret - er, 2) + p[1] * Math.pow(sc[1].ret - er, 2) + p[2] * Math.pow(sc[2].ret - er, 2));
+    var M = (sc[1].pt * p[1] + sc[2].pt * p[2]) / (p[1] + p[2]);
+    var beBear = (M - K.price) / (M - sc[0].pt);
+    var bear = sc[0].ret;
+    var m1 = K.riskBudget / K.stop, m2 = bear < 0 ? K.bearBudget / Math.abs(bear) : K.cap;
+    var kelly = sd === 0 ? 0 : er / (sd * sd), m3 = Math.max(0, kelly * K.kellyMult), m4 = K.cap;
+    var raw = Math.min(m1, m2, m3, m4), scale = Math.max(0, Math.min(1, er / K.hurdle)), size = raw * scale;
+    var usd = size * K.nav, shs = usd / K.price;
+    return { sc: sc, p: p, psum: psum, wpt: wpt, er: er, sd: sd, beBear: beBear, upDown: -sc[2].ret / sc[0].ret,
+      sizing: { m1: m1, m2: m2, kelly: kelly, m3: m3, m4: m4, raw: raw, scale: scale, size: size, usd: usd, shs: shs,
+        lossStop: size * K.stop, lossBear: size * Math.min(0, bear), days: shs / (K.adv * K.advPart) } };
+  }
+  return { BASE: BASE, K: K, run: run, clone: clone };
+})();
+
+</script>
+<script id="ui">
+// Shared UI: theme toggle, linked slider + number controls, toggles, segmented buttons, formatters, SVG charts.
+(function () {
+  var THEME_KEY = 'fslab.theme';
+  var stored = null;
+  try { stored = localStorage.getItem(THEME_KEY); } catch (e) {}
+  var dark = stored ? stored === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  function icon(btn) {
+    if (!btn) return;
+    var d = document.documentElement.getAttribute('data-theme') === 'dark';
+    btn.innerHTML = d
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.5A9 9 0 1 1 11.5 3a7 7 0 0 0 9.5 9.5z"/></svg>';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.querySelector('[data-theme-toggle]');
+    icon(btn);
+    if (btn) btn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      icon(btn);
+    });
+  });
+})();
+
+var F = {
+  num: function (v, d) { if (v === null || v === undefined || !isFinite(v)) return '\u2014'; return v.toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); },
+  mm: function (v, d) { if (!isFinite(v)) return '\u2014'; return (v < 0 ? '-$' : '$') + F.num(Math.abs(v), d === undefined ? 0 : d) + 'mm'; },
+  bn: function (v, d) { if (!isFinite(v)) return '\u2014'; return (v < 0 ? '-$' : '$') + (Math.abs(v) / 1000).toFixed(d === undefined ? 2 : d) + 'bn'; },
+  usd: function (v, d) { if (!isFinite(v)) return '\u2014'; return (v < 0 ? '-$' : '$') + F.num(Math.abs(v), d === undefined ? 2 : d); },
+  m: function (v, d) { if (!isFinite(v)) return '\u2014'; return (v < 0 ? '-$' : '$') + (Math.abs(v) / 1e6).toFixed(d === undefined ? 1 : d) + 'm'; },
+  pct: function (v, d) { if (v === null || !isFinite(v)) return '\u2014'; return (v * 100).toFixed(d === undefined ? 1 : d) + '%'; },
+  x: function (v, d) { if (v === null || !isFinite(v)) return '\u2014'; return v.toFixed(d === undefined ? 2 : d) + 'x'; },
+  sh: function (v) { return F.num(v, 0); }
+};
+
+var UI = (function () {
+  var state = null, base = null, onChange = null;
+  function getP(o, path) { var p = path.split('.'); for (var i = 0; i < p.length; i++) o = o[p[i]]; return o; }
+  function setP(o, path, v) { var p = path.split('.'); for (var i = 0; i < p.length - 1; i++) o = o[p[i]]; o[p[p.length - 1]] = v; }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function round(v, step) { var dec = (String(step).split('.')[1] || '').length; return +(+v).toFixed(Math.min(dec, 10)); }
+  function syncAll() {
+    document.querySelectorAll('.ctl').forEach(function (c) {
+      var key = c.getAttribute('data-key'), sc = +(c.getAttribute('data-scale') || 1);
+      var v = getP(state, key) * sc, r = c.querySelector('input[type=range]'), n = c.querySelector('input[type=number]');
+      var step = n.getAttribute('step') || '1';
+      n.value = round(v, step);
+      if (r) r.value = v;
+    });
+    document.querySelectorAll('[data-toggle]').forEach(function (t) { t.checked = !!getP(state, t.getAttribute('data-toggle')); });
+    document.querySelectorAll('.seg').forEach(function (g) {
+      var key = g.getAttribute('data-key'), cur = String(getP(state, key));
+      g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-val') === cur ? 'true' : 'false'); });
+    });
+    document.querySelectorAll('[data-text]').forEach(function (t) { t.value = getP(state, t.getAttribute('data-text')); });
+  }
+  function fire() { if (onChange) onChange(state); }
+  function init(b, cb) {
+    base = clone(b); state = clone(b); onChange = cb;
+    document.querySelectorAll('.ctl').forEach(function (c) {
+      var key = c.getAttribute('data-key'), sc = +(c.getAttribute('data-scale') || 1);
+      var r = c.querySelector('input[type=range]'), n = c.querySelector('input[type=number]');
+      if (r) r.addEventListener('input', function () { setP(state, key, +r.value / sc); n.value = round(+r.value, n.getAttribute('step') || '1'); fire(); });
+      n.addEventListener('input', function () { if (n.value === '' || !isFinite(+n.value)) return; setP(state, key, +n.value / sc); if (r) r.value = n.value; fire(); });
+    });
+    document.querySelectorAll('[data-toggle]').forEach(function (t) {
+      t.addEventListener('change', function () { setP(state, t.getAttribute('data-toggle'), t.checked ? 1 : 0); fire(); });
+    });
+    document.querySelectorAll('.seg').forEach(function (g) {
+      g.querySelectorAll('button').forEach(function (b) {
+        b.addEventListener('click', function () { var v = b.getAttribute('data-val'); setP(state, g.getAttribute('data-key'), isFinite(+v) ? +v : v); syncAll(); fire(); });
+      });
+    });
+    document.querySelectorAll('[data-text]').forEach(function (t) {
+      t.addEventListener('change', function () { if (t.value) { setP(state, t.getAttribute('data-text'), t.value); fire(); } });
+    });
+    document.querySelectorAll('[data-reset]').forEach(function (b) { b.addEventListener('click', reset); });
+    var tmr = null; window.addEventListener('resize', function () { clearTimeout(tmr); tmr = setTimeout(fire, 150); });
+    syncAll(); fire();
+  }
+  function reset() { state = clone(base); syncAll(); fire(); }
+  function set(path, v) { setP(state, path, v); syncAll(); fire(); }
+  return { init: init, reset: reset, set: set, get state() { return state; }, syncAll: syncAll };
+})();
+
+function $(id) { return document.getElementById(id); }
+function setText(id, v) { var e = $(id); if (e) e.textContent = v; }
+function setHTML(id, v) { var e = $(id); if (e) e.innerHTML = v; }
+
+var CH = (function () {
+  var W = 640;
+  function fit(el) { var w = 0; try { w = el.getBoundingClientRect().width; } catch (e) {} W = w > 0 ? Math.max(520, Math.round(w)) : 640; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function nice(max) { if (max <= 0) return 1; var e = Math.pow(10, Math.floor(Math.log10(max))); var m = max / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; }
+  function txt(x, y, s, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.a || 'start') + '" style="font-family:var(--font-mono);font-size:' + (o.s || 11) + 'px;fill:' + (o.c || 'var(--color-text-muted)') + '">' + esc(s) + '</text>'; }
+  // Horizontal bars: rows [{label, value, max(optional ghost), color, text}]
+  function hbars(el, rows, o) { fit(el);
+    o = o || {}; var rh = o.rowH || 30, lw = o.labelW || 190, top = 8, H = top + rows.length * rh + 8;
+    var vmax = o.max || Math.max.apply(null, rows.map(function (r) { return Math.max(r.ghost || 0, r.value); })) || 1;
+    var bw = W - lw - (o.textW || 140), s = '';
+    rows.forEach(function (r, i) {
+      var y = top + i * rh;
+      s += txt(lw - 8, y + rh / 2 + 4, r.label, { a: 'end', c: 'var(--color-text)' });
+      if (r.ghost) s += '<rect x="' + lw + '" y="' + (y + 6) + '" width="' + Math.max(0, bw * r.ghost / vmax) + '" height="' + (rh - 12) + '" rx="2" style="fill:var(--color-divider)"/>';
+      s += '<rect x="' + lw + '" y="' + (y + 6) + '" width="' + Math.max(0, bw * Math.max(0, r.value) / vmax) + '" height="' + (rh - 12) + '" rx="2" style="fill:' + (r.color || 'var(--color-primary)') + '"/>';
+      s += txt(lw + bw + 8, y + rh / 2 + 4, r.text || '', { c: 'var(--color-text)' });
+    });
+    el.setAttribute('viewBox', '0 0 ' + W + ' ' + H); el.innerHTML = s;
+  }
+  // Vertical stacked bars with optional line series. cats: labels; stacks: [{name,color,values}]; lines: [{name,color,values,dash}]
+  function vstack(el, cats, stacks, lines, o) { fit(el);
+    o = o || {}; var H = o.h || 260, L = 56, R = 16, T = 14, B = 30, pw = W - L - R, ph = H - T - B;
+    var tot = cats.map(function (_, i) { var t = 0; stacks.forEach(function (s) { t += Math.max(0, s.values[i]); }); return t; });
+    var lmax = 0; (lines || []).forEach(function (l) { l.values.forEach(function (v) { if (isFinite(v)) lmax = Math.max(lmax, v); }); });
+    var vmax = nice(Math.max.apply(null, tot.concat([lmax, 1e-9]))), s = '', fmt = o.fmt || function (v) { return F.num(v); };
+    for (var g = 0; g <= 4; g++) { var gy = T + ph - ph * g / 4; s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + gy + '" y2="' + gy + '" style="stroke:var(--color-divider);stroke-width:1"/>' + txt(L - 6, gy + 4, fmt(vmax * g / 4), { a: 'end', s: 10 }); }
+    var bw = pw / cats.length;
+    cats.forEach(function (c, i) {
+      var x = L + i * bw + bw * 0.2, w = bw * 0.6, acc = 0;
+      stacks.forEach(function (st) { var v = Math.max(0, st.values[i]); var h = ph * v / vmax; s += '<rect x="' + x + '" y="' + (T + ph - ph * (acc + v) / vmax) + '" width="' + w + '" height="' + h + '" style="fill:' + st.color + '"/>'; acc += v; });
+      s += txt(L + i * bw + bw / 2, H - 10, c, { a: 'middle', s: 10 });
+    });
+    (lines || []).forEach(function (l) {
+      var pts = l.values.map(function (v, i) { return isFinite(v) ? (L + i * bw + bw / 2) + ',' + (T + ph - ph * v / vmax) : null; }).filter(Boolean);
+      s += '<polyline points="' + pts.join(' ') + '" style="fill:none;stroke:' + l.color + ';stroke-width:2;' + (l.dash ? 'stroke-dasharray:5 4' : '') + '"/>';
+      pts.forEach(function (p) { var q = p.split(','); s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3" style="fill:' + l.color + '"/>'; });
+    });
+    el.setAttribute('viewBox', '0 0 ' + W + ' ' + H); el.innerHTML = s;
+  }
+  // Line chart. xs: labels; series [{values,color,dash}]; hlines [{y,color,label}]
+  function lines(el, xs, series, o) { fit(el);
+    o = o || {}; var H = o.h || 240, L = 52, R = 16, T = 14, B = 28, pw = W - L - R, ph = H - T - B;
+    var all = []; series.forEach(function (s) { s.values.forEach(function (v) { if (v !== null && isFinite(v)) all.push(v); }); });
+    (o.hlines || []).forEach(function (h) { all.push(h.y); });
+    var lo = o.min !== undefined ? o.min : Math.min.apply(null, all), hi = o.max !== undefined ? o.max : Math.max.apply(null, all);
+    if (hi - lo < 1e-9) { hi = lo + 1; }
+    var pad = (hi - lo) * 0.08; if (o.min === undefined) lo -= pad; if (o.max === undefined) hi += pad;
+    var fmt = o.fmt || function (v) { return v.toFixed(2); }, s = '';
+    function Y(v) { return T + ph - ph * (v - lo) / (hi - lo); }
+    function X(i) { return L + (xs.length <= 1 ? 0 : pw * i / (xs.length - 1)); }
+    for (var g = 0; g <= 4; g++) { var v = lo + (hi - lo) * g / 4, gy = Y(v); s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + gy + '" y2="' + gy + '" style="stroke:var(--color-divider);stroke-width:1"/>' + txt(L - 6, gy + 4, fmt(v), { a: 'end', s: 10 }); }
+    var every = Math.ceil(xs.length / 10);
+    xs.forEach(function (x, i) { if (i % every === 0) s += txt(X(i), H - 8, x, { a: 'middle', s: 10 }); });
+    (o.hlines || []).forEach(function (h) { s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(h.y) + '" y2="' + Y(h.y) + '" style="stroke:' + h.color + ';stroke-width:1.2;stroke-dasharray:4 4"/>' + txt(W - R - 4, Y(h.y) - 4, h.label, { a: 'end', s: 10, c: h.color }); });
+    series.forEach(function (sr) {
+      var pts = []; sr.values.forEach(function (v, i) { if (v !== null && isFinite(v)) pts.push(X(i) + ',' + Y(v)); });
+      s += '<polyline points="' + pts.join(' ') + '" style="fill:none;stroke:' + sr.color + ';stroke-width:2;' + (sr.dash ? 'stroke-dasharray:5 4' : '') + '"/>';
+    });
+    (o.markers || []).forEach(function (m) { s += '<circle cx="' + X(m.i) + '" cy="' + Y(m.y) + '" r="4" style="fill:' + m.color + '"/>'; });
+    el.setAttribute('viewBox', '0 0 ' + W + ' ' + H); el.innerHTML = s;
+  }
+  // Bridge (waterfall) chart: steps [{label, value, total(bool)}]
+  function bridge(el, steps, o) { fit(el);
+    o = o || {}; var H = o.h || 260, L = 56, R = 16, T = 18, B = 40, pw = W - L - R, ph = H - T - B;
+    var run = 0, tops = [], lowv = 0, highv = 0;
+    steps.forEach(function (st) { var a, b; if (st.total) { a = 0; b = st.value; run = st.value; } else { a = run; b = run + st.value; run = b; } tops.push([a, b]); lowv = Math.min(lowv, a, b); highv = Math.max(highv, a, b); });
+    highv = nice(highv); var fmt = o.fmt || function (v) { return F.num(v); }, s = '';
+    function Y(v) { return T + ph - ph * (v - lowv) / (highv - lowv); }
+    for (var g = 0; g <= 4; g++) { var v = lowv + (highv - lowv) * g / 4; s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" style="stroke:var(--color-divider)"/>' + txt(L - 6, Y(v) + 4, fmt(v), { a: 'end', s: 10 }); }
+    var bw = pw / steps.length;
+    steps.forEach(function (st, i) {
+      var a = tops[i][0], b = tops[i][1], x = L + i * bw + bw * 0.15, w = bw * 0.7;
+      var col = st.total ? 'var(--color-primary)' : (st.value >= 0 ? 'var(--color-accent-good)' : 'var(--color-accent-plasma)');
+      s += '<rect x="' + x + '" y="' + Math.min(Y(a), Y(b)) + '" width="' + w + '" height="' + Math.max(1, Math.abs(Y(a) - Y(b))) + '" style="fill:' + col + '"/>';
+      s += txt(x + w / 2, Math.min(Y(a), Y(b)) - 4, (st.value >= 0 || st.total ? '' : '') + fmt(st.value), { a: 'middle', s: 10, c: 'var(--color-text)' });
+      var lab = st.label.split('|');
+      lab.forEach(function (ln, j) { s += txt(x + w / 2, H - 24 + j * 12, ln, { a: 'middle', s: 10 }); });
+    });
+    el.setAttribute('viewBox', '0 0 ' + W + ' ' + H); el.innerHTML = s;
+  }
+  return { hbars: hbars, vstack: vstack, lines: lines, bridge: bridge };
+})();
+
+</script>
+<script id="app">
+
+document.querySelectorAll('[data-tab]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.getAttribute('data-tab');
+    document.querySelectorAll('[data-tab]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    document.querySelectorAll('.scen').forEach(function (p) { p.hidden = p.getAttribute('data-scen') !== t; });
+  });
+});
+UI.init(CALC.BASE, function (s) {
+  var r = CALC.run(s), K = CALC.K, sc = r.sc, z = r.sizing;
+  setText('k_bear', F.usd(sc[0].pt)); setText('k_base', F.usd(sc[1].pt)); setText('k_bull', F.usd(sc[2].pt)); setText('k_w', F.usd(r.wpt));
+  setText('k_er', (r.er >= 0 ? '+' : '') + F.pct(r.er, 1)); setText('k_size', F.pct(z.size, 2));
+  setText('k_psum', Math.abs(r.psum - 1) > 1e-9 ? 'Probabilities sum to ' + F.pct(r.psum, 0) + '. They are rescaled to ' + r.p.map(function (v) { return F.pct(v, 1); }).join(' / ') + '.' : 'Probabilities sum to 100%.');
+  CH.hbars($('ch_pt'), [
+    { label: 'Bear', value: sc[0].pt, color: 'var(--color-accent-plasma)', text: F.usd(sc[0].pt) + ' (' + F.pct(sc[0].ret, 0) + ')' },
+    { label: 'Base', value: sc[1].pt, color: 'var(--color-primary)', text: F.usd(sc[1].pt) + ' (' + F.pct(sc[1].ret, 0) + ')' },
+    { label: 'Bull', value: sc[2].pt, color: 'var(--color-accent-good)', text: F.usd(sc[2].pt) + ' (' + F.pct(sc[2].ret, 0) + ')' },
+    { label: 'Probability-weighted', value: r.wpt, color: 'var(--color-accent-copper)', text: F.usd(r.wpt) },
+    { label: 'Price 2026-12-04', value: K.price, color: 'var(--color-text-faint)', text: F.usd(K.price) }], { labelW: 160, rowH: 30 });
+  setText('o_sd', F.pct(r.sd, 1)); setText('o_ud', F.x(r.upDown)); setText('o_be', F.pct(r.beBear, 1));
+  setText('o_m1', F.pct(z.m1, 2)); setText('o_m2', F.pct(z.m2, 2)); setText('o_m3', F.pct(z.m3, 1) + ' (' + F.pct(z.kelly, 0) + ')'); setText('o_m4', F.pct(z.m4, 2));
+  setText('o_sc', F.pct(z.scale, 1)); setText('o_usd', F.mm(z.usd, 1) + ' / ' + F.num(z.shs * 1e6, 0) + ' sh');
+  setText('o_loss', F.pct(z.lossStop, 2) + ' / ' + F.pct(z.lossBear, 2)); setText('o_days', F.num(z.days, 2));
+  function row(l, f) { return '<tr><td>' + l + '</td>' + sc.map(function (x, i) { return '<td class="num">' + f(x, i) + '</td>'; }).join('') + '</tr>'; }
+  setHTML('t_sc',
+    row('Nights and seats (mm)', function (x) { return F.num(x.nights, 1); }) + row('ADR ($)', function (x) { return F.usd(x.adr); }) +
+    row('Gross booking value ($mm)', function (x) { return F.num(x.gbv); }) + row('Take rate', function (x) { return F.pct(x.tr, 2); }) +
+    row('Revenue ($mm)', function (x) { return F.num(x.rev); }) + row('Adj. EBITDA margin', function (x) { return F.pct(x.aem, 1); }) +
+    row('Adj. EBITDA ($mm)', function (x) { return F.num(x.ae); }) + row('Target EV / EBITDA', function (x, i) { return F.x(s.mult[i], 1); }) +
+    row('Target EV ($mm)', function (x) { return F.num(x.tev); }) + row('Net cash 2027-12-31 ($mm)', function (x, i) { return F.num(K.ncEnd[i]); }) +
+    row('Target equity ($mm)', function (x) { return F.num(x.teq); }) + row('Diluted shares (mm)', function () { return F.num(K.shEnd, 1); }) +
+    row('<strong>Price target</strong>', function (x) { return '<strong>' + F.usd(x.pt) + '</strong>'; }) + row('Return vs $180.46', function (x) { return F.pct(x.ret, 1); }) +
+    row('Probability used', function (x, i) { return F.pct(r.p[i], 1); }));
+});
+
+</script>
+</body>
+</html>

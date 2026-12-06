@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funding the build month by month</title>
+<style>body{margin:0;padding:16px;background:#f6f3ed}</style>
+</head><body>
+<!-- snippet:start -->
+<style>.sl-anim{font-family:Inter,'Helvetica Neue',Arial,sans-serif;color:#1a1814;background:#faf7f1;border:1px solid #c4bfb3;border-radius:12px;padding:18px 20px 14px;margin:0 auto 24px;max-width:880px;box-sizing:border-box}
+.sl-anim *{box-sizing:border-box}
+.sl-anim .sl-kicker{font-family:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a04a1a}
+.sl-anim .sl-title{font-family:Fraunces,'Iowan Old Style',Georgia,serif;font-weight:500;font-size:22px;line-height:1.25;margin:4px 0 8px}
+.sl-anim svg{display:block;width:100%;height:auto;background:#faf7f1;font-family:Inter,'Helvetica Neue',Arial,sans-serif}
+.sl-anim .sl-step{min-height:96px;border-top:1px solid #d8d3c7;padding-top:10px;margin-top:6px}
+.sl-anim .sl-step-n{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;color:#6a6660;letter-spacing:.06em;text-transform:uppercase}
+.sl-anim .sl-step-t{font-family:Fraunces,Georgia,serif;font-size:18px;margin:2px 0 4px}
+.sl-anim .sl-step-d{margin:0;font-size:15px;line-height:1.5;color:#1a1814;max-width:72ch}
+.sl-anim .sl-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.sl-anim .sl-ctrl button[data-a]{font:500 14px Inter,'Helvetica Neue',Arial,sans-serif;padding:7px 14px;border:1px solid #c4bfb3;border-radius:8px;background:#fdfbf6;color:#1a1814;cursor:pointer}
+.sl-anim .sl-ctrl button[data-a]:hover{background:#ece7dd}
+.sl-anim .sl-ctrl button[data-a="play"]{background:#1f4a6b;border-color:#1f4a6b;color:#fff}
+.sl-anim .sl-ctrl button:disabled{opacity:.45;cursor:default}
+.sl-anim .sl-ctrl button:focus-visible{outline:2px solid #a04a1a;outline-offset:2px}
+.sl-anim .sl-dots{display:flex;gap:6px;margin-left:auto}
+.sl-anim .sl-dot{width:12px;height:12px;border-radius:50%;border:1px solid #c4bfb3;background:#ece7dd;padding:0;cursor:pointer}
+.sl-anim .sl-dot.done{background:#cbd6df;border-color:#cbd6df}
+.sl-anim .sl-dot.on{background:#a04a1a;border-color:#a04a1a}
+.sl-anim .sl-cap{margin-top:12px;font-size:13px;line-height:1.5;color:#6a6660}
+.sl-anim .sl-label{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a04a1a;margin-right:6px}
+@media (prefers-color-scheme: dark){.sl-anim{color-scheme:light}}
+</style>
+<figure class="sl-anim" id="sl-p1" role="group" aria-label="Funding the build month by month">
+  <div class="sl-head"><span class="sl-kicker">Project Finance · ERCOT benchmark solar</span><h3 class="sl-title">Funding the build month by month</h3></div>
+  <svg viewBox="0 0 800 385" role="img" aria-label="Animated monthly bar chart of construction funding: equity bars in months 1 to 4, then term loan and ITC bridge draws in months 4 to 12 following a dashed S-curve, ending with a sources and uses box totalling $308.2mm." preserveAspectRatio="xMidYMid meet"></svg>
+  <div class="sl-step" aria-live="polite"><div class="sl-step-n"></div><div class="sl-step-t"></div><p class="sl-step-d"></p></div>
+  <div class="sl-ctrl"><button type="button" data-a="play" aria-pressed="false">Play</button><button type="button" data-a="step">Step</button><button type="button" data-a="replay">Replay</button><div class="sl-dots"></div></div>
+  <figcaption class="sl-cap"><span class="sl-label">Teaching model</span> This step-through follows 12 construction months in 2027. EPC spend follows an S-curve. Equity pays first until its $74.0mm is spent. Then the term loan and ITC bridge draw pro rata. At COD sources equal uses of $308.2mm, and the tax credit sale repays the bridge.</figcaption>
+</figure>
+<script>
+/* Step-through animation engine. No dependencies. Scoped to one root element. */
+function SLAnim(root, cfg) {
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = root.querySelector('svg');
+  var nEl = root.querySelector('.sl-step-n'), tEl = root.querySelector('.sl-step-t'), dEl = root.querySelector('.sl-step-d');
+  var dots = root.querySelector('.sl-dots');
+  var bPlay = root.querySelector('[data-a=play]'), bStep = root.querySelector('[data-a=step]'), bReplay = root.querySelector('[data-a=replay]');
+  var cur = -1, timer = null, reduce = false;
+  try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var raf = window.requestAnimationFrame || function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+  var now = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+  var api = {
+    svg: svg,
+    el: function (tag, attrs, parent) {
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+      (parent || svg).appendChild(e); return e;
+    },
+    tween: function (e, to, ms) {
+      ms = (ms === undefined) ? 700 : ms; if (reduce) ms = 0;
+      var from = {}, k; for (k in to) from[k] = parseFloat(e.getAttribute(k)); 
+      var id = (e._tw = (e._tw || 0) + 1), t0 = now();
+      function frame() {
+        if (e._tw !== id) return;
+        var p = ms ? Math.min(1, (now() - t0) / ms) : 1, q = 1 - Math.pow(1 - p, 3);
+        for (var k2 in to) { var a = isNaN(from[k2]) ? to[k2] : from[k2]; e.setAttribute(k2, a + (to[k2] - a) * q); }
+        if (p < 1) raf(frame);
+      }
+      frame();
+    },
+    num: function (fn, from, to, ms) { /* animate a number through fn(v) */
+      ms = (ms === undefined) ? 700 : ms; if (reduce) ms = 0; var t0 = now();
+      function frame() { var p = ms ? Math.min(1, (now() - t0) / ms) : 1, q = 1 - Math.pow(1 - p, 3); fn(from + (to - from) * q); if (p < 1) raf(frame); }
+      frame();
+    },
+    show: function (e, on, ms) { api.tween(e, { opacity: on ? 1 : 0 }, ms === undefined ? 450 : ms); },
+    fmt: function (v, d) { d = d || 0; return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  };
+  cfg.init(api);
+  cfg.steps.forEach(function (s, i) {
+    var b = document.createElement('button'); b.className = 'sl-dot'; b.type = 'button';
+    b.setAttribute('aria-label', 'Go to step ' + (i + 1)); b.onclick = function () { stop(); go(i); }; dots.appendChild(b);
+  });
+  function go(i) {
+    cur = i; var s = cfg.steps[i];
+    nEl.textContent = 'Step ' + (i + 1) + ' of ' + cfg.steps.length;
+    tEl.textContent = s.t; dEl.textContent = s.d;
+    var ds = dots.children; for (var j = 0; j < ds.length; j++) ds[j].className = 'sl-dot' + (j === i ? ' on' : (j < i ? ' done' : ''));
+    cfg.render(i, api);
+    bStep.disabled = (i >= cfg.steps.length - 1);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } bPlay.textContent = 'Play'; bPlay.setAttribute('aria-pressed', 'false'); }
+  function play() {
+    if (cur >= cfg.steps.length - 1) go(0);
+    bPlay.textContent = 'Pause'; bPlay.setAttribute('aria-pressed', 'true');
+    timer = setInterval(function () { if (cur >= cfg.steps.length - 1) { stop(); return; } go(cur + 1); }, cfg.ms || 3200);
+  }
+  bPlay.onclick = function () { if (timer) stop(); else play(); };
+  bStep.onclick = function () { stop(); if (cur < cfg.steps.length - 1) go(cur + 1); };
+  bReplay.onclick = function () { stop(); go(0); play(); };
+  go(0);
+  return { go: go, play: play, stop: stop, count: cfg.steps.length };
+}
+
+(function () {
+var PAL = {"bg": "#f6f3ed", "surf": "#faf7f1", "off": "#ece7dd", "border": "#c4bfb3", "ink": "#1a1814", "muted": "#6a6660", "faint": "#a8a49b", "pri": "#1f4a6b", "priS": "#cbd6df", "cop": "#a04a1a", "copS": "#e8d3c0", "euv": "#5b3a8a", "qtz": "#c9b15a", "pla": "#c43d5b", "good": "#3f6f55", "grid": "rgba(26,24,20,0.08)", "mono": "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace", "sans": "Inter, 'Helvetica Neue', Arial, sans-serif"};
+var D = {"eq": [32645.6737693945, 14611.010501097, 22022.1216122081, 4680.4840974367, 0, 0, 0, 0, 0, 0, 0, 0], "dA": [0, 0, 0, 16342.4182558182, 22396.6318335757, 23814.1975523399, 23915.5748077669, 22695.1605736052, 20147.32797147, 16266.4261693039, 11046.7802794063, 10512.9469673636], "dB": [0, 0, 0, 6557.5525922866, 8986.86405155894, 9555.6759377992, 9596.3545371177, 9106.65158131179, 8084.30923128071, 6527.06003628209, 4432.62689301516, 4218.42113934779], "sc": [0.0196759259259259, 0.0740740740740741, 0.15625, 0.259259259259259, 0.376157407407407, 0.5, 0.623842592592593, 0.740740740740741, 0.84375, 0.925925925925926, 0.980324074074074, 1], "uses": [32645.6737693945, 14611.010501097, 22022.1216122081, 27580.4549455415, 31383.4958851346, 33369.8734901391, 33511.9293448846, 31801.812154917, 28231.6372027507, 22793.486205586, 15479.4071724215, 14731.3681067114]};
+/* D.uses, D.eq, D.dA, D.dB, D.sc: 12 monthly values in $000 */
+var X0 = 70, BW = 34, GAP = 16, Y0 = 300, HS = 200 / 36000;
+var mons = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+var bE = [], bA = [], bB = [], curve, cumT, head1, sub, box, boxT = [];
+var steps = [
+  { t: 'The budget: $308.2mm of uses', d: 'Capex is $290.0mm: EPC $266.8mm plus $23.2mm of development and owner costs. Fees and interest during construction add $9.7mm. The DSRA needs $8.45mm at COD.' },
+  { t: 'EPC spend follows an S-curve', d: 'Work starts slowly, peaks mid-build and tapers off. The dashed line shows cumulative EPC spend. Half is spent by the end of month 6.' },
+  { t: 'Month 1: equity pays first', d: 'Development costs, the upfront fee and the first EPC bill total $32.6mm in January 2027. Lenders require the sponsor to pay first.' },
+  { t: 'Months 2-4: equity is used up', d: 'Equity pays every bill until its $74.0mm commitment is spent. In April equity pays $4.7mm and the loans pay $22.9mm.' },
+  { t: 'Months 5-12: the loans fund the rest', d: 'Each month the term loan (tranche A) and the ITC bridge (tranche B) draw pro rata. Peak months need about $33.5mm.' },
+  { t: 'Interest during construction grows', d: 'Interest builds as the loan balance builds. IDC and commitment fees total $5.6mm. They are paid by more debt, so the model has a loop. The model iterates to solve it.' },
+  { t: 'COD on 2028-01-01: sources = uses', d: 'Term debt $167.1mm (54.2%). ITC bridge $67.1mm. Sponsor equity $74.0mm. Total $308.2mm. December also funds the $8.45mm DSRA.' },
+  { t: 'The ITC repays the bridge', d: 'The 48E credit is $76.0mm. The sponsor sells it for $68.4mm at 90 cents. That repays the $67.1mm bridge at COD. Only the term loan stays.' }
+];
+function init(A) {
+  head1 = A.el('text', { x: 20, y: 26, 'font-size': 14, fill: PAL.ink, 'font-weight': 600, text: '' });
+  sub = A.el('text', { x: 20, y: 46, 'font-size': 12, fill: PAL.muted, text: '' });
+  [0, 10000, 20000, 30000].forEach(function (v) {
+    A.el('line', { x1: X0 - 6, x2: X0 + 12 * (BW + GAP), y1: Y0 - v * HS, y2: Y0 - v * HS, stroke: PAL.grid });
+    A.el('text', { x: X0 - 10, y: Y0 - v * HS + 4, 'font-size': 10, 'text-anchor': 'end', fill: PAL.muted, 'font-family': PAL.mono, text: (v / 1000) + '' });
+  });
+  A.el('text', { x: 14, y: 90, 'font-size': 10, fill: PAL.muted, text: '$mm / month' });
+  for (var k = 0; k < 12; k++) {
+    var x = X0 + k * (BW + GAP);
+    A.el('rect', { x: x, y: Y0 - D.uses[k] * HS, width: BW, height: D.uses[k] * HS, fill: 'none', stroke: PAL.faint, 'stroke-dasharray': '3 3' });
+    bE.push(A.el('rect', { x: x, y: Y0, width: BW, height: 0, fill: PAL.cop }));
+    bA.push(A.el('rect', { x: x, y: Y0, width: BW, height: 0, fill: PAL.pri }));
+    bB.push(A.el('rect', { x: x, y: Y0, width: BW, height: 0, fill: PAL.priS }));
+    A.el('text', { x: x + BW / 2, y: Y0 + 16, 'font-size': 10.5, 'text-anchor': 'middle', fill: PAL.muted, text: mons[k] });
+  }
+  A.el('text', { x: X0, y: Y0 + 34, 'font-size': 10.5, fill: PAL.muted, text: 'Construction months, 2027' });
+  curve = A.el('polyline', { points: '', fill: 'none', stroke: PAL.ink, 'stroke-width': 1.5, 'stroke-dasharray': '5 4', opacity: 0 });
+  cumT = A.el('text', { x: X0 + 12 * (BW + GAP) - 4, y: 76, 'font-size': 10.5, fill: PAL.ink, 'text-anchor': 'end', opacity: 0, text: 'cumulative EPC 100%' });
+  [['Equity', PAL.cop], ['Term loan (A)', PAL.pri], ['ITC bridge (B)', PAL.priS]].forEach(function (l, k) {
+    A.el('rect', { x: 400 + k * 125, y: 36, width: 12, height: 12, rx: 2, fill: l[1] });
+    A.el('text', { x: 417 + k * 125, y: 46, 'font-size': 11.5, fill: PAL.ink, text: l[0] });
+  });
+  box = A.el('rect', { x: 676, y: 66, width: 116, height: 140, rx: 8, fill: PAL.off, opacity: 0 });
+  for (var j = 0; j < 5; j++) {
+    boxT.push(A.el('text', { x: 684, y: 90 + j * 25, 'font-size': 11, fill: PAL.ink, opacity: 0, text: '' }));
+    boxT.push(A.el('text', { x: 784, y: 90 + j * 25, 'font-size': 11, 'text-anchor': 'end', 'font-family': PAL.mono, fill: PAL.ink, opacity: 0, text: '' }));
+  }
+  var pts = []; for (var m = 0; m < 12; m++) pts.push((X0 + m * (BW + GAP) + BW / 2) + ',' + (Y0 - D.sc[m] * 220).toFixed(1));
+  curve.setAttribute('points', pts.join(' '));
+  A.el('text', { x: 20, y: 372, 'font-size': 10.5, fill: PAL.muted, text: 'Benchmark project, not a real asset. Monthly figures from PF_Solar_ERCOT.xlsx, Construction sheet (base case).' });
+}
+function render(i, A) {
+  head1.textContent = ['Construction budget', 'S-curve', 'January 2027', 'February to April', 'May to December', 'IDC and the circularity', 'Commercial operation', 'Tax credit sale'][i];
+  sub.textContent = ['Total uses $308.2mm (dashed outlines = uses by month)', 'Cumulative EPC spend, % (dashed)', 'Equity first', 'Equity commitment $74.0mm', 'Debt draws pro rata', 'IDC A $3.5mm · IDC B $1.4mm · commitment $0.7mm', 'Sources and uses at COD', 'Bridge repaid at COD'][i];
+  A.show(curve, i >= 1 ? 1 : 0); A.show(cumT, i >= 1 ? 1 : 0);
+  var last = i <= 1 ? -1 : (i === 2 ? 0 : (i === 3 ? 3 : 11));
+  for (var k = 0; k < 12; k++) {
+    var on = k <= last, e = on ? D.eq[k] : 0, a = on ? D.dA[k] : 0, b = on ? D.dB[k] : 0;
+    A.tween(bE[k], { y: Y0 - e * HS, height: e * HS });
+    A.tween(bA[k], { y: Y0 - (e + a) * HS, height: a * HS });
+    A.tween(bB[k], { y: Y0 - (e + a + b) * HS, height: b * HS });
+  }
+  var lines = i === 6 ? [['Term debt', '167.1'], ['ITC bridge', '67.1'], ['Equity', '74.0'], ['', ''], ['Total', '308.2']] :
+    (i === 7 ? [['ITC', '76.0'], ['Sold at 90¢', '68.4'], ['Bridge', '−67.1'], ['', ''], ['Difference', '1.4']] : null);
+  A.show(box, lines ? 1 : 0);
+  boxT.forEach(function (t, j) { A.show(t, lines ? 1 : 0); t.textContent = lines ? lines[j >> 1][j & 1] : ''; });
+}
+
+var root = document.getElementById('sl-p1');
+if (root && !root.__sl) { root.__sl = SLAnim(root, { steps: steps, init: init, render: render, ms: 3400 }); }
+})();
+</script>
+<!-- snippet:end -->
+</body></html>

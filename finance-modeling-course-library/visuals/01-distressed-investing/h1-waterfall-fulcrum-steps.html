@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Value flows down the Hertz waterfall</title>
+<style>body{margin:0;padding:16px;background:#f6f3ed}</style>
+</head><body>
+<!-- snippet:start -->
+<style>.sl-anim{font-family:Inter,'Helvetica Neue',Arial,sans-serif;color:#1a1814;background:#faf7f1;border:1px solid #c4bfb3;border-radius:12px;padding:18px 20px 14px;margin:0 auto 24px;max-width:880px;box-sizing:border-box}
+.sl-anim *{box-sizing:border-box}
+.sl-anim .sl-kicker{font-family:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a04a1a}
+.sl-anim .sl-title{font-family:Fraunces,'Iowan Old Style',Georgia,serif;font-weight:500;font-size:22px;line-height:1.25;margin:4px 0 8px}
+.sl-anim svg{display:block;width:100%;height:auto;background:#faf7f1;font-family:Inter,'Helvetica Neue',Arial,sans-serif}
+.sl-anim .sl-step{min-height:96px;border-top:1px solid #d8d3c7;padding-top:10px;margin-top:6px}
+.sl-anim .sl-step-n{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;color:#6a6660;letter-spacing:.06em;text-transform:uppercase}
+.sl-anim .sl-step-t{font-family:Fraunces,Georgia,serif;font-size:18px;margin:2px 0 4px}
+.sl-anim .sl-step-d{margin:0;font-size:15px;line-height:1.5;color:#1a1814;max-width:72ch}
+.sl-anim .sl-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.sl-anim .sl-ctrl button[data-a]{font:500 14px Inter,'Helvetica Neue',Arial,sans-serif;padding:7px 14px;border:1px solid #c4bfb3;border-radius:8px;background:#fdfbf6;color:#1a1814;cursor:pointer}
+.sl-anim .sl-ctrl button[data-a]:hover{background:#ece7dd}
+.sl-anim .sl-ctrl button[data-a="play"]{background:#1f4a6b;border-color:#1f4a6b;color:#fff}
+.sl-anim .sl-ctrl button:disabled{opacity:.45;cursor:default}
+.sl-anim .sl-ctrl button:focus-visible{outline:2px solid #a04a1a;outline-offset:2px}
+.sl-anim .sl-dots{display:flex;gap:6px;margin-left:auto}
+.sl-anim .sl-dot{width:12px;height:12px;border-radius:50%;border:1px solid #c4bfb3;background:#ece7dd;padding:0;cursor:pointer}
+.sl-anim .sl-dot.done{background:#cbd6df;border-color:#cbd6df}
+.sl-anim .sl-dot.on{background:#a04a1a;border-color:#a04a1a}
+.sl-anim .sl-cap{margin-top:12px;font-size:13px;line-height:1.5;color:#6a6660}
+.sl-anim .sl-label{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a04a1a;margin-right:6px}
+@media (prefers-color-scheme: dark){.sl-anim{color-scheme:light}}
+</style>
+<figure class="sl-anim" id="sl-h1" role="group" aria-label="Value flows down the Hertz waterfall">
+  <div class="sl-head"><span class="sl-kicker">Restructuring &amp; Distressed · Hertz</span><h3 class="sl-title">Value flows down the Hertz waterfall</h3></div>
+  <svg viewBox="0 0 800 385" role="img" aria-label="Animated horizontal bars for five Hertz claim classes. As plan TEV steps from $3.0bn to $6.929bn, unsecured recovery rises from 9.7% to 100% and the fulcrum marker moves from the unsecured pool to old equity, which receives $914mm." preserveAspectRatio="xMidYMid meet"></svg>
+  <div class="sl-step" aria-live="polite"><div class="sl-step-n"></div><div class="sl-step-t"></div><p class="sl-step-d"></p></div>
+  <div class="sl-ctrl"><button type="button" data-a="play" aria-pressed="false">Play</button><button type="button" data-a="step">Step</button><button type="button" data-a="replay">Replay</button><div class="sl-dots"></div></div>
+  <figcaption class="sl-cap"><span class="sl-label">Teaching model</span> This step-through follows Hertz across five plan values. Value fills each class in order of priority. The fulcrum is the first class not paid in full. It moves from the unsecured notes to the old equity as TEV rises from $3.0bn to $6.929bn. Excess cash and admin claims are calibrated or assumed.</figcaption>
+</figure>
+<script>
+/* Step-through animation engine. No dependencies. Scoped to one root element. */
+function SLAnim(root, cfg) {
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = root.querySelector('svg');
+  var nEl = root.querySelector('.sl-step-n'), tEl = root.querySelector('.sl-step-t'), dEl = root.querySelector('.sl-step-d');
+  var dots = root.querySelector('.sl-dots');
+  var bPlay = root.querySelector('[data-a=play]'), bStep = root.querySelector('[data-a=step]'), bReplay = root.querySelector('[data-a=replay]');
+  var cur = -1, timer = null, reduce = false;
+  try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var raf = window.requestAnimationFrame || function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+  var now = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+  var api = {
+    svg: svg,
+    el: function (tag, attrs, parent) {
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+      (parent || svg).appendChild(e); return e;
+    },
+    tween: function (e, to, ms) {
+      ms = (ms === undefined) ? 700 : ms; if (reduce) ms = 0;
+      var from = {}, k; for (k in to) from[k] = parseFloat(e.getAttribute(k)); 
+      var id = (e._tw = (e._tw || 0) + 1), t0 = now();
+      function frame() {
+        if (e._tw !== id) return;
+        var p = ms ? Math.min(1, (now() - t0) / ms) : 1, q = 1 - Math.pow(1 - p, 3);
+        for (var k2 in to) { var a = isNaN(from[k2]) ? to[k2] : from[k2]; e.setAttribute(k2, a + (to[k2] - a) * q); }
+        if (p < 1) raf(frame);
+      }
+      frame();
+    },
+    num: function (fn, from, to, ms) { /* animate a number through fn(v) */
+      ms = (ms === undefined) ? 700 : ms; if (reduce) ms = 0; var t0 = now();
+      function frame() { var p = ms ? Math.min(1, (now() - t0) / ms) : 1, q = 1 - Math.pow(1 - p, 3); fn(from + (to - from) * q); if (p < 1) raf(frame); }
+      frame();
+    },
+    show: function (e, on, ms) { api.tween(e, { opacity: on ? 1 : 0 }, ms === undefined ? 450 : ms); },
+    fmt: function (v, d) { d = d || 0; return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  };
+  cfg.init(api);
+  cfg.steps.forEach(function (s, i) {
+    var b = document.createElement('button'); b.className = 'sl-dot'; b.type = 'button';
+    b.setAttribute('aria-label', 'Go to step ' + (i + 1)); b.onclick = function () { stop(); go(i); }; dots.appendChild(b);
+  });
+  function go(i) {
+    cur = i; var s = cfg.steps[i];
+    nEl.textContent = 'Step ' + (i + 1) + ' of ' + cfg.steps.length;
+    tEl.textContent = s.t; dEl.textContent = s.d;
+    var ds = dots.children; for (var j = 0; j < ds.length; j++) ds[j].className = 'sl-dot' + (j === i ? ' on' : (j < i ? ' done' : ''));
+    cfg.render(i, api);
+    bStep.disabled = (i >= cfg.steps.length - 1);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } bPlay.textContent = 'Play'; bPlay.setAttribute('aria-pressed', 'false'); }
+  function play() {
+    if (cur >= cfg.steps.length - 1) go(0);
+    bPlay.textContent = 'Pause'; bPlay.setAttribute('aria-pressed', 'true');
+    timer = setInterval(function () { if (cur >= cfg.steps.length - 1) { stop(); return; } go(cur + 1); }, cfg.ms || 3200);
+  }
+  bPlay.onclick = function () { if (timer) stop(); else play(); };
+  bStep.onclick = function () { stop(); if (cur < cfg.steps.length - 1) go(cur + 1); };
+  bReplay.onclick = function () { stop(); go(0); play(); };
+  go(0);
+  return { go: go, play: play, stop: stop, count: cfg.steps.length };
+}
+
+(function () {
+var PAL = {"bg": "#f6f3ed", "surf": "#faf7f1", "off": "#ece7dd", "border": "#c4bfb3", "ink": "#1a1814", "muted": "#6a6660", "faint": "#a8a49b", "pri": "#1f4a6b", "priS": "#cbd6df", "cop": "#a04a1a", "copS": "#e8d3c0", "euv": "#5b3a8a", "qtz": "#c9b15a", "pla": "#c43d5b", "good": "#3f6f55", "grid": "rgba(26,24,20,0.08)", "mono": "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace", "sans": "Inter, 'Helvetica Neue', Arial, sans-serif"};
+var D = {};
+var classes = [
+  { n: 'DIP + admin', c: 1250, col: PAL.faint },
+  { n: 'First lien (Cl. 3)', c: 1272, col: PAL.pri },
+  { n: 'Second lien (Cl. 4)', c: 362.8, col: PAL.euv },
+  { n: 'Unsecured pool (Cl. 5 + 7)', c: 3340, col: PAL.cop },
+  { n: 'Old equity (residual)', c: 0, col: PAL.qtz }
+];
+var scen = [null, [3000, 'Sc.1 stress'], [3500, 'Sc.2 Feb-2021 bids'], [4800, 'Sc.3 first plan'], [5363, 'Sc.4 Centerbridge'], [6015, 'Break-even'], [6929, 'Sc.5 final plan'], [6929, 'Sc.5 final plan']];
+var X0 = 222, W = 410, SC = W / 3340, VS = 560 / 7500;
+var rows = [], gauge, gText, dText, ful, fulT;
+function wf(tev) {
+  var v = tev + 1000 - 790.1, out = [];
+  for (var i = 0; i < 4; i++) { var d = Math.min(classes[i].c, Math.max(v, 0)); out.push(d); v -= d; }
+  out.push(Math.max(v, 0)); return out;
+}
+var steps = [
+  { t: 'The claims, in order of priority', d: 'Hertz owes five groups. Each bar outline is the size of a claim. Value goes to the top row first. A lower row gets nothing until every row above it is paid in full.' },
+  { t: 'TEV $3.0bn: the stress case', d: 'Add $1,000mm excess cash. Take away $790mm for the euro notes at the subsidiary. That leaves $3,210mm. The secured rows fill. The unsecured pool gets 9.7 cents per dollar. It is the fulcrum.' },
+  { t: 'TEV $3.5bn: the Feb-2021 bids', d: 'Each extra dollar of TEV now goes only to the unsecured pool. Recovery rises to 24.7%. The CDS auction price of 26.375 was close to this.' },
+  { t: 'TEV $4.8bn: the first plan', d: 'The model gives the unsecured pool 63.6%. The plan said about 70%. The gap comes from our calibrated cash and admin inputs.' },
+  { t: 'TEV $5.363bn: the Centerbridge plan', d: 'Recovery rises to 80.5%. The unsecured notes are still the fulcrum. Whoever holds them decides the plan.' },
+  { t: 'TEV $6,015mm: break-even', d: 'At this TEV the unsecured pool is paid in full. Old equity still gets nothing. One more dollar and the fulcrum moves down.' },
+  { t: 'TEV $6.929bn: the final plan', d: 'All debt is paid in full. $914mm is left for the old equity. That is $5.85 per old share. The fulcrum is now the old equity.' },
+  { t: 'What a buyer learns', d: 'Find the fulcrum at each likely TEV. Below $6,015mm, buy unsecured notes. Above it, the old stock has value. The bidding war moved Hertz from one case to the other.' }
+];
+function init(A) {
+  A.el('text', { x: 20, y: 30, 'font-size': 13, fill: PAL.muted, text: 'Distributable value' });
+  A.el('rect', { x: X0, y: 16, width: 560, height: 20, rx: 4, fill: PAL.off });
+  gauge = A.el('rect', { x: X0, y: 16, width: 0, height: 20, rx: 4, fill: PAL.ink, opacity: 0.85 });
+  dText = A.el('text', { x: X0 + 6, y: 31, 'font-size': 12, fill: '#fff', 'font-family': PAL.mono, text: '' });
+  gText = A.el('text', { x: 20, y: 52, 'font-size': 13, fill: PAL.pla, 'font-weight': 600, text: '' });
+  classes.forEach(function (c, i) {
+    var y = 78 + i * 58, g = {};
+    A.el('text', { x: 20, y: y + 22, 'font-size': 13, fill: PAL.ink, text: c.n });
+    g.out = A.el('rect', { x: X0, y: y, width: c.c ? c.c * SC : 0, height: 34, rx: 4, fill: 'none', stroke: PAL.border, 'stroke-dasharray': '4 3' });
+    g.fill = A.el('rect', { x: X0, y: y, width: 0, height: 34, rx: 4, fill: c.col });
+    g.lab = A.el('text', { x: X0 + (c.c ? c.c * SC : 0) + 8, y: y + 22, 'font-size': 12, fill: PAL.ink, 'font-family': PAL.mono, text: c.c ? '$' + A.fmt(c.c) + 'mm claim' : 'residual' });
+    rows.push(g);
+  });
+  ful = A.el('rect', { x: 12, y: 72, width: 776, height: 46, rx: 8, fill: 'none', stroke: PAL.pla, 'stroke-width': 2, opacity: 0 });
+  fulT = A.el('text', { x: 780, y: 70, 'font-size': 11, fill: PAL.pla, 'text-anchor': 'end', 'font-weight': 700, text: 'FULCRUM', opacity: 0 });
+  A.el('text', { x: 20, y: 372, 'font-size': 11, fill: PAL.muted, text: 'Teaching model. Excess cash ($1,000mm) is calibrated; admin claims ($250mm) are assumed. HTZ workbook, Waterfall sheet.' });
+}
+function render(i, A) {
+  var s = scen[i];
+  if (!s) {
+    A.tween(gauge, { width: 0 }); dText.textContent = ''; gText.textContent = 'Plan TEV not yet chosen';
+    rows.forEach(function (r, k) { A.tween(r.fill, { width: 0 }); r.lab.textContent = classes[k].c ? '$' + A.fmt(classes[k].c) + 'mm claim' : 'residual'; });
+    A.show(ful, 0); A.show(fulT, 0); return;
+  }
+  var tev = s[0], d = wf(tev), dv = tev + 209.9;
+  A.tween(gauge, { width: dv * VS });
+  dText.textContent = '$' + A.fmt(dv) + 'mm';
+  gText.textContent = s[1] + ': TEV $' + A.fmt(tev) + 'mm';
+  var fk = -1;
+  d.forEach(function (v, k) {
+    var c = classes[k];
+    if (k < 4) {
+      A.tween(rows[k].fill, { width: v * SC });
+      var pct = v / c.c; rows[k].lab.textContent = (pct >= 0.9995 ? '100%' : (pct * 100).toFixed(1) + '%') + ' of $' + A.fmt(c.c) + 'mm';
+      if (fk < 0 && pct < 0.9995) fk = k;
+    } else {
+      A.tween(rows[k].fill, { width: v * SC }); A.tween(rows[k].lab, { x: X0 + v * SC + 8 });
+      rows[k].lab.textContent = v > 0.5 ? '$' + A.fmt(v) + 'mm = $' + (v / 156.2).toFixed(2) + ' per old share' : 'nothing';
+      if (fk < 0) fk = 4;
+    }
+  });
+  if (i === 5) fk = 3;
+  var fy = 78 + fk * 58;
+  A.show(ful, 1); A.show(fulT, 1);
+  A.tween(ful, { y: fy - 6 }); A.tween(fulT, { y: fy - 9 });
+  fulT.textContent = (i === 5) ? 'FULCRUM (edge)' : 'FULCRUM';
+}
+
+var root = document.getElementById('sl-h1');
+if (root && !root.__sl) { root.__sl = SLAnim(root, { steps: steps, init: init, render: render, ms: 3400 }); }
+})();
+</script>
+<!-- snippet:end -->
+</body></html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A dollar of sources and uses, then the debt paydown</title>
+<style>body{margin:0;padding:16px;background:#f6f3ed}</style>
+</head><body>
+<!-- snippet:start -->
+<style>.sl-anim{font-family:Inter,'Helvetica Neue',Arial,sans-serif;color:#1a1814;background:#faf7f1;border:1px solid #c4bfb3;border-radius:12px;padding:18px 20px 14px;margin:0 auto 24px;max-width:880px;box-sizing:border-box}
+.sl-anim *{box-sizing:border-box}
+.sl-anim .sl-kicker{font-family:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a04a1a}
+.sl-anim .sl-title{font-family:Fraunces,'Iowan Old Style',Georgia,serif;font-weight:500;font-size:22px;line-height:1.25;margin:4px 0 8px}
+.sl-anim svg{display:block;width:100%;height:auto;background:#faf7f1;font-family:Inter,'Helvetica Neue',Arial,sans-serif}
+.sl-anim .sl-step{min-height:96px;border-top:1px solid #d8d3c7;padding-top:10px;margin-top:6px}
+.sl-anim .sl-step-n{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;color:#6a6660;letter-spacing:.06em;text-transform:uppercase}
+.sl-anim .sl-step-t{font-family:Fraunces,Georgia,serif;font-size:18px;margin:2px 0 4px}
+.sl-anim .sl-step-d{margin:0;font-size:15px;line-height:1.5;color:#1a1814;max-width:72ch}
+.sl-anim .sl-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.sl-anim .sl-ctrl button[data-a]{font:500 14px Inter,'Helvetica Neue',Arial,sans-serif;padding:7px 14px;border:1px solid #c4bfb3;border-radius:8px;background:#fdfbf6;color:#1a1814;cursor:pointer}
+.sl-anim .sl-ctrl button[data-a]:hover{background:#ece7dd}
+.sl-anim .sl-ctrl button[data-a="play"]{background:#1f4a6b;border-color:#1f4a6b;color:#fff}
+.sl-anim .sl-ctrl button:disabled{opacity:.45;cursor:default}
+.sl-anim .sl-ctrl button:focus-visible{outline:2px solid #a04a1a;outline-offset:2px}
+.sl-anim .sl-dots{display:flex;gap:6px;margin-left:auto}
+.sl-anim .sl-dot{width:12px;height:12px;border-radius:50%;border:1px solid #c4bfb3;background:#ece7dd;padding:0;cursor:pointer}
+.sl-anim .sl-dot.done{background:#cbd6df;border-color:#cbd6df}
+.sl-anim .sl-dot.on{background:#a04a1a;border-color:#a04a1a}
+.sl-anim .sl-cap{margin-top:12px;font-size:13px;line-height:1.5;color:#6a6660}
+.sl-anim .sl-label{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a04a1a;margin-right:6px}
+@media (prefers-color-scheme: dark){.sl-anim{color-scheme:light}}
+</style>
+<figure class="sl-anim" id="sl-s1" role="group" aria-label="A dollar of sources and uses, then the debt paydown">
+  <div class="sl-head"><span class="sl-kicker">Private Equity · Syneos Health</span><h3 class="sl-title">A dollar of sources and uses, then the debt paydown</h3></div>
+  <svg viewBox="0 0 800 385" role="img" aria-label="Animated stacked columns for uses and sources of $7,685mm, then debt bars from close to 2028 falling from $3,700mm to $2,714mm, then an exit box showing $10,408mm equity and 2.53x MOIC." preserveAspectRatio="xMidYMid meet"></svg>
+  <div class="sl-step" aria-live="polite"><div class="sl-step-n"></div><div class="sl-step-t"></div><p class="sl-step-d"></p></div>
+  <div class="sl-ctrl"><button type="button" data-a="play" aria-pressed="false">Play</button><button type="button" data-a="step">Step</button><button type="button" data-a="replay">Replay</button><div class="sl-dots"></div></div>
+  <figcaption class="sl-cap"><span class="sl-label">Teaching model</span> This step-through builds the Syneos take-private from the $43.00 offer to $7,685mm of uses. Debt pays 48 cents of each dollar and the sponsor pays 50.5 cents. Then it follows the debt year by year to a 2028 exit at 2.53x and a 20.4% IRR. The rollover is hypothetical.</figcaption>
+</figure>
+<script>
+/* Step-through animation engine. No dependencies. Scoped to one root element. */
+function SLAnim(root, cfg) {
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = root.querySelector('svg');
+  var nEl = root.querySelector('.sl-step-n'), tEl = root.querySelector('.sl-step-t'), dEl = root.querySelector('.sl-step-d');
+  var dots = root.querySelector('.sl-dots');
+  var bPlay = root.querySelector('[data-a=play]'), bStep = root.querySelector('[data-a=step]'), bReplay = root.querySelector('[data-a=replay]');
+  var cur = -1, timer = null, reduce = false;
+  try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var raf = window.requestAnimationFrame || function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+  var now = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+  var api = {
+    svg: svg,
+    el: function (tag, attrs, parent) {
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+      (parent || svg).appendChild(e); return e;
+    },
+    tween: function (e, to, ms) {
+      ms = (ms === undefined) ? 700 : ms; if (reduce) ms = 0;
+      var from = {}, k; for (k in to) from[k] = parseFloat(e.getAttribute(k)); 
+      var id = (e._tw = (e._tw || 0) + 1), t0 = now();
+      function frame() {
+        if (e._tw !== id) return;
+        var p = ms ? Math.min(1, (now() - t0) / ms) : 1, q = 1 - Math.pow(1 - p, 3);
+        for (var k2 in to) { var a = isNaN(from[k2]) ? to[k2] : from[k2]; e.setAttribute(k2, a + (to[k2] - a) * q); }
+        if (p < 1) raf(frame);
+      }
+      frame();
+    },
+    num: function (fn, from, to, ms) { /* animate a number through fn(v) */
+      ms = (ms === undefined) ? 700 : ms; if (reduce) ms = 0; var t0 = now();
+      function frame() { var p = ms ? Math.min(1, (now() - t0) / ms) : 1, q = 1 - Math.pow(1 - p, 3); fn(from + (to - from) * q); if (p < 1) raf(frame); }
+      frame();
+    },
+    show: function (e, on, ms) { api.tween(e, { opacity: on ? 1 : 0 }, ms === undefined ? 450 : ms); },
+    fmt: function (v, d) { d = d || 0; return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  };
+  cfg.init(api);
+  cfg.steps.forEach(function (s, i) {
+    var b = document.createElement('button'); b.className = 'sl-dot'; b.type = 'button';
+    b.setAttribute('aria-label', 'Go to step ' + (i + 1)); b.onclick = function () { stop(); go(i); }; dots.appendChild(b);
+  });
+  function go(i) {
+    cur = i; var s = cfg.steps[i];
+    nEl.textContent = 'Step ' + (i + 1) + ' of ' + cfg.steps.length;
+    tEl.textContent = s.t; dEl.textContent = s.d;
+    var ds = dots.children; for (var j = 0; j < ds.length; j++) ds[j].className = 'sl-dot' + (j === i ? ' on' : (j < i ? ' done' : ''));
+    cfg.render(i, api);
+    bStep.disabled = (i >= cfg.steps.length - 1);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } bPlay.textContent = 'Play'; bPlay.setAttribute('aria-pressed', 'false'); }
+  function play() {
+    if (cur >= cfg.steps.length - 1) go(0);
+    bPlay.textContent = 'Pause'; bPlay.setAttribute('aria-pressed', 'true');
+    timer = setInterval(function () { if (cur >= cfg.steps.length - 1) { stop(); return; } go(cur + 1); }, cfg.ms || 3200);
+  }
+  bPlay.onclick = function () { if (timer) stop(); else play(); };
+  bStep.onclick = function () { stop(); if (cur < cfg.steps.length - 1) go(cur + 1); };
+  bReplay.onclick = function () { stop(); go(0); play(); };
+  go(0);
+  return { go: go, play: play, stop: stop, count: cfg.steps.length };
+}
+
+(function () {
+var PAL = {"bg": "#f6f3ed", "surf": "#faf7f1", "off": "#ece7dd", "border": "#c4bfb3", "ink": "#1a1814", "muted": "#6a6660", "faint": "#a8a49b", "pri": "#1f4a6b", "priS": "#cbd6df", "cop": "#a04a1a", "copS": "#e8d3c0", "euv": "#5b3a8a", "qtz": "#c9b15a", "pla": "#c43d5b", "good": "#3f6f55", "grid": "rgba(26,24,20,0.08)", "mono": "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace", "sans": "Inter, 'Helvetica Neue', Arial, sans-serif"};
+var D = {};
+var uses = [['Buy equity ($43.00 × 107.0mm sh)', 4600, PAL.pri], ['Refinance existing debt', 2659, PAL.euv], ['Transaction costs', 161.7, PAL.qtz], ['Financing fees', 74, PAL.cop], ['OID on term loan', 40.5, PAL.pla], ['Cash to balance sheet', 150, PAL.faint]];
+var srcs = [['Term Loan B (S+400)', 2700, PAL.pri], ['9.00% secured notes', 1000, PAL.euv], ['Existing cash', 82.28, PAL.faint], ['Mgmt rollover (hypothetical)', 25, PAL.qtz], ['Sponsor equity (plug)', 3877.917, PAL.cop]];
+var TOT = 7685.193, H = 250, Y0 = 330, SC = H / TOT;
+var yrs = ['Close', '2024', '2025', '2026', '2027', '2028'];
+var tl = [2700, 2673, 2646, 2491.1, 2181.0, 1713.8], rv = [0, 47.3, 20.4, 0, 0, 0], lev = [4.86, 4.16, 3.52, 2.87, 2.21, 1.70];
+var gU = [], gS = [], uT = [], sT = [], dB = [], sceneA, sceneB, head1, note, exitBox, exitT = [];
+var steps = [
+  { t: 'Price the equity', d: 'The offer is $43.00 per share. There are about 107.0mm fully diluted shares. So the sponsor must pay $4,600mm for the equity.' },
+  { t: 'From equity price to enterprise value', d: 'Add the $2,659mm of debt that must be repaid. Take away $82mm of cash. Purchase EV is $7,177mm. That is 9.82x 2023P Adjusted EBITDA of $731mm.' },
+  { t: 'Uses of funds: $7,685mm', d: 'The buyer also pays deal costs, financing fees and the OID. It leaves $150mm of cash in the company. Every dollar of uses needs a dollar of sources.' },
+  { t: 'Sources of funds: debt first', d: 'Lenders give $2,700mm of term loan and $1,000mm of notes. That is 5.06x EBITDA. Existing cash and a small rollover help. The sponsor writes a cheque for the rest: $3,878mm.' },
+  { t: 'One dollar of sources', d: 'Of each dollar: 35.1 cents term loan, 13.0 cents notes, 1.1 cents company cash, 0.3 cents rollover and 50.5 cents sponsor equity. Sources equal uses.' },
+  { t: 'Years 1-2: free cash flow is thin', d: 'In 2024 free cash flow is minus $20mm. The revolver draws $47mm. Only the 1% amortisation is paid. Net debt / EBITDA still falls because EBITDA grows.' },
+  { t: 'Years 3-5: the cash sweep works', d: '75% of excess cash repays the term loan. It falls from $2,700mm to $1,714mm by 2028. Net debt falls to $2,417mm, or 1.7x EBITDA.' },
+  { t: 'Exit at 9.0x in 2028', d: 'EV is 9.0x × $1,425mm = $12,825mm. Take away $2,714mm debt and add $297mm cash: equity is $10,408mm. The sponsor gets $9,824mm. That is 2.53x and a 20.4% IRR.' }
+];
+function init(A) {
+  sceneA = A.el('g', {}); sceneB = A.el('g', { opacity: 0 });
+  head1 = A.el('text', { x: 20, y: 28, 'font-size': 14, fill: PAL.ink, 'font-weight': 600, text: '' });
+  note = A.el('text', { x: 20, y: 48, 'font-size': 12, fill: PAL.muted, text: '' });
+  A.el('text', { x: 325, y: 350, 'font-size': 12, fill: PAL.muted, 'text-anchor': 'middle', text: 'USES' }, sceneA);
+  A.el('text', { x: 485, y: 350, 'font-size': 12, fill: PAL.muted, 'text-anchor': 'middle', text: 'SOURCES' }, sceneA);
+  var y = Y0;
+  uses.forEach(function (u) {
+    var h = u[1] * SC; y -= h;
+    var r = A.el('rect', { x: 270, y: y, width: 110, height: h, fill: u[2], opacity: 0, stroke: PAL.surf, 'stroke-width': 1 }, sceneA);
+    var t = A.el('text', { x: 260, y: y + h / 2 + 4, 'font-size': 11, fill: PAL.ink, 'text-anchor': 'end', opacity: 0, text: u[0] + '  ' + A.fmt(u[1]) }, sceneA);
+    gU.push(r); uT.push(t);
+  });
+  y = Y0;
+  srcs.forEach(function (s) {
+    var h = s[1] * SC; y -= h;
+    var r = A.el('rect', { x: 430, y: y, width: 110, height: h, fill: s[2], opacity: 0, stroke: PAL.surf, 'stroke-width': 1 }, sceneA);
+    var t = A.el('text', { x: 550, y: y + h / 2 + 4, 'font-size': 11, fill: PAL.ink, opacity: 0, text: s[0] + '  ' + A.fmt(s[1]) }, sceneA);
+    gS.push(r); sT.push(t);
+  });
+  // spread the three thin source labels so they do not overlap
+  function spread(ts) { var arr = ts.slice().sort(function (p, q) { return +p.getAttribute('y') - +q.getAttribute('y'); }), prev = -1e9;
+    arr.forEach(function (t) { var yy = Math.max(+t.getAttribute('y'), prev + 13); t.setAttribute('y', yy); prev = yy; }); }
+  spread(uT); spread(sT);
+  // scene B: debt bars
+  var bs = 220 / 4000;
+  A.el('text', { x: 20, y: 365, 'font-size': 11, fill: PAL.muted, text: 'Total debt at year end, $mm (notes + term loan + revolver). Labels: net debt / EBITDA.' }, sceneB);
+  yrs.forEach(function (yr, k) {
+    var x = 60 + k * 85, g = {};
+    g.n = A.el('rect', { x: x, y: Y0 - 1000 * bs, width: 54, height: 1000 * bs, fill: PAL.euv }, sceneB);
+    g.t = A.el('rect', { x: x, y: Y0 - 1000 * bs, width: 54, height: 0, fill: PAL.pri }, sceneB);
+    g.r = A.el('rect', { x: x, y: Y0 - 1000 * bs, width: 54, height: 0, fill: PAL.cop }, sceneB);
+    g.lab = A.el('text', { x: x + 27, y: Y0 - 1000 * bs - 6, 'font-size': 11, 'text-anchor': 'middle', 'font-family': PAL.mono, fill: PAL.ink, text: '' }, sceneB);
+    g.lv = A.el('text', { x: x + 27, y: Y0 + 18, 'font-size': 11, 'text-anchor': 'middle', fill: PAL.pla, text: yr }, sceneB);
+    g.bs = bs; g.x = x; dB.push(g);
+  });
+  exitBox = A.el('rect', { x: 575, y: 70, width: 210, height: 200, rx: 8, fill: PAL.off, opacity: 0 }, sceneB);
+  [['Exit EV 9.0x × 1,425', '12,825'], ['− Debt', '−2,714'], ['+ Cash', '297'], ['= Equity (100%)', '10,408'], ['− Option pool', '−520'], ['Sponsor proceeds', '9,824'], ['MOIC 2.53x · IRR 20.4%', '']].forEach(function (s, k) {
+    var st = { 'font-size': 11.5, fill: k === 6 ? PAL.cop : PAL.ink, 'font-weight': (k === 6 || k === 3) ? 700 : 400, opacity: 0 };
+    exitT.push(A.el('text', Object.assign({ x: 588, y: 98 + k * 25, text: s[0] }, st), sceneB));
+    exitT.push(A.el('text', Object.assign({ x: 772, y: 98 + k * 25, 'text-anchor': 'end', 'font-family': PAL.mono, text: s[1] }, st), sceneB));
+  });
+  A.el('text', { x: 20, y: 382, 'font-size': 10.5, fill: PAL.muted, text: 'Teaching model, management case. Debt at close uses 2023-06-30 balances; rollover is hypothetical. Syneos_LBO.xlsx.' });
+}
+function render(i, A) {
+  var a = i <= 4;
+  A.show(sceneA, a ? 1 : 0); A.show(sceneB, a ? 0 : 1);
+  var heads = ['Equity purchase price: $4,600mm', 'Purchase EV: $7,177mm (9.82x)', 'Uses = $7,685mm', 'Sources = $7,685mm', 'Sources per $1.00', 'Debt schedule 2023-2025', 'Debt schedule 2026-2028', 'Exit and returns'];
+  head1.textContent = heads[i];
+  note.textContent = ['$43.00 × 106.98mm FD shares', '$4,600 + $2,659 − $82 = $7,177mm', 'Equity 4,600 · refi 2,659 · costs 162 · fees 74 · OID 41 · cash 150', 'Total debt $3,700mm = 5.06x 2023P EBITDA', 'Equity 50.8% of sources (sponsor + rollover)', 'Revolver: +47 in 2024, repaid by 2026', 'Sweep repays $851mm of term loan 2026-2028', 'Hold 2023-12-31 to 2028-12-31'][i];
+  gU.forEach(function (r, k) { var on = (i === 0 && k === 0) || (i === 1 && k <= 1) || i >= 2; A.show(r, a && on ? 1 : 0); A.show(uT[k], a && on ? 1 : 0); });
+  gS.forEach(function (r, k) { var on = i >= 3; A.show(r, a && on ? 1 : 0); A.show(sT[k], a && on ? 1 : 0); });
+  if (i === 4) { var c = [35.1, 13.0, 1.1, 0.3, 50.5]; srcs.forEach(function (s, k) { sT[k].textContent = s[0] + '  ' + c[k].toFixed(1) + '¢'; }); }
+  else srcs.forEach(function (s, k) { sT[k].textContent = s[0] + '  ' + A.fmt(s[1]); });
+  var last = i <= 5 ? 2 : 5;
+  dB.forEach(function (g, k) {
+    var on = !a && k <= last, bs = g.bs, tn = on ? tl[k] : 0, rr = on ? rv[k] : 0, base = Y0 - 1000 * bs;
+    A.tween(g.t, { y: base - tn * bs, height: tn * bs }); A.tween(g.r, { y: base - tn * bs - rr * bs, height: rr * bs });
+    A.tween(g.n, { opacity: on ? 1 : 0.15 }, 450);
+    A.tween(g.lab, { y: base - (tn + rr) * bs - 6 });
+    g.lab.textContent = on ? A.fmt(1000 + tl[k] + rv[k]) : '';
+    g.lv.textContent = yrs[k] + (on ? ' · ' + lev[k].toFixed(1) + 'x' : '');
+  });
+  A.show(exitBox, i === 7 ? 1 : 0); exitT.forEach(function (t) { A.show(t, i === 7 ? 1 : 0); });
+}
+
+var root = document.getElementById('sl-s1');
+if (root && !root.__sl) { root.__sl = SLAnim(root, { steps: steps, init: init, render: render, ms: 3400 }); }
+})();
+</script>
+<!-- snippet:end -->
+</body></html>
