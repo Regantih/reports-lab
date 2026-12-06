@@ -195,14 +195,14 @@
 </table>
 <p id="p-593193b7">Fold mean absolute errors ranged from $69.86 to $88.00. The model beats both baselines in a fair test. It is still far from exact: one listing in two is off by more than 23%.</p>
 <h3 id="calibration-and-residuals">15.3.4 Calibration and residuals</h3>
-<p id="p-ed269f36"><em>[Calibration by decile and residuals, Dallas listings not available]</em></p>
+<p><img src="../img/c4/calibration_residuals.png" alt="Calibration by decile and residuals, Dallas listings" /></p>
 <ol type="1">
 <li><strong>Calibration.</strong> Sort listings into ten groups by predicted price. In every group the mean actual price is a little above the mean prediction (for example, top decile $551.54 predicted vs $562.75 actual).</li>
 <li><strong>Why.</strong> The model predicts log price. The exponent of an average log is a median, and a median is below a mean for skewed prices. Correct for it before you use the predictions as averages.</li>
 <li><strong>Residuals.</strong> The 10th and 90th percentiles of the log residual are −0.48 and +0.43. So an 80% range is about 0.62× to 1.54× the prediction. That is wide. Use the model for averages over many listings, not for one home.</li>
 </ol>
 <h3 id="what-matters-most">15.3.5 What matters most</h3>
-<p id="p-a3a91d0c"><em>[Permutation importance not available]</em></p>
+<p><img src="../img/c4/permutation_importance.png" alt="Permutation importance" /></p>
 <p id="p-9954a46b">Shuffle one feature at a time in a held-out fold and measure how much the error rises. The top six are minimum nights, guests accommodated, bedrooms, reviews per month, property type and bathrooms. Size and stay length explain price more than location does inside one city.</p>
 <h3 id="how-a-buy-side-analyst-uses-it">15.3.6 How a buy-side analyst uses it</h3>
 <ol type="1">

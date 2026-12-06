@@ -200,9 +200,9 @@
 <li><strong>Calibration</strong> (<code>ml/calibration_and_auc.png</code>, left panel): the GBM’s predicted probabilities track the observed share bankrupt across deciles. The weighted logit sits far to the right of the diagonal. It over-predicts.</li>
 <li><strong>The within-file score (0.953) is lower than the forward score (0.981).</strong> Part of the gap is more training data (37,495 rows vs. about 4,700). Part may be firm-level overlap across files. Treat 0.95 as the safer estimate.</li>
 </ol>
-<p id="p-c410e837"><em>[Calibration and leave-one-file-out AUC not available]</em></p>
+<p><img src="../img/c1/calibration_and_auc.png" alt="Calibration and leave-one-file-out AUC" /></p>
 <p id="p-8d2aa4cd"><strong>What the GBM uses</strong> (<code>ml/permutation_importance.png</code>). The top ratios by drop in PR AUC when shuffled are operating profit / financial expenses (interest cover), (current assets − inventory) / short-term liabilities (quick ratio), operating expenses / total liabilities, and total costs / sales. Cover and liquidity first. That matches Module 01: a company fails when cash runs out before lenders stop waiting.</p>
-<p id="p-a3a91d0c"><em>[Permutation importance not available]</em></p>
+<p><img src="../img/c1/permutation_importance.png" alt="Permutation importance" /></p>
 <h2 id="tabpfn-a-tabular-foundation-model">17.6 TabPFN: a tabular foundation model</h2>
 <p id="p-4712aa37"><strong>What it is.</strong> TabPFN is “a pre-trained transformer trained on billions of synthetic datasets” [S28]. It does not train on your data in the usual way. It reads your training rows as context and predicts the test rows “in one forward pass” [S28].</p>
 <p id="p-a61b13ad"><strong>How it differs from a GBM, in plain words.</strong></p>
